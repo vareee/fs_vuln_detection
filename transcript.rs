@@ -251,8 +251,7 @@ impl<T> TaggedValue<T> {
         let value = compute()?;
         let mut origins = inspection.lock()
             .map_err(|_| TranscriptError::InspectionStatePoisoned)?;
-        let origin_id = origins.len();
-        origins.push(origin);
+        let origin_id = origins.push(origin);
         Ok(TaggedValue {
             value,
             transcript_id: self.transcript_id,
@@ -648,45 +647,48 @@ struct ValueOrigin {
     label: Option<Arc<str>>,
 }
 
-// only the last chunk may be partial, so global origin ids stay stable
+// completed chunks are full, so global origin ids stay stable as the current chunk grows
 const JOURNAL_CHUNK_SIZE: usize = 4096;
 
 #[derive(Debug, Default)]
 #[cfg_attr(test, derive(Clone, PartialEq, Eq))]
 struct OriginJournal {
     chunks: Vec<Vec<ValueOrigin>>,
+    current: Vec<ValueOrigin>,
 }
 
 impl OriginJournal {
     #[inline]
     fn len(&self) -> usize {
-        self.chunks.last().map_or(0, |last| {
-            (self.chunks.len() - 1) * JOURNAL_CHUNK_SIZE + last.len()
-        })
+        self.chunks.len() * JOURNAL_CHUNK_SIZE + self.current.len()
     }
 
-    #[inline]
+    #[inline(always)]
     fn get(&self, id: usize) -> Option<&ValueOrigin> {
-        self.chunks.get(id / JOURNAL_CHUNK_SIZE)?.get(id % JOURNAL_CHUNK_SIZE)
+        let chunk = id / JOURNAL_CHUNK_SIZE;
+        let offset = id % JOURNAL_CHUNK_SIZE;
+        if chunk == self.chunks.len() {
+            self.current.get(offset)
+        } else {
+            self.chunks.get(chunk)?.get(offset)
+        }
     }
 
-    #[inline]
-    fn push(&mut self, origin: ValueOrigin) {
-        if self.chunks.last().is_none_or(|chunk| chunk.len() == JOURNAL_CHUNK_SIZE) {
+    #[inline(always)]
+    fn push(&mut self, origin: ValueOrigin) -> usize {
+        if self.current.len() == JOURNAL_CHUNK_SIZE {
             self.add_chunk();
         }
-        self.chunks.last_mut().unwrap().push(origin);
+        let id = self.len();
+        self.current.push(origin);
+        id
     }
 
     #[cold]
     fn add_chunk(&mut self) {
-        // grow the first chunk gradually for small transcripts
-        let chunk = if self.chunks.is_empty() {
-            Vec::new()
-        } else {
-            Vec::with_capacity(JOURNAL_CHUNK_SIZE)
-        };
-        self.chunks.push(chunk);
+        let next = Vec::with_capacity(JOURNAL_CHUNK_SIZE);
+        self.chunks.reserve(1);
+        self.chunks.push(std::mem::replace(&mut self.current, next));
     }
 
     #[cfg(test)]
@@ -696,7 +698,7 @@ impl OriginJournal {
 
     #[cfg(test)]
     fn iter(&self) -> impl Iterator<Item = &ValueOrigin> {
-        self.chunks.iter().flatten()
+        self.chunks.iter().flatten().chain(self.current.iter())
     }
 }
 
@@ -1007,9 +1009,8 @@ impl<B> TranscriptInspector<B> {
             return TaggedValue::new(value, self.transcript_id);
         }
         let mut origins = self.inspection.lock().unwrap();
-        let origin_id = origins.len();
         let origin = ValueOrigin::from_operation(OriginOperation::TestInput, &origins).unwrap();
-        origins.push(origin);
+        let origin_id = origins.push(origin);
         TaggedValue {
             value,
             transcript_id: self.transcript_id,
@@ -1098,9 +1099,8 @@ impl<B> TranscriptInspector<B> {
             };
             origin.operation = OriginOperation::Registered { element_index: self.index, source };
             origin.label = Some(Arc::clone(&label));
-            tagged.origin_id = Some(origins.len());
+            tagged.origin_id = Some(origins.push(origin));
             tagged.inspection = Arc::downgrade(&self.inspection);
-            origins.push(origin);
         }
         self.elements.insert(label, TranscriptElement {
             subject: subject.to_string(),
@@ -1408,8 +1408,7 @@ impl<B> TranscriptInspector<B> {
         let mut origins = self.inspection.lock()
             .map_err(|_| TranscriptError::InspectionStatePoisoned)?;
         let origin = ValueOrigin::from_operation(operation, &origins)?;
-        let origin_id = origins.len();
-        origins.push(origin);
+        let origin_id = origins.push(origin);
         Ok(TaggedValue {
             value,
             transcript_id: self.transcript_id,
@@ -1492,8 +1491,7 @@ impl<B> TranscriptInspector<B> {
             required_challenge_round: commitment_origin.required_challenge_round,
             label: Some(Arc::clone(label))
         };
-        let origin_id = origins.len();
-        origins.push(origin);
+        let origin_id = origins.push(origin);
         Ok(TaggedValue {
             value,
             transcript_id: self.transcript_id,

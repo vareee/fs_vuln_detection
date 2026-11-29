@@ -431,13 +431,17 @@ not change the public API, operation identities, transcript bytes or the
 heuristic's decisions. The journal still retains a record of each successful
 tracked operation until the inspector is dropped. Records are stored in blocks
 of at most 4096 entries, with a gradually growing first block for small
-transcripts. This limits unused record capacity in the live append-only journal
+transcripts. The current block's descriptor is stored directly in the journal
+header; completed-block descriptors stay in a separate table. Appending returns the new origin ID
+under the existing lock. This limits unused record capacity in the live append-only journal
 to less than one block, plus a small table of block descriptors, instead of
 reserving up to nearly twice the record count in one vector. IDs, operand edges,
 labels and exact round summaries are preserved; no records are discarded or
 merged. The block container is private to the inspector and adds no public
 wrapper. Measurements are in
-[integrations/plonky3/JOURNAL.md](integrations/plonky3/JOURNAL.md).
+[integrations/plonky3/JOURNAL.md](integrations/plonky3/JOURNAL.md), with the
+subsequent append/access optimization in
+[integrations/plonky3/JOURNAL_SPEED.md](integrations/plonky3/JOURNAL_SPEED.md).
 
 This is not a bounded-memory trace: many distinct growing submitted sets can still require memory
 proportional to the number of records times their round counts. See

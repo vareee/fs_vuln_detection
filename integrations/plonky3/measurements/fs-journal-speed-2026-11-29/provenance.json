@@ -1,0 +1,10 @@
+{
+  "mechanism_before_commit": "dbb839100f4d1f0a685aae16e131dcdd67f0f330",
+  "mechanism_after_state": "local working tree; current block in journal header, completed-block table, append returns origin ID, inlined get/push",
+  "plonky3_head": "7607d4717ec00d72958a17b8e48ac6482dc5103c",
+  "plonky3_source_changes_between_versions": false,
+  "source_hash_method": "before mechanism source from baseline HEAD (ignored unchanged Cargo.lock included); before Plonky3 source equals after; snapshot checked against HEAD; after captured by comparison runner",
+  "build_command": "RUSTFLAGS='-C target-cpu=native' CARGO_TARGET_DIR=/tmp/fs-plonky-metrics/target cargo bench --offline --locked -p p3-uni-stark --features fs-inspection --bench inspection_time --bench inspection_memory --no-run --message-format=json",
+  "validation": "every generated proof byte-compared to its executable native reference and verified; runner compares proof sizes, not proof bytes, across executables",
+  "earlier_trials": "inline-results, current-results and results in /tmp/fs-journal-speed-work contain prior candidates; this dataset uses before and binding executables"
+}

@@ -1,0 +1,154 @@
+{
+  "before": [
+    {
+      "reason": "compiler-artifact",
+      "package_id": "path+file:///home/vare/projets/plonky3-fs-inspection/uni-stark#p3-uni-stark@0.8.0",
+      "manifest_path": "/home/vare/projets/plonky3-fs-inspection/uni-stark/Cargo.toml",
+      "target": {
+        "kind": [
+          "bench"
+        ],
+        "crate_types": [
+          "bin"
+        ],
+        "name": "inspection_time",
+        "src_path": "/home/vare/projets/plonky3-fs-inspection/uni-stark/benches/inspection_time.rs",
+        "edition": "2024",
+        "required-features": [
+          "fs-inspection"
+        ],
+        "doc": false,
+        "doctest": false,
+        "test": false
+      },
+      "profile": {
+        "opt_level": "3",
+        "debuginfo": 0,
+        "debug_assertions": false,
+        "overflow_checks": false,
+        "test": true
+      },
+      "features": [
+        "fs-inspection"
+      ],
+      "filenames": [
+        "/tmp/fs-plonky-metrics/target/release/deps/inspection_time-5f83add5d5f5da6e"
+      ],
+      "executable": "/tmp/fs-plonky-metrics/target/release/deps/inspection_time-5f83add5d5f5da6e",
+      "fresh": true
+    },
+    {
+      "reason": "compiler-artifact",
+      "package_id": "path+file:///home/vare/projets/plonky3-fs-inspection/uni-stark#p3-uni-stark@0.8.0",
+      "manifest_path": "/home/vare/projets/plonky3-fs-inspection/uni-stark/Cargo.toml",
+      "target": {
+        "kind": [
+          "bench"
+        ],
+        "crate_types": [
+          "bin"
+        ],
+        "name": "inspection_memory",
+        "src_path": "/home/vare/projets/plonky3-fs-inspection/uni-stark/benches/inspection_memory.rs",
+        "edition": "2024",
+        "required-features": [
+          "fs-inspection"
+        ],
+        "doc": false,
+        "doctest": false,
+        "test": false
+      },
+      "profile": {
+        "opt_level": "3",
+        "debuginfo": 0,
+        "debug_assertions": false,
+        "overflow_checks": false,
+        "test": true
+      },
+      "features": [
+        "fs-inspection"
+      ],
+      "filenames": [
+        "/tmp/fs-plonky-metrics/target/release/deps/inspection_memory-26efe13420e25de7"
+      ],
+      "executable": "/tmp/fs-plonky-metrics/target/release/deps/inspection_memory-26efe13420e25de7",
+      "fresh": true
+    }
+  ],
+  "after": [
+    {
+      "reason": "compiler-artifact",
+      "package_id": "path+file:///home/vare/projets/plonky3-fs-inspection/uni-stark#p3-uni-stark@0.8.0",
+      "manifest_path": "/home/vare/projets/plonky3-fs-inspection/uni-stark/Cargo.toml",
+      "target": {
+        "kind": [
+          "bench"
+        ],
+        "crate_types": [
+          "bin"
+        ],
+        "name": "inspection_memory",
+        "src_path": "/home/vare/projets/plonky3-fs-inspection/uni-stark/benches/inspection_memory.rs",
+        "edition": "2024",
+        "required-features": [
+          "fs-inspection"
+        ],
+        "doc": false,
+        "doctest": false,
+        "test": false
+      },
+      "profile": {
+        "opt_level": "3",
+        "debuginfo": 0,
+        "debug_assertions": false,
+        "overflow_checks": false,
+        "test": true
+      },
+      "features": [
+        "fs-inspection"
+      ],
+      "filenames": [
+        "/tmp/fs-plonky-metrics/target/release/deps/inspection_memory-26efe13420e25de7"
+      ],
+      "executable": "/tmp/fs-plonky-metrics/target/release/deps/inspection_memory-26efe13420e25de7",
+      "fresh": false
+    },
+    {
+      "reason": "compiler-artifact",
+      "package_id": "path+file:///home/vare/projets/plonky3-fs-inspection/uni-stark#p3-uni-stark@0.8.0",
+      "manifest_path": "/home/vare/projets/plonky3-fs-inspection/uni-stark/Cargo.toml",
+      "target": {
+        "kind": [
+          "bench"
+        ],
+        "crate_types": [
+          "bin"
+        ],
+        "name": "inspection_time",
+        "src_path": "/home/vare/projets/plonky3-fs-inspection/uni-stark/benches/inspection_time.rs",
+        "edition": "2024",
+        "required-features": [
+          "fs-inspection"
+        ],
+        "doc": false,
+        "doctest": false,
+        "test": false
+      },
+      "profile": {
+        "opt_level": "3",
+        "debuginfo": 0,
+        "debug_assertions": false,
+        "overflow_checks": false,
+        "test": true
+      },
+      "features": [
+        "fs-inspection"
+      ],
+      "filenames": [
+        "/tmp/fs-plonky-metrics/target/release/deps/inspection_time-5f83add5d5f5da6e"
+      ],
+      "executable": "/tmp/fs-plonky-metrics/target/release/deps/inspection_time-5f83add5d5f5da6e",
+      "fresh": false
+    }
+  ]
+}

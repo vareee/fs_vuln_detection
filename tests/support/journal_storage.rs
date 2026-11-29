@@ -34,6 +34,10 @@ fn journal_origin(id: usize) -> ValueOrigin {
     }
 }
 
+fn journal_capacities(journal: &OriginJournal) -> Vec<usize> {
+    journal.chunks.iter().chain(std::iter::once(&journal.current)).map(Vec::capacity).collect()
+}
+
 fn fill_journal(transcript: &TranscriptInspector, length: usize) {
     let current = transcript.inspection.lock().unwrap().len();
     assert!(current <= length);
@@ -50,8 +54,17 @@ fn test_journal_history() {
     assert_eq!(journal.get(usize::MAX), None);
     for (id, origin) in expected.iter().enumerate() {
         assert_eq!(journal.len(), id);
-        journal.push(origin.clone());
+        assert_eq!(journal.get(id), None);
+        assert_eq!(journal.push(origin.clone()), id);
         assert_eq!(journal.get(id), Some(origin));
+        if [JOURNAL_CHUNK_SIZE - 1, JOURNAL_CHUNK_SIZE,
+            2 * JOURNAL_CHUNK_SIZE - 1, 2 * JOURNAL_CHUNK_SIZE].contains(&id)
+        {
+            assert_eq!(journal.chunks.len(), id / JOURNAL_CHUNK_SIZE);
+            assert_eq!(journal.current.len(), id % JOURNAL_CHUNK_SIZE + 1);
+            assert!(journal.chunks.iter().all(|chunk| chunk.len() == JOURNAL_CHUNK_SIZE));
+        }
+        assert_eq!(journal.get(id + 1), None);
     }
 
     for id in [0, JOURNAL_CHUNK_SIZE - 1, JOURNAL_CHUNK_SIZE,
@@ -182,8 +195,7 @@ fn test_journal_errors() {
     for boundary in [JOURNAL_CHUNK_SIZE, 2 * JOURNAL_CHUNK_SIZE] {
         fill_journal(&transcript, boundary);
         let saved = transcript.inspection.lock().unwrap().clone();
-        let capacities: Vec<_> = transcript.inspection.lock().unwrap().chunks.iter()
-            .map(Vec::capacity).collect();
+        let capacities = journal_capacities(&transcript.inspection.lock().unwrap());
         let bytes = transcript.transcript_bytes().to_vec();
 
         assert!(matches!(&first + &later,
@@ -193,7 +205,7 @@ fn test_journal_errors() {
         {
             let origins = transcript.inspection.lock().unwrap();
             assert_eq!(*origins, saved);
-            assert_eq!(origins.chunks.iter().map(Vec::capacity).collect::<Vec<_>>(), capacities);
+            assert_eq!(journal_capacities(&origins), capacities);
         }
         assert_eq!(transcript.transcript_bytes(), bytes);
         let valid = (&first * &challenge).unwrap();
@@ -210,16 +222,21 @@ fn test_journal_errors() {
 fn test_journal_capacity() {
     let mut journal = OriginJournal::default();
     assert!(journal.chunks.is_empty());
+    assert_eq!(journal.current.capacity(), 0);
     journal.push(journal_origin(0));
-    assert!(journal.chunks[0].capacity() < JOURNAL_CHUNK_SIZE);
+    assert_eq!(journal.chunks.capacity(), 0);
+    assert!(journal.current.capacity() < JOURNAL_CHUNK_SIZE);
     let length = 3 * JOURNAL_CHUNK_SIZE + 17;
     for id in 1..length {
         journal.push(journal_origin(id));
     }
-    let capacity: usize = journal.chunks.iter().map(Vec::capacity).sum();
+    let capacities = journal_capacities(&journal);
+    let capacity: usize = capacities.iter().sum();
     assert!(capacity >= length);
     assert!(capacity - length < JOURNAL_CHUNK_SIZE);
-    assert!(journal.chunks.iter().all(|chunk| chunk.capacity() <= JOURNAL_CHUNK_SIZE));
+    assert!(capacities.iter().all(|&capacity| capacity <= JOURNAL_CHUNK_SIZE));
+    assert!(journal.chunks.iter().all(|chunk| chunk.len() == JOURNAL_CHUNK_SIZE));
+    assert_eq!(journal.current.len(), 17);
     assert_eq!(journal.len(), length);
     for id in [0, JOURNAL_CHUNK_SIZE - 1, JOURNAL_CHUNK_SIZE, length - 1] {
         assert_eq!(journal[id], journal_origin(id));

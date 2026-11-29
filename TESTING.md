@@ -123,8 +123,11 @@ The five private tests in `tests/support/journal_storage.rs` verify chunked
 journal storage across IDs 4095/4096 and 8191/8192: complete record contents and
 iteration order, arithmetic/list/compound edges, registration and commitment
 source links, chronology, failed-operation atomicity and bounded spare capacity.
-They also check safe out-of-range lookup at `usize::MAX` and gradual allocation
-for the first record. These tests run as unit tests inside the transcript module.
+They also check safe out-of-range lookup at `usize::MAX`, returned append IDs,
+and the transition from a full current block to the completed-block table.
+Capacity checks include both current and completed blocks; the first record
+does not allocate a completed-block table. These tests run as unit tests inside
+the transcript module.
 These finite tests supplement the unbounded collection-based implementation;
 32 or four rounds are test sizes, not protocol limits.
 

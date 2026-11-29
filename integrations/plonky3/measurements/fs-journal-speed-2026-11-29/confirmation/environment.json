@@ -1,0 +1,21 @@
+{
+  "started_utc": "2026-11-29T20:08:59Z",
+  "arguments": {
+    "before": "/tmp/fs-journal-speed-work/before/inspection_time",
+    "after": "/tmp/fs-journal-speed-work/binding/inspection_time",
+    "workdir": "/home/vare/projets/plonky3-fs-inspection",
+    "output": "/tmp/fs-journal-speed-work/confirmation",
+    "cpu": 0
+  },
+  "sha256": {
+    "before": "e392e0674c9685e3432adb993a797464e22e17b48720521ac9e6356ce4afa494",
+    "after": "daf8a56f86390ea70ecbed73e045a7a02943471959850e0ca35388cf65e33762"
+  },
+  "seed": 20261130,
+  "batches": 4,
+  "samples_per_process": 25,
+  "warmup": 5,
+  "method": "serial CPU-pinned prove timings; each case has two before-first and two after-first process pairs; order assigned before running; no sample filtering",
+  "finished_utc": "2026-11-29T20:10:28Z",
+  "sample_rows": 2400
+}

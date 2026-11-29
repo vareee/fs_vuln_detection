@@ -45,7 +45,8 @@ def main():
     if not all(path.is_file() for path in patches):
         parser.error('a patch listed in series is missing')
     assets = [(package / 'Cargo.lock.snapshot', target / 'Cargo.lock')]
-    assets.append((package / 'PERFORMANCE.md', target / 'uni-stark/PERFORMANCE.md'))
+    for report in ('PERFORMANCE.md', 'PROFILING.md'):
+        assets.append((package / report, target / 'uni-stark' / report))
     assets.extend((source, target / 'uni-stark' / source.relative_to(package))
                   for source in (package / 'measurements').rglob('*') if source.is_file())
     for source, destination in assets:

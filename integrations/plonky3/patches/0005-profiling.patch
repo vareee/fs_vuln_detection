@@ -1,0 +1,1044 @@
+diff --git a/uni-stark/Cargo.toml b/uni-stark/Cargo.toml
+index 94a3b7836472402c47b00fbfb8555a72cdf18a91..79ff6b092ee496d591cb0df79e17ceda1c91c44b 100644
+--- a/uni-stark/Cargo.toml
++++ b/uni-stark/Cargo.toml
+@@ -61,3 +61,13 @@ required-features = ["fs-inspection"]
+ name = "inspection_memory"
+ harness = false
+ required-features = ["fs-inspection"]
++
++[[bench]]
++name = "inspection_fold"
++harness = false
++required-features = ["fs-inspection"]
++
++[[bench]]
++name = "inspection_profile"
++harness = false
++required-features = ["fs-inspection"]
+diff --git a/uni-stark/benches/inspection/check_profile.rs b/uni-stark/benches/inspection/check_profile.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..26ec31a2fc852c5bc5869c4b2b10b4e1058f9690
+--- /dev/null
++++ b/uni-stark/benches/inspection/check_profile.rs
+@@ -0,0 +1,150 @@
++#[path = "memory.rs"]
++mod memory;
++#[path = "profile.rs"]
++mod profile;
++
++use std::alloc::{GlobalAlloc, Layout};
++
++#[global_allocator]
++static ALLOCATOR: profile::ProfileAllocator = profile::ProfileAllocator;
++
++fn layout(size: usize) -> Layout {
++    Layout::from_size_align(size, 1).unwrap()
++}
++
++fn main() {
++    // successful allocation, zeroed allocation and growing/shrinking reallocations
++    let session = profile::begin();
++    let pointer = unsafe { ALLOCATOR.alloc(layout(128)) };
++    assert!(!pointer.is_null());
++    unsafe { pointer.write_bytes(0xa5, 128) }
++    let zeroed = unsafe { ALLOCATOR.alloc_zeroed(layout(64)) };
++    assert!(!zeroed.is_null());
++    for offset in 0..64 {
++        assert_eq!(unsafe { *zeroed.add(offset) }, 0);
++    }
++    let pointer = unsafe { ALLOCATOR.realloc(pointer, layout(128), 256) };
++    assert!(!pointer.is_null());
++    let pointer = unsafe { ALLOCATOR.realloc(pointer, layout(256), 32) };
++    assert!(!pointer.is_null());
++    unsafe { ALLOCATOR.dealloc(zeroed, layout(64)) }
++    let measured = profile::finish(session);
++    assert!(measured.event_count >= measured.heap.phase_allocation_calls);
++    assert!(measured.profiler_reserved_bytes > 0);
++    assert_eq!(measured.stack_depth_limit, 32);
++    assert!(measured.truncated_stack_count <= measured.allocation_stacks.len());
++    assert!(measured.allocation_stacks.iter().all(|stack| !stack.frames.is_empty()));
++    let result = measured.heap;
++    let baseline = result.baseline_live_bytes;
++    assert_eq!(measured.allocation_stacks.iter().map(|stack| stack.allocation_calls).sum::<usize>(), result.phase_allocation_calls);
++    assert_eq!(measured.allocation_stacks.iter().map(|stack| stack.requested_bytes).sum::<usize>(), result.phase_requested_bytes);
++    assert_eq!(measured.allocation_stacks.iter().map(|stack| stack.live_at_peak_bytes).sum::<usize>() + baseline - measured.baseline_freed_at_peak_bytes, result.peak_live_bytes);
++    assert_eq!(measured.allocation_stacks.iter().map(|stack| stack.end_live_bytes).sum::<usize>() + baseline - measured.baseline_freed_at_end_bytes, result.end_live_bytes);
++    assert_eq!(result.baseline_live_bytes, baseline);
++    assert_eq!(result.peak_live_bytes, baseline + 320);
++    assert_eq!(result.peak_extra_bytes, 320);
++    assert_eq!(result.end_live_bytes, baseline + 32);
++    assert_eq!(result.phase_allocation_calls, 4);
++    assert_eq!(result.phase_requested_bytes, 480);
++    for offset in 0..32 {
++        assert_eq!(unsafe { *pointer.add(offset) }, 0xa5);
++    }
++    unsafe { ALLOCATOR.dealloc(pointer, layout(32)) }
++
++    // freeing a preexisting input can bring live bytes below the measurement baseline
++    let existing = unsafe { ALLOCATOR.alloc(layout(64)) };
++    assert!(!existing.is_null());
++    let session = profile::begin();
++    unsafe { ALLOCATOR.dealloc(existing, layout(64)) }
++    let pointer = unsafe { ALLOCATOR.alloc(layout(16)) };
++    assert!(!pointer.is_null());
++    let measured = profile::finish(session);
++    assert!(measured.event_count >= measured.heap.phase_allocation_calls);
++    assert!(measured.profiler_reserved_bytes > 0);
++    assert_eq!(measured.stack_depth_limit, 32);
++    assert!(measured.truncated_stack_count <= measured.allocation_stacks.len());
++    assert!(measured.allocation_stacks.iter().all(|stack| !stack.frames.is_empty()));
++    let result = measured.heap;
++    let baseline = result.baseline_live_bytes;
++    assert_eq!(measured.allocation_stacks.iter().map(|stack| stack.allocation_calls).sum::<usize>(), result.phase_allocation_calls);
++    assert_eq!(measured.allocation_stacks.iter().map(|stack| stack.requested_bytes).sum::<usize>(), result.phase_requested_bytes);
++    assert_eq!(measured.allocation_stacks.iter().map(|stack| stack.live_at_peak_bytes).sum::<usize>() + baseline - measured.baseline_freed_at_peak_bytes, result.peak_live_bytes);
++    assert_eq!(measured.allocation_stacks.iter().map(|stack| stack.end_live_bytes).sum::<usize>() + baseline - measured.baseline_freed_at_end_bytes, result.end_live_bytes);
++    assert_eq!(result.peak_live_bytes, baseline);
++    assert_eq!(result.peak_extra_bytes, 0);
++    assert_eq!(result.end_live_bytes, baseline - 48);
++    assert_eq!(result.phase_allocation_calls, 1);
++    assert_eq!(result.phase_requested_bytes, 16);
++    unsafe { ALLOCATOR.dealloc(pointer, layout(16)) }
++
++    // a reallocated preexisting block transfers its full new size to the reallocating stack
++    let pointer = unsafe { ALLOCATOR.alloc(layout(64)) };
++    assert!(!pointer.is_null());
++    let session = profile::begin();
++    let pointer = unsafe { ALLOCATOR.realloc(pointer, layout(64), 128) };
++    assert!(!pointer.is_null());
++    let measured = profile::finish(session);
++    assert_eq!(measured.heap.peak_extra_bytes, 64);
++    assert_eq!(measured.heap.phase_allocation_calls, 1);
++    assert_eq!(measured.heap.phase_requested_bytes, 128);
++    assert_eq!(measured.baseline_freed_at_peak_bytes, 64);
++    assert_eq!(measured.baseline_freed_at_end_bytes, 64);
++    assert_eq!(measured.allocation_stacks.iter().map(|stack| stack.live_at_peak_bytes).sum::<usize>(), 128);
++    assert_eq!(measured.allocation_stacks.iter().map(|stack| stack.end_live_bytes).sum::<usize>(), 128);
++    unsafe { ALLOCATOR.dealloc(pointer, layout(128)) }
++
++    // linux cannot reserve an allocation spanning the full signed address range
++    let pointer = unsafe { ALLOCATOR.alloc(layout(64)) };
++    assert!(!pointer.is_null());
++    unsafe { pointer.write_bytes(0x5a, 64) }
++    let impossible_size = std::hint::black_box(isize::MAX as usize);
++    let session = profile::begin();
++    assert!(std::hint::black_box(unsafe { ALLOCATOR.alloc(layout(impossible_size)) }).is_null());
++    assert!(std::hint::black_box(unsafe { ALLOCATOR.alloc_zeroed(layout(impossible_size)) }).is_null());
++    assert!(std::hint::black_box(unsafe { ALLOCATOR.realloc(pointer, layout(64), impossible_size) }).is_null());
++    let measured = profile::finish(session);
++    assert!(measured.event_count >= measured.heap.phase_allocation_calls);
++    assert!(measured.profiler_reserved_bytes > 0);
++    assert_eq!(measured.stack_depth_limit, 32);
++    assert!(measured.truncated_stack_count <= measured.allocation_stacks.len());
++    assert!(measured.allocation_stacks.iter().all(|stack| !stack.frames.is_empty()));
++    let result = measured.heap;
++    let baseline = result.baseline_live_bytes;
++    assert_eq!(measured.allocation_stacks.iter().map(|stack| stack.allocation_calls).sum::<usize>(), result.phase_allocation_calls);
++    assert_eq!(measured.allocation_stacks.iter().map(|stack| stack.requested_bytes).sum::<usize>(), result.phase_requested_bytes);
++    assert_eq!(measured.allocation_stacks.iter().map(|stack| stack.live_at_peak_bytes).sum::<usize>() + baseline - measured.baseline_freed_at_peak_bytes, result.peak_live_bytes);
++    assert_eq!(measured.allocation_stacks.iter().map(|stack| stack.end_live_bytes).sum::<usize>() + baseline - measured.baseline_freed_at_end_bytes, result.end_live_bytes);
++    assert_eq!(result.peak_live_bytes, baseline);
++    assert_eq!(result.peak_extra_bytes, 0);
++    assert_eq!(result.end_live_bytes, baseline);
++    assert_eq!(result.phase_allocation_calls, 0);
++    assert_eq!(result.phase_requested_bytes, 0);
++    for offset in 0..64 {
++        assert_eq!(unsafe { *pointer.add(offset) }, 0x5a);
++    }
++    unsafe { ALLOCATOR.dealloc(pointer, layout(64)) }
++
++    // a fresh measurement starts from the actual live total and discards the prior peak
++    let session = profile::begin();
++    let pointer = unsafe { ALLOCATOR.alloc(layout(8)) };
++    assert!(!pointer.is_null());
++    unsafe { ALLOCATOR.dealloc(pointer, layout(8)) }
++    let measured = profile::finish(session);
++    assert!(measured.event_count >= measured.heap.phase_allocation_calls);
++    assert!(measured.profiler_reserved_bytes > 0);
++    assert_eq!(measured.stack_depth_limit, 32);
++    assert!(measured.truncated_stack_count <= measured.allocation_stacks.len());
++    assert!(measured.allocation_stacks.iter().all(|stack| !stack.frames.is_empty()));
++    let result = measured.heap;
++    let baseline = result.baseline_live_bytes;
++    assert_eq!(measured.allocation_stacks.iter().map(|stack| stack.allocation_calls).sum::<usize>(), result.phase_allocation_calls);
++    assert_eq!(measured.allocation_stacks.iter().map(|stack| stack.requested_bytes).sum::<usize>(), result.phase_requested_bytes);
++    assert_eq!(measured.allocation_stacks.iter().map(|stack| stack.live_at_peak_bytes).sum::<usize>() + baseline - measured.baseline_freed_at_peak_bytes, result.peak_live_bytes);
++    assert_eq!(measured.allocation_stacks.iter().map(|stack| stack.end_live_bytes).sum::<usize>() + baseline - measured.baseline_freed_at_end_bytes, result.end_live_bytes);
++    assert_eq!(result.peak_live_bytes, baseline + 8);
++    assert_eq!(result.peak_extra_bytes, 8);
++    assert_eq!(result.end_live_bytes, baseline);
++    assert_eq!(result.phase_allocation_calls, 1);
++    assert_eq!(result.phase_requested_bytes, 8);
++    println!("allocation profile checks passed: allocate/zero/realloc/free, preexisting free, failures, reset");
++}
+diff --git a/uni-stark/benches/inspection/profile.rs b/uni-stark/benches/inspection/profile.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..4cdbc3a11389da1fadfdddfa064e1dfc30e9bb3c
+--- /dev/null
++++ b/uni-stark/benches/inspection/profile.rs
+@@ -0,0 +1,314 @@
++use std::alloc::{GlobalAlloc, Layout, System, handle_alloc_error};
++use std::cell::UnsafeCell;
++use std::collections::HashMap;
++use std::ffi::{c_int, c_void};
++use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
++
++use super::memory;
++
++const DEPTH: usize = 32;
++const STACK_CAPACITY: usize = 8192;
++const EVENT_CAPACITY: usize = 1 << 21;
++const NO_STACK: usize = usize::MAX;
++
++unsafe extern "C" {
++    fn backtrace(buffer: *mut *mut c_void, size: c_int) -> c_int;
++    fn pthread_self() -> usize;
++}
++
++pub struct ProfileAllocator;
++
++#[derive(Clone, Copy)]
++struct Event {
++    old_pointer: usize,
++    pointer: usize,
++    old_size: usize,
++    size: usize,
++    stack: usize
++}
++
++#[derive(Clone, Copy)]
++struct Stack {
++    frames: [usize; DEPTH],
++    depth: usize
++}
++
++struct Storage {
++    events: *mut Event,
++    stacks: *mut Stack,
++    event_count: usize,
++    stack_count: usize
++}
++
++impl Storage {
++    const fn empty() -> Self {
++        Self { events: std::ptr::null_mut(), stacks: std::ptr::null_mut(), event_count: 0, stack_count: 0 }
++    }
++}
++
++struct Shared(UnsafeCell<Storage>);
++// lock guards every access to this cell while recording is enabled
++unsafe impl Sync for Shared {}
++static STORAGE: Shared = Shared(UnsafeCell::new(Storage::empty()));
++static LOCK: AtomicBool = AtomicBool::new(false);
++static ACTIVE: AtomicBool = AtomicBool::new(false);
++static PREPARED: AtomicBool = AtomicBool::new(false);
++static INVALID: AtomicBool = AtomicBool::new(false);
++static OWNER: AtomicUsize = AtomicUsize::new(0);
++
++struct Guard;
++impl Guard {
++    fn try_acquire() -> Option<Self> {
++        LOCK.compare_exchange(false, true, Ordering::Acquire, Ordering::Relaxed).ok().map(|_| Self)
++    }
++}
++impl Drop for Guard {
++    fn drop(&mut self) { LOCK.store(false, Ordering::Release); }
++}
++
++// capture only a serial phase; recursion, foreign threads and capacity loss invalidate it
++// no Rust allocation, formatting, panic or unwinding is allowed inside this function
++fn record(mut event: Event) {
++    if !ACTIVE.load(Ordering::Acquire) { return; }
++    if unsafe { pthread_self() } != OWNER.load(Ordering::Relaxed) {
++        INVALID.store(true, Ordering::Relaxed);
++        return;
++    }
++    let Some(_guard) = Guard::try_acquire() else {
++        INVALID.store(true, Ordering::Relaxed);
++        return;
++    };
++    if !ACTIVE.load(Ordering::Relaxed) { return; }
++    // the guard gives exclusive access, and begin has allocated both arrays before activation
++    let storage = unsafe { &mut *STORAGE.0.get() };
++    if storage.event_count == EVENT_CAPACITY {
++        INVALID.store(true, Ordering::Relaxed);
++        return;
++    }
++    if event.pointer != 0 {
++        let mut frames = [0usize; DEPTH];
++        let depth = unsafe { backtrace(frames.as_mut_ptr().cast(), DEPTH as c_int) };
++        if depth <= 0 || depth as usize > DEPTH {
++            INVALID.store(true, Ordering::Relaxed);
++            return;
++        }
++        let depth = depth as usize;
++        let mut hash = 0xcbf29ce484222325usize;
++        for frame in &frames[..depth] { hash = (hash ^ frame).wrapping_mul(0x100000001b3); }
++        let mut slot = hash & (STACK_CAPACITY - 1);
++        let mut found = false;
++        for _ in 0..STACK_CAPACITY {
++            let stack = unsafe { &mut *storage.stacks.add(slot) };
++            if stack.depth == 0 {
++                *stack = Stack { frames, depth };
++                storage.stack_count += 1;
++                found = true;
++                break;
++            }
++            if stack.depth == depth && stack.frames == frames {
++                found = true;
++                break;
++            }
++            slot = (slot + 1) & (STACK_CAPACITY - 1);
++        }
++        if !found {
++            INVALID.store(true, Ordering::Relaxed);
++            return;
++        }
++        event.stack = slot;
++    }
++    unsafe { storage.events.add(storage.event_count).write(event) }
++    storage.event_count += 1;
++}
++
++unsafe impl GlobalAlloc for ProfileAllocator {
++    unsafe fn alloc(&self, layout: Layout) -> *mut u8 {
++        let pointer = unsafe { memory::CountingAllocator.alloc(layout) };
++        if !pointer.is_null() {
++            record(Event { old_pointer: 0, pointer: pointer as usize, old_size: 0, size: layout.size(), stack: NO_STACK });
++        }
++        pointer
++    }
++
++    unsafe fn alloc_zeroed(&self, layout: Layout) -> *mut u8 {
++        let pointer = unsafe { memory::CountingAllocator.alloc_zeroed(layout) };
++        if !pointer.is_null() {
++            record(Event { old_pointer: 0, pointer: pointer as usize, old_size: 0, size: layout.size(), stack: NO_STACK });
++        }
++        pointer
++    }
++
++    unsafe fn dealloc(&self, pointer: *mut u8, layout: Layout) {
++        unsafe { memory::CountingAllocator.dealloc(pointer, layout) }
++        record(Event { old_pointer: pointer as usize, pointer: 0, old_size: layout.size(), size: 0, stack: NO_STACK });
++    }
++
++    unsafe fn realloc(
++        &self,
++        pointer: *mut u8,
++        old_layout: Layout,
++        new_size: usize
++    ) -> *mut u8 {
++        let new_pointer = unsafe { memory::CountingAllocator.realloc(pointer, old_layout, new_size) };
++        if !new_pointer.is_null() {
++            record(Event {
++                old_pointer: pointer as usize, pointer: new_pointer as usize,
++                old_size: old_layout.size(), size: new_size, stack: NO_STACK
++            });
++        }
++        new_pointer
++    }
++}
++
++pub struct Session {
++    baseline: usize
++}
++
++pub struct StackMeasurement {
++    pub frames: Vec<usize>,
++    pub allocation_calls: usize,
++    pub requested_bytes: usize,
++    pub live_at_peak_bytes: usize,
++    pub end_live_bytes: usize
++}
++
++pub struct Measurement {
++    pub heap: memory::HeapMeasurement,
++    pub allocation_stacks: Vec<StackMeasurement>,
++    pub baseline_freed_at_peak_bytes: usize,
++    pub baseline_freed_at_end_bytes: usize,
++    pub event_count: usize,
++    pub profiler_reserved_bytes: usize,
++    pub truncated_stack_count: usize,
++    pub stack_depth_limit: usize
++}
++
++fn event_layout() -> Layout { Layout::array::<Event>(EVENT_CAPACITY).unwrap() }
++fn stack_layout() -> Layout { Layout::array::<Stack>(STACK_CAPACITY).unwrap() }
++
++impl Drop for Storage {
++    fn drop(&mut self) {
++        // these buffers bypass the measured allocator and are released through the same allocator
++        if !self.events.is_null() { unsafe { System.dealloc(self.events.cast(), event_layout()) } }
++        if !self.stacks.is_null() { unsafe { System.dealloc(self.stacks.cast(), stack_layout()) } }
++    }
++}
++
++pub fn begin() -> Session {
++    assert!(!PREPARED.swap(true, Ordering::AcqRel), "nested allocation profile");
++    let _guard = Guard::try_acquire().expect("allocation profiler is busy");
++    assert!(!ACTIVE.load(Ordering::Relaxed));
++    // initialize the unwinder before the measured phase, including any lazy loader work
++    let mut frames = [std::ptr::null_mut(); DEPTH];
++    assert!(unsafe { backtrace(frames.as_mut_ptr(), DEPTH as c_int) } > 0);
++    let events = unsafe { System.alloc(event_layout()) }.cast::<Event>();
++    if events.is_null() { handle_alloc_error(event_layout()); }
++    let stacks = unsafe { System.alloc_zeroed(stack_layout()) }.cast::<Stack>();
++    if stacks.is_null() {
++        unsafe { System.dealloc(events.cast(), event_layout()) }
++        handle_alloc_error(stack_layout());
++    }
++    let storage = Storage { events, stacks, event_count: 0, stack_count: 0 };
++    // recording is inactive and the guard excludes other access to the shared storage
++    unsafe { *STORAGE.0.get() = storage; }
++    INVALID.store(false, Ordering::Relaxed);
++    OWNER.store(unsafe { pthread_self() }, Ordering::Relaxed);
++    let baseline = memory::begin();
++    ACTIVE.store(true, Ordering::Release);
++    Session { baseline }
++}
++
++#[derive(Clone, Copy, Default)]
++struct Totals {
++    allocation_calls: usize,
++    requested_bytes: usize,
++    live_bytes: usize
++}
++
++struct Replay {
++    totals: Vec<Totals>,
++    baseline_freed: usize,
++    peak: usize,
++    peak_event_count: usize,
++    end: usize
++}
++
++fn replay(events: &[Event], baseline: usize) -> Replay {
++    let mut totals = vec![Totals::default(); STACK_CAPACITY];
++    let mut pointers = HashMap::<usize, (usize, usize)>::new();
++    let mut baseline_freed = 0;
++    let mut current = baseline;
++    let mut peak = baseline;
++    let mut peak_event_count = 0;
++    for (index, event) in events.iter().enumerate() {
++        if event.old_pointer != 0 {
++            match pointers.remove(&event.old_pointer) {
++                Some((stack, size)) => {
++                    assert_eq!(size, event.old_size, "allocation layout changed without realloc");
++                    totals[stack].live_bytes -= size;
++                }
++                None => baseline_freed += event.old_size,
++            }
++            current -= event.old_size;
++        }
++        if event.pointer != 0 {
++            assert!(event.stack < STACK_CAPACITY);
++            assert!(pointers.insert(event.pointer, (event.stack, event.size)).is_none());
++            let total = &mut totals[event.stack];
++            total.allocation_calls += 1;
++            total.requested_bytes += event.size;
++            total.live_bytes += event.size;
++            current += event.size;
++            if current > peak {
++                peak = current;
++                peak_event_count = index + 1;
++            }
++        }
++    }
++    Replay { totals, baseline_freed, peak, peak_event_count, end: current }
++}
++
++// consume the session token so it cannot be reused for another finish call
++#[allow(clippy::needless_pass_by_value)]
++pub fn finish(session: Session) -> Measurement {
++    assert_eq!(unsafe { pthread_self() }, OWNER.load(Ordering::Relaxed));
++    assert!(ACTIVE.swap(false, Ordering::AcqRel), "allocation profile is not active");
++    let heap = memory::finish(session.baseline);
++    let storage = {
++        let _guard = Guard::try_acquire().expect("allocation profiler is busy");
++        // the arrays remain owned by this local storage until replay and conversion finish
++        unsafe { std::mem::replace(&mut *STORAGE.0.get(), Storage::empty()) }
++    };
++    PREPARED.store(false, Ordering::Release);
++    assert!(!INVALID.load(Ordering::Relaxed), "profile overflow, recursive allocation or concurrent workload");
++    let events = unsafe { std::slice::from_raw_parts(storage.events, storage.event_count) };
++    let stacks = unsafe { std::slice::from_raw_parts(storage.stacks, STACK_CAPACITY) };
++    let complete = replay(events, heap.baseline_live_bytes);
++    let at_peak = replay(&events[..complete.peak_event_count], heap.baseline_live_bytes);
++    assert_eq!(complete.peak, heap.peak_live_bytes);
++    assert_eq!(complete.end, heap.end_live_bytes);
++    assert_eq!(complete.totals.iter().map(|value| value.allocation_calls).sum::<usize>(), heap.phase_allocation_calls);
++    assert_eq!(complete.totals.iter().map(|value| value.requested_bytes).sum::<usize>(), heap.phase_requested_bytes);
++    assert_eq!(at_peak.totals.iter().map(|value| value.live_bytes).sum::<usize>() + heap.baseline_live_bytes - at_peak.baseline_freed, heap.peak_live_bytes);
++    assert_eq!(complete.totals.iter().map(|value| value.live_bytes).sum::<usize>() + heap.baseline_live_bytes - complete.baseline_freed, heap.end_live_bytes);
++    let mut allocation_stacks = Vec::with_capacity(storage.stack_count);
++    let mut truncated_stack_count = 0;
++    for (index, stack) in stacks.iter().enumerate().filter(|(_, stack)| stack.depth > 0) {
++        if stack.depth == DEPTH { truncated_stack_count += 1; }
++        allocation_stacks.push(StackMeasurement {
++            frames: stack.frames[..stack.depth].to_vec(),
++            allocation_calls: complete.totals[index].allocation_calls,
++            requested_bytes: complete.totals[index].requested_bytes,
++            live_at_peak_bytes: at_peak.totals[index].live_bytes,
++            end_live_bytes: complete.totals[index].live_bytes
++        });
++    }
++    Measurement {
++        heap, allocation_stacks,
++        baseline_freed_at_peak_bytes: at_peak.baseline_freed,
++        baseline_freed_at_end_bytes: complete.baseline_freed,
++        event_count: storage.event_count,
++        profiler_reserved_bytes: event_layout().size() + stack_layout().size(),
++        truncated_stack_count, stack_depth_limit: DEPTH
++    }
++}
+diff --git a/uni-stark/benches/inspection_fold.rs b/uni-stark/benches/inspection_fold.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..9db2afe60ae3b92d13096eed186704bbc528bcbc
+--- /dev/null
++++ b/uni-stark/benches/inspection_fold.rs
+@@ -0,0 +1,202 @@
++use std::hint::black_box;
++use std::marker::PhantomData;
++use std::time::Instant;
++
++use fs_vuln_detection::{InspectionMode, TaggedValue};
++use p3_challenger::fs::inspection::InspectionContext;
++use p3_challenger::{CanObserve, DuplexChallenger, FieldChallenger};
++use p3_field::extension::BinomialExtensionField;
++use p3_field::{ExtensionField, PackedValue, PrimeCharacteristicRing, TwoAdicField};
++use p3_fri::{FriFoldingStrategy, TwoAdicFriFolding};
++use p3_matrix::dense::RowMajorMatrixView;
++use p3_util::{log2_strict_usize, reverse_slice_index_bits};
++use rand::SeedableRng;
++use rand::rngs::SmallRng;
++use serde_json::json;
++
++struct Options {
++    field: String,
++    log_input_size: usize,
++    iterations: usize,
++    warmup: usize
++}
++
++impl Options {
++    // keep this runtime guard so ordinary debug target checks can still compile the harness
++    #[allow(clippy::assertions_on_constants)]
++    fn parse() -> Self {
++        let mut result = Self {
++            field: "baby-bear".into(), log_input_size: 14, iterations: 30, warmup: 3
++        };
++        let mut arguments = std::env::args().skip(1);
++        while let Some(flag) = arguments.next() {
++            if flag == "--bench" { continue; }
++            if flag == "--help" {
++                println!("--field baby-bear|goldilocks|koala-bear --log-input-size N --iterations N --warmup N");
++                std::process::exit(0);
++            }
++            let value = arguments.next().unwrap_or_else(|| panic!("missing value for {flag}"));
++            match flag.as_str() {
++                "--field" => result.field = value,
++                "--log-input-size" => result.log_input_size = value.parse().expect("invalid size"),
++                "--iterations" => result.iterations = value.parse().expect("invalid iterations"),
++                "--warmup" => result.warmup = value.parse().expect("invalid warmup"),
++                _ => panic!("unknown argument {flag}"),
++            }
++        }
++        assert!((4..=20).contains(&result.log_input_size));
++        assert!(result.iterations > 0);
++        assert!(!cfg!(feature = "parallel"), "this probe requires a serial build");
++        result
++    }
++}
++
++// this mirrors the scalar binary formula without metadata or field packing
++// it is a diagnostic reference, not an alternative implementation used by the protocol
++fn scalar_fold<F: TwoAdicField, EF: ExtensionField<F>>(
++    values: &[EF],
++    beta: EF
++) -> Vec<EF> {
++    let height = values.len() / 2;
++    let g_inv = F::two_adic_generator(log2_strict_usize(height) + 1).inverse();
++    let mut factors = g_inv.shifted_powers(F::ONE.halve()).collect_n(height);
++    reverse_slice_index_bits(&mut factors);
++    values.chunks_exact(2).zip(factors).map(|(pair, factor)| {
++        let lo = pair[0];
++        let hi = pair[1];
++        (lo + hi).halve() + (lo - hi) * beta * factor
++    }).collect()
++}
++
++fn nanos(start: Instant) -> u64 {
++    u64::try_from(start.elapsed().as_nanos()).expect("elapsed time overflow")
++}
++
++fn run_field<F: TwoAdicField, EF: ExtensionField<F>>(
++    options: &Options,
++    beta: EF,
++    sample_beta: impl Fn(&mut InspectionContext) -> TaggedValue<EF>
++) {
++    let input_size = 1usize << options.log_input_size;
++    let input: Vec<EF> = (0..input_size).map(|index| {
++        EF::from_basis_coefficients_fn(|axis| F::from_u64((index * 17 + axis * 31 + 1) as u64))
++    }).collect();
++    let folding = TwoAdicFriFolding::<(), ()>(PhantomData);
++    let native_fold = |values: &[EF]| {
++        <TwoAdicFriFolding<(), ()> as FriFoldingStrategy<F, EF>>::fold_matrix(
++            &folding, beta, 1, RowMajorMatrixView::new(values, 2)
++        )
++    };
++    let reference = native_fold(&input);
++    assert_eq!(scalar_fold::<F, EF>(&input, beta), reference);
++
++    // rotate the four modes so a fixed mode is not always measured first
++    let modes = ["native", "scalar", "full", "disabled"];
++    for iteration in 0..options.warmup + options.iterations {
++        for offset in 0..modes.len() {
++            let mode = modes[(iteration + offset) % modes.len()];
++            let (fold_ns, teardown_ns) = match mode {
++                "native" | "scalar" => {
++                    let start = Instant::now();
++                    let output = black_box(if mode == "native" {
++                        native_fold(black_box(&input))
++                    } else {
++                        scalar_fold::<F, EF>(black_box(&input), black_box(beta))
++                    });
++                    let fold_ns = nanos(start);
++                    assert_eq!(output, reference);
++                    let start = Instant::now();
++                    drop(output);
++                    (fold_ns, nanos(start))
++                }
++                "full" | "disabled" => {
++                    let inspection_mode = if mode == "full" {
++                        InspectionMode::Full
++                    } else {
++                        InspectionMode::Disabled
++                    };
++                    let mut inspection = InspectionContext::new(inspection_mode);
++                    let tagged_beta = sample_beta(&mut inspection);
++                    assert_eq!(*tagged_beta.value(), beta);
++                    // isolated fold inputs have opaque local origins, not a full FRI history
++                    let tagged_input = input.iter().copied().map(|value| {
++                        inspection.track_local_value(value).unwrap()
++                    }).collect();
++                    let start = Instant::now();
++                    let output = black_box(
++                        <TwoAdicFriFolding<(), ()> as FriFoldingStrategy<F, EF>>::fold_matrix_with_inspection(
++                            &folding, black_box(&tagged_beta), 1, black_box(tagged_input), &mut inspection
++                        )
++                    );
++                    let fold_ns = nanos(start);
++                    let output = output.unwrap();
++                    assert_eq!(output.len(), reference.len());
++                    assert!(output.iter().zip(&reference).all(|(actual, expected)| actual.value() == expected));
++                    let start = Instant::now();
++                    drop(output);
++                    drop(tagged_beta);
++                    // teardown includes the setup's local-input origins as well as fold records
++                    drop(inspection);
++                    (fold_ns, nanos(start))
++                }
++                _ => unreachable!(),
++            };
++            if iteration >= options.warmup {
++                println!("{}", json!({
++                    "metric": "binary_fold_time", "field": options.field, "mode": mode,
++                    "input_size": input_size, "output_size": input_size / 2,
++                    "log_input_size": options.log_input_size, "log_arity": 1,
++                    "iteration": iteration - options.warmup, "iterations": options.iterations,
++                    "warmup": options.warmup, "seed": 1,
++                    "fold_ns": fold_ns, "teardown_ns": teardown_ns,
++                    "packing_width": <F::Packing as PackedValue>::WIDTH,
++                    "input_origin": "local", "avx2": cfg!(target_feature = "avx2"),
++                    "parallel": cfg!(feature = "parallel"), "debug_assertions": cfg!(debug_assertions)
++                }));
++            }
++        }
++    }
++}
++
++macro_rules! field_runner {
++    ($module:ident, $val:ty, $perm:ty, $degree:literal, $width:literal, $rate:literal) => {
++        mod $module {
++            use super::*;
++            type Val = $val;
++            type Extension = BinomialExtensionField<Val, $degree>;
++            type Challenger = DuplexChallenger<Val, $perm, $width, $rate>;
++
++            fn challenger() -> Challenger {
++                let mut rng = SmallRng::seed_from_u64(1);
++                Challenger::new(<$perm>::new_from_rng_128(&mut rng))
++            }
++
++            pub fn run(options: &Options) {
++                let message = Val::from_u64(1u64 << options.log_input_size);
++                let mut native = challenger();
++                native.observe(message);
++                let beta = native.sample_algebra_element::<Extension>();
++                run_field::<Val, Extension>(options, beta, |inspection| {
++                    let mut sampled = challenger();
++                    inspection.expect_input("fold/input_size");
++                    inspection.observe_message("fold/input_size", message, |value| sampled.observe(*value)).unwrap();
++                    inspection.sample_tagged("fold/beta", || sampled.sample_algebra_element::<Extension>()).unwrap()
++                });
++            }
++        }
++    };
++}
++
++field_runner!(baby_bear, p3_baby_bear::BabyBear, p3_baby_bear::Poseidon2BabyBear<16>, 4, 16, 8);
++field_runner!(goldilocks, p3_goldilocks::Goldilocks, p3_goldilocks::Poseidon2Goldilocks<8>, 2, 8, 4);
++field_runner!(koala_bear, p3_koala_bear::KoalaBear, p3_koala_bear::Poseidon2KoalaBear<16>, 4, 16, 8);
++
++fn main() {
++    let options = Options::parse();
++    match options.field.as_str() {
++        "baby-bear" => baby_bear::run(&options),
++        "goldilocks" => goldilocks::run(&options),
++        "koala-bear" => koala_bear::run(&options),
++        field => panic!("unknown field {field}"),
++    }
++}
+diff --git a/uni-stark/benches/inspection_profile.rs b/uni-stark/benches/inspection_profile.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..076b47d6bcea8de112a167d50bcc7fec7279e679
+--- /dev/null
++++ b/uni-stark/benches/inspection_profile.rs
+@@ -0,0 +1,56 @@
++use serde_json::{Value, json};
++
++#[path = "inspection/common.rs"]
++mod common;
++#[path = "inspection/memory.rs"]
++mod memory;
++#[path = "inspection/profile.rs"]
++mod profile;
++
++#[global_allocator]
++static ALLOCATOR: profile::ProfileAllocator = profile::ProfileAllocator;
++
++struct ProfileProbe;
++impl common::Probe for ProfileProbe {
++    type State = profile::Session;
++    const KIND: &'static str = "allocation_profile";
++    fn start() -> Self::State { profile::begin() }
++    fn stop(session: Self::State) -> Value {
++        let measured = profile::finish(session);
++        let stacks: Vec<_> = measured.allocation_stacks.into_iter().map(|stack| {
++            let frames: Vec<_> = stack.frames.into_iter().map(|frame| format!("{frame:#x}")).collect();
++            json!({
++                "frames": frames, "allocation_calls": stack.allocation_calls,
++                "requested_bytes": stack.requested_bytes,
++                "live_at_peak_bytes": stack.live_at_peak_bytes,
++                "end_live_bytes": stack.end_live_bytes
++            })
++        }).collect();
++        json!({
++            "baseline_live_bytes": measured.heap.baseline_live_bytes,
++            "peak_live_bytes": measured.heap.peak_live_bytes,
++            "peak_extra_bytes": measured.heap.peak_extra_bytes,
++            "end_live_bytes": measured.heap.end_live_bytes,
++            "phase_allocation_calls": measured.heap.phase_allocation_calls,
++            "phase_requested_bytes": measured.heap.phase_requested_bytes,
++            "allocation_stacks": stacks,
++            "baseline_freed_at_peak_bytes": measured.baseline_freed_at_peak_bytes,
++            "baseline_freed_at_end_bytes": measured.baseline_freed_at_end_bytes,
++            "event_count": measured.event_count,
++            "profiler_reserved_bytes": measured.profiler_reserved_bytes,
++            "truncated_stack_count": measured.truncated_stack_count,
++            "stack_depth_limit": measured.stack_depth_limit
++        })
++    }
++}
++
++// reject unsupported runs without preventing ordinary debug target checks from compiling
++#[allow(clippy::assertions_on_constants)]
++fn main() {
++    assert!(cfg!(all(target_os = "linux", target_env = "gnu", target_arch = "x86_64")), "profile requires Linux x86_64 glibc");
++    assert!(!cfg!(feature = "parallel"), "profile requires serial execution");
++    assert!(!cfg!(debug_assertions), "profile requires an optimized build");
++    let options = common::Options::parse(1);
++    assert_eq!(options.iterations, 1, "run each allocation profile in a fresh process");
++    common::run::<ProfileProbe>(&options);
++}
+diff --git a/uni-stark/scripts/profile_inspection.py b/uni-stark/scripts/profile_inspection.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..e6fc24c31bc84179d7082c3294182b77b0e88f17
+--- /dev/null
++++ b/uni-stark/scripts/profile_inspection.py
+@@ -0,0 +1,124 @@
++#!/usr/bin/env python3
++"""collect allocation stacks and isolated fold timings without changing protocol code"""
++
++import argparse
++import hashlib
++import itertools
++import json
++import os
++from pathlib import Path
++import random
++import subprocess
++import time
++import tomllib
++
++
++def output(command, root):
++    return subprocess.check_output(command, cwd=root, text=True).strip()
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('--profile-bin', type=Path, required=True)
++    parser.add_argument('--fold-bin', type=Path, required=True)
++    parser.add_argument('--memory-bin', type=Path, required=True)
++    parser.add_argument('--output', type=Path, required=True)
++    parser.add_argument('--cpu', type=int, default=min(os.sched_getaffinity(0)))
++    parser.add_argument('--batches', type=int, default=3)
++    parser.add_argument('--samples', type=int, default=10)
++    args = parser.parse_args()
++    if args.batches < 1 or args.samples < 1:
++        parser.error('batches and samples must be positive')
++    if args.cpu not in os.sched_getaffinity(0):
++        parser.error('CPU is outside the affinity mask')
++    root = Path(__file__).resolve().parents[2]
++    for binary in (args.profile_bin, args.fold_bin, args.memory_bin):
++        if not binary.is_file():
++            parser.error(f'missing binary: {binary}')
++    # absolute addresses from backtrace must map directly to the saved executable
++    header = output(['readelf', '-h', str(args.profile_bin.resolve())], root)
++    if not any('EXEC' in line for line in header.splitlines() if 'Type:' in line):
++        parser.error('profile binary must be non-PIE; build with -C relocation-model=static')
++    destination = args.output.resolve()
++    destination.mkdir(parents=True, exist_ok=False)
++    metadata = {
++        'started_utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
++        'parameters': {key: str(value) if isinstance(value, Path) else value for key, value in vars(args).items()},
++        'rustc': output(['rustc', '-Vv'], root),
++        'kernel': output(['uname', '-srmo'], root),
++        'lscpu': output(['lscpu'], root),
++        'git_head': output(['git', 'rev-parse', 'HEAD'], root),
++        'git_status': output(['git', 'status', '--short'], root),
++        'executables_sha256': {str(path.resolve()): hashlib.sha256(path.read_bytes()).hexdigest()
++                               for path in (args.profile_bin, args.fold_bin, args.memory_bin)},
++        'expected_profile_build_flags': '-C target-cpu=native -C debuginfo=2 -C strip=none -C force-frame-pointers=yes -C relocation-model=static',
++        'expected_fold_build_flags': '-C target-cpu=native',
++        'method': 'serial pinned processes; allocation stacks are not timings; isolated folds are not full prove attribution',
++    }
++    (destination / 'environment.json').write_text(json.dumps(metadata, indent=2) + '\n')
++    manifest = root / 'uni-stark/Cargo.toml'
++    dependency = tomllib.loads(manifest.read_text())['dependencies']['fs_vuln_detection']['path']
++    mechanism = (manifest.parent / dependency).resolve()
++    fingerprints = {}
++    for label, source_root in [('plonky3', root), ('mechanism', mechanism)]:
++        names = set(subprocess.check_output(['git', 'ls-files', '-z', '--cached', '--others', '--exclude-standard'], cwd=source_root).decode().split('\0'))
++        names.add('Cargo.lock')
++        for name in sorted(names):
++            source = source_root / name
++            if source.is_file() and (source.suffix in ('.rs', '.py') or source.name in ('Cargo.toml', 'Cargo.lock')):
++                fingerprints[f'{label}/{name}'] = hashlib.sha256(source.read_bytes()).hexdigest()
++    (destination / 'source_sha256.json').write_text(json.dumps(fingerprints, indent=2) + '\n')
++    fields = ['baby-bear', 'goldilocks', 'koala-bear']
++    allocation_cases = list(itertools.product(fields, ['fibonacci', 'preprocessing'], ['prove', 'verify'], ['native', 'full', 'disabled']))
++    rng = random.Random(20261129)
++    rng.shuffle(allocation_cases)
++    with (destination / 'allocations.jsonl').open('w') as raw, (destination / 'controls.jsonl').open('w') as controls, (destination / 'stderr.log').open('w') as errors:
++        for number, (field, scenario, phase, mode) in enumerate(allocation_cases, 1):
++            arguments = ['--field', field, '--scenario', scenario, '--phase', phase, '--mode', mode,
++                         '--log-height', '12', '--max-log-arity', '1', '--warmup', '3', '--iterations', '1']
++            measured = []
++            for binary, target in ((args.profile_bin, raw), (args.memory_bin, controls)):
++                command = ['taskset', '-c', str(args.cpu), str(binary.resolve()), *arguments]
++                errors.write(json.dumps(command) + '\n')
++                errors.flush()
++                rows = subprocess.check_output(command, cwd=root, stderr=errors, text=True).splitlines()
++                if len(rows) != 1:
++                    raise RuntimeError(f'expected one allocation sample: {command}')
++                row = json.loads(rows[0])
++                expected = dict(field=field, scenario=scenario, phase=phase, mode=mode, log_height=12, max_log_arity=1)
++                if any(row[key] != value for key, value in expected.items()) or row['parallel'] or row['debug_assertions']:
++                    raise RuntimeError(f'invalid sample identity: {expected}')
++                target.write(json.dumps(row, separators=(',', ':')) + '\n')
++                target.flush()
++                measured.append(row)
++            # stack collection must not change allocation counts or phase-relative live memory
++            for key in ('peak_extra_bytes', 'phase_allocation_calls', 'phase_requested_bytes'):
++                if measured[0][key] != measured[1][key]:
++                    raise RuntimeError(f'profile/control mismatch for {key}: {expected}')
++            print(f'allocation profiles {number}/{len(allocation_cases)}', flush=True)
++        with (destination / 'folds.jsonl').open('w') as folds:
++            for batch in range(args.batches):
++                cases = list(itertools.product(fields, [10, 12, 14]))
++                rng.shuffle(cases)
++                for field, size in cases:
++                    command = ['taskset', '-c', str(args.cpu), str(args.fold_bin.resolve()), '--field', field,
++                               '--log-input-size', str(size), '--warmup', '3', '--iterations', str(args.samples)]
++                    errors.write(json.dumps(command) + '\n')
++                    errors.flush()
++                    rows = subprocess.check_output(command, cwd=root, stderr=errors, text=True).splitlines()
++                    if len(rows) != args.samples * 4:
++                        raise RuntimeError('unexpected fold sample count')
++                    for line in rows:
++                        row = json.loads(line)
++                        if row['field'] != field or row['log_input_size'] != size or row['parallel'] or row['debug_assertions']:
++                            raise RuntimeError('invalid fold sample identity')
++                        row['batch'] = batch
++                        folds.write(json.dumps(row, separators=(',', ':')) + '\n')
++                    folds.flush()
++                print(f'fold batches {batch + 1}/{args.batches}', flush=True)
++    metadata['finished_utc'] = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
++    (destination / 'environment.json').write_text(json.dumps(metadata, indent=2) + '\n')
++
++
++if __name__ == '__main__':
++    main()
+diff --git a/uni-stark/scripts/summarize_profile.py b/uni-stark/scripts/summarize_profile.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..20a2e8a80be277d223046a346d7424606359716d
+--- /dev/null
++++ b/uni-stark/scripts/summarize_profile.py
+@@ -0,0 +1,144 @@
++#!/usr/bin/env python3
++"""resolve allocation stacks and retain both site-level evidence and grouped summaries"""
++
++import argparse
++import csv
++import hashlib
++import json
++from pathlib import Path
++import re
++import statistics
++import subprocess
++
++
++METRICS = ('allocation_calls', 'requested_bytes', 'live_at_peak_bytes', 'end_live_bytes')
++IDENTITY = ('field', 'scenario', 'mode', 'phase')
++
++
++def write_csv(path, rows):
++    with path.open('w', newline='') as destination:
++        writer = csv.DictWriter(destination, fieldnames=list(rows[0]), lineterminator='\n')
++        writer.writeheader()
++        writer.writerows(rows)
++
++
++def symbols(binary, addresses):
++    # backtrace reports return addresses; subtract one to resolve the calling instruction
++    input_text = '\n'.join(hex(int(address, 16) - 1) for address in addresses) + '\n'
++    lines = subprocess.check_output(['addr2line', '-a', '-f', '-i', '-C', '-e', str(binary)],
++                                    input=input_text, text=True).splitlines()
++    result = {}
++    index = 0
++    while index < len(lines):
++        address = lines[index]
++        if not re.fullmatch(r'0x[0-9a-fA-F]+', address):
++            raise RuntimeError(f'unexpected addr2line output: {address}')
++        index += 1
++        frames = []
++        while index < len(lines) and not re.fullmatch(r'0x[0-9a-fA-F]+', lines[index]):
++            frames.append({'function': lines[index], 'location': lines[index + 1]})
++            index += 2
++        result[hex(int(address, 16) + 1)] = frames
++    if len(result) != len(addresses):
++        raise RuntimeError('not all allocation addresses resolved')
++    return result
++
++
++def classify(frames):
++    # preserve full inline frames in sites.jsonl so group rules remain independently reviewable
++    joined = '\n'.join(frame['function'] for frame in frames)
++    if any('origins.push(origin)' in frame.get('source_line', '') for frame in frames):
++        return 'journal_storage'
++    if 'ValueOrigin::merge_submitted_rounds' in joined or any('Arc::from([self.round])' in frame.get('source_line', '') for frame in frames):
++        return 'round_dependencies'
++    if 'TranscriptInspector' in joined and 'bind_value_to_commitment' in joined:
++        return 'commitment_labels'
++    if 'TranscriptInspector' in joined and 'register_with_origin' in joined:
++        if 'hashbrown::raw::RawTable' in joined:
++            return 'element_table'
++        return 'registration_strings'
++    if 'InspectionContext::constant' in joined:
++        return 'constant_label_formatting'
++    if 'fs_vuln_detection::' in joined or 'p3_challenger::fs::inspection::' in joined:
++        return 'other_inspection_path'
++    return 'native_and_integration_buffers'
++
++
++def percentile(values, fraction):
++    values = sorted(values)
++    position = (len(values) - 1) * fraction
++    low = int(position)
++    high = min(low + 1, len(values) - 1)
++    return values[low] + (values[high] - values[low]) * (position - low)
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('directory', type=Path)
++    parser.add_argument('--profile-bin', type=Path, required=True)
++    args = parser.parse_args()
++    environment = json.loads((args.directory / 'environment.json').read_text())
++    original_binary = str(Path(environment['parameters']['profile_bin']).resolve())
++    expected_hash = environment['executables_sha256'][original_binary]
++    if hashlib.sha256(args.profile_bin.read_bytes()).hexdigest() != expected_hash:
++        raise RuntimeError('binary differs from the recorded allocation profiler')
++    rows = [json.loads(line) for line in (args.directory / 'allocations.jsonl').read_text().splitlines()]
++    addresses = sorted({address for row in rows for stack in row['allocation_stacks'] for address in stack['frames']}, key=lambda address: int(address, 16))
++    resolved = symbols(args.profile_bin.resolve(), addresses)
++    fingerprints = json.loads((args.directory / 'source_sha256.json').read_text())
++    source_lines = {}
++    for frames in resolved.values():
++        for frame in frames:
++            if 'fs_vuln_detection::' not in frame['function']:
++                continue
++            match = re.match(r'(.+\.rs):(\d+)', frame['location'])
++            if not match:
++                raise RuntimeError('mechanism source locations missing; retain debug info with -C strip=none')
++            path = Path(match[1])
++            if path.name != 'transcript.rs':
++                continue
++            if path not in source_lines:
++                if hashlib.sha256(path.read_bytes()).hexdigest() != fingerprints['mechanism/transcript.rs']:
++                    raise RuntimeError('mechanism source has changed since measurement')
++                source_lines[path] = path.read_text().splitlines()
++            frame['source_line'] = source_lines[path][int(match[2]) - 1].strip()
++    (args.directory / 'symbols.json').write_text(json.dumps(resolved, indent=2) + '\n')
++    grouped = []
++    totals = []
++    with (args.directory / 'sites.jsonl').open('w') as sites:
++        for row in rows:
++            identity = {key: row[key] for key in IDENTITY}
++            groups = {}
++            for index, stack in enumerate(row['allocation_stacks']):
++                frames = [frame for address in stack['frames'] for frame in resolved[address]]
++                category = classify(frames)
++                group = groups.setdefault(category, dict.fromkeys(METRICS, 0))
++                for key in METRICS:
++                    group[key] += stack[key]
++                sites.write(json.dumps({**identity, 'stack_index': index, 'category': category,
++                                        **{key: stack[key] for key in METRICS}, 'frames': stack['frames']}, separators=(',', ':')) + '\n')
++            assert sum(group['allocation_calls'] for group in groups.values()) == row['phase_allocation_calls']
++            assert sum(group['requested_bytes'] for group in groups.values()) == row['phase_requested_bytes']
++            assert sum(group['live_at_peak_bytes'] for group in groups.values()) - row['baseline_freed_at_peak_bytes'] == row['peak_extra_bytes']
++            for category, values in sorted(groups.items()):
++                grouped.append({**identity, 'category': category, **values})
++            totals.append({**identity, **{key: row[key] for key in ('peak_extra_bytes', 'phase_allocation_calls', 'phase_requested_bytes', 'baseline_freed_at_peak_bytes', 'event_count', 'truncated_stack_count')}})
++    write_csv(args.directory / 'allocation_groups.csv', grouped)
++    write_csv(args.directory / 'allocation_totals.csv', totals)
++    samples = [json.loads(line) for line in (args.directory / 'folds.jsonl').read_text().splitlines()]
++    groups = {}
++    for row in samples:
++        groups.setdefault((row['field'], row['input_size'], row['mode']), []).append(row)
++    summary = []
++    for (field, size, mode), group in sorted(groups.items()):
++        result = dict(field=field, input_size=size, mode=mode, samples=len(group))
++        for name in ('fold_ns', 'teardown_ns'):
++            values = [row[name] for row in group]
++            for label, value in [('median', statistics.median(values)), ('p25', percentile(values, .25)), ('p75', percentile(values, .75))]:
++                result[f'{name}_{label}'] = value
++        summary.append(result)
++    write_csv(args.directory / 'fold_summary.csv', summary)
++
++
++if __name__ == '__main__':
++    main()

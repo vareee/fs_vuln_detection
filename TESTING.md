@@ -456,3 +456,8 @@ Grinding uses native PoW validation and is not separately registered in the
 inspector. Native shape,
 sequence and PoW errors are not counted as findings by the mechanism. No separate
 manifest checker or retrospective journal audit is used.
+
+The [allocation and folding diagnostics](integrations/plonky3/PROFILING.md)
+add profiler self-checks, 36 profile/control matches and 1,080 isolated folds
+with output equality checks. They are measurement validations, not additional
+unit tests or an expansion of the supported protocol boundary.

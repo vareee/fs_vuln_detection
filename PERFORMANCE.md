@@ -261,3 +261,11 @@ Further compression of retained challenge inputs is possible, but it would trade
 away the direct set representation or introduce shared allocation structures.
 The current representation keeps the original challenge-to-input mapping and
 removes repeated string storage without adding another user-visible wrapper.
+
+## Current Plonky3 cost attribution
+
+[The direct-integration profiling report](integrations/plonky3/PROFILING.md)
+locates journal storage, element registration and label allocation costs in
+full prove/verify and compares isolated FRI fold implementations. Its data
+separates live memory from cumulative allocation traffic and does not assign
+additive CPU percentages to journal or synchronization work.

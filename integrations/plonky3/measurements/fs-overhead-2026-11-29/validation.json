@@ -1,0 +1,12 @@
+{
+  "profile_control_matches": 36,
+  "profile_fields_compared": [
+    "peak_extra_bytes",
+    "phase_allocation_calls",
+    "phase_requested_bytes"
+  ],
+  "fold_samples": 1080,
+  "standalone_profiler_checks": "passed: allocate, zero, grow, shrink, realloc preexisting, failure, free preexisting, reset",
+  "clippy": "passed for new benchmark targets with existing -A clippy::nonminimal_bool",
+  "production_rust_changes": false
+}

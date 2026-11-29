@@ -1,0 +1,127 @@
+{
+  "fold": {
+    "flags": "-C target-cpu=native",
+    "target": "host",
+    "cargo_target_dir": "/tmp/fs-plonky-metrics/target",
+    "artifacts": [
+      {
+        "reason": "compiler-artifact",
+        "package_id": "path+file:///home/vare/projets/plonky3-fs-inspection/uni-stark#p3-uni-stark@0.8.0",
+        "manifest_path": "/home/vare/projets/plonky3-fs-inspection/uni-stark/Cargo.toml",
+        "target": {
+          "kind": [
+            "bench"
+          ],
+          "crate_types": [
+            "bin"
+          ],
+          "name": "inspection_fold",
+          "src_path": "/home/vare/projets/plonky3-fs-inspection/uni-stark/benches/inspection_fold.rs",
+          "edition": "2024",
+          "required-features": [
+            "fs-inspection"
+          ],
+          "doc": false,
+          "doctest": false,
+          "test": false
+        },
+        "profile": {
+          "opt_level": "3",
+          "debuginfo": 0,
+          "debug_assertions": false,
+          "overflow_checks": false,
+          "test": true
+        },
+        "features": [
+          "fs-inspection"
+        ],
+        "filenames": [
+          "/tmp/fs-plonky-metrics/target/release/deps/inspection_fold-a44b6c2a4dfa67b3"
+        ],
+        "executable": "/tmp/fs-plonky-metrics/target/release/deps/inspection_fold-a44b6c2a4dfa67b3",
+        "fresh": false
+      }
+    ]
+  },
+  "profile": {
+    "flags": "-C target-cpu=native -C debuginfo=2 -C strip=none -C force-frame-pointers=yes -C relocation-model=static",
+    "target": "x86_64-unknown-linux-gnu",
+    "cargo_target_dir": "/tmp/fs-plonky-metrics/target",
+    "artifacts": [
+      {
+        "reason": "compiler-artifact",
+        "package_id": "path+file:///home/vare/projets/plonky3-fs-inspection/uni-stark#p3-uni-stark@0.8.0",
+        "manifest_path": "/home/vare/projets/plonky3-fs-inspection/uni-stark/Cargo.toml",
+        "target": {
+          "kind": [
+            "bench"
+          ],
+          "crate_types": [
+            "bin"
+          ],
+          "name": "inspection_memory",
+          "src_path": "/home/vare/projets/plonky3-fs-inspection/uni-stark/benches/inspection_memory.rs",
+          "edition": "2024",
+          "required-features": [
+            "fs-inspection"
+          ],
+          "doc": false,
+          "doctest": false,
+          "test": false
+        },
+        "profile": {
+          "opt_level": "3",
+          "debuginfo": 0,
+          "debug_assertions": false,
+          "overflow_checks": false,
+          "test": true
+        },
+        "features": [
+          "fs-inspection"
+        ],
+        "filenames": [
+          "/tmp/fs-plonky-metrics/target/x86_64-unknown-linux-gnu/release/deps/inspection_memory-e6e8b62fb8df2644"
+        ],
+        "executable": "/tmp/fs-plonky-metrics/target/x86_64-unknown-linux-gnu/release/deps/inspection_memory-e6e8b62fb8df2644",
+        "fresh": true
+      },
+      {
+        "reason": "compiler-artifact",
+        "package_id": "path+file:///home/vare/projets/plonky3-fs-inspection/uni-stark#p3-uni-stark@0.8.0",
+        "manifest_path": "/home/vare/projets/plonky3-fs-inspection/uni-stark/Cargo.toml",
+        "target": {
+          "kind": [
+            "bench"
+          ],
+          "crate_types": [
+            "bin"
+          ],
+          "name": "inspection_profile",
+          "src_path": "/home/vare/projets/plonky3-fs-inspection/uni-stark/benches/inspection_profile.rs",
+          "edition": "2024",
+          "required-features": [
+            "fs-inspection"
+          ],
+          "doc": false,
+          "doctest": false,
+          "test": false
+        },
+        "profile": {
+          "opt_level": "3",
+          "debuginfo": 0,
+          "debug_assertions": false,
+          "overflow_checks": false,
+          "test": true
+        },
+        "features": [
+          "fs-inspection"
+        ],
+        "filenames": [
+          "/tmp/fs-plonky-metrics/target/x86_64-unknown-linux-gnu/release/deps/inspection_profile-ae427f8f6f90b4bb"
+        ],
+        "executable": "/tmp/fs-plonky-metrics/target/x86_64-unknown-linux-gnu/release/deps/inspection_profile-ae427f8f6f90b4bb",
+        "fresh": false
+      }
+    ]
+  }
+}

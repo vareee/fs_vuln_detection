@@ -20,10 +20,11 @@ measurement harness and recorded results.
 
 ## Package contents
 
-- `patches/`: four ordered source patches
+- `patches/`: five ordered source patches
 - `prepare.py`: applies the series to an existing clean checkout at the pinned revision
 - `Cargo.lock.snapshot`: the saved workspace lockfile used with the integration
 - [PERFORMANCE.md](PERFORMANCE.md): measurement scope, method, results and reproduction commands
+- [PROFILING.md](PROFILING.md): allocation-site attribution and isolated FRI folding diagnosis
 - `measurements/`: raw samples, summary CSV, environment and source fingerprints
 
 The patches are separated by functionality:
@@ -32,6 +33,7 @@ The patches are separated by functionality:
 2. full preprocessing cycles and omission regressions
 3. Goldilocks and KoalaBear full-cycle regressions, with and without preprocessing
 4. separate timing/allocation probes and the serial measurement runner
+5. allocation stack profiling and isolated native/scalar/Full/Disabled folding measurements
 
 The saved lockfile records the dependencies used with the integration, including
 the mechanism and integration test dependencies.
@@ -137,3 +139,7 @@ The tests and measurements do not establish coverage of every AIR, preprocessing
 layout, parameter choice or possible Fiat–Shamir vulnerability. See the root
 [TESTING.md](../../TESTING.md) for the complete mapping of tested behavior and
 limitations.
+
+For allocation attribution and the remaining Disabled cost, see
+[the profiling report](PROFILING.md). It includes 36 full-cycle profiles and
+1,080 isolated fold samples; production computations and inspection rules remain unchanged.

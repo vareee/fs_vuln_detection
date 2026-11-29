@@ -97,16 +97,12 @@ fn verify_schnorr(
     let rhs = (commitment + challenge_key).unwrap();
     let valid = lhs.value() == rhs.value();
 
-    // equality is a native protocol check, not a claim that the heuristic proves validity
-    // subtracting the two sides exposes a documented heuristic false positive
-    let residual_is_suspicious = match &lhs - &rhs {
-        Ok(_) => false,
-        Err(TranscriptError::SuspiciousCrossRoundInteraction(_, _)) => true,
-        Err(error) => panic!("unexpected residual error: {error}")
-    };
+    // native equality and the tracked residual must verify the same equation
+    let residual = (&lhs - &rhs).unwrap();
+    let residual_is_zero = residual.as_point() == Some(&ProjectivePoint::IDENTITY);
     (
         valid,
-        residual_is_suspicious,
+        residual_is_zero,
         challenge_value,
         verifier.transcript_bytes().to_vec()
     )
@@ -115,11 +111,12 @@ fn verify_schnorr(
 #[test]
 fn schnorr_proof_verifies_with_independent_inspectors() {
     let (proof, public_key, challenge, transcript) = prove_schnorr(InspectionMode::Full);
-    let (valid, _, verifier_challenge, verifier_transcript) = verify_schnorr(
+    let (valid, residual_is_zero, verifier_challenge, verifier_transcript) = verify_schnorr(
         InspectionMode::Full, &proof, &public_key, 42
     );
 
     assert!(valid);
+    assert!(residual_is_zero);
     assert_eq!(challenge, verifier_challenge);
     assert_eq!(transcript, verifier_transcript);
 }
@@ -136,7 +133,8 @@ fn schnorr_proof_and_transcript_do_not_depend_on_inspection_mode() {
     assert!(disabled_verification.0);
     assert_eq!(full_verification.2, disabled_verification.2);
     assert_eq!(full_verification.3, disabled_verification.3);
-    assert!(!disabled_verification.1);
+    assert!(full_verification.1);
+    assert!(disabled_verification.1);
 }
 
 #[test]
@@ -153,7 +151,7 @@ fn schnorr_verifier_rejects_tampered_proof_and_public_inputs() {
     ));
     let changed_key = point_bytes(&(ProjectivePoint::GENERATOR * Scalar::from(8u64)));
 
-    // each case reaches the native equation and fails it, rather than relying on a warning
+    // altered proofs and inputs must fail both forms of the verification equation
     for mode in [InspectionMode::Full, InspectionMode::Disabled] {
         for (candidate, key, message) in [
             (&changed_response, &public_key, 42),
@@ -161,7 +159,9 @@ fn schnorr_verifier_rejects_tampered_proof_and_public_inputs() {
             (&proof, &public_key, 43),
             (&proof, &changed_key, 42)
         ] {
-            assert!(!verify_schnorr(mode, candidate, key, message).0);
+            let (valid, residual_is_zero, _, _) = verify_schnorr(mode, candidate, key, message);
+            assert!(!valid);
+            assert!(!residual_is_zero);
         }
     }
 }
@@ -179,14 +179,14 @@ fn schnorr_proof_decoder_rejects_noncanonical_scalar_and_invalid_point() {
 }
 
 #[test]
-fn valid_schnorr_equation_can_still_trigger_a_residual_warning() {
+fn test_schnorr_residual() {
     let (proof, public_key, _, _) = prove_schnorr(InspectionMode::Full);
-    let (valid, residual_is_suspicious, _, _) = verify_schnorr(
+    let (valid, residual_is_zero, _, _) = verify_schnorr(
         InspectionMode::Full, &proof, &public_key, 42
     );
 
     assert!(valid);
-    assert!(residual_is_suspicious);
+    assert!(residual_is_zero);
 }
 
 // this fixture reproduces Bulletproofs transcript ordering and one coefficient pattern

@@ -610,6 +610,8 @@ struct ValueOrigin {
     submitted_rounds: Option<Arc<[usize]>>,
     // only the latest challenge round is needed by the heuristic
     latest_challenge: Option<usize>,
+    // required challenge boundary for submitted inputs, zero for neutral origins
+    required_challenge_round: usize,
     label: Option<String>,
 }
 
@@ -626,12 +628,11 @@ impl ValueOrigin {
         if Arc::ptr_eq(left_rounds, right_rounds) || left_rounds == right_rounds {
             return Ok(());
         }
-        let latest_submission = left_rounds.last().copied().max(right_rounds.last().copied())
-            .ok_or(TranscriptError::InspectionUnavailable)?;
+        let required_round = left.required_challenge_round.max(right.required_challenge_round);
         let latest_challenge = left.latest_challenge.max(right.latest_challenge);
         // generated challenges hash the cumulative transcript through their own round
         // this is a syntactic heuristic, not a verifier equation or a security proof
-        if latest_challenge.is_some_and(|round| round >= latest_submission) {
+        if latest_challenge.is_some_and(|round| round >= required_round) {
             return Ok(());
         }
         let describe = |origin: &Self, id| origin.label.clone()
@@ -693,7 +694,7 @@ impl ValueOrigin {
         origins: &[Self]
     ) -> Result<Self, TranscriptError> {
         let get = |id| origins.get(id).ok_or(TranscriptError::InspectionUnavailable);
-        let (submitted_rounds, latest_challenge) = match operation {
+        let (submitted_rounds, latest_challenge, required_challenge_round) = match operation {
             OriginOperation::Add(left, right) | OriginOperation::Sub(left, right)
                 | OriginOperation::Mul(left, right) | OriginOperation::Modulo(left, right)
                 | OriginOperation::NativeBinary(left, right) =>
@@ -702,26 +703,27 @@ impl ValueOrigin {
                 let right_origin = get(right)?;
                 Self::check_interaction(left_origin, right_origin, left, right)?;
                 (Self::merge_submitted_rounds(&left_origin.submitted_rounds, &right_origin.submitted_rounds),
-                    left_origin.latest_challenge.max(right_origin.latest_challenge))
+                    left_origin.latest_challenge.max(right_origin.latest_challenge),
+                    left_origin.required_challenge_round.max(right_origin.required_challenge_round))
             }
             OriginOperation::ListElement { list, .. } => {
                 let list = get(list)?;
-                (list.submitted_rounds.clone(), list.latest_challenge)
+                (list.submitted_rounds.clone(), list.latest_challenge, list.required_challenge_round)
             }
             OriginOperation::ModPowUntrackedParameters(base) | OriginOperation::NativeUnary(base) => {
                 // only the explicit operand is observed, additional raw parameters stay outside the journal
                 let base = get(base)?;
-                (base.submitted_rounds.clone(), base.latest_challenge)
+                (base.submitted_rounds.clone(), base.latest_challenge, base.required_challenge_round)
             }
             // registration metadata must be assigned by the inspector, never by arithmetic
             OriginOperation::Registered { .. } | OriginOperation::CommittedValue { .. } => {
                 return Err(TranscriptError::InspectionUnavailable);
             }
-            OriginOperation::LocalInput => (None, None),
+            OriginOperation::LocalInput => (None, None, 0),
             #[cfg(test)]
-            OriginOperation::TestInput => (None, None)
+            OriginOperation::TestInput => (None, None, 0)
         };
-        Ok(Self { operation, submitted_rounds, latest_challenge, label: None })
+        Ok(Self { operation, submitted_rounds, latest_challenge, required_challenge_round, label: None })
     }
 }
 
@@ -945,6 +947,12 @@ impl<B> TranscriptInspector<B> {
                         Some(Arc::from([self.round]))
                     },
                     latest_challenge: (category == ObjectCategory::Challenge).then_some(self.round),
+                    required_challenge_round: match category {
+                        ObjectCategory::Constant | ObjectCategory::Generator | ObjectCategory::Challenge => 0,
+                        // a received response follows the preceding challenge, without claiming to use it
+                        ObjectCategory::Response => self.round.saturating_sub(1),
+                        _ => self.round
+                    },
                     label: None
                 }
             };
@@ -1323,6 +1331,7 @@ impl<B> TranscriptInspector<B> {
             operation: OriginOperation::CommittedValue { commitment: commitment_id, source },
             submitted_rounds: commitment_origin.submitted_rounds.clone(),
             latest_challenge: commitment_origin.latest_challenge,
+            required_challenge_round: commitment_origin.required_challenge_round,
             label: Some(commitment_label.to_string())
         };
         let origin_id = origins.len();
@@ -1380,6 +1389,8 @@ impl<B> TranscriptInspector<B> {
     }
 
     /// register an externally received response without assuming how the prover computed it
+    /// its receipt round is retained, while its binding boundary is the preceding challenge round
+    /// this role does not add challenge provenance or authorize fresh commitments and messages
     /// the protocol verifier must still validate the response using its verification equations
     pub fn add_received_response<V>(
         &mut self,
@@ -2635,6 +2646,31 @@ mod tests {
     }
 
     #[test]
+    fn test_received_response_origin() {
+        use sha3::Sha3_256;
+
+        let mut transcript = test_transcript(b"received-response-origin");
+        transcript.add_generator("g", Value::int(2)).unwrap();
+        let message = transcript.add_message("m", Value::int(3)).unwrap();
+        let challenges = transcript.record_challenges::<Sha3_256>(
+            &["x", "y"], &["g", "m"], &BigInt::from(97)
+        ).unwrap();
+        let response = transcript.add_received_response("response", Value::int(11)).unwrap();
+        let alias = transcript.add_response("alias", response.clone()).unwrap();
+        for challenge in &challenges {
+            let covered = (challenge * &message).unwrap();
+            assert!((&response - covered).is_ok());
+        }
+        let origins = transcript.inspection.lock().unwrap();
+        for value in [&response, &alias] {
+            let origin = &origins[value.origin_id.unwrap()];
+            assert_eq!(origin.submitted_rounds.as_deref(), Some([1].as_slice()));
+            assert_eq!(origin.required_challenge_round, 0);
+            assert_eq!(origin.latest_challenge, None);
+        }
+    }
+
+    #[test]
     fn test_round_sets() {
         let rounds = |bits: usize| (0..4).filter(|round| bits & (1 << round) != 0).collect::<HashSet<_>>();
         let compact = |rounds: &HashSet<usize>| {
@@ -2662,12 +2698,14 @@ mod tests {
                             operation: OriginOperation::TestInput,
                             submitted_rounds: compact(&submitted_left),
                             latest_challenge: rounds(challenge_bits & 0b0101).into_iter().max(),
+                            required_challenge_round: submitted_left.iter().copied().max().unwrap_or(0),
                             label: None
                         },
                         ValueOrigin {
                             operation: OriginOperation::TestInput,
                             submitted_rounds: compact(&submitted_right),
                             latest_challenge: rounds(challenge_bits & 0b1010).into_iter().max(),
+                            required_challenge_round: submitted_right.iter().copied().max().unwrap_or(0),
                             label: None
                         }
                     ];
@@ -2725,12 +2763,14 @@ mod tests {
             operation: OriginOperation::TestInput,
             submitted_rounds: Some(Arc::from([0, usize::MAX])),
             latest_challenge: Some(usize::MAX - 1),
+            required_challenge_round: usize::MAX,
             label: None
         };
         let mut right = ValueOrigin {
             operation: OriginOperation::TestInput,
             submitted_rounds: Some(Arc::from([2, usize::MAX])),
             latest_challenge: None,
+            required_challenge_round: usize::MAX,
             label: None
         };
         assert!(matches!(ValueOrigin::check_interaction(&left, &right, 0, 1),
@@ -2770,8 +2810,9 @@ mod tests {
 
     #[test]
     fn test_origin_layout() {
-        // the compact record must stay smaller than the two former set headers alone
-        assert!(std::mem::size_of::<ValueOrigin>() < 2 * std::mem::size_of::<HashSet<usize>>());
+        // the role-aware record must remain smaller than the former two-set representation
+        type PreviousOrigin = (OriginOperation, HashSet<usize>, HashSet<usize>, Option<String>);
+        assert!(std::mem::size_of::<ValueOrigin>() < std::mem::size_of::<PreviousOrigin>());
         println!("value_origin_bytes={}", std::mem::size_of::<ValueOrigin>());
     }
 

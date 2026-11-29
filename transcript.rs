@@ -293,6 +293,29 @@ impl<T> TaggedValue<T> {
         self.record_origin(operation(left, right), compute)
     }
 
+    fn record_ternary<U, V, W>(
+        &self,
+        second: &TaggedValue<U>,
+        third: &TaggedValue<V>,
+        operation: fn(usize, usize, usize) -> OriginOperation,
+        compute: impl FnOnce() -> Result<W, TranscriptError>
+    ) -> Result<TaggedValue<W>, TranscriptError> {
+        self.ensure_same_transcript_id(second)?;
+        self.ensure_same_transcript_id(third)?;
+        if self.transcript_id.is_nil() {
+            return Ok(TaggedValue::new(compute()?, self.transcript_id));
+        }
+        let first_id = self.origin_id.ok_or(TranscriptError::InspectionUnavailable)?;
+        let second_id = second.origin_id.ok_or(TranscriptError::InspectionUnavailable)?;
+        let third_id = third.origin_id.ok_or(TranscriptError::InspectionUnavailable)?;
+        if !Weak::ptr_eq(&self.inspection, &second.inspection)
+            || !Weak::ptr_eq(&self.inspection, &third.inspection)
+        {
+            return Err(TranscriptError::DifferentTranscripts);
+        }
+        self.record_origin(operation(first_id, second_id, third_id), compute)
+    }
+
     fn record_unary<U>(
         &self,
         operation: impl FnOnce(usize) -> OriginOperation,
@@ -332,6 +355,28 @@ impl<T> TaggedValue<T> {
     where T: CheckedMul<U> {
         self.record_binary(other, OriginOperation::Mul, || {
             self.value.checked_mul(&other.value)
+        })
+    }
+
+    /// compute self * (left + right), inspecting all three operands as one operation
+    /// preserve this arithmetic order and record only the completed result
+    /// an observed challenge in any operand may cover the other inputs
+    /// no source origin is changed and ordinary operators keep their immediate checks
+    #[allow(private_bounds)]
+    pub fn mul_sum<U, V, S, R>(
+        &self,
+        left: impl Borrow<TaggedValue<U>>,
+        right: impl Borrow<TaggedValue<V>>
+    ) -> Result<TaggedValue<R>, TranscriptError>
+    where
+        U: CheckedAdd<V, Output = S>,
+        T: CheckedMul<S, Output = R>
+    {
+        let left = left.borrow();
+        let right = right.borrow();
+        self.record_ternary(left, right, OriginOperation::MulSum, || {
+            let sum = left.value.checked_add(&right.value)?;
+            self.value.checked_mul(&sum)
         })
     }
 
@@ -594,6 +639,7 @@ enum OriginOperation {
     Add(usize, usize),
     Sub(usize, usize),
     Mul(usize, usize),
+    MulSum(usize, usize, usize),
     Modulo(usize, usize),
     ListElement { list: usize, index: usize },
     ModPowUntrackedParameters(usize),
@@ -622,6 +668,18 @@ impl ValueOrigin {
         left_id: usize,
         right_id: usize
     ) -> Result<(), TranscriptError> {
+        Self::check_interaction_with_challenge(
+            left, right, left_id, right_id, left.latest_challenge.max(right.latest_challenge)
+        )
+    }
+
+    fn check_interaction_with_challenge(
+        left: &Self,
+        right: &Self,
+        left_id: usize,
+        right_id: usize,
+        latest_challenge: Option<usize>
+    ) -> Result<(), TranscriptError> {
         let (Some(left_rounds), Some(right_rounds)) = (&left.submitted_rounds, &right.submitted_rounds) else {
             return Ok(());
         };
@@ -629,7 +687,6 @@ impl ValueOrigin {
             return Ok(());
         }
         let required_round = left.required_challenge_round.max(right.required_challenge_round);
-        let latest_challenge = left.latest_challenge.max(right.latest_challenge);
         // generated challenges hash the cumulative transcript through their own round
         // this is a syntactic heuristic, not a verifier equation or a security proof
         if latest_challenge.is_some_and(|round| round >= required_round) {
@@ -705,6 +762,29 @@ impl ValueOrigin {
                 (Self::merge_submitted_rounds(&left_origin.submitted_rounds, &right_origin.submitted_rounds),
                     left_origin.latest_challenge.max(right_origin.latest_challenge),
                     left_origin.required_challenge_round.max(right_origin.required_challenge_round))
+            }
+            OriginOperation::MulSum(first, second, third) => {
+                let first_origin = get(first)?;
+                let second_origin = get(second)?;
+                let third_origin = get(third)?;
+                let latest_challenge = first_origin.latest_challenge
+                    .max(second_origin.latest_challenge).max(third_origin.latest_challenge);
+                // every input belongs to this operation, including a challenge supplied last
+                // checking each pair keeps neutral inputs from hiding a conflicting pair
+                for (left, right, left_id, right_id) in [
+                    (first_origin, second_origin, first, second),
+                    (first_origin, third_origin, first, third),
+                    (second_origin, third_origin, second, third)
+                ] {
+                    Self::check_interaction_with_challenge(left, right, left_id, right_id, latest_challenge)?;
+                }
+                let submitted = Self::merge_submitted_rounds(
+                    &first_origin.submitted_rounds, &second_origin.submitted_rounds
+                );
+                (Self::merge_submitted_rounds(&submitted, &third_origin.submitted_rounds),
+                    latest_challenge,
+                    first_origin.required_challenge_round.max(second_origin.required_challenge_round)
+                        .max(third_origin.required_challenge_round))
             }
             OriginOperation::ListElement { list, .. } => {
                 let list = get(list)?;
@@ -2668,6 +2748,90 @@ mod tests {
             assert_eq!(origin.required_challenge_round, 0);
             assert_eq!(origin.latest_challenge, None);
         }
+    }
+
+    #[test]
+    fn test_compound_origin() {
+        use sha3::Sha3_256;
+
+        for mode in [InspectionMode::Full, InspectionMode::Disabled] {
+            let mut transcript = TranscriptInspector::with_mode(b"compound-origin", mode);
+            transcript.add_generator("g", Value::int(2)).unwrap();
+            let a = transcript.add_message("a", Value::int(3)).unwrap();
+            transcript.record_challenge::<Sha3_256>("e0", &["g", "a"], &BigInt::from(97)).unwrap();
+            let b = transcript.add_message("b", Value::int(5)).unwrap();
+            transcript.record_challenge::<Sha3_256>("e1", &["g", "a", "b"], &BigInt::from(97)).unwrap();
+            let c = transcript.add_message("c", Value::int(11)).unwrap();
+            let challenge = transcript.record_challenge::<Sha3_256>(
+                "e2", &["g", "a", "b", "c"], &BigInt::from(97)
+            ).unwrap();
+            let factor = (&challenge * &c).unwrap();
+            let before = transcript.inspection.lock().unwrap().clone();
+            let bytes = transcript.transcript_bytes().to_vec();
+            let metadata = (transcript.index, transcript.round, transcript.elements.len());
+            let challenges = transcript.challenges.clone();
+
+            let sum = factor.mul_sum(&a, &b).unwrap();
+            let origins = transcript.inspection.lock().unwrap();
+            assert_eq!(&origins[..before.len()], before.as_slice());
+            match mode {
+                InspectionMode::Full => {
+                    assert_eq!(origins.len(), before.len() + 1);
+                    assert_eq!(sum.origin_id, Some(before.len()));
+                    assert_eq!(origins[before.len()].operation, OriginOperation::MulSum(
+                        factor.origin_id.unwrap(), a.origin_id.unwrap(), b.origin_id.unwrap()
+                    ));
+                    let origin = &origins[before.len()];
+                    assert_eq!(origin.submitted_rounds.as_deref(), Some([0, 1, 2].as_slice()));
+                    assert_eq!(origin.latest_challenge, Some(2));
+                    assert_eq!(origin.required_challenge_round, 2);
+                }
+                InspectionMode::Disabled => {
+                    assert!(origins.is_empty());
+                    assert!(sum.origin_id.is_none());
+                }
+            }
+            assert_eq!(transcript.transcript_bytes(), bytes);
+            assert_eq!((transcript.index, transcript.round, transcript.elements.len()), metadata);
+            assert_eq!(transcript.challenges, challenges);
+        }
+    }
+
+    #[test]
+    fn test_compound_atomicity() {
+        use sha3::Sha3_256;
+
+        let mut transcript = test_transcript(b"compound-atomicity");
+        transcript.add_generator("g", Value::int(2)).unwrap();
+        let a = transcript.add_message("a", Value::int(3)).unwrap();
+        let challenge = transcript.record_challenge::<Sha3_256>(
+            "e0", &["g", "a"], &BigInt::from(97)
+        ).unwrap();
+        let b = transcript.add_message("b", Value::int(5)).unwrap();
+        let integer = transcript.add_constant("integer", Value::int(7)).unwrap();
+        let point = transcript.add_constant("point", ProjectivePoint::GENERATOR).unwrap();
+        let before = transcript.inspection.lock().unwrap().clone();
+        let bytes = transcript.transcript_bytes().to_vec();
+        let metadata = (transcript.index, transcript.round, transcript.elements.len());
+        let challenges = transcript.challenges.clone();
+
+        assert!(matches!(challenge.mul_sum(&a, &b),
+            Err(TranscriptError::SuspiciousCrossRoundInteraction(_, _))));
+        // failures in either numerical step must not leave an intermediate journal entry
+        for result in [
+            integer.mul_sum(&integer, &point),
+            point.mul_sum(&point, &point)
+        ] {
+            assert!(matches!(result, Err(TranscriptError::TypeError(_))));
+        }
+        assert_eq!(*transcript.inspection.lock().unwrap(), before);
+        assert_eq!(transcript.transcript_bytes(), bytes);
+        assert_eq!((transcript.index, transcript.round, transcript.elements.len()), metadata);
+        assert_eq!(transcript.challenges, challenges);
+
+        let result = integer.mul_sum(&integer, &integer).unwrap();
+        assert_eq!(result.origin_id, Some(before.len()));
+        assert_eq!(transcript.inspection.lock().unwrap().len(), before.len() + 1);
     }
 
     #[test]

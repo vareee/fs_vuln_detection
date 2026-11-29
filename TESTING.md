@@ -257,7 +257,7 @@ compatibility fixture. All nine pass with exact encoding. Distinct input bytes
 are the serialization guarantee; the SHA3 examples are concrete regressions,
 not a claim that arbitrary hashed or reduced challenges cannot collide.
 
-## Native backend and local Plonky3 integration coverage
+## Native backend and Plonky3 integration coverage
 
 The generic API is tested in `tests/native_backend.rs` with native base-field,
 extension-field and bit values and a deterministic non-cryptographic backend.
@@ -277,12 +277,12 @@ and preservation of input and provenance checks. Explicitly supplied generators
 remain observed even when optional. The public API also rejects late changes of
 the requirement after registration, including constants and disabled challenges.
 
-Plonky3 integration is being implemented inside the sibling local checkout
-`../plonky3-fs-inspection`, based on commit
-`a21e3ed42905040ad49c519e402f018381c12d0c`. It uses this mechanism as a path
-dependency under the `p3-uni-stark` feature `fs-inspection`. The earlier
-challenger/manifest adapter experiment has been removed and is not counted as
-completed integration.
+The direct Plonky3 integration is distributed in
+[integrations/plonky3](integrations/plonky3/README.md) as ordered source patches
+against commit `a21e3ed42905040ad49c519e402f018381c12d0c`. The preparation helper
+applies them to a clean local upstream checkout and points the Cargo dependency
+at this mechanism. The `p3-uni-stark` feature `fs-inspection` enables the direct
+prover/verifier call sites; the earlier challenger/manifest adapter is not used.
 
 The actual uni-STARK prover and verifier now share one inspection context through
 non-hiding TwoAdicFriPcs and FRI when configured with
@@ -392,7 +392,8 @@ BabyBear/quartic, Goldilocks/quadratic and KoalaBear/quartic through non-hiding
 TwoAdicFriPcs. Other preprocessed opening layouts are not covered by this
 preprocessing fixture.
 
-Run the affected suites from the Plonky3 checkout:
+Prepare a checkout using the [package instructions](integrations/plonky3/README.md),
+then run the affected suites from that Plonky3 workspace:
 
 ```sh
 cargo test -p p3-uni-stark --features fs-inspection --test fib_air --test preprocessed_no_next_row
@@ -449,7 +450,7 @@ The inspected matrix kernel uses scalar tagged values. The native 31-bit field
 path can use SIMD; Goldilocks native folding is scalar. Current release timing
 and requested-heap measurements cover all three fields, Fibonacci/preprocessing,
 three trace heights and both phases in native/Full/Disabled modes. See
-[the integration performance report](../plonky3-fs-inspection/uni-stark/PERFORMANCE.md)
+[the integration performance report](integrations/plonky3/PERFORMANCE.md)
 for raw samples, setup exclusion, warm-cache methodology and variability.
 Grinding uses native PoW validation and is not separately registered in the
 inspector. Native shape,

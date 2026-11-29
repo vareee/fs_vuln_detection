@@ -1,7 +1,7 @@
 # Performance measurements
 
 Current direct Plonky3 integration measurements are available in
-[the integration report](../plonky3-fs-inspection/uni-stark/PERFORMANCE.md).
+[the integration report](integrations/plonky3/PERFORMANCE.md).
 The 2026-11-29 release run compares native, Full and Disabled prove/verify
 time and additional peak requested heap for three fields and both Fibonacci
 and preprocessing. It includes 3240 timing samples, 324 heap measurements,

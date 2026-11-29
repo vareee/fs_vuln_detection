@@ -40,8 +40,9 @@ different orders are created by separate calls.
 This API deliberately describes scalar challenges only. An extension-field
 challenge or a bit challenge must be sampled according to the native protocol
 rules instead of being represented as an integer modulo an artificial order.
-The local Plonky3 integration is in the sibling `plonky3-fs-inspection`
-checkout, using this mechanism as a dependency. Its uni-STARK, non-hiding
+The direct Plonky3 integration is supplied in
+[integrations/plonky3](integrations/plonky3/README.md) as ordered patches for a
+pinned upstream checkout, using this mechanism as a dependency. Its uni-STARK, non-hiding
 TwoAdicFriPcs and FRI transcript phases forward actual prover and verifier
 operations through one inspector. The integration explicitly sets
 `require_generator(false)` and preserves native challenges and proof bytes in
@@ -55,7 +56,7 @@ Fibonacci and current-row preprocessing runs cover BabyBear/quartic,
 Goldilocks/quadratic and KoalaBear/quartic, including proof-byte equality,
 cross-mode verification and negative tests on both sides. See `TESTING.md` for
 the exact tested boundary and unsupported PCS types. Release time and heap
-measurements for the current integration are linked from `PERFORMANCE.md`.
+measurements are included in the [integration report](integrations/plonky3/PERFORMANCE.md).
 
 ## Scalar value encoding
 
@@ -528,8 +529,9 @@ finding is not a proof of exploitability.
 The Bulletproof-shaped regression fixture covers the ordering `A,S -> y,z ->
 T1,T2 -> x` and a late challenge multiplying an early commitment. It also checks
 an intentionally stale-challenge expression and an incomplete input declaration.
-It is not a complete Bulletproof implementation, an integration with Dalek, or
-the planned Plonky3 proof of concept.
+It is not a complete Bulletproof implementation or an integration with Dalek.
+The direct Plonky3 integration and its tests are supplied separately in
+[integrations/plonky3](integrations/plonky3/README.md).
 
 Challenge batches are prepared before committing origin records, keeping failed
 metadata access from partially modifying the cryptographic transcript. This

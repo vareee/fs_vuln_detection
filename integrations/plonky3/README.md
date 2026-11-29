@@ -1,0 +1,139 @@
+# Direct integration with Plonky3
+
+This directory contains the reproducible Plonky3 integration and its measured
+results as part of the mechanism's own repository. The implementation is applied
+directly to Plonky3's uni-STARK prover/verifier, non-hiding TwoAdicFriPcs and FRI.
+It uses this repository's `TranscriptInspector` and `TaggedValue` through a local
+Cargo dependency. The preparation script only installs the source changes and
+supporting files; it does not implement another transcript checker.
+
+The patch series targets exactly this upstream revision:
+
+```text
+a21e3ed42905040ad49c519e402f018381c12d0c
+```
+
+The source is [Plonky3/Plonky3](https://github.com/Plonky3/Plonky3). A separate fork
+or publication of a modified Plonky3 repository is not required to reproduce the
+integration. Publishing this mechanism repository includes the patches, tests,
+measurement harness and recorded results.
+
+## Package contents
+
+- `patches/`: four ordered source patches
+- `prepare.py`: applies the series to an existing clean checkout at the pinned revision
+- `Cargo.lock.snapshot`: the saved workspace lockfile used with the integration
+- [PERFORMANCE.md](PERFORMANCE.md): measurement scope, method, results and reproduction commands
+- `measurements/`: raw samples, summary CSV, environment and source fingerprints
+
+The patches are separated by functionality:
+
+1. direct transcript inspection in uni-STARK/PCS/FRI, including tracked FRI arithmetic
+2. full preprocessing cycles and omission regressions
+3. Goldilocks and KoalaBear full-cycle regressions, with and without preprocessing
+4. separate timing/allocation probes and the serial measurement runner
+
+The saved lockfile records the dependencies used with the integration, including
+the mechanism and integration test dependencies.
+
+## Prepare an existing checkout
+
+The helper uses Python 3.12 or newer, Git and the existing Rust toolchain.
+Run from the root of this mechanism repository:
+
+```sh
+python3 integrations/plonky3/prepare.py /path/to/plonky3
+```
+
+The helper is for reproducing the integration in a fresh checkout. The existing
+already instrumented working copy does not need to run it again.
+
+The target must already be a clean Git checkout at the exact pinned revision.
+The helper checks the target, applies the ordered patches with `git apply`, and
+copies the report, measurements and saved lockfile into their workspace locations.
+The three Cargo path dependencies in `challenger`, `fri` and `uni-stark` are
+adjusted to point to this mechanism checkout. With
+the original sibling layout `nir/` and `plonky3-fs-inspection/`, the dependency
+path in Plonky3 member crates remains `../../nir`.
+
+The helper does not clone repositories, use `git am`, create commits, change
+remotes or push anything. Applying the patches leaves local changes in the
+Plonky3 checkout. Keep an existing checkout containing unrelated changes separate;
+the helper expects an unmodified base and is not an updater for an already
+prepared checkout.
+
+If no suitable upstream checkout exists, create one manually before running the
+helper. These commands are an optional preparation step:
+
+```sh
+git clone https://github.com/Plonky3/Plonky3.git /path/to/plonky3
+git -C /path/to/plonky3 checkout --detach a21e3ed42905040ad49c519e402f018381c12d0c
+python3 integrations/plonky3/prepare.py /path/to/plonky3
+```
+
+A normal clone's upstream remote can remain unchanged: reproducing the integration
+only requires local edits and local builds. Local commits in a previously prepared
+Plonky3 checkout are not needed by this package.
+
+## Verify the integration
+
+From the prepared Plonky3 checkout, run:
+
+```sh
+cargo test --locked -p p3-uni-stark --features fs-inspection --test fib_air --test preprocessed_no_next_row
+cargo test --locked -p p3-challenger --features fs-inspection,test-utils --lib fs::inspection
+```
+
+The first command currently passes 44 tests, with two fixture generators ignored.
+It executes real prove/verify calls using BabyBear/quartic, Goldilocks/quadratic
+and KoalaBear/quartic, including current-row preprocessing. Tests compare native,
+`Full` and `Disabled` proof bytes and cross-verify modes, and inject real omissions
+or arithmetic faults without editing recorded journals. Add `--offline` if all
+locked dependencies are already cached.
+
+The wider affected suites can be run with:
+
+```sh
+cargo test --locked -p p3-uni-stark -p p3-fri --features fs-inspection
+```
+
+An inspected configuration is selected in Plonky3 with:
+
+```rust,ignore
+use p3_uni_stark::InspectionMode;
+
+let config = config.with_transcript_inspection(InspectionMode::Full);
+```
+
+Native transcript encoding, challenge sampling and proof values remain owned by
+Plonky3. The integration sets `require_generator(false)`; the mechanism's default
+outside this integration remains `true`. `Disabled` skips security checks but
+still uses the instrumented path. Leaving inspection unset selects the original
+path in the same feature-enabled build.
+
+## Repeat the measurements
+
+The helper restores the report at `uni-stark/PERFORMANCE.md` and the recorded data
+under `uni-stark/measurements/` in the prepared workspace. Follow the report's
+commands from that workspace to build and run `inspection_time` and
+`inspection_memory`. They measure the actual prove/verify calls separately from
+setup, and the memory metric is additional peak requested heap rather than RSS.
+
+The original environment, absolute paths, executable hashes and source fingerprints
+are retained as provenance of the recorded run. A different local directory or a
+rebased Cargo dependency path can differ from that original source fingerprint.
+New measurements should use a new output directory and retain their own environment.
+
+## Supported boundary
+
+The current direct integration covers non-hiding TwoAdicFriPcs. HidingFriPcs,
+Circle and STIR explicitly reject inspection requests. Quotient and PCS reduction
+arithmetic remain outside the tracked FRI arithmetic boundary. The verifier tracks
+its own operations and authenticates opened rows through native MMCS checks;
+it does not reconstruct the prover's computation history.
+
+Preprocessing regressions currently use one column accessed at the current row.
+The tests and measurements do not establish coverage of every AIR, preprocessing
+layout, parameter choice or possible Fiat–Shamir vulnerability. See the root
+[TESTING.md](../../TESTING.md) for the complete mapping of tested behavior and
+limitations.

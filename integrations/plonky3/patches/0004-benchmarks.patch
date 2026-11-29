@@ -1,0 +1,842 @@
+From 7607d4717ec00d72958a17b8e48ac6482dc5103c Mon Sep 17 00:00:00 2001
+From: vareee <tikhrv@gmail.com>
+Date: Sun, 29 Nov 2026 19:55:59 +0300
+Subject: [PATCH] added benchmarks + memory measurements
+
+---
+ uni-stark/Cargo.toml                         |  10 +
+ uni-stark/README.md                          |   9 +-
+ uni-stark/benches/inspection/check_memory.rs |  88 ++++++
+ uni-stark/benches/inspection/common.rs       | 265 +++++++++++++++++++
+ uni-stark/benches/inspection/fixtures.rs     |  68 +++++
+ uni-stark/benches/inspection/memory.rs       | 101 +++++++
+ uni-stark/benches/inspection_memory.rs       |  33 +++
+ uni-stark/benches/inspection_time.rs         |  20 ++
+ uni-stark/scripts/measure_inspection.py      | 163 ++++++++++++
+ 9 files changed, 754 insertions(+), 3 deletions(-)
+ create mode 100644 uni-stark/benches/inspection/check_memory.rs
+ create mode 100644 uni-stark/benches/inspection/common.rs
+ create mode 100644 uni-stark/benches/inspection/fixtures.rs
+ create mode 100644 uni-stark/benches/inspection/memory.rs
+ create mode 100644 uni-stark/benches/inspection_memory.rs
+ create mode 100644 uni-stark/benches/inspection_time.rs
+ create mode 100644 uni-stark/scripts/measure_inspection.py
+
+diff --git a/uni-stark/Cargo.toml b/uni-stark/Cargo.toml
+index 60b182e4577787cc1b887bbbacad07d688c70829..94a3b7836472402c47b00fbfb8555a72cdf18a91 100644
+--- a/uni-stark/Cargo.toml
++++ b/uni-stark/Cargo.toml
+@@ -51,3 +51,13 @@ serde_json.workspace = true
+ 
+ [lints]
+ workspace = true
++
++[[bench]]
++name = "inspection_time"
++harness = false
++required-features = ["fs-inspection"]
++
++[[bench]]
++name = "inspection_memory"
++harness = false
++required-features = ["fs-inspection"]
+diff --git a/uni-stark/README.md b/uni-stark/README.md
+index a7b7b07946ba022aad41cc28b7a4f0065cceea08..53535e7b30cc3905955d5c59496548539fadbdc8 100644
+--- a/uni-stark/README.md
++++ b/uni-stark/README.md
+@@ -133,9 +133,12 @@ executed data operations, not arbitrary control-flow dependencies; it does not
+ guarantee detection of every omitted or wrong beta.
+ 
+ The inspected matrix path uses scalar binary folds instead of the native SIMD
+-kernel. Field results and proof bytes are preserved, while performance and
+-memory overhead of this arithmetic instrumentation have not been measured.
+-Leaving inspection unset retains the original optimized path. Grinding remains
++kernel. Field results and proof bytes are preserved. Release measurements now
++compare native, Full and Disabled prove/verify on three fields, Fibonacci and
++preprocessing, at heights 256/1024/4096. Timing and requested-heap measurements
++use separate binaries and exclude setup; see [PERFORMANCE.md](PERFORMANCE.md)
++for the raw data, method, results and limitations. Leaving inspection unset
++retains the original optimized path. Grinding remains
+ native and its witnesses are not separately registered with the inspector.
+ Native shape, sequence and PoW failures remain native errors.
+ 
+diff --git a/uni-stark/benches/inspection/check_memory.rs b/uni-stark/benches/inspection/check_memory.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..783791b5ff020a98b776b02863e51d637aeaa35c
+--- /dev/null
++++ b/uni-stark/benches/inspection/check_memory.rs
+@@ -0,0 +1,88 @@
++#[path = "memory.rs"]
++mod memory;
++
++use std::alloc::{GlobalAlloc, Layout};
++
++#[global_allocator]
++static ALLOCATOR: memory::CountingAllocator = memory::CountingAllocator;
++
++fn layout(size: usize) -> Layout {
++    Layout::from_size_align(size, 1).unwrap()
++}
++
++fn main() {
++    // successful allocation, zeroed allocation and growing/shrinking reallocations
++    let baseline = memory::begin();
++    let pointer = unsafe { ALLOCATOR.alloc(layout(128)) };
++    assert!(!pointer.is_null());
++    unsafe { pointer.write_bytes(0xa5, 128) }
++    let zeroed = unsafe { ALLOCATOR.alloc_zeroed(layout(64)) };
++    assert!(!zeroed.is_null());
++    for offset in 0..64 {
++        assert_eq!(unsafe { *zeroed.add(offset) }, 0);
++    }
++    let pointer = unsafe { ALLOCATOR.realloc(pointer, layout(128), 256) };
++    assert!(!pointer.is_null());
++    let pointer = unsafe { ALLOCATOR.realloc(pointer, layout(256), 32) };
++    assert!(!pointer.is_null());
++    unsafe { ALLOCATOR.dealloc(zeroed, layout(64)) }
++    let result = memory::finish(baseline);
++    assert_eq!(result.baseline_live_bytes, baseline);
++    assert_eq!(result.peak_live_bytes, baseline + 320);
++    assert_eq!(result.peak_extra_bytes, 320);
++    assert_eq!(result.end_live_bytes, baseline + 32);
++    assert_eq!(result.phase_allocation_calls, 4);
++    assert_eq!(result.phase_requested_bytes, 480);
++    for offset in 0..32 {
++        assert_eq!(unsafe { *pointer.add(offset) }, 0xa5);
++    }
++    unsafe { ALLOCATOR.dealloc(pointer, layout(32)) }
++
++    // freeing a preexisting input can bring live bytes below the measurement baseline
++    let existing = unsafe { ALLOCATOR.alloc(layout(64)) };
++    assert!(!existing.is_null());
++    let baseline = memory::begin();
++    unsafe { ALLOCATOR.dealloc(existing, layout(64)) }
++    let pointer = unsafe { ALLOCATOR.alloc(layout(16)) };
++    assert!(!pointer.is_null());
++    let result = memory::finish(baseline);
++    assert_eq!(result.peak_live_bytes, baseline);
++    assert_eq!(result.peak_extra_bytes, 0);
++    assert_eq!(result.end_live_bytes, baseline - 48);
++    assert_eq!(result.phase_allocation_calls, 1);
++    assert_eq!(result.phase_requested_bytes, 16);
++    unsafe { ALLOCATOR.dealloc(pointer, layout(16)) }
++
++    // linux cannot reserve an allocation spanning the full signed address range
++    let pointer = unsafe { ALLOCATOR.alloc(layout(64)) };
++    assert!(!pointer.is_null());
++    unsafe { pointer.write_bytes(0x5a, 64) }
++    let impossible_size = std::hint::black_box(isize::MAX as usize);
++    let baseline = memory::begin();
++    assert!(std::hint::black_box(unsafe { ALLOCATOR.alloc(layout(impossible_size)) }).is_null());
++    assert!(std::hint::black_box(unsafe { ALLOCATOR.alloc_zeroed(layout(impossible_size)) }).is_null());
++    assert!(std::hint::black_box(unsafe { ALLOCATOR.realloc(pointer, layout(64), impossible_size) }).is_null());
++    let result = memory::finish(baseline);
++    assert_eq!(result.peak_live_bytes, baseline);
++    assert_eq!(result.peak_extra_bytes, 0);
++    assert_eq!(result.end_live_bytes, baseline);
++    assert_eq!(result.phase_allocation_calls, 0);
++    assert_eq!(result.phase_requested_bytes, 0);
++    for offset in 0..64 {
++        assert_eq!(unsafe { *pointer.add(offset) }, 0x5a);
++    }
++    unsafe { ALLOCATOR.dealloc(pointer, layout(64)) }
++
++    // a fresh measurement starts from the actual live total and discards the prior peak
++    let baseline = memory::begin();
++    let pointer = unsafe { ALLOCATOR.alloc(layout(8)) };
++    assert!(!pointer.is_null());
++    unsafe { ALLOCATOR.dealloc(pointer, layout(8)) }
++    let result = memory::finish(baseline);
++    assert_eq!(result.peak_live_bytes, baseline + 8);
++    assert_eq!(result.peak_extra_bytes, 8);
++    assert_eq!(result.end_live_bytes, baseline);
++    assert_eq!(result.phase_allocation_calls, 1);
++    assert_eq!(result.phase_requested_bytes, 8);
++    println!("allocator checks passed: allocate/zero/realloc/free, preexisting free, failures, reset");
++}
+diff --git a/uni-stark/benches/inspection/common.rs b/uni-stark/benches/inspection/common.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..1b167a58c5ff20e4252305b54740d8142559fe2f
+--- /dev/null
++++ b/uni-stark/benches/inspection/common.rs
+@@ -0,0 +1,265 @@
++use std::hint::black_box;
++
++use fs_vuln_detection::InspectionMode;
++use p3_air::{Air, DebugConstraintBuilder};
++use p3_challenger::DuplexChallenger;
++use p3_commit::ExtensionMmcs;
++use p3_dft::Radix2DitParallel;
++use p3_field::extension::BinomialExtensionField;
++use p3_field::{Field, PackedValue, PrimeCharacteristicRing};
++use p3_fri::{FriParameters, TwoAdicFriPcs};
++use p3_matrix::dense::RowMajorMatrix;
++use p3_merkle_tree::MerkleTreeMmcs;
++use p3_symmetric::{PaddingFreeSponge, TruncatedPermutation};
++use p3_uni_stark::{
++    QuotientAir, StarkConfig, VerifierConstraintFolder, prove_with_preprocessed,
++    setup_preprocessed, verify_with_preprocessed
++};
++use rand::SeedableRng;
++use rand::rngs::SmallRng;
++use serde_json::{Value, json};
++
++#[path = "fixtures.rs"]
++mod fixtures;
++use fixtures::{CopyAir, FibonacciAir, copy_trace, fibonacci_trace};
++
++pub trait Probe {
++    type State;
++    const KIND: &'static str;
++    fn start() -> Self::State;
++    fn stop(state: Self::State) -> Value;
++}
++
++#[derive(Clone, Copy)]
++pub enum Mode { Native, Full, Disabled }
++
++impl Mode {
++    pub const fn name(self) -> &'static str {
++        match self {
++            Self::Native => "native",
++            Self::Full => "full",
++            Self::Disabled => "disabled",
++        }
++    }
++}
++
++#[derive(Clone, Copy, PartialEq, Eq)]
++pub enum Phase { Prove, Verify }
++
++impl Phase {
++    const fn name(self) -> &'static str {
++        match self { Self::Prove => "prove", Self::Verify => "verify" }
++    }
++}
++
++pub struct Options {
++    pub field: String,
++    pub scenario: String,
++    pub mode: Mode,
++    pub phase: Phase,
++    pub log_height: usize,
++    pub max_log_arity: usize,
++    pub iterations: usize,
++    pub warmup: usize,
++}
++
++impl Options {
++    pub fn parse(default_iterations: usize) -> Self {
++        let mut options = Self {
++            field: "baby-bear".into(), scenario: "fibonacci".into(), mode: Mode::Native,
++            phase: Phase::Prove, log_height: 10, max_log_arity: 1,
++            iterations: default_iterations, warmup: 3,
++        };
++        let mut args = std::env::args().skip(1);
++        while let Some(flag) = args.next() {
++            if flag == "--bench" { continue; }
++            if flag == "--help" {
++                println!("--field baby-bear|goldilocks|koala-bear --scenario fibonacci|preprocessing --mode native|full|disabled --phase prove|verify --log-height N --max-log-arity N --iterations N --warmup N");
++                std::process::exit(0);
++            }
++            let value = args.next().unwrap_or_else(|| panic!("missing value for {flag}"));
++            match flag.as_str() {
++                "--field" => options.field = value,
++                "--scenario" => options.scenario = value,
++                "--mode" => options.mode = match value.as_str() {
++                    "native" => Mode::Native, "full" => Mode::Full,
++                    "disabled" => Mode::Disabled, _ => panic!("unknown mode {value}"),
++                },
++                "--phase" => options.phase = match value.as_str() {
++                    "prove" => Phase::Prove, "verify" => Phase::Verify,
++                    _ => panic!("unknown phase {value}"),
++                },
++                "--log-height" => options.log_height = value.parse().expect("invalid log height"),
++                "--max-log-arity" => options.max_log_arity = value.parse().expect("invalid arity"),
++                "--iterations" => options.iterations = value.parse().expect("invalid iterations"),
++                "--warmup" => options.warmup = value.parse().expect("invalid warmup"),
++                _ => panic!("unknown argument {flag}"),
++            }
++        }
++        assert!((3..=20).contains(&options.log_height));
++        assert!((1..=4).contains(&options.max_log_arity));
++        assert!(options.iterations > 0);
++        assert!(matches!(options.scenario.as_str(), "fibonacci" | "preprocessing"));
++        options
++    }
++
++    fn emit<P: Probe>(&self, iteration: usize, proof_bytes: usize, packing_width: usize, metrics: Value) {
++        let mut row = json!({
++            "metric": P::KIND, "field": self.field, "scenario": self.scenario,
++            "mode": self.mode.name(), "phase": self.phase.name(),
++            "log_height": self.log_height, "height": 1usize << self.log_height,
++            "max_log_arity": self.max_log_arity, "max_arity": 1usize << self.max_log_arity,
++            "log_blowup": 2, "log_final_poly_len": 0, "num_queries": 16,
++            "pow_bits": 0, "seed": 1, "warmup": self.warmup,
++            "iterations": self.iterations, "iteration": iteration,
++            "proof_bytes": proof_bytes, "packing_width": packing_width,
++            "avx2": cfg!(target_feature = "avx2"),
++            "avx512f": cfg!(target_feature = "avx512f"),
++            "parallel": cfg!(feature = "parallel"),
++            "debug_assertions": cfg!(debug_assertions)
++        });
++        let Value::Object(metrics) = metrics else { panic!("expected measurement fields"); };
++        row.as_object_mut().unwrap().extend(metrics);
++        println!("{row}");
++    }
++}
++
++macro_rules! field_runner {
++    ($module:ident, $val:ty, $perm:ty, $degree:literal, $width:literal, $rate:literal, $digest:literal) => {
++        mod $module {
++            use super::*;
++            type Val = $val;
++            type Perm = $perm;
++            type Hash = PaddingFreeSponge<Perm, $width, $rate, $digest>;
++            type Compress = TruncatedPermutation<Perm, 2, $digest, $width>;
++            type ValMmcs = MerkleTreeMmcs<<Val as Field>::Packing, <Val as Field>::Packing, Hash, Compress, 2, $digest>;
++            type Challenge = BinomialExtensionField<Val, $degree>;
++            type ChallengeMmcs = ExtensionMmcs<Val, Challenge, ValMmcs>;
++            type Challenger = DuplexChallenger<Val, Perm, $width, $rate>;
++            type Pcs = TwoAdicFriPcs<Val, Radix2DitParallel<Val>, ValMmcs, ChallengeMmcs>;
++            type Config = StarkConfig<Pcs, Challenge, Challenger>;
++
++            fn make_config(options: &Options, mode: Mode) -> Config {
++                let mut rng = SmallRng::seed_from_u64(1);
++                let perm = Perm::new_from_rng_128(&mut rng);
++                let val_mmcs = ValMmcs::new(Hash::new(perm.clone()), Compress::new(perm.clone()), 0);
++                let mmcs = ChallengeMmcs::new(val_mmcs.clone());
++                let fri = FriParameters {
++                    log_blowup: 2, log_final_poly_len: 0, max_log_arity: options.max_log_arity,
++                    num_queries: 16, batch_proof_of_work_bits: 0,
++                    commit_proof_of_work_bits: 0, query_proof_of_work_bits: 0, mmcs,
++                };
++                let pcs = Pcs::new(Radix2DitParallel::default(), val_mmcs, fri);
++                let config = Config::new(pcs, Challenger::new(perm));
++                match mode {
++                    Mode::Native => config,
++                    Mode::Full => config.with_transcript_inspection(InspectionMode::Full),
++                    Mode::Disabled => config.with_transcript_inspection(InspectionMode::Disabled),
++                }
++            }
++
++            pub fn run<P: Probe>(options: &Options) {
++                let height = 1 << options.log_height;
++                match options.scenario.as_str() {
++                    "fibonacci" => {
++                        let trace = fibonacci_trace::<Val>(height);
++                        let public = vec![Val::ZERO, Val::ONE, *trace.values.last().unwrap()];
++                        run_air::<P, _>(options, &FibonacciAir, trace, &public);
++                    }
++                    "preprocessing" => run_air::<P, _>(options, &CopyAir { num_rows: height }, copy_trace(height), &[]),
++                    _ => unreachable!(),
++                }
++            }
++
++            fn run_air<P: Probe, A>(
++                options: &Options,
++                air: &A,
++                trace: RowMajorMatrix<Val>,
++                public: &[Val]
++            ) where
++                A: QuotientAir<Config> + for<'a> Air<VerifierConstraintFolder<'a, Config>>
++                    + for<'a> Air<DebugConstraintBuilder<'a, Val>>
++            {
++                // native and selected configurations have independent DFT caches
++                let native = make_config(options, Mode::Native);
++                let native_setup = setup_preprocessed::<Config, _>(&native, air, options.log_height).unwrap();
++                let reference = prove_with_preprocessed(
++                    &native, air, trace.clone(), public, native_setup.as_ref().map(|(data, _)| data)
++                ).unwrap();
++                verify_with_preprocessed(&native, air, &reference, public, native_setup.as_ref().map(|(_, vk)| vk)).unwrap();
++                let reference_bytes = postcard::to_allocvec(&reference).unwrap();
++                let proof_size = reference_bytes.len();
++                let config = make_config(options, options.mode);
++                let setup = setup_preprocessed::<Config, _>(&config, air, options.log_height).unwrap();
++                match (&native_setup, &setup) {
++                    (Some((native_data, native_vk)), Some((data, vk))) => {
++                        assert_eq!(data.width, native_data.width);
++                        assert_eq!(data.degree_bits, native_data.degree_bits);
++                        assert_eq!(vk.width, native_vk.width);
++                        assert_eq!(vk.degree_bits, native_vk.degree_bits);
++                        let expected = postcard::to_allocvec(&native_vk.commitment).unwrap();
++                        assert_eq!(postcard::to_allocvec(&data.commitment).unwrap(), expected);
++                        assert_eq!(postcard::to_allocvec(&vk.commitment).unwrap(), expected);
++                    }
++                    (None, None) => {},
++                    _ => panic!("inconsistent preprocessing presence"),
++                }
++                drop(native_setup);
++                drop(native);
++                let (data, vk) = match setup {
++                    Some((data, vk)) => (Some(data), Some(vk)),
++                    None => (None, None),
++                };
++                let packing_width = <<Val as Field>::Packing as PackedValue>::WIDTH;
++                match options.phase {
++                    Phase::Prove => {
++                        drop(reference);
++                        for index in 0..options.warmup + options.iterations {
++                            // input cloning and result validation are outside the measured call
++                            let input = trace.clone();
++                            let state = (index >= options.warmup).then(P::start);
++                            let result = black_box(prove_with_preprocessed(&config, air, input, public, data.as_ref()));
++                            let metrics = state.map(P::stop);
++                            let proof = result.unwrap();
++                            assert_eq!(postcard::to_allocvec(&proof).unwrap(), reference_bytes);
++                            verify_with_preprocessed(&config, air, &proof, public, vk.as_ref()).unwrap();
++                            if let Some(metrics) = metrics {
++                                options.emit::<P>(index - options.warmup, proof_size, packing_width, metrics);
++                            }
++                            // output destruction is excluded; internal temporary cleanup belongs to prove
++                            drop(proof);
++                        }
++                    }
++                    Phase::Verify => {
++                        // verifier measurements retain no prover data, trace or serialized proof copy
++                        drop(data);
++                        drop(trace);
++                        drop(reference_bytes);
++                        for index in 0..options.warmup + options.iterations {
++                            let state = (index >= options.warmup).then(P::start);
++                            let result = black_box(verify_with_preprocessed(&config, air, &reference, public, vk.as_ref()));
++                            let metrics = state.map(P::stop);
++                            result.unwrap();
++                            if let Some(metrics) = metrics {
++                                options.emit::<P>(index - options.warmup, proof_size, packing_width, metrics);
++                            }
++                        }
++                    }
++                }
++            }
++        }
++    };
++}
++
++field_runner!(baby_bear, p3_baby_bear::BabyBear, p3_baby_bear::Poseidon2BabyBear<16>, 4, 16, 8, 8);
++field_runner!(goldilocks, p3_goldilocks::Goldilocks, p3_goldilocks::Poseidon2Goldilocks<8>, 2, 8, 4, 4);
++field_runner!(koala_bear, p3_koala_bear::KoalaBear, p3_koala_bear::Poseidon2KoalaBear<16>, 4, 16, 8, 8);
++
++pub fn run<P: Probe>(options: &Options) {
++    match options.field.as_str() {
++        "baby-bear" => baby_bear::run::<P>(options),
++        "goldilocks" => goldilocks::run::<P>(options),
++        "koala-bear" => koala_bear::run::<P>(options),
++        value => panic!("unknown field {value}"),
++    }
++}
+diff --git a/uni-stark/benches/inspection/fixtures.rs b/uni-stark/benches/inspection/fixtures.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..5406d9da59f4aeddf1630bf8ed670bf4fd888402
+--- /dev/null
++++ b/uni-stark/benches/inspection/fixtures.rs
+@@ -0,0 +1,68 @@
++use p3_air::{Air, AirBuilder, BaseAir, WindowAccess};
++use p3_field::PrimeField64;
++use p3_matrix::dense::RowMajorMatrix;
++
++// these fixtures preserve the constraints in fib_air.rs and preprocessed_no_next_row.rs
++pub struct FibonacciAir;
++
++impl<F> BaseAir<F> for FibonacciAir {
++    fn width(&self) -> usize { 2 }
++    fn num_public_values(&self) -> usize { 3 }
++    fn max_constraint_degree(&self) -> Option<usize> { Some(2) }
++}
++
++impl<AB: AirBuilder> Air<AB> for FibonacciAir {
++    fn eval(&self, builder: &mut AB) {
++        let main = builder.main();
++        let local = main.current_slice();
++        let next = main.next_slice();
++        let public_values = builder.public_values();
++        let (a, b, x) = (public_values[0], public_values[1], public_values[2]);
++        let mut first = builder.when_first_row();
++        first.assert_eq(local[0], a);
++        first.assert_eq(local[1], b);
++        let mut transition = builder.when_transition();
++        transition.assert_eq(local[1], next[0]);
++        transition.assert_eq(local[0] + local[1], next[1]);
++        builder.when_last_row().assert_eq(local[1], x);
++    }
++}
++
++pub fn fibonacci_trace<F: PrimeField64>(num_rows: usize) -> RowMajorMatrix<F> {
++    let mut values = F::zero_vec(2 * num_rows);
++    values[1] = F::ONE;
++    for row in 1..num_rows {
++        values[2 * row] = values[2 * row - 1];
++        values[2 * row + 1] = values[2 * row - 2] + values[2 * row - 1];
++    }
++    RowMajorMatrix::new(values, 2)
++}
++
++pub struct CopyAir {
++    pub num_rows: usize,
++}
++
++impl<F: PrimeField64> BaseAir<F> for CopyAir {
++    fn width(&self) -> usize { 1 }
++    fn preprocessed_width(&self) -> usize { 1 }
++    fn preprocessed_trace(&self) -> Option<RowMajorMatrix<F>> {
++        Some(copy_trace(self.num_rows))
++    }
++    fn main_next_row_columns(&self) -> Vec<usize> { vec![] }
++    fn preprocessed_next_row_columns(&self) -> Vec<usize> { vec![] }
++}
++
++impl<AB: AirBuilder> Air<AB> for CopyAir
++where
++    AB::F: PrimeField64
++{
++    fn eval(&self, builder: &mut AB) {
++        let local = builder.main().current(0).unwrap();
++        let prepared = builder.preprocessed().current(0).unwrap();
++        builder.assert_eq(local, prepared);
++    }
++}
++
++pub fn copy_trace<F: PrimeField64>(num_rows: usize) -> RowMajorMatrix<F> {
++    RowMajorMatrix::new((0..num_rows).map(F::from_usize).collect(), 1)
++}
+diff --git a/uni-stark/benches/inspection/memory.rs b/uni-stark/benches/inspection/memory.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..2d66dd191d84943388b63f6c26ff4dce5e58af39
+--- /dev/null
++++ b/uni-stark/benches/inspection/memory.rs
+@@ -0,0 +1,101 @@
++use std::alloc::{GlobalAlloc, Layout, System};
++use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
++
++pub struct CountingAllocator;
++
++static LIVE: AtomicUsize = AtomicUsize::new(0);
++static ACTIVE: AtomicBool = AtomicBool::new(false);
++static PEAK: AtomicUsize = AtomicUsize::new(0);
++static ALLOCATION_CALLS: AtomicUsize = AtomicUsize::new(0);
++static REQUESTED_BYTES: AtomicUsize = AtomicUsize::new(0);
++
++// requested heap sizes exclude stack memory, allocator bookkeeping and reserved arenas
++pub struct HeapMeasurement {
++    pub baseline_live_bytes: usize,
++    pub peak_live_bytes: usize,
++    pub peak_extra_bytes: usize,
++    pub end_live_bytes: usize,
++    // count successful allocations and reallocations, including full requested realloc sizes
++    pub phase_allocation_calls: usize,
++    pub phase_requested_bytes: usize
++}
++
++fn record_success(size: usize, current: usize) {
++    if ACTIVE.load(Ordering::Relaxed) {
++        PEAK.fetch_max(current, Ordering::Relaxed);
++        ALLOCATION_CALLS.fetch_add(1, Ordering::Relaxed);
++        REQUESTED_BYTES.fetch_add(size, Ordering::Relaxed);
++    }
++}
++
++unsafe impl GlobalAlloc for CountingAllocator {
++    unsafe fn alloc(&self, layout: Layout) -> *mut u8 {
++        // system receives the caller's valid layout and owns the returned allocation
++        let pointer = unsafe { System.alloc(layout) };
++        if !pointer.is_null() {
++            let current = LIVE.fetch_add(layout.size(), Ordering::Relaxed) + layout.size();
++            record_success(layout.size(), current);
++        }
++        pointer
++    }
++
++    unsafe fn alloc_zeroed(&self, layout: Layout) -> *mut u8 {
++        let pointer = unsafe { System.alloc_zeroed(layout) };
++        if !pointer.is_null() {
++            let current = LIVE.fetch_add(layout.size(), Ordering::Relaxed) + layout.size();
++            record_success(layout.size(), current);
++        }
++        pointer
++    }
++
++    unsafe fn dealloc(&self, pointer: *mut u8, layout: Layout) {
++        unsafe { System.dealloc(pointer, layout) }
++        LIVE.fetch_sub(layout.size(), Ordering::Relaxed);
++    }
++
++    unsafe fn realloc(
++        &self,
++        pointer: *mut u8,
++        old_layout: Layout,
++        new_size: usize
++    ) -> *mut u8 {
++        let new_pointer = unsafe { System.realloc(pointer, old_layout, new_size) };
++        if !new_pointer.is_null() {
++            // count the resulting logical allocation, not system's hidden temporary buffers
++            let current = if new_size >= old_layout.size() {
++                let growth = new_size - old_layout.size();
++                LIVE.fetch_add(growth, Ordering::Relaxed) + growth
++            } else {
++                let shrinkage = old_layout.size() - new_size;
++                LIVE.fetch_sub(shrinkage, Ordering::Relaxed) - shrinkage
++            };
++            record_success(new_size, current);
++        }
++        new_pointer
++    }
++}
++
++// measurement boundaries require a single-threaded workload with no background allocations
++// live bytes are never reset, so freeing inputs allocated before begin remains correct
++pub fn begin() -> usize {
++    assert!(!ACTIVE.load(Ordering::Relaxed), "nested heap measurement");
++    let baseline = LIVE.load(Ordering::Relaxed);
++    PEAK.store(baseline, Ordering::Relaxed);
++    ALLOCATION_CALLS.store(0, Ordering::Relaxed);
++    REQUESTED_BYTES.store(0, Ordering::Relaxed);
++    ACTIVE.store(true, Ordering::Relaxed);
++    baseline
++}
++
++pub fn finish(baseline_live_bytes: usize) -> HeapMeasurement {
++    assert!(ACTIVE.swap(false, Ordering::Relaxed), "heap measurement is not active");
++    let peak_live_bytes = PEAK.load(Ordering::Relaxed);
++    HeapMeasurement {
++        baseline_live_bytes,
++        peak_live_bytes,
++        peak_extra_bytes: peak_live_bytes.saturating_sub(baseline_live_bytes),
++        end_live_bytes: LIVE.load(Ordering::Relaxed),
++        phase_allocation_calls: ALLOCATION_CALLS.load(Ordering::Relaxed),
++        phase_requested_bytes: REQUESTED_BYTES.load(Ordering::Relaxed)
++    }
++}
+diff --git a/uni-stark/benches/inspection_memory.rs b/uni-stark/benches/inspection_memory.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..40fff262c8fa9fe8b34a1c7e2a4a9ceceab7c4d2
+--- /dev/null
++++ b/uni-stark/benches/inspection_memory.rs
+@@ -0,0 +1,33 @@
++use serde_json::{Value, json};
++
++#[path = "inspection/common.rs"]
++mod common;
++#[path = "inspection/memory.rs"]
++mod memory;
++
++#[global_allocator]
++static ALLOCATOR: memory::CountingAllocator = memory::CountingAllocator;
++
++struct MemoryProbe;
++impl common::Probe for MemoryProbe {
++    type State = usize;
++    const KIND: &'static str = "heap";
++    fn start() -> usize { memory::begin() }
++    fn stop(baseline: usize) -> Value {
++        let measured = memory::finish(baseline);
++        json!({
++            "baseline_live_bytes": measured.baseline_live_bytes,
++            "peak_live_bytes": measured.peak_live_bytes,
++            "peak_extra_bytes": measured.peak_extra_bytes,
++            "end_live_bytes": measured.end_live_bytes,
++            "phase_allocation_calls": measured.phase_allocation_calls,
++            "phase_requested_bytes": measured.phase_requested_bytes
++        })
++    }
++}
++
++fn main() {
++    let options = common::Options::parse(1);
++    assert_eq!(options.iterations, 1, "run each memory sample in a fresh process");
++    common::run::<MemoryProbe>(&options);
++}
+diff --git a/uni-stark/benches/inspection_time.rs b/uni-stark/benches/inspection_time.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..6eb16b3dc8576583bcd39a2d607049fc02ed0f76
+--- /dev/null
++++ b/uni-stark/benches/inspection_time.rs
+@@ -0,0 +1,20 @@
++use std::time::Instant;
++use serde_json::{Value, json};
++
++#[path = "inspection/common.rs"]
++mod common;
++
++struct TimeProbe;
++impl common::Probe for TimeProbe {
++    type State = Instant;
++    const KIND: &'static str = "time";
++    fn start() -> Instant { Instant::now() }
++    fn stop(start: Instant) -> Value {
++        let elapsed_ns = u64::try_from(start.elapsed().as_nanos()).expect("elapsed time overflow");
++        json!({ "elapsed_ns": elapsed_ns })
++    }
++}
++
++fn main() {
++    common::run::<TimeProbe>(&common::Options::parse(30));
++}
+diff --git a/uni-stark/scripts/measure_inspection.py b/uni-stark/scripts/measure_inspection.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..9bc2dbcaec69a2a3c57088be17ba659a3f61c355
+--- /dev/null
++++ b/uni-stark/scripts/measure_inspection.py
+@@ -0,0 +1,163 @@
++#!/usr/bin/env python3
++"""measure the existing direct integration in serial, independent release processes"""
++
++import argparse
++import csv
++import hashlib
++import itertools
++import json
++import os
++from pathlib import Path
++import random
++import statistics
++import subprocess
++import sys
++import time
++
++
++def command_output(command, root):
++    return subprocess.check_output(command, cwd=root, text=True).strip()
++
++
++def percentile(values, fraction):
++    ordered = sorted(values)
++    position = (len(ordered) - 1) * fraction
++    low = int(position)
++    high = min(low + 1, len(ordered) - 1)
++    return ordered[low] + (ordered[high] - ordered[low]) * (position - low)
++
++
++def summarize(rows, destination):
++    groups = {}
++    keys = ('field', 'scenario', 'mode', 'phase', 'log_height', 'max_log_arity')
++    for row in rows:
++        key = tuple(row[name] for name in keys)
++        groups.setdefault(key, []).append(row)
++    summary = []
++    for key, samples in sorted(groups.items()):
++        result = dict(zip(keys, key))
++        timed = [row['elapsed_ns'] for row in samples if 'elapsed_ns' in row]
++        measured = [row for row in samples if 'peak_extra_bytes' in row]
++        result.update(time_samples=len(timed), memory_samples=len(measured))
++        if timed:
++            result.update(
++                median_ms=statistics.median(timed) / 1e6,
++                p25_ms=percentile(timed, 0.25) / 1e6,
++                p75_ms=percentile(timed, 0.75) / 1e6,
++                p90_ms=percentile(timed, 0.9) / 1e6,
++            )
++        for name in ('baseline_live_bytes', 'peak_live_bytes', 'peak_extra_bytes', 'end_live_bytes'):
++            if measured:
++                result[name] = statistics.median(row[name] for row in measured)
++        if measured:
++            result['peak_extra_min_bytes'] = min(row['peak_extra_bytes'] for row in measured)
++            result['peak_extra_max_bytes'] = max(row['peak_extra_bytes'] for row in measured)
++        summary.append(result)
++    baseline = {
++        (r['field'], r['scenario'], r['phase'], r['log_height'], r['max_log_arity']): r
++        for r in summary if r['mode'] == 'native'
++    }
++    for row in summary:
++        ref = baseline[(row['field'], row['scenario'], row['phase'], row['log_height'], row['max_log_arity'])]
++        row['time_ratio_to_native'] = row['median_ms'] / ref['median_ms']
++        row['peak_extra_ratio_to_native'] = row['peak_extra_bytes'] / ref['peak_extra_bytes'] if ref['peak_extra_bytes'] else None
++    with destination.open('w', newline='') as handle:
++        writer = csv.DictWriter(handle, fieldnames=list(summary[0]))
++        writer.writeheader()
++        writer.writerows(summary)
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('--time-bin', type=Path, required=True)
++    parser.add_argument('--memory-bin', type=Path, required=True)
++    parser.add_argument('--output', type=Path, required=True)
++    parser.add_argument('--cpu', type=int, default=min(os.sched_getaffinity(0)))
++    parser.add_argument('--log-heights', type=int, nargs='+', default=[8, 10, 12])
++    parser.add_argument('--samples', type=int, default=10)
++    parser.add_argument('--batches', type=int, default=3)
++    parser.add_argument('--memory-repeats', type=int, default=3)
++    parser.add_argument('--warmup', type=int, default=3)
++    args = parser.parse_args()
++    if min(args.samples, args.batches, args.memory_repeats, args.warmup) < 1:
++        parser.error('samples, batches, memory repeats and warmup must be positive')
++    if args.cpu not in os.sched_getaffinity(0):
++        parser.error('CPU is outside the current affinity mask')
++    root = Path(__file__).resolve().parents[2]
++    output = args.output.resolve()
++    output.mkdir(parents=True, exist_ok=True)
++    raw_file = output / 'samples.jsonl'
++    if raw_file.exists():
++        parser.error('output already contains samples.jsonl; choose a new directory')
++    for binary in (args.time_bin, args.memory_bin):
++        if not binary.is_file():
++            parser.error(f'no executable at {binary}')
++    metadata = {
++        'started_utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
++        'parameters': {key: str(value) if isinstance(value, Path) else value for key, value in vars(args).items()},
++        'rustc': command_output(['rustc', '-Vv'], root),
++        'cargo': command_output(['cargo', '-V'], root),
++        'kernel': command_output(['uname', '-srmo'], root),
++        'lscpu': command_output(['lscpu'], root),
++        'git_head': command_output(['git', 'rev-parse', 'HEAD'], root),
++        'git_status': command_output(['git', 'status', '--short'], root),
++        'environment': {name: os.environ.get(name) for name in ('RUSTFLAGS', 'CARGO_ENCODED_RUSTFLAGS', 'CARGO_TARGET_DIR', 'RAYON_NUM_THREADS')},
++        'executables_sha256': {str(path.resolve()): hashlib.sha256(path.read_bytes()).hexdigest() for path in (args.time_bin, args.memory_bin)},
++        'method': 'serial processes pinned to one CPU; three-mode order shuffled per matched case; warmed phase; separate timing and allocation binaries',
++    }
++    (output / 'environment.json').write_text(json.dumps(metadata, indent=2) + '\n')
++    rows = []
++    rng = random.Random(20261129)
++    cases = list(itertools.product(
++        ('baby-bear', 'goldilocks', 'koala-bear'),
++        ('fibonacci', 'preprocessing'), args.log_heights, ('prove', 'verify')
++    ))
++    total = len(cases) * 3 * (args.batches + args.memory_repeats)
++    completed = 0
++    with raw_file.open('w') as raw, (output / 'stderr.log').open('w') as errors:
++        for kind, repeats, binary in (
++            ('time', args.batches, args.time_bin.resolve()),
++            ('memory', args.memory_repeats, args.memory_bin.resolve())
++        ):
++            for batch in range(repeats):
++                shuffled = cases.copy()
++                rng.shuffle(shuffled)
++                for field, scenario, height, phase in shuffled:
++                    modes = ['native', 'full', 'disabled']
++                    rng.shuffle(modes)
++                    for mode in modes:
++                        command = [
++                            'taskset', '-c', str(args.cpu), str(binary),
++                            '--field', field, '--scenario', scenario, '--mode', mode,
++                            '--phase', phase, '--log-height', str(height), '--max-log-arity', '1',
++                            '--iterations', str(args.samples if kind == 'time' else 1),
++                            '--warmup', str(args.warmup),
++                        ]
++                        errors.write(json.dumps(command) + '\n')
++                        errors.flush()
++                        result = subprocess.run(command, cwd=root, text=True, stdout=subprocess.PIPE, stderr=errors, check=True)
++                        samples = [json.loads(line) for line in result.stdout.splitlines() if line.strip()]
++                        expected = args.samples if kind == 'time' else 1
++                        if len(samples) != expected:
++                            raise RuntimeError(f'expected {expected} samples, received {len(samples)}: {command}')
++                        for row in samples:
++                            for name, value in [('field',field),('scenario',scenario),('mode',mode),('phase',phase),('log_height',height),('max_log_arity',1)]:
++                                if row[name] != value:
++                                    raise RuntimeError(f'unexpected {name}: {row[name]!r} instead of {value!r}')
++                            if row['debug_assertions'] or row['parallel']:
++                                raise RuntimeError('measurement requires release, serial execution')
++                            row.update(measurement=kind, batch=batch)
++                            rows.append(row)
++                            raw.write(json.dumps(row, separators=(',', ':')) + '\n')
++                        raw.flush()
++                        completed += 1
++                        if completed % 18 == 0 or completed == total:
++                            print(f'{completed}/{total} processes: {kind}, {field}, {scenario}, height={1 << height}, {phase}', flush=True)
++    summarize(rows, output / 'summary.csv')
++    metadata.update(finished_utc=time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), sample_rows=len(rows))
++    (output / 'environment.json').write_text(json.dumps(metadata, indent=2) + '\n')
++    print(f'wrote {len(rows)} raw samples and summary.csv to {output}', flush=True)
++
++
++if __name__ == '__main__':
++    main()

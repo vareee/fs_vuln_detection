@@ -269,3 +269,11 @@ locates journal storage, element registration and label allocation costs in
 full prove/verify and compares isolated FRI fold implementations. Its data
 separates live memory from cumulative allocation traffic and does not assign
 additive CPU percentages to journal or synchronization work.
+
+## Arithmetic constant and label optimization
+
+[The current before/after report](integrations/plonky3/OPTIMIZATION.md) measures
+the constant-registration and label-sharing changes. Across the measured proving
+scenarios, Disabled's additional heap peak decreases by 40.2–42.4% and Full's by
+21.2–21.5%. Timings, allocation counts, variability and validation are retained
+alongside the unchanged earlier baseline data.

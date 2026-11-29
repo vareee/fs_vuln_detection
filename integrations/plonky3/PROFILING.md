@@ -1,5 +1,8 @@
 # Direct Plonky3 integration: allocation and folding diagnosis
 
+This report records the pre-optimization baseline. See
+[OPTIMIZATION.md](OPTIMIZATION.md) for the subsequent constant/label changes and comparison.
+
 Measured locally on 2026-11-29 after the end-to-end baseline in
 [PERFORMANCE.md](PERFORMANCE.md). This step locates the main costs before changing
 the mechanism. Production Rust sources, native computations and inspection rules

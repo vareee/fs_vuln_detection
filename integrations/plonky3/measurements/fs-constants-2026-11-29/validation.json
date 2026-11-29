@@ -1,0 +1,14 @@
+{
+  "core_tests_passed": 187,
+  "core_unit_tests": 72,
+  "core_integration_tests": 112,
+  "core_doc_tests": 3,
+  "plonky3_uni_stark_and_fri_passed": 306,
+  "plonky3_existing_ignored": 7,
+  "inspection_context_tests_passed": 7,
+  "core_clippy": "--all-targets -- -D warnings",
+  "plonky3_clippy": "-p p3-challenger -p p3-fri -p p3-uni-stark --features fs-inspection,test-utils --lib --tests -- -D warnings -A clippy::nonminimal_bool",
+  "timing_samples": 2160,
+  "heap_samples": 216,
+  "heap_groups_with_identical_repeats": 72
+}

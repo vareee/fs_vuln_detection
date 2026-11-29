@@ -622,6 +622,7 @@ enum OriginOperation {
     Registered { element_index: usize, source: Option<usize> },
     CommittedValue { commitment: usize, source: Option<usize> },
     LocalInput,
+    Constant,
     Add(usize, usize),
     Sub(usize, usize),
     Mul(usize, usize),
@@ -644,7 +645,7 @@ struct ValueOrigin {
     latest_challenge: Option<usize>,
     // required challenge boundary for submitted inputs, zero for neutral origins
     required_challenge_round: usize,
-    label: Option<String>,
+    label: Option<Arc<str>>,
 }
 
 impl ValueOrigin {
@@ -678,7 +679,7 @@ impl ValueOrigin {
         if latest_challenge.is_some_and(|round| round >= required_round) {
             return Ok(());
         }
-        let describe = |origin: &Self, id| origin.label.clone()
+        let describe = |origin: &Self, id| origin.label.as_deref().map(str::to_owned)
             .unwrap_or_else(|| format!("operation #{id}"));
         Err(TranscriptError::SuspiciousCrossRoundInteraction(
             describe(left, left_id), describe(right, right_id)
@@ -785,7 +786,7 @@ impl ValueOrigin {
             OriginOperation::Registered { .. } | OriginOperation::CommittedValue { .. } => {
                 return Err(TranscriptError::InspectionUnavailable);
             }
-            OriginOperation::LocalInput => (None, None, 0),
+            OriginOperation::LocalInput | OriginOperation::Constant => (None, None, 0),
             #[cfg(test)]
             OriginOperation::TestInput => (None, None, 0)
         };
@@ -816,7 +817,7 @@ pub struct TranscriptInspector<B = ScalarTranscript> {
     transcript_id: Uuid,
     mode: InspectionMode,
     require_generator: bool,
-    elements: HashMap<String, TranscriptElement>,
+    elements: HashMap<Arc<str>, TranscriptElement>,
     challenges: HashMap<String, HashSet<usize>>,
     index: usize,
     round: usize,
@@ -999,6 +1000,7 @@ impl<B> TranscriptInspector<B> {
     ) -> Result<TaggedValue<T>, TranscriptError> {
         self.validate_element(name, category)?;
         let mut tagged = TaggedValue::new(value, self.transcript_id);
+        let label: Arc<str> = Arc::from(name);
         if let Some(origins) = origins {
             let mut origin = match source {
                 Some(source) => origins.get(source)
@@ -1023,12 +1025,12 @@ impl<B> TranscriptInspector<B> {
                 }
             };
             origin.operation = OriginOperation::Registered { element_index: self.index, source };
-            origin.label = Some(name.to_string());
+            origin.label = Some(Arc::clone(&label));
             tagged.origin_id = Some(origins.len());
             tagged.inspection = Arc::downgrade(&self.inspection);
             origins.push(origin);
         }
-        self.elements.insert(name.to_string(), TranscriptElement {
+        self.elements.insert(label, TranscriptElement {
             subject: subject.to_string(),
             category, index: self.index, round: self.round,
             origin_id: tagged.origin_id,
@@ -1303,6 +1305,16 @@ impl<B> TranscriptInspector<B> {
             ))
     }
 
+    /// tag a fixed arithmetic parameter without registering an element or observing the backend
+    ///
+    /// the caller asserts that the value is a fixed protocol parameter, not a fresh prover input
+    /// use add_constant when a constant needs an explicit label for lookup or declared inputs
+    /// full inspection retains a distinct creation record for each value, including equal values
+    /// disabled inspection creates no journal record or element metadata
+    pub fn track_constant<T>(&self, value: T) -> Result<TaggedValue<T>, TranscriptError> {
+        self.track_input(value, OriginOperation::Constant)
+    }
+
     /// start arithmetic tracking at an opaque native computation boundary
     ///
     /// prior provenance is unknown, not proven neutral or independent of challenges
@@ -1310,12 +1322,20 @@ impl<B> TranscriptInspector<B> {
     /// checks cannot recover dependencies from computations before this boundary
     /// the caller must preserve existing tagged values rather than discard and retag them
     pub fn track_local_value<T>(&self, value: T) -> Result<TaggedValue<T>, TranscriptError> {
+        self.track_input(value, OriginOperation::LocalInput)
+    }
+
+    fn track_input<T>(
+        &self,
+        value: T,
+        operation: OriginOperation
+    ) -> Result<TaggedValue<T>, TranscriptError> {
         if !self.inspections_enabled() {
             return Ok(TaggedValue::new(value, self.transcript_id));
         }
         let mut origins = self.inspection.lock()
             .map_err(|_| TranscriptError::InspectionStatePoisoned)?;
-        let origin = ValueOrigin::from_operation(OriginOperation::LocalInput, &origins)?;
+        let origin = ValueOrigin::from_operation(operation, &origins)?;
         let origin_id = origins.len();
         origins.push(origin);
         Ok(TaggedValue {
@@ -1370,7 +1390,7 @@ impl<B> TranscriptInspector<B> {
         value: T,
         source: Option<usize>
     ) -> Result<TaggedValue<T>, TranscriptError> {
-        let commitment = self.elements.get(commitment_label)
+        let (label, commitment) = self.elements.get_key_value(commitment_label)
             .ok_or_else(|| TranscriptError::UnknownElement(commitment_label.to_string()))?;
         if commitment.category != ObjectCategory::Commitment {
             return Err(TranscriptError::TypeError(format!(
@@ -1398,7 +1418,7 @@ impl<B> TranscriptInspector<B> {
             submitted_rounds: commitment_origin.submitted_rounds.clone(),
             latest_challenge: commitment_origin.latest_challenge,
             required_challenge_round: commitment_origin.required_challenge_round,
-            label: Some(commitment_label.to_string())
+            label: Some(Arc::clone(label))
         };
         let origin_id = origins.len();
         origins.push(origin);
@@ -3099,6 +3119,10 @@ mod tests {
         });
         assert!(panic.is_err());
         assert!(matches!(&message * &message, Err(TranscriptError::InspectionStatePoisoned)));
+        assert!(matches!(
+            transcript.track_constant(Value::int(7)),
+            Err(TranscriptError::InspectionStatePoisoned)
+        ));
         assert!(matches!(
             transcript.add_message("new", Value::int(5)),
             Err(TranscriptError::InspectionStatePoisoned)

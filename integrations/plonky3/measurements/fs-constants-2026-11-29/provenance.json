@@ -1,0 +1,108 @@
+{
+  "before_mechanism_head": "dfd0381ebf5843750190316278afe432cc162570",
+  "before_plonky3_head": "7607d4717ec00d72958a17b8e48ac6482dc5103c",
+  "before_changed_sources_sha256": {
+    "mechanism/transcript.rs": "ced95d601e0bca9f016695cf70a12607257a408b1c7dd733295f23ab6c331396",
+    "plonky3/challenger/src/fs/inspection.rs": "760bc15d040ce53bae8b7a069654ff748927f14b046a5918bf9fe37883d1cf8e"
+  },
+  "before_executables_match_original_measurement": true,
+  "before_measurement": "../fs-inspection-2026-11-29/environment.json",
+  "after_build": {
+    "RUSTFLAGS": "-C target-cpu=native",
+    "CARGO_TARGET_DIR": "/tmp/fs-plonky-metrics/target",
+    "command": [
+      "cargo",
+      "bench",
+      "--offline",
+      "--locked",
+      "-p",
+      "p3-uni-stark",
+      "--features",
+      "fs-inspection",
+      "--bench",
+      "inspection_time",
+      "--bench",
+      "inspection_memory",
+      "--no-run",
+      "--message-format=json"
+    ],
+    "artifacts": [
+      {
+        "reason": "compiler-artifact",
+        "package_id": "path+file:///home/vare/projets/plonky3-fs-inspection/uni-stark#p3-uni-stark@0.8.0",
+        "manifest_path": "/home/vare/projets/plonky3-fs-inspection/uni-stark/Cargo.toml",
+        "target": {
+          "kind": [
+            "bench"
+          ],
+          "crate_types": [
+            "bin"
+          ],
+          "name": "inspection_memory",
+          "src_path": "/home/vare/projets/plonky3-fs-inspection/uni-stark/benches/inspection_memory.rs",
+          "edition": "2024",
+          "required-features": [
+            "fs-inspection"
+          ],
+          "doc": false,
+          "doctest": false,
+          "test": false
+        },
+        "profile": {
+          "opt_level": "3",
+          "debuginfo": 0,
+          "debug_assertions": false,
+          "overflow_checks": false,
+          "test": true
+        },
+        "features": [
+          "fs-inspection"
+        ],
+        "filenames": [
+          "/tmp/fs-plonky-metrics/target/release/deps/inspection_memory-26efe13420e25de7"
+        ],
+        "executable": "/tmp/fs-plonky-metrics/target/release/deps/inspection_memory-26efe13420e25de7",
+        "fresh": false
+      },
+      {
+        "reason": "compiler-artifact",
+        "package_id": "path+file:///home/vare/projets/plonky3-fs-inspection/uni-stark#p3-uni-stark@0.8.0",
+        "manifest_path": "/home/vare/projets/plonky3-fs-inspection/uni-stark/Cargo.toml",
+        "target": {
+          "kind": [
+            "bench"
+          ],
+          "crate_types": [
+            "bin"
+          ],
+          "name": "inspection_time",
+          "src_path": "/home/vare/projets/plonky3-fs-inspection/uni-stark/benches/inspection_time.rs",
+          "edition": "2024",
+          "required-features": [
+            "fs-inspection"
+          ],
+          "doc": false,
+          "doctest": false,
+          "test": false
+        },
+        "profile": {
+          "opt_level": "3",
+          "debuginfo": 0,
+          "debug_assertions": false,
+          "overflow_checks": false,
+          "test": true
+        },
+        "features": [
+          "fs-inspection"
+        ],
+        "filenames": [
+          "/tmp/fs-plonky-metrics/target/release/deps/inspection_time-5f83add5d5f5da6e"
+        ],
+        "executable": "/tmp/fs-plonky-metrics/target/release/deps/inspection_time-5f83add5d5f5da6e",
+        "fresh": false
+      }
+    ]
+  },
+  "post_measurement_cleanup": "removed unused use alloc::format from challenger/src/fs/inspection.rs; no executable logic changed",
+  "final_challenger_source_sha256": "8ff36da7761f72a66f538fef612ecfb3e8cb1ec340df904f330a271937bea3c1"
+}

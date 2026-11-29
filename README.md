@@ -151,6 +151,21 @@ commitment covers the exact payload, through its native commitment construction
 or verification. These methods record that trusted association and do not verify
 cryptographic commitments themselves.
 
+`track_constant(value)` tags a fixed arithmetic parameter without registering a
+name or element and without calling the backend. It preserves the native type.
+Full creates a distinct `Constant` origin on every call, including equal values,
+so a value created after a commitment cannot be rebound to that earlier commitment.
+Disabled allocates no origin or element metadata for this operation. The caller
+must use it only for fixed parameters, not relabel prover-selected inputs or
+tracked computed values to discard their history. Use `add_constant(label, value)`
+when a constant needs an explicit name for lookup or declared inputs; its label
+validation and backend conversion remain unchanged. Neither form satisfies
+required-message or generator checks.
+
+Registered labels are shared internally between element keys, origins and
+commitment bindings. Errors retain their label text, and no ownership or nested
+wrapper is added to the public `TaggedValue` API.
+
 `track_local_value(value)` starts arithmetic tracking at an explicit opaque
 boundary, for example when an integration receives native results from code
 that is not instrumented yet. Its journal entry is `LocalInput`, distinct from
@@ -180,7 +195,7 @@ continues to skip security checks regardless of this flag.
 
 Requirements must be chosen from the protocol specification before execution,
 not inferred from the recorded inputs. Changing the flag after any successful
-registration, including a constant or a challenge in `Disabled`, panics. This
+registration, including a named constant or a challenge in `Disabled`, panics. This
 configuration adds no wrappers and does not change `TaggedValue`.
 
 `used_names` checks a declaration, not an independently specified protocol

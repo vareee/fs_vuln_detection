@@ -20,11 +20,12 @@ measurement harness and recorded results.
 
 ## Package contents
 
-- `patches/`: five ordered source patches
+- `patches/`: six ordered source patches
 - `prepare.py`: applies the series to an existing clean checkout at the pinned revision
 - `Cargo.lock.snapshot`: the saved workspace lockfile used with the integration
 - [PERFORMANCE.md](PERFORMANCE.md): measurement scope, method, results and reproduction commands
 - [PROFILING.md](PROFILING.md): allocation-site attribution and isolated FRI folding diagnosis
+- [OPTIMIZATION.md](OPTIMIZATION.md): arithmetic constant/label optimization and before/after results
 - `measurements/`: raw samples, summary CSV, environment and source fingerprints
 
 The patches are separated by functionality:
@@ -34,6 +35,7 @@ The patches are separated by functionality:
 3. Goldilocks and KoalaBear full-cycle regressions, with and without preprocessing
 4. separate timing/allocation probes and the serial measurement runner
 5. allocation stack profiling and isolated native/scalar/Full/Disabled folding measurements
+6. direct arithmetic-constant registration optimization and interleaved before/after comparison
 
 The saved lockfile records the dependencies used with the integration, including
 the mechanism and integration test dependencies.
@@ -143,3 +145,8 @@ limitations.
 For allocation attribution and the remaining Disabled cost, see
 [the profiling report](PROFILING.md). It includes 36 full-cycle profiles and
 1,080 isolated fold samples; production computations and inspection rules remain unchanged.
+
+The current constant path uses `TranscriptInspector::track_constant` without
+synthetic element labels. Full retains distinct creation records; Disabled
+allocates no constant metadata. See [the optimization report](OPTIMIZATION.md)
+for the preserved checks, explicit named API and measured improvements.

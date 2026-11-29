@@ -68,7 +68,7 @@ The forged Bulletproof scenario is expected to stop at the first detected
 transcript violation. Code after that violation is intentionally unreachable in
 the negative test, which explains the lower coverage of that example.
 
-The current suite contains 72 unit tests, 106 integration tests, 3
+The current suite contains 72 unit tests, 112 integration tests, 3
 compile-fail documentation tests and 6 Python/Rust scenario comparisons.
 Coverage percentages are the file-level figures reported by `cargo-llvm-cov`,
 including executed inline unit tests; they are not a proof of protocol security.
@@ -461,3 +461,19 @@ The [allocation and folding diagnostics](integrations/plonky3/PROFILING.md)
 add profiler self-checks, 36 profile/control matches and 1,080 isolated folds
 with output equality checks. They are measurement validations, not additional
 unit tests or an expansion of the supported protocol boundary.
+
+## Arithmetic constants and shared labels
+
+`tests/arithmetic_constants.rs` adds six regressions for the unnamed fixed-parameter
+path: native types/backend mapping, unchanged bytes and required inputs,
+arithmetic checks including `mul_sum`, transcript/lifetime checks, creation-order
+checks at commitments and preservation of explicit label validation in both modes.
+Existing poisoned-journal/native-callback tests now exercise constants as well.
+The current core run passes 187 tests including three compile-fail doctests.
+The complete uni-STARK/FRI run passes 306 tests with seven existing ignored
+cases/examples, and the shared context suite passes seven tests.
+
+[The optimization comparison](integrations/plonky3/OPTIMIZATION.md) retains all
+2,160 timings and 216 heap samples, including noisy verifier samples. Proof bytes
+are checked against each executable's native reference; the external comparison
+runner checks sizes across versions, not a separate cross-version byte export.

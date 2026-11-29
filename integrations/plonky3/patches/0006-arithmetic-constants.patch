@@ -1,0 +1,234 @@
+diff --git a/challenger/src/fs/inspection.rs b/challenger/src/fs/inspection.rs
+index 85671617baf0781a690797f27a6bf82523d8e46f..5fad00e50c69cc1edfa51f51021299f106614946 100644
+--- a/challenger/src/fs/inspection.rs
++++ b/challenger/src/fs/inspection.rs
+@@ -1,7 +1,6 @@
+ //! scoped native operations using one inspector throughout a composed protocol
+ 
+ use alloc::string::{String, ToString};
+-use alloc::format;
+ use alloc::vec::Vec;
+ use core::marker::PhantomData;
+ 
+@@ -115,7 +114,6 @@ mod faults {
+ pub struct InspectionContext {
+     inspector: Option<TranscriptInspector<()>>,
+     required_inputs: Vec<String>,
+-    constant_count: usize,
+     #[cfg(feature = "test-utils")]
+     omitted_input: Option<String>,
+     #[cfg(feature = "test-utils")]
+@@ -130,7 +128,6 @@ impl InspectionContext {
+                 TranscriptInspector::with_backend_and_mode((), mode).require_generator(false)
+             ),
+             required_inputs: Vec::new(),
+-            constant_count: 0,
+             #[cfg(feature = "test-utils")]
+             omitted_input: faults::snapshot(),
+             #[cfg(feature = "test-utils")]
+@@ -256,18 +253,11 @@ impl InspectionContext {
+         result
+     }
+ 
+-    /// tag a fixed arithmetic parameter without observing it in the native transcript
++    /// tag a fixed arithmetic parameter without observing it or creating a synthetic label
++    /// full inspection preserves each value's creation order in the inspector's journal
+     pub fn constant<T>(&mut self, value: T) -> Result<TaggedValue<T>, TranscriptError> {
+-        let mut inspector = self.inspector.take()
+-            .ok_or(TranscriptError::InspectionUnavailable)?
+-            .map_backend(|()| Observation::new(|_: &T| unreachable!("constants are not observed")));
+-        let label = format!("inspection/constant/{}", self.constant_count);
+-        let result = inspector.add_constant(&label, value);
+-        self.inspector = Some(inspector.map_backend(|_| ()));
+-        if result.is_ok() {
+-            self.constant_count += 1;
+-        }
+-        result
++        self.inspector.as_ref().ok_or(TranscriptError::InspectionUnavailable)?
++            .track_constant(value)
+     }
+ 
+     /// enter a local value whose computation before this boundary was not instrumented
+@@ -352,6 +342,7 @@ mod tests {
+             let mut context = InspectionContext::new(mode);
+             let observations = Cell::new(0);
+             let samples = Cell::new(0);
++            let constant = context.constant(7u32).unwrap();
+             context.expect_input("uni/public");
+             context.observe_message("uni/public", 3u32, |value| {
+                 assert_eq!(*value, 3);
+@@ -362,6 +353,8 @@ mod tests {
+                 11u32
+             }).unwrap();
+             assert_eq!(alpha, 11);
++            let later_constant = context.constant(3u32).unwrap();
++            assert_eq!((constant * later_constant).unwrap().into_value(), 21);
+ 
+             context.expect_input("fri/commitment/0");
+             context.observe_commitment("fri/commitment/0", [7u8; 8], |value| {
+@@ -387,6 +380,7 @@ mod tests {
+         context.sample("uni/alpha", || 11u32).unwrap();
+ 
+         context.expect_input("fri/commitment/0");
++        context.constant([7u8; 8]).unwrap();
+         let samples = Cell::new(0);
+         let result = context.sample("fri/beta/0", || {
+             samples.set(samples.get() + 1);
+@@ -439,6 +433,10 @@ mod tests {
+             Err(TranscriptError::InspectionUnavailable)
+         ));
+         assert!(!sampled.get());
++        assert!(matches!(
++            context.constant(7u32),
++            Err(TranscriptError::InspectionUnavailable)
++        ));
+     }
+ 
+     #[cfg(feature = "test-utils")]
+diff --git a/uni-stark/scripts/compare_inspection.py b/uni-stark/scripts/compare_inspection.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..65deb695ef08faeaf5bd4dabc38bf082982d6377
+--- /dev/null
++++ b/uni-stark/scripts/compare_inspection.py
+@@ -0,0 +1,141 @@
++#!/usr/bin/env python3
++"""compare saved before/after executables in interleaved full prove/verify runs"""
++
++import argparse
++import csv
++import hashlib
++import itertools
++import json
++import os
++from pathlib import Path
++import random
++import statistics
++import subprocess
++import time
++import tomllib
++
++from measure_inspection import command_output, percentile
++
++
++def summarize(rows, path):
++    keys = ('version', 'field', 'scenario', 'phase', 'mode')
++    groups = {}
++    for row in rows:
++        groups.setdefault(tuple(row[key] for key in keys), []).append(row)
++    summary = []
++    for key, group in sorted(groups.items()):
++        row = dict(zip(keys, key))
++        times = [value['elapsed_ns'] for value in group if value['measurement'] == 'time']
++        heaps = [value for value in group if value['measurement'] == 'memory']
++        row.update(time_samples=len(times), memory_samples=len(heaps),
++                   median_ms=statistics.median(times) / 1e6,
++                   p25_ms=percentile(times, .25) / 1e6,
++                   p75_ms=percentile(times, .75) / 1e6)
++        for metric in ('peak_extra_bytes', 'phase_allocation_calls', 'phase_requested_bytes'):
++            values = [value[metric] for value in heaps]
++            row[metric] = statistics.median(values)
++            row[f'{metric}_min'] = min(values)
++            row[f'{metric}_max'] = max(values)
++        summary.append(row)
++    before = {tuple(row[key] for key in keys[1:]): row for row in summary if row['version'] == 'before'}
++    for row in summary:
++        reference = before[tuple(row[key] for key in keys[1:])]
++        for metric in ('median_ms', 'peak_extra_bytes', 'phase_allocation_calls', 'phase_requested_bytes'):
++            row[f'{metric}_ratio_to_before'] = row[metric] / reference[metric] if reference[metric] else None
++    with path.open('w', newline='') as destination:
++        writer = csv.DictWriter(destination, fieldnames=list(summary[0]), lineterminator='\n')
++        writer.writeheader()
++        writer.writerows(summary)
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    for version in ('before', 'after'):
++        for metric in ('time', 'memory'):
++            parser.add_argument(f'--{version}-{metric}-bin', type=Path, required=True)
++    parser.add_argument('--output', type=Path, required=True)
++    parser.add_argument('--cpu', type=int, default=min(os.sched_getaffinity(0)))
++    parser.add_argument('--samples', type=int, default=10)
++    parser.add_argument('--batches', type=int, default=3)
++    parser.add_argument('--memory-repeats', type=int, default=3)
++    args = parser.parse_args()
++    if min(args.samples, args.batches, args.memory_repeats) < 1:
++        parser.error('samples, batches and memory repeats must be positive')
++    if args.cpu not in os.sched_getaffinity(0):
++        parser.error('CPU is outside the affinity mask')
++    binaries = {(version, metric): getattr(args, f'{version}_{metric}_bin').resolve()
++                for version in ('before', 'after') for metric in ('time', 'memory')}
++    if any(not path.is_file() for path in binaries.values()):
++        parser.error('a supplied executable does not exist')
++    root = Path(__file__).resolve().parents[2]
++    destination = args.output.resolve()
++    destination.mkdir(parents=True, exist_ok=False)
++    metadata = {
++        'started_utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
++        'parameters': {key: str(value) if isinstance(value, Path) else value for key, value in vars(args).items()},
++        'rustc': command_output(['rustc', '-Vv'], root),
++        'kernel': command_output(['uname', '-srmo'], root),
++        'lscpu': command_output(['lscpu'], root),
++        'git_head': command_output(['git', 'rev-parse', 'HEAD'], root),
++        'git_status': command_output(['git', 'status', '--short'], root),
++        'executables_sha256': {str(path): hashlib.sha256(path.read_bytes()).hexdigest() for path in binaries.values()},
++        'expected_build_flags': '-C target-cpu=native',
++        'method': 'serial pinned processes; before/after order shuffled for each matched case; separate timing and counting allocators',
++    }
++    (destination / 'environment.json').write_text(json.dumps(metadata, indent=2) + '\n')
++    manifest = root / 'uni-stark/Cargo.toml'
++    dependency = tomllib.loads(manifest.read_text())['dependencies']['fs_vuln_detection']['path']
++    mechanism = (manifest.parent / dependency).resolve()
++    hashes = {}
++    for label, source_root in [('plonky3', root), ('mechanism', mechanism)]:
++        names = set(subprocess.check_output(['git', 'ls-files', '-z', '--cached', '--others', '--exclude-standard'], cwd=source_root).decode().split('\0'))
++        names.add('Cargo.lock')
++        for name in sorted(names):
++            path = source_root / name
++            if path.is_file() and (path.suffix in ('.rs', '.py') or path.name in ('Cargo.toml', 'Cargo.lock')):
++                hashes[f'{label}/{name}'] = hashlib.sha256(path.read_bytes()).hexdigest()
++    (destination / 'after_source_sha256.json').write_text(json.dumps(hashes, indent=2) + '\n')
++    cases = list(itertools.product(['baby-bear', 'goldilocks', 'koala-bear'],
++                                  ['fibonacci', 'preprocessing'], ['prove', 'verify'], ['native', 'full', 'disabled']))
++    rng = random.Random(20261129)
++    rows = []
++    proof_sizes = {}
++    with (destination / 'samples.jsonl').open('w') as raw, (destination / 'stderr.log').open('w') as errors:
++        for metric, repeats in [('time', args.batches), ('memory', args.memory_repeats)]:
++            for batch in range(repeats):
++                shuffled = cases.copy()
++                rng.shuffle(shuffled)
++                for field, scenario, phase, mode in shuffled:
++                    versions = ['before', 'after']
++                    rng.shuffle(versions)
++                    for version in versions:
++                        count = args.samples if metric == 'time' else 1
++                        command = ['taskset', '-c', str(args.cpu), str(binaries[version, metric]),
++                                   '--field', field, '--scenario', scenario, '--phase', phase, '--mode', mode,
++                                   '--log-height', '12', '--max-log-arity', '1', '--iterations', str(count), '--warmup', '3']
++                        errors.write(json.dumps(command) + '\n')
++                        errors.flush()
++                        lines = subprocess.check_output(command, cwd=root, text=True, stderr=errors).splitlines()
++                        if len(lines) != count:
++                            raise RuntimeError('unexpected sample count')
++                        for line in lines:
++                            row = json.loads(line)
++                            expected = dict(field=field, scenario=scenario, phase=phase, mode=mode,
++                                            log_height=12, max_log_arity=1)
++                            if any(row[key] != value for key, value in expected.items()) or row['debug_assertions'] or row['parallel']:
++                                raise RuntimeError(f'unexpected sample identity: {expected}')
++                            size = proof_sizes.setdefault((field, scenario), row['proof_bytes'])
++                            if size != row['proof_bytes']:
++                                raise RuntimeError('proof size changed across versions or modes')
++                            row.update(version=version, measurement=metric, batch=batch)
++                            rows.append(row)
++                            raw.write(json.dumps(row, separators=(',', ':')) + '\n')
++                        raw.flush()
++                print(f'{metric} batches {batch + 1}/{repeats}', flush=True)
++    summarize(rows, destination / 'summary.csv')
++    metadata.update(finished_utc=time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), sample_rows=len(rows))
++    (destination / 'environment.json').write_text(json.dumps(metadata, indent=2) + '\n')
++
++
++if __name__ == '__main__':
++    main()

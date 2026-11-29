@@ -15,14 +15,14 @@ documented in [`COMPILE_TIME_CHECKS.md`](COMPILE_TIME_CHECKS.md).
 The benchmark method, performance results and memory measurements are documented
 in [`PERFORMANCE.md`](PERFORMANCE.md).
 
-## Challenge generation
+## Scalar challenge generation
 
 `TranscriptInspector::record_challenge` creates a scalar Fiat-Shamir challenge as
 `H(transcript) mod order`. The order is supplied for each generation operation
 because one transcript may contain challenges for different groups. It is not
 stored as a property of the transcript.
 
-Element and challenge names are internal identifiers of `TranscriptInspector`.
+With the default scalar transcript, element and challenge names are internal identifiers of `TranscriptInspector`.
 They are not included in the hash, so a prover and verifier may use different
 local names for corresponding protocol values. Owners and object categories are
 also inspection metadata and are not serialized into the cryptographic
@@ -39,8 +39,181 @@ different orders are created by separate calls.
 
 This API deliberately describes scalar challenges only. An extension-field
 challenge or a bit challenge must be sampled according to the native protocol
-rules instead of being represented as an integer modulo an artificial order. The
-Plonky3 proof of concept will define that adapter at the integration boundary.
+rules instead of being represented as an integer modulo an artificial order.
+The local Plonky3 integration is in the sibling `plonky3-fs-inspection`
+checkout, using this mechanism as a dependency. Its uni-STARK, non-hiding
+TwoAdicFriPcs and FRI transcript phases forward actual prover and verifier
+operations through one inspector. The integration explicitly sets
+`require_generator(false)` and preserves native challenges and proof bytes in
+`Full` and `Disabled`. Full-cycle omission tests exercise the mechanism's
+missing-input detection. FRI folding, roll-in and final Horner arithmetic now
+use `TaggedValue`; quotient and PCS reduction remain opaque, and PoW remains
+native-only. Complete preprocessing runs on the existing `CopyAir` now preserve
+commitments and proof bytes across the original/Full/Disabled paths, and scoped
+omission tests detect a missing preprocessing commitment on both sides. Complete
+Fibonacci and current-row preprocessing runs cover BabyBear/quartic,
+Goldilocks/quadratic and KoalaBear/quartic, including proof-byte equality,
+cross-mode verification and negative tests on both sides. See `TESTING.md` for
+the exact tested boundary and unsupported PCS types. Release time and heap
+measurements for the current integration are linked from `PERFORMANCE.md`.
+
+## Scalar value encoding
+
+`ScalarTranscript` encodes the exact `BigInt` stored in `Value::Integer`. It does
+not reduce values by a curve or field modulus during serialization. Reduction
+required by a protocol must happen explicitly in its arithmetic, before adding
+the value, or in that protocol's native backend.
+
+The scalar integer encoding is revision 2. A transcript starts with the unchanged
+`u32_be(protocol_label_length) || protocol_label`. Values are then encoded as:
+
+| Value | Encoding |
+| --- | --- |
+| Integer `0 <= x < 2^256` | `0x01 || unsigned_be32(x)` |
+| Negative integer or integer `x >= 2^256` | `0x04 || u64_be(payload_length) || payload` |
+| secp256k1 point | `0x02 || x_be32 || y_be32`; the identity uses 64 zero bytes |
+| List | `0x03 || u32_be(item_count) || encoded_items` |
+
+The extended integer payload is the minimal two's-complement big-endian
+representation, without redundant sign bytes. For example, `-1` has payload
+`ff`, `-128` has `80`, and `-129` has `ff7f`. Zero always uses the fixed unsigned
+form. The two integer ranges are disjoint, so each value has one encoding.
+Length prefixes preserve integer and nested-list boundaries. Generated scalar
+challenges use the same integer encoding as registered values.
+
+Protocol labels and list counts are limited to `u32::MAX`; extended payload
+lengths use `u64`. Length conversions are checked rather than truncated. The
+infallible scalar backend panics if a framing limit is exceeded; discard the
+inspector after a backend panic, as with other backend failures.
+
+Revision 1 reduced every integer modulo the secp256k1 base-field modulus `p`
+before writing 32 bytes. Revision 2 preserves its bytes and challenges when
+**every serialized integer, including generated challenges, lies in `[0, p)`**.
+Point, list and protocol-label framing remain unchanged. There is no extra
+version prefix that would change these compatible transcripts.
+
+For negative integers and integers at least `p`, the new encoding intentionally
+differs: old transcripts bound a reduced representative, while the new format
+binds the actual integer. Proofs using those values must be regenerated with
+matching encoding on both sides. An integrating protocol that uses the changed
+range should revise its protocol label/version; there is no automatic legacy
+fallback or format negotiation. These rules apply to `ScalarTranscript` only;
+native backends, including the Plonky3 integration, keep their protocol encoding.
+
+## Native transcripts and values
+
+`TranscriptInspector<B = ScalarTranscript>` separates inspection from transcript
+execution. `new(label)` and `with_mode(label, mode)` select the scalar
+implementation and preserve the `record_challenge::<H>(..., order)` API. Its
+encoding compatibility is described in [Scalar value encoding](#scalar-value-encoding).
+
+For another protocol, pass its initialized implementation to
+`with_backend(backend)` or `with_backend_and_mode(backend, mode)`. The backend
+implements two traits:
+
+- `TranscriptInput<T>` converts an input to its stored value and includes that
+  value using the actual protocol operation in `observe`
+- `ChallengeSource<T>` obtains a native challenge in `sample`; its associated
+  `Parameters` describes the request, for example `()` or a bit count
+
+The existing `add_*` methods validate and include values through that backend.
+Constants remain excluded. `sample_challenge::<T>(label, used_names, &parameters)`
+and `sample_challenges::<T>(labels, used_names, &parameters)` obtain native values
+and record their origins. They do not hash another transcript, reduce the output
+modulo an artificial order, or absorb the returned challenge again. A batch is
+one logical round; its backend performs one sample call per label.
+
+The backend owns domain separation, encoding, label interpretation and sampling
+state. The inspector adds no domain prefix to an initialized backend. Unlike the
+default scalar implementation, a native protocol may cryptographically bind its
+labels; the inspector passes them through unchanged. `backend()` permits read-only
+inspection and `into_backend()` ends inspection and returns the implementation.
+
+`map_backend(|backend| ...)` changes the adapter while retaining the same
+inspector identity, rounds, labels, configuration and journal. It performs no
+transcript operations. Integrations can temporarily park metadata in
+`TranscriptInspector<()>` and then attach another borrowed view of the same
+native transcript. `()` supplies no observation or sampling implementation.
+Continuing the same native transcript is a trusted integration contract: this
+method cannot check whether a caller substituted unrelated hash state. A panic
+in the mapping closure consumes the inspector; discard the native transcript
+rather than assuming rollback.
+
+`bind_committed_value(label, value)` associates native payload with an already
+observed `Commitment`. `bind_committed_response(label, tagged)` does the same for
+a computed value and keeps its source edge in the journal. The computation must
+precede that commitment; retroactive rebinding is rejected. Both methods leave
+native transcript state and element registration unchanged. Subsequent arithmetic
+uses the commitment's submission round; binding does not claim that the payload
+depends on a newly sampled challenge. The integration must establish that the
+commitment covers the exact payload, through its native commitment construction
+or verification. These methods record that trusted association and do not verify
+cryptographic commitments themselves.
+
+`track_local_value(value)` starts arithmetic tracking at an explicit opaque
+boundary, for example when an integration receives native results from code
+that is not instrumented yet. Its journal entry is `LocalInput`, distinct from
+a fixed constant or a committed payload. No prior submission or challenge
+dependencies are known, so checks cannot establish properties that depend on
+that missing history. It performs no transcript operation or registration and
+cannot satisfy required-message checks. Integrations must retain existing
+`TaggedValue` provenance rather than extract a value and use this method to
+retag it.
+
+
+By default, `Full` requires both `Message` and `Generator` in the first challenge,
+as well as complete declared inputs. A protocol that does not require a separate
+generator input can configure the inspector before registering any values:
+
+```rust
+let mut transcript = TranscriptInspector::new(b"protocol/v1")
+    .require_generator(false);
+```
+
+The same builder is available after `with_backend` or `with_backend_and_mode`.
+The flag defaults to `true` in every constructor. Setting it to `false` disables
+only the first-challenge generator requirement; message, declared-input and
+provenance checks remain active in `Full`. It changes no transcript bytes or
+sampling, and an explicitly added generator is still observed. `Disabled`
+continues to skip security checks regardless of this flag.
+
+Requirements must be chosen from the protocol specification before execution,
+not inferred from the recorded inputs. Changing the flag after any successful
+registration, including a constant or a challenge in `Disabled`, panics. This
+configuration adds no wrappers and does not change `TaggedValue`.
+
+`used_names` checks a declaration, not an independently specified protocol
+schedule. No registry of mandatory missing messages has been added to the core
+inspector; the Plonky3 integration declares expected inputs in its own context.
+
+`TaggedValue<T = Value>` remains the only arithmetic wrapper. The default `Value`
+keeps the integer, secp256k1 and list API, including `Borrow<TaggedValue>` operands.
+Native values use their own `Add`, `Sub` and `Mul` operations, including mixed
+types and a different output type. Operands must implement `Clone`; native
+`Copy` field elements are copied, while legacy `BigInt` arithmetic still uses
+borrowed operands. The inspector checks provenance before numerical execution.
+Metadata in registered elements stores an origin ID, without keeping another
+copy of each native value.
+
+`value.map(|x| ...)` preserves a unary conversion's origin; `left.zip_map(&right,
+|x, y| ...)` checks and records a binary native operation. These closures must
+only use the tracked operands for protocol data: captured extra inputs are not
+inferred. Raw extraction still leaves the tracked computation boundary. The
+journal, rounds and dependency sets stay inside `TranscriptInspector`.
+
+Backend implementations and native value semantics are trusted integration
+code. In particular, interior mutation, an incorrect `observe`, or operations
+performed directly on raw values can bypass observation. Returned validation
+errors occur before backend calls. Backend operations are infallible at this
+interface; after a backend panic, discard the inspector rather than assuming
+rollback. Arithmetic conversion closures run outside the journal lock, so a
+panic there does not poison the journal. The default scalar hash batch retains
+its previous state if the hash implementation panics.
+
+The executable fixtures in [`tests/native_backend.rs`](tests/native_backend.rs)
+compare direct execution with inspected execution over native base/extension
+values and bit challenges. They do not constitute Plonky3 integration or a
+cryptographic challenger implementation.
 
 ## Protocol domain separation
 
@@ -160,13 +333,15 @@ to registered operands without performing arithmetic. An unknown label returns
 
 ### Round provenance policy
 
-Each journal record describes two kinds of provenance, separate from the
+Each journal record describes input provenance and its challenge boundary, separate from the
 cryptographic transcript:
 
 - `submitted_rounds`: rounds of independently registered protocol inputs used by
   the computation, stored as an exact sorted set with shared immutable storage
 - `latest_challenge`: the latest generation round of any challenge used by the
   computation, or `None` if no challenge has been observed
+- `required_challenge_round`: the latest boundary required by submitted inputs;
+  it is zero for neutral origins and does not assert a challenge dependency
 
 The earlier `challenge_rounds` set is summarized by its maximum because the
 heuristic only uses that maximum. This does not discard information used by the
@@ -185,15 +360,24 @@ empty or if the two submitted sets are equal. Otherwise the combined provenance
 must satisfy:
 
 ```text
-max(left.latest_challenge, right.latest_challenge) >= max(submitted_rounds)
+max(left.latest_challenge, right.latest_challenge)
+    >= max(left.required_challenge_round, right.required_challenge_round)
 ```
+
+A fresh commitment, public key or message requires its own submission round.
+A received response requires the preceding challenge round (or zero before the
+first challenge), while retaining its actual receipt round in `submitted_rounds`.
+This distinguishes a response to a challenge from a message that must precede it.
+Arithmetic takes the maximum required boundary of its operands. Local response
+aliases preserve the boundary of their computation; binding to a new commitment
+uses that commitment's boundary.
 
 If neither operand has an observed challenge, this condition fails. Otherwise
 the comparison uses the latest available challenge round; `None` does not add a
 round. Generation rounds are used because the cumulative transcript is hashed
 through that round. The rule does not require a challenge from exactly the
-original message round, and does not require a multiplication node. The policy
-is based on the
+original message round, and does not require a multiplication node. The original policy
+was based on the
 [Origin Tags round-provenance diagnostic](https://github.com/AztecProtocol/aztec-packages/blob/c1b606f97dcd56668ccd8087a794190c34b4c571/barretenberg/cpp/src/barretenberg/transcript/origin_tag.cpp),
 whose [documentation also describes legitimate false positives](https://barretenberg.aztec.network/api/namespacebb).
 This is a diagnostic heuristic, not a general theorem about valid ZK protocols.
@@ -216,7 +400,8 @@ and take the maximum of the observed challenge rounds from both operands,
 including the modulus for `modulo`. Multiplication has no special privilege.
 List indexing inherits the list's provenance. `modpow` retains the known
 provenance of its base, but its raw exponent and modulus remain untracked.
-Clones and local response aliases preserve both summaries. An independently
+Clones and local response aliases preserve these summaries and the required
+challenge boundary. An independently
 registered number equal to a challenge is not tagged as a challenge; an unused
 operation does not update another value's provenance. Several challenges from
 one logical round have distinct origin identities and the same generation-round
@@ -236,9 +421,11 @@ proportional to the number of records times their round counts. See
 The check supports arbitrary round counts. Evaluating an old expression later
 does not change its origin, and `add_response` does not reclassify old data as a
 fresh submission. A rejected subexpression cannot be repaired by a later outer
-operation: `e1 * (m0 + m1)` fails at `m0 + m1`, although `(e1 * m0) + m1` is
-accepted. This expression-order sensitivity is another limitation of immediate
-syntactic checking, not a claim that the first mathematical expression is unsafe.
+operation: `e1 * (m0 + m1)` fails at `m0 + m1`, although the algebraically
+equivalent `(e1 * m0) + (e1 * m1)` is accepted. This expression-order sensitivity
+is a limitation of immediate syntactic checking, not a claim that the first
+mathematical expression is unsafe. Use `e1.mul_sum(&m0, &m1)` to inspect the
+complete multiply-sum operation while preserving its numerical evaluation order.
 
 Commitments may be registered in later rounds; they must still appear in the
 next challenge's input declaration. The existing restriction on registering
@@ -246,6 +433,50 @@ public keys after the first challenge remains an API limitation, not a universal
 requirement of zero-knowledge protocols. `used_names` audits a declaration of
 challenge inputs; it does not select which already serialized bytes are hashed
 or declare arithmetic provenance.
+
+### Compound arithmetic
+
+`mul_sum` checks `e * (a + b)` as one three-operand operation:
+
+```rust
+let product = e.mul_sum(&a, &b)?;  // e * (a + b)
+```
+
+It computes the sum before multiplication, preserving the expression's numerical
+evaluation order. It works with the default `Value` representation and compatible
+native types, including mixed types. Arguments can be owned or borrowed;
+borrowing keeps the inputs available without an explicit `clone()`.
+
+In `Full`, all three operands must belong to the same inspector. The inspector
+checks each pair of submitted-round sets using the latest challenge actually
+present in any of these three operands. A sufficiently late challenge can thus
+cover `a` and `b` even when the intermediate `a + b` would fail the ordinary
+binary check. A challenge generated elsewhere but absent from these operands
+cannot satisfy the check. Missing or stale challenge provenance still causes
+`SuspiciousCrossRoundInteraction`.
+
+The checks run before numerical execution. On success, one journal record holds
+the operation kind and three ordered source IDs; it unions submitted-round sets
+and preserves the maximum observed challenge and required challenge boundary.
+No intermediate result is recorded. Returned validation or arithmetic errors
+append no partial records. The operation changes no transcript bytes, rounds,
+registrations or source origins. `Disabled` performs the same numerical steps
+without recording origins.
+
+Ordinary operators retain their immediate checks: successfully calling
+`e.mul_sum(&a, &b)` does not make a later standalone `a + b` acceptable.
+For `e * a + b`, ordinary multiplication already propagates the challenge into
+its result, so the following addition sees it:
+
+```rust
+let response = ((&e * &a)? + &b)?;  // e * a + b
+```
+
+If `a * b` fails the round check, adding `e` afterwards cannot repair that
+operation. No additional public wrapper or expression scope is introduced.
+`mul_sum` applies the existing syntactic heuristic to the complete multiply-sum
+operation; it does not prove that a challenge has nonzero influence or that the
+protocol equation is sound.
 
 ### External responses and trust boundaries
 
@@ -263,7 +494,7 @@ therefore produce different diagnostics on the two sides despite identical
 transcript bytes. It observes local data flow, not a shared proof of provenance.
 
 `add_generator` declares a fixed protocol parameter, neutral to round provenance
-but still serialized and subject to the existing first-challenge checks. The
+but still serialized and subject to the configured first-challenge checks. The
 caller must validate that parameter according to the protocol. A fresh
 prover-selected input must not be relabelled as a generator or constant to bypass
 inspection. Participant names alone do not establish trust. Constants remain
@@ -277,12 +508,14 @@ and canonical proof bytes. They verify an actual Schnorr equation, reject
 tampered proofs and public inputs, and check transcript agreement; they are not
 a BIP 340 implementation or a production-ready proof system.
 
-Even here, computing the residual `sG - (R + eP)` through tracked arithmetic
-triggers a known false positive: `s` arrived after `e` and introduces a newer
-submitted round. A regression test preserves this limitation explicitly. The
-native equality check verifies the proof; the provenance heuristic does not
-analyze or replace that equation. General protocol adapters still need a policy
-for dependencies established by verification relations, not just local syntax.
+The tracked residual `sG - (R + eP)` is now permitted: the received response
+retains its later receipt round, but may be combined with the preceding challenge
+that actually occurs in `R + eP`. The response does not acquire a fictional
+challenge dependency. Combining it with an earlier input without any observed
+challenge is still suspicious, as is using a challenge older than its required
+boundary. Ordinary messages and commitments keep their original requirements.
+Native equality and the residual's zero check both reject changed proofs in the
+regressions; the provenance heuristic does not replace those verification checks.
 
 Raw `Value`/`BigInt`/point extraction leaves the tracked computation boundary.
 Re-registering a raw value cannot recover its previous computation. Algebraic
@@ -291,12 +524,6 @@ not analyzed: a challenge tag can survive even when its numerical contribution
 does not. Both false positives and missed vulnerabilities are possible.
 Accepting an operation never proves cryptographic security, just as a suspicious
 finding is not a proof of exploitability.
-
-The existing integer serializer reduces values modulo the secp256k1 base-field
-modulus before encoding. Challenge hashing binds those encoded representatives,
-not arbitrary distinct `BigInt` values: integers differing by that modulus have
-the same encoding. This pre-existing encoding limitation is not changed by the
-provenance policy and must be addressed in adapters for other value domains.
 
 The Bulletproof-shaped regression fixture covers the ordering `A,S -> y,z ->
 T1,T2 -> x` and a late challenge multiplying an early commitment. It also checks

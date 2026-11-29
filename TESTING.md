@@ -43,29 +43,32 @@ paths were executed and is stable for the current Rust toolchain.
 
 | Scope | Target | Measured | Status |
 | --- | ---: | ---: | --- |
-| Core mechanism in `transcript.rs` | 90% | 96.90% | reached |
-| Entire Rust project | 75% | 85.92% | reached |
+| Core mechanism in `transcript.rs` | 90% | 97.46% | reached |
+| Scalar backend in `transcript_backend.rs` | 90% | 98.00% | reached |
+| Entire Rust project | 75% | 87.05% | reached |
 
 The project-wide result includes `main.rs`, which is a demonstration binary and
 is not executed by `cargo test`. This makes the total result conservative.
 
-The current detailed result was measured after compacting the journal's exact
-submitted sets and latest-challenge summary, without changing the heuristic, using
-`cargo llvm-cov --all-targets --offline --summary-only --fail-under-lines 75`:
+The most recent coverage result was measured after separating transcript
+execution and adding generic native values, before the optional generator
+requirement was introduced, using
+`cargo llvm-cov --all-targets --offline --locked --summary-only --fail-under-lines 75`:
 
 | File | Regions | Functions | Lines |
 | --- | ---: | ---: | ---: |
-| `transcript.rs` | 96.42% | 97.42% | 96.90% |
+| `transcript.rs` | 96.47% | 97.25% | 97.46% |
+| `transcript_backend.rs` | 96.25% | 100.00% | 98.00% |
 | `weak_bulletproofs.rs` | 45.25% | 35.59% | 50.00% |
 | `weak_shnorr.rs` | 68.27% | 15.31% | 63.37% |
 | `main.rs` | 0.00% | 0.00% | 0.00% |
-| Total | 83.25% | 59.74% | 85.92% |
+| Total | 83.64% | 63.29% | 87.05% |
 
 The forged Bulletproof scenario is expected to stop at the first detected
 transcript violation. Code after that violation is intentionally unreachable in
 the negative test, which explains the lower coverage of that example.
 
-The current suite contains 67 unit tests, 51 integration tests, 3
+The current suite contains 72 unit tests, 106 integration tests, 3
 compile-fail documentation tests and 6 Python/Rust scenario comparisons.
 Coverage percentages are the file-level figures reported by `cargo-llvm-cov`,
 including executed inline unit tests; they are not a proof of protocol security.
@@ -119,6 +122,27 @@ response aliases, list indexing and `modpow`, with no allocations for empty sets
 These finite tests supplement the unbounded collection-based implementation;
 32 or four rounds are test sizes, not protocol limits.
 
+The 12 integration tests in `tests/compound_operations.rs` cover `mul_sum`:
+numerical results, unchanged immediate operator failures, missing or stale
+challenges, equal-valued non-challenges, foreign operands in every position,
+result dependencies and unchanged aliases. They also check identical
+`Full`/`Disabled` transcript bytes and subsequent challenges, curve arithmetic,
+native mixed types, expired inspection contexts, numerical errors, and native
+execution order. The floating-point fixture verifies that `e * (a + b)` is not
+replaced by the differently rounded `e * a + e * b`; invalid provenance prevents
+native arithmetic from running.
+
+`test_operator_order` verifies that ordinary `e * a + b` and `e * b + a` preserve
+challenge dependencies, while an invalid `a * b` fails before a following `+ e`.
+Calling `mul_sum` leaves the original inputs and their aliases unchanged, so a
+standalone invalid `a + b` or `a * b` still fails afterwards.
+
+`test_compound_origin` checks one journal record per compound operation, ordered
+source IDs and summaries across three submitted rounds, with no records in
+`Disabled`. `test_compound_atomicity` checks that failed provenance and either
+failed numerical step leave the journal, transcript, index, round and challenge
+metadata unchanged.
+
 The memory probe also exercises a fixed-origin arithmetic chain and growing
 multi-round dependencies. Its script checks both modes and supports
 `CARGO_TARGET_DIR`; the measured before/after figures and remaining costs are
@@ -145,11 +169,17 @@ and rejection of changed responses, commitments, messages and public keys by the
 verification equation. Malformed point/scalar encodings are rejected separately.
 This deterministic fixture is not a production or BIP 340 implementation.
 
-A separate test records a real false positive: a valid proof satisfies native
-`sG == R + eP`, but the tracked residual `sG - (R + eP)` is suspicious because the
-received response has a newer submitted round. `Full` still fails fast on this
-heuristic finding; it does not replace verification or promise to accept every
-correct protocol implementation.
+The Schnorr fixture now verifies both native `sG == R + eP` and the tracked
+residual `sG - (R + eP)`. The response keeps its actual receipt round but requires
+the preceding challenge boundary; no prover history is invented. Both forms
+accept the correct proof and reject changed responses, commitments, messages
+and keys in `Full` and `Disabled`.
+
+`tests/response_rounds.rs` adds five regressions: an absent challenge, a stale
+challenge after another round, ordinary messages/commitments, a response before
+the first challenge, and unchanged aliases after an unused computation. An
+internal batch test checks both challenge values of one round while retaining
+the received response's actual round and absent challenge provenance.
 
 The Bulletproof-shaped fixture exercises `A,S -> y,z -> T1,T2 -> x`, including
 late commitments, `x*S`, a stale-challenge expression and an omitted late input
@@ -193,7 +223,7 @@ already entered the cumulative transcript regardless of that declaration.
 | Heuristic limit | Inner expression rejected before outer challenge use | immediate finding | `rejected_subexpressions_are_reported_before_outer_operations` |
 | Protocol | Independent Schnorr verifier | valid equation accepted | `schnorr_proof_verifies_with_independent_inspectors` |
 | Protocol | Tampered Schnorr proof or public input | equation fails | `schnorr_verifier_rejects_tampered_proof_and_public_inputs` |
-| Heuristic limit | Valid Schnorr residual | known false positive | `valid_schnorr_equation_can_still_trigger_a_residual_warning` |
+| Protocol | Valid Schnorr residual | accepted and checked for zero | `test_schnorr_residual` |
 
 ## Compile-time test matrix
 
@@ -206,9 +236,222 @@ already entered the cumulative transcript regardless of that declaration.
 External values intentionally enter through `add_received_response`; its
 existence does not invalidate the local-response signature test.
 
-## Deferred integration coverage
+## Scalar encoding tests
 
-Plonky3 integration tests are deferred until the adapter and vulnerable scenario
-are implemented. They will extend this matrix with a native correct proof flow,
-an intentionally unsafe flow and equality checks for challenges with inspection
-enabled and disabled.
+The nine regressions in `tests/integer_encoding.rs` cover exact integer encoding:
+
+- former collision pairs such as `0/p`, `1/(p+1)` and `-1/(p-1)`, where `p` is
+  the secp256k1 base-field modulus
+- signs and byte-width boundaries through 4096-bit values, including `2^256`
+- equal integers built from padded magnitudes and all representations of zero
+- distinct scalar, point, list, nested-list and value-sequence encodings
+- equal bytes and challenges across inspection modes and different local labels
+- different SHA3 challenges for the selected formerly colliding inputs
+- no hidden reduction when a generated challenge itself exceeds `p`
+- frozen wire vectors for both integer forms
+- a frozen revision-1 transcript and two successive SHA3 challenges, calculated
+  independently of the implementation and preserved in both inspection modes
+
+Before the fix, five of these regressions failed and four passed, including the
+compatibility fixture. All nine pass with exact encoding. Distinct input bytes
+are the serialization guarantee; the SHA3 examples are concrete regressions,
+not a claim that arbitrary hashed or reduced challenges cannot collide.
+
+## Native backend and local Plonky3 integration coverage
+
+The generic API is tested in `tests/native_backend.rs` with native base-field,
+extension-field and bit values and a deterministic non-cryptographic backend.
+Its twenty-five tests cover exact backend state/event/output equality against direct
+execution in `Full` and `Disabled`, absence of extra observations or samples,
+default and configurable generator requirements, validation before backend mutation,
+non-clonable commitments, mixed arithmetic, conversion provenance, response
+registration, lifetime checks, backend mapping, committed-payload binding,
+opaque local input boundaries and panic handling. A separate public
+API regression retains custom `Borrow<TaggedValue>` operands for scalar values.
+These tests validate the connection points, not an integrated Plonky3 proof.
+
+The new generator regressions verify rejection by default and with explicit
+`true`, rejection when a registered required generator is omitted from
+`used_names`, unchanged scalar/native batches and backend state with `false`,
+and preservation of input and provenance checks. Explicitly supplied generators
+remain observed even when optional. The public API also rejects late changes of
+the requirement after registration, including constants and disabled challenges.
+
+Plonky3 integration is being implemented inside the sibling local checkout
+`../plonky3-fs-inspection`, based on commit
+`a21e3ed42905040ad49c519e402f018381c12d0c`. It uses this mechanism as a path
+dependency under the `p3-uni-stark` feature `fs-inspection`. The earlier
+challenger/manifest adapter experiment has been removed and is not counted as
+completed integration.
+
+The actual uni-STARK prover and verifier now share one inspection context through
+non-hiding TwoAdicFriPcs and FRI when configured with
+`with_transcript_inspection(mode)`. This context declares expected inputs from
+the native phase/shape independently of observation, while all decisions remain
+in `TranscriptInspector`. The native transcript still owns domain separation,
+encoding, observation and sampling. A qualified diagnostic label does not change
+its native label. The context sets `require_generator(false)` before registration;
+core constructors still default to `true`.
+
+The instrumented phases cover:
+
+- trace/preprocessing commitments and public values before uni-STARK `alpha`
+- quotient/randomization commitments before `zeta`
+- all claimed PCS openings before the batching challenge
+- each FRI commitment before its folding challenge
+- the final polynomial before the native query-index batch
+
+`inspection_preserves_proof_bytes` compares complete native Fibonacci proofs
+from the original, `Full` and `Disabled` paths. All three proofs are byte-identical
+and each verifies through all three paths, covering nine producer/verifier
+combinations. `inspection_preserves_fri_parameters` repeats this at trace heights
+8, 32 and 128, with different final polynomial lengths, folding arities and zero
+or one-bit grinding on BabyBear with its degree-four extension.
+
+The `fs_inspection_tests::goldilocks` and `fs_inspection_tests::koala_bear`
+modules extend the same full-cycle checks to Goldilocks/quadratic and
+KoalaBear/quartic. A test-only macro supplies concrete native configurations
+without changing the integrated prover, verifier, AIR or mechanism. Each field
+runs every combination of heights 8/32/128 and maximum FRI folding arities 2/4/8,
+not just three selected pairs. Every case creates three fresh configurations
+with the same seed, compares the original/Full/Disabled proof bytes and verifies
+all nine producer/verifier combinations: 54 proofs and 162 verifications across the
+two new fields. Final polynomial length is one and all grinding difficulties are
+zero in this matrix; BabyBear retains the separate varying-final-length/PoW
+cases. These test configurations do not claim production security parameters.
+
+`inspection_detects_omitted_prover_inputs` and
+`inspection_detects_omitted_verifier_inputs` each omit four real operations:
+quotient commitment, the final PCS claimed opening of this fixture, a FRI round
+commitment and the final polynomial. The `test-utils` omission hook skips both
+the real observation and its registration; independently declared requirements
+are unchanged and no journal is edited. Both sides return the mechanism's
+`UnknownElementInChallenge` before the next native sample. Those fault cases
+use zero grinding difficulty to reach the inspector before native pattern checks.
+They model implementation mistakes, not found upstream vulnerabilities. The four
+omissions run on both sides for all three fields and require the inspector's
+missing-input error; a native error or panic does not satisfy those assertions.
+
+The existing `CopyAir` now also exercises the complete preprocessing path in
+`uni-stark/tests/preprocessed_no_next_row.rs`. Its prepared column is used by the
+actual equality constraint, rather than supplied as an unused transcript value.
+`inspection_preserves_preprocessed_proof_bytes` runs real `setup_preprocessed`,
+`prove_with_preprocessed` and `verify_with_preprocessed` at heights 8 and 32 on
+BabyBear/quartic. Goldilocks/quadratic and KoalaBear/quartic each run all nine
+combinations of heights 8/32/128 and maximum FRI folding arities 2/4/8, with
+final polynomial length one and zero grinding bits. The original, `Full` and
+`Disabled` configurations independently prepare prover data and verifier keys,
+check matching commitments, widths and degrees, create byte-identical proofs,
+and accept all nine producer/verifier combinations with each verifier's own
+key. The new preprocessing matrix adds 54 proofs and 162 verifications across
+the two fields, separately from the Fibonacci matrix. Every proof includes the
+actual current-row preprocessing opening and no unused next-row opening.
+
+`inspection_detects_omitted_preprocessing_in_prover` and its verifier counterpart
+retain the real preprocessing data/key but omit the commitment's cryptographic
+absorption and inspector registration. They use the new scoped
+`with_unabsorbed_commitment_for_testing` hook, which advances the native opaque
+pattern step without absorbing its value. A complete omission of that step would
+instead trigger Plonky3's native sequence panic at the next public-values step;
+that panic is not counted as a finding by this mechanism. The expected-input
+declaration and journal are not edited. Both tested paths return the mechanism's
+`UnknownElementInChallenge` for `stark/preprocessed_commitment` before
+`stark/alpha`. With inspection disabled, the same fault produces a different
+proof rejected by the original native verifier, confirming that real hashing was
+changed. Correct runs after the fault reproduce the original proof bytes.
+These full-cycle omission and recovery tests run on BabyBear/quartic,
+Goldilocks/quadratic and KoalaBear/quartic, using height 32 and binary FRI.
+
+The new hook exists only with `test-utils` and `fs-inspection`. Its selector and
+one-shot absorption flag are thread-local, consumed once per selected operation
+and restored on return or panic. `unabsorbed_commitment_fault_is_scoped` checks
+nested scopes, cross-thread isolation, unwind cleanup and rejection of a callback
+that never reaches native opaque observation. The old whole-operation omission
+hook and production inspection rules remain unchanged.
+
+`inspection_preserves_native_challenges` compares alpha, zeta, the grinding
+witness and next sponge output with/without preprocessing at the uni-STARK driver
+level. `inspection_preserves_fri_rounds_and_queries` exercises 0, 1 and 4 FRI
+rounds, differing arities and PoW 0/1, comparing beta, witnesses, indices and the
+next sponge output in the original/Full/Disabled paths on both sides. The empty
+FRI schedule is a driver test, not a full PCS proof: the native PCS requires an
+input height strictly greater than the final height.
+
+`inspection_preserves_commit_phase_boundaries` additionally executes the actual
+FRI prover commit phase with zero folds and with input log-heights `[6, 3]` and
+schedule `[3, 2]`. Native, Full and Disabled commitments, final coefficients,
+query indices and following native sample agree, including the roll-in step.
+
+Preprocessing shape errors and OOD randomization/PoW errors retain their native
+variants. `unsupported_pcs_does_not_silently_skip_inspection` verifies explicit
+rejection on both sides for Circle PCS. HidingFriPcs, Circle and STIR have no
+inspected PCS route yet and return `InspectionUnsupported` when inspection is
+requested, including `Disabled`. With inspection unset, their native path remains
+available. Full Fibonacci and current-row preprocessing cycles cover
+BabyBear/quartic, Goldilocks/quadratic and KoalaBear/quartic through non-hiding
+TwoAdicFriPcs. Other preprocessed opening layouts are not covered by this
+preprocessing fixture.
+
+Run the affected suites from the Plonky3 checkout:
+
+```sh
+cargo test -p p3-uni-stark --features fs-inspection --test fib_air --test preprocessed_no_next_row
+cargo test -p p3-uni-stark -p p3-fri --features fs-inspection
+cargo test -p p3-challenger --features fs-inspection,test-utils --lib fs::inspection
+```
+
+The earlier combined inspected FRI and uni-STARK run passed 287 tests, with five
+native tests and two documentation examples ignored. After extending the new
+fields to preprocessing, the targeted Fibonacci/preprocessing run passes 44 tests
+(32 + 12, with two fixture-generation tests ignored). The same targets without
+`fs-inspection` pass 18 tests (15 + 3, with the same two ignored). The earlier
+shared-context
+run passed seven tests; the earlier native default-feature run also passed
+110 FRI unit tests and 53 uni-STARK unit tests. Core Clippy passes with
+`-D warnings`. Clippy for the affected Plonky3 libraries and tests
+finds an existing `nonminimal_bool` warning in `fri/src/hiding_pcs.rs`; with
+that lint allowed on the command line, the remaining checks pass. The original
+boolean expression is unchanged.
+
+The core `map_backend` regressions retain UUID, journal, rounds, labels, mode and
+generator requirements across scoped backend changes, check native state
+continuity, and cover failure atomicity and panic cleanup. The Plonky3 context
+tests additionally verify single native observations/samples, independent input
+declarations, rejection before sampling, and thread-local fault-hook cleanup.
+
+The integration additionally tracks FRI binary folds, higher-arity interpolation,
+reduced-polynomial roll-in and final Horner evaluation. Beta and query-index
+provenance are retained, including query-derived coordinate factors. The final
+prover IDFT remains one native unary operation on a collected tagged vector,
+without separate instrumentation of its internal butterflies.
+
+`inspected_folding_matches_native` compares BabyBear/base, BabyBear/quartic and
+Goldilocks/quadratic arithmetic for arities 2–16 and heights 1–8 in both modes.
+Companion tests cover beta equal to an interpolation point, automatic rejection
+of mixed-round operands and retention of query-index provenance. Full-cycle
+`inspection_detects_previous_round_value_in_prover` and its verifier counterpart
+substitute an actual operand from the previous commitment into the second
+round's arithmetic. They require `SuspiciousCrossRoundInteraction` in `Full`;
+`Disabled` executes the changed arithmetic and native verification rejects it.
+No journal entries are edited by the scoped test hook. These full-cycle arithmetic
+faults now run on BabyBear/quartic, Goldilocks/quadratic and KoalaBear/quartic,
+using binary FRI at height 32. Correct runs after each fault also verify.
+
+Computed prover values retain a source edge when bound to a later observed
+commitment; a post-commit computation cannot be rebound retroactively. The
+verifier instead begins each claimed row at that commitment and authenticates
+the exact row with the existing MMCS check. It does not reconstruct prover
+history. Raw PCS reduction results enter as explicit opaque `LocalInput` nodes;
+their pre-FRI provenance is unknown. Quotient and PCS arithmetic, control-flow
+taint and internal IDFT operations therefore remain outside this coverage.
+
+The inspected matrix kernel uses scalar tagged values. The native 31-bit field
+path can use SIMD; Goldilocks native folding is scalar. Current release timing
+and requested-heap measurements cover all three fields, Fibonacci/preprocessing,
+three trace heights and both phases in native/Full/Disabled modes. See
+[the integration performance report](../plonky3-fs-inspection/uni-stark/PERFORMANCE.md)
+for raw samples, setup exclusion, warm-cache methodology and variability.
+Grinding uses native PoW validation and is not separately registered in the
+inspector. Native shape,
+sequence and PoW errors are not counted as findings by the mechanism. No separate
+manifest checker or retrospective journal audit is used.

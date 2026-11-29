@@ -1,5 +1,24 @@
 # Performance measurements
 
+Current direct Plonky3 integration measurements are available in
+[the integration report](../plonky3-fs-inspection/uni-stark/PERFORMANCE.md).
+The 2026-11-29 release run compares native, Full and Disabled prove/verify
+time and additional peak requested heap for three fields and both Fibonacci
+and preprocessing. It includes 3240 timing samples, 324 heap measurements,
+raw data and a separate repeat for a noisy timing case. These measurements
+do not replace or retrospectively update the historical core tables below.
+
+The measurements below predate the native backend and `TaggedValue<T>` extension.
+That extension also removes the stored value copy from registered elements;
+these historical measurements have not been repeated for that change.
+The received-response fix additionally stores a required challenge boundary in
+each origin. The current layout test measures 96 bytes per origin on this build;
+the 80-byte figure below belongs to the earlier measured representation. No new
+time or heap measurement is claimed for the response-policy change or the
+exact integer encoding. Negative and wide scalar integers now retain their full
+encoded size, so historical measurements of growing integer expressions do not
+represent the current serializer's time or memory cost.
+
 ## Current journal optimization
 
 The comparison in this section uses the same round-provenance policy, public API

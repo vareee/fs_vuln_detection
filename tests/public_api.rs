@@ -5,6 +5,111 @@ use num_bigint::BigInt;
 use sha3::Sha3_256;
 
 #[test]
+fn generator_is_required_by_default() {
+    for mut transcript in [
+        TranscriptInspector::new(b"generator-requirement"),
+        TranscriptInspector::new(b"generator-requirement").require_generator(true)
+    ] {
+        transcript.add_message("m", Value::int(3)).unwrap();
+        let before = transcript.transcript_bytes().to_vec();
+        assert!(matches!(
+            transcript.record_challenge::<Sha3_256>("e", &["m"], &BigInt::from(97)),
+            Err(TranscriptError::GeneratorNotInFirstChallenge)
+        ));
+        assert_eq!(transcript.transcript_bytes(), before);
+
+        // registration alone does not satisfy the required input declaration
+        transcript.add_generator("g", Value::int(2)).unwrap();
+        let before = transcript.transcript_bytes().to_vec();
+        assert!(matches!(
+            transcript.record_challenge::<Sha3_256>("e", &["m"], &BigInt::from(97)),
+            Err(TranscriptError::GeneratorNotInFirstChallenge)
+        ));
+        assert_eq!(transcript.transcript_bytes(), before);
+        transcript.record_challenge::<Sha3_256>("e", &["g", "m"], &BigInt::from(97))
+            .unwrap();
+    }
+}
+
+#[test]
+fn optional_generator_preserves_scalar_challenges() {
+    for include_generator in [false, true] {
+        let mut reference = TranscriptInspector::with_mode(
+            b"optional-generator",
+            InspectionMode::Disabled
+        );
+        let mut full = TranscriptInspector::new(b"optional-generator").require_generator(false);
+        let mut disabled = TranscriptInspector::with_mode(
+            b"optional-generator",
+            InspectionMode::Disabled
+        ).require_generator(false);
+        for transcript in [&mut reference, &mut full, &mut disabled] {
+            if include_generator {
+                // opting out of the requirement must not omit an explicitly supplied generator
+                transcript.add_generator("g", Value::int(2)).unwrap();
+            }
+            transcript.add_message("m", Value::int(3)).unwrap();
+        }
+        let inputs: &[&str] = if include_generator { &["g", "m"] } else { &["m"] };
+        let order = BigInt::from(97);
+        let expected = reference.record_challenges::<Sha3_256>(
+            &["e1", "e2"], inputs, &order
+        ).unwrap();
+        for transcript in [&mut full, &mut disabled] {
+            let challenges = transcript.record_challenges::<Sha3_256>(
+                &["e1", "e2"], inputs, &order
+            ).unwrap();
+            for (actual, expected) in challenges.iter().zip(&expected) {
+                assert_eq!(actual.as_bigint(), expected.as_bigint());
+            }
+            assert_eq!(transcript.transcript_bytes(), reference.transcript_bytes());
+        }
+    }
+}
+
+#[test]
+fn generator_requirement_is_fixed_before_registration() {
+    for mode in [InspectionMode::Full, InspectionMode::Disabled] {
+        let mut transcript = TranscriptInspector::with_mode(b"fixed-requirement", mode);
+        transcript.add_constant("constant", Value::int(2)).unwrap();
+        let result = std::panic::catch_unwind(move || transcript.require_generator(false));
+        assert!(result.is_err());
+    }
+
+    // disabled mode permits an empty first challenge but still starts registration
+    let mut transcript = TranscriptInspector::with_mode(
+        b"fixed-requirement",
+        InspectionMode::Disabled
+    );
+    transcript.record_challenge::<Sha3_256>("e", &[], &BigInt::from(97)).unwrap();
+    let result = std::panic::catch_unwind(move || transcript.require_generator(false));
+    assert!(result.is_err());
+}
+
+#[test]
+fn scalar_arithmetic_keeps_borrow_operands() {
+    use std::borrow::Borrow;
+
+    struct Operand(TaggedValue);
+
+    impl Borrow<TaggedValue> for Operand {
+        fn borrow(&self) -> &TaggedValue {
+            &self.0
+        }
+    }
+
+    let mut transcript = TranscriptInspector::new(b"borrow-compatibility");
+    let left = transcript.add_constant("left", BigInt::from(7)).unwrap();
+    let right = transcript.add_constant("right", BigInt::from(3)).unwrap();
+    assert_eq!((&left + Operand(right.clone())).unwrap().as_bigint(), Some(&BigInt::from(10)));
+    assert_eq!((&left - Operand(right.clone())).unwrap().as_bigint(), Some(&BigInt::from(4)));
+    assert_eq!((&left * Operand(right.clone())).unwrap().as_bigint(), Some(&BigInt::from(21)));
+    assert_eq!((left.clone() + Operand(right.clone())).unwrap().as_bigint(), Some(&BigInt::from(10)));
+    assert_eq!((left.clone() - Operand(right.clone())).unwrap().as_bigint(), Some(&BigInt::from(4)));
+    assert_eq!((left * Operand(right)).unwrap().as_bigint(), Some(&BigInt::from(21)));
+}
+
+#[test]
 fn public_api_supports_a_complete_protocol_round() {
     let mut transcript = TranscriptInspector::new(b"public-api-test");
     let order = BigInt::from(97);

@@ -10,9 +10,10 @@ use num_integer::Integer;
 use k256::{ProjectivePoint, Scalar, AffinePoint};
 use k256::elliptic_curve::sec1::ToEncodedPoint;
 use k256::elliptic_curve::PrimeField;
+use crate::transcript_backend::{ChallengeSource, ScalarTranscript, TranscriptInput};
 
 
-#[derive(Debug)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub enum TranscriptError {
     ElementAddedAfterChallenge(String, String),
     UnknownElementInChallenge(String, String),
@@ -211,9 +212,9 @@ pub fn bigint_to_be32(v: &BigInt) -> [u8; 32] {
 /// let result = tagged + BigInt::from(2);
 /// ```
 #[derive(Debug, Clone)]
-pub struct TaggedValue {
+pub struct TaggedValue<T = Value> {
     /// algebraic value owned by this wrapper
-    pub(crate) value: Value,
+    pub(crate) value: T,
     /// id of the only transcript in which this value may participate
     pub(crate) transcript_id: Uuid,
     /// opaque identity in the inspector's journal, absent when inspection is disabled
@@ -222,8 +223,8 @@ pub struct TaggedValue {
     inspection: Weak<Mutex<Vec<ValueOrigin>>>,
 }
 
-impl TaggedValue {
-    pub(crate) fn new(value: Value, transcript_id: Uuid) -> Self {
+impl<T> TaggedValue<T> {
+    pub(crate) fn new(value: T, transcript_id: Uuid) -> Self {
         Self { 
             value, 
             transcript_id,
@@ -233,34 +234,40 @@ impl TaggedValue {
     }
 
     /// return the wrapped value
-    pub fn value(&self) -> &Value {
+    pub fn value(&self) -> &T {
         &self.value
     }
 
     /// consume the wrapper and return its value, discarding its tracked origin
-    pub fn into_value(self) -> Value {
+    pub fn into_value(self) -> T {
         self.value
     }
 
-    fn ensure_same_transcript_id(&self, other: &TaggedValue) -> Result<(), TranscriptError> {
+    fn ensure_same_transcript_id<U>(&self, other: &TaggedValue<U>) -> Result<(), TranscriptError> {
         if self.transcript_id != other.transcript_id {
             Err(TranscriptError::DifferentTranscripts)
         } else { Ok(()) }
     }
 
-    fn record_origin(
+    fn record_origin<U>(
         &self,
-        value: Value,
-        operation: OriginOperation
-    ) -> Result<TaggedValue, TranscriptError> {
+        operation: OriginOperation,
+        compute: impl FnOnce() -> Result<U, TranscriptError>
+    ) -> Result<TaggedValue<U>, TranscriptError> {
         let inspection = self.inspection.upgrade()
             .ok_or(TranscriptError::InspectionUnavailable)?;
+        let origin = {
+            let origins = inspection.lock()
+                .map_err(|_| TranscriptError::InspectionStatePoisoned)?;
+            ValueOrigin::from_operation(operation, &origins)?
+        };
+        // evaluate native arithmetic after validation and outside the journal lock
+        let value = compute()?;
         let mut origins = inspection.lock()
             .map_err(|_| TranscriptError::InspectionStatePoisoned)?;
-        let origin = ValueOrigin::from_operation(operation, &origins)?;
         let origin_id = origins.len();
         origins.push(origin);
-        Ok(Self {
+        Ok(TaggedValue {
             value,
             transcript_id: self.transcript_id,
             origin_id: Some(origin_id),
@@ -268,77 +275,86 @@ impl TaggedValue {
         })
     }
 
-    fn record_binary(
+    fn record_binary<U, V>(
         &self,
-        other: &TaggedValue,
-        value: Value,
-        operation: fn(usize, usize) -> OriginOperation
-    ) -> Result<TaggedValue, TranscriptError> {
+        other: &TaggedValue<U>,
+        operation: fn(usize, usize) -> OriginOperation,
+        compute: impl FnOnce() -> Result<V, TranscriptError>
+    ) -> Result<TaggedValue<V>, TranscriptError> {
         self.ensure_same_transcript_id(other)?;
         if self.transcript_id.is_nil() {
-            return Ok(Self::new(value, self.transcript_id));
+            return Ok(TaggedValue::new(compute()?, self.transcript_id));
         }
         let left = self.origin_id.ok_or(TranscriptError::InspectionUnavailable)?;
         let right = other.origin_id.ok_or(TranscriptError::InspectionUnavailable)?;
         if !Weak::ptr_eq(&self.inspection, &other.inspection) {
             return Err(TranscriptError::DifferentTranscripts);
         }
-        self.record_origin(value, operation(left, right))
+        self.record_origin(operation(left, right), compute)
     }
 
-    fn record_unary(
+    fn record_unary<U>(
         &self,
-        value: Value,
-        operation: impl FnOnce(usize) -> OriginOperation
-    ) -> Result<TaggedValue, TranscriptError> {
+        operation: impl FnOnce(usize) -> OriginOperation,
+        compute: impl FnOnce() -> Result<U, TranscriptError>
+    ) -> Result<TaggedValue<U>, TranscriptError> {
         if self.transcript_id.is_nil() {
-            return Ok(Self::new(value, self.transcript_id));
+            return Ok(TaggedValue::new(compute()?, self.transcript_id));
         }
         let operand = self.origin_id.ok_or(TranscriptError::InspectionUnavailable)?;
-        self.record_origin(value, operation(operand))
+        self.record_origin(operation(operand), compute)
     }
 
-    fn checked_add(&self, other: &TaggedValue) -> Result<TaggedValue, TranscriptError> {
-        self.ensure_same_transcript_id(other)?;
-        let value = match (&self.value, &other.value) {
-            (Value::Integer(a), Value::Integer(b)) => Value::Integer(a + b),
-            (Value::Point(a), Value::Point(b)) => Value::Point(*a + *b),
-            _ => return Err(TranscriptError::TypeError(
-                "Unsupported types for addition!".to_string(),
-            )),
-        };
-        self.record_binary(other, value, OriginOperation::Add)
+    fn checked_add<U>(
+        &self,
+        other: &TaggedValue<U>
+    ) -> Result<TaggedValue<<T as CheckedAdd<U>>::Output>, TranscriptError>
+    where T: CheckedAdd<U> {
+        self.record_binary(other, OriginOperation::Add, || {
+            self.value.checked_add(&other.value)
+        })
     }
 
-    fn checked_sub(&self, other: &TaggedValue) -> Result<TaggedValue, TranscriptError> {
-        self.ensure_same_transcript_id(other)?;
-        let value = match (&self.value, &other.value) {
-            (Value::Integer(a), Value::Integer(b)) => Value::Integer(a - b),
-            (Value::Point(a), Value::Point(b)) => Value::Point(*a - *b),
-            _ => return Err(TranscriptError::TypeError(
-                "Unsupported types for substraction!".into(),
-            )),
-        };
-        self.record_binary(other, value, OriginOperation::Sub)
+    fn checked_sub<U>(
+        &self,
+        other: &TaggedValue<U>
+    ) -> Result<TaggedValue<<T as CheckedSub<U>>::Output>, TranscriptError>
+    where T: CheckedSub<U> {
+        self.record_binary(other, OriginOperation::Sub, || {
+            self.value.checked_sub(&other.value)
+        })
     }
 
-    fn checked_mul(&self, other: &TaggedValue) -> Result<TaggedValue, TranscriptError> {
-        self.ensure_same_transcript_id(other)?;
-        let value = match (&self.value, &other.value) {
-            (Value::Integer(a), Value::Integer(b)) => Value::Integer(a * b),
-            (Value::Integer(a), Value::Point(point)) => {
-                Value::Point(*point * bigint_to_scalar(a))
-            }
-            (Value::Point(point), Value::Integer(a)) => {
-                Value::Point(*point * bigint_to_scalar(a))
-            }
-            _ => return Err(TranscriptError::TypeError(
-                "Unsupported types for multiplication!".to_string(),
-            )),
-        };
-        self.record_binary(other, value, OriginOperation::Mul)
+    fn checked_mul<U>(
+        &self,
+        other: &TaggedValue<U>
+    ) -> Result<TaggedValue<<T as CheckedMul<U>>::Output>, TranscriptError>
+    where T: CheckedMul<U> {
+        self.record_binary(other, OriginOperation::Mul, || {
+            self.value.checked_mul(&other.value)
+        })
     }
 
+    /// apply a native unary operation or conversion while preserving its operand's provenance
+    /// the closure must not capture additional protocol operands, use zip_map for two tracked inputs
+    pub fn map<U>(&self, operation: impl FnOnce(&T) -> U) -> Result<TaggedValue<U>, TranscriptError> {
+        self.record_unary(OriginOperation::NativeUnary, || Ok(operation(&self.value)))
+    }
+
+    /// apply a native operation to two tracked operands after checking their interaction
+    /// dependencies are limited to these operands, not additional values captured by the closure
+    pub fn zip_map<U, V>(
+        &self,
+        other: &TaggedValue<U>,
+        operation: impl FnOnce(&T, &U) -> V
+    ) -> Result<TaggedValue<V>, TranscriptError> {
+        self.record_binary(other, OriginOperation::NativeBinary, || {
+            Ok(operation(&self.value, &other.value))
+        })
+    }
+}
+
+impl TaggedValue {
     pub fn as_bigint(&self) -> Option<&BigInt> {
         if let Value::Integer(b) = &self.value { 
             Some(b) 
@@ -360,10 +376,11 @@ impl TaggedValue {
     pub fn get(&self, index: usize) -> Result<TaggedValue, TranscriptError> {
         match &self.value {
             Value::List(values) => {
-                let value = values.get(index).cloned().ok_or_else(|| TranscriptError::TypeError(
-                    format!("List index {} is out of bounds", index)
-                ))?;
-                self.record_unary(value, |list| OriginOperation::ListElement { list, index })
+                self.record_unary(|list| OriginOperation::ListElement { list, index }, || {
+                    values.get(index).cloned().ok_or_else(|| TranscriptError::TypeError(
+                        format!("List index {} is out of bounds", index)
+                    ))
+                })
             }
             _ => Err(TranscriptError::TypeError(
                 "TaggedValue is not a list".to_string()
@@ -378,7 +395,9 @@ impl TaggedValue {
                 if m.is_zero() {
                     return Err(TranscriptError::TypeError("Modulo by zero".to_string()));
                 }
-                self.record_binary(modulus, Value::Integer(a.mod_floor(m)), OriginOperation::Modulo)
+                self.record_binary(modulus, OriginOperation::Modulo, || {
+                    Ok(Value::Integer(a.mod_floor(m)))
+                })
             }
             _ => Err(TranscriptError::TypeError("Modulo only on Integer".to_string())),
         }
@@ -390,14 +409,16 @@ impl TaggedValue {
         }
         match &self.value {
             Value::Integer(b) => {
-                let val = if exp.is_negative() {
-                    let inv = mod_inverse(b, modulus).ok_or_else(||
-                        TranscriptError::TypeError("No modular inverse!".to_string()))?;
-                    inv.modpow(&(-exp), modulus)
-                } else {
-                    b.modpow(exp, modulus)
-                };
-                self.record_unary(Value::Integer(val), OriginOperation::ModPowUntrackedParameters)
+                self.record_unary(OriginOperation::ModPowUntrackedParameters, || {
+                    let val = if exp.is_negative() {
+                        let inv = mod_inverse(b, modulus).ok_or_else(||
+                            TranscriptError::TypeError("No modular inverse!".to_string()))?;
+                        inv.modpow(&(-exp), modulus)
+                    } else {
+                        b.modpow(exp, modulus)
+                    };
+                    Ok(Value::Integer(val))
+                })
             }
             _ => Err(TranscriptError::TypeError("Pow only on Integer!".to_string())),
         }
@@ -418,65 +439,166 @@ fn extended_gcd(a: BigInt, b: BigInt) -> (BigInt, BigInt, BigInt) {
     }
 }
 
-impl<Rhs: Borrow<TaggedValue>> std::ops::Add<Rhs> for TaggedValue {
-    type Output = Result<TaggedValue, TranscriptError>;
+/// fallible addition for legacy values, automatically supported for clonable native operands
+/// native operators retain their own arithmetic and overflow behavior
+trait CheckedAdd<Rhs = Self> {
+    type Output;
+    fn checked_add(&self, rhs: &Rhs) -> Result<Self::Output, TranscriptError>;
+}
 
-    fn add(self, other: Rhs) -> Self::Output {
-        self.checked_add(other.borrow())
+/// fallible subtraction for legacy values, automatically supported for clonable native operands
+/// native operators retain their own arithmetic and overflow behavior
+trait CheckedSub<Rhs = Self> {
+    type Output;
+    fn checked_sub(&self, rhs: &Rhs) -> Result<Self::Output, TranscriptError>;
+}
+
+/// fallible multiplication for legacy values, automatically supported for clonable native operands
+/// native operators retain their own arithmetic and overflow behavior
+trait CheckedMul<Rhs = Self> {
+    type Output;
+    fn checked_mul(&self, rhs: &Rhs) -> Result<Self::Output, TranscriptError>;
+}
+
+impl<T, U> CheckedAdd<U> for T
+where T: Clone + std::ops::Add<U>, U: Clone {
+    type Output = <T as std::ops::Add<U>>::Output;
+
+    fn checked_add(&self, rhs: &U) -> Result<Self::Output, TranscriptError> {
+        Ok(self.clone() + rhs.clone())
     }
 }
 
-impl<Rhs: Borrow<TaggedValue>> std::ops::Add<Rhs> for &TaggedValue {
-    type Output = Result<TaggedValue, TranscriptError>;
+impl<T, U> CheckedSub<U> for T
+where T: Clone + std::ops::Sub<U>, U: Clone {
+    type Output = <T as std::ops::Sub<U>>::Output;
 
-    fn add(self, other: Rhs) -> Self::Output {
-        self.checked_add(other.borrow())
+    fn checked_sub(&self, rhs: &U) -> Result<Self::Output, TranscriptError> {
+        Ok(self.clone() - rhs.clone())
     }
 }
 
-impl<Rhs: Borrow<TaggedValue>> std::ops::Sub<Rhs> for TaggedValue {
-    type Output = Result<TaggedValue, TranscriptError>;
+impl<T, U> CheckedMul<U> for T
+where T: Clone + std::ops::Mul<U>, U: Clone {
+    type Output = <T as std::ops::Mul<U>>::Output;
 
-    fn sub(self, other: Rhs) -> Self::Output {
-        self.checked_sub(other.borrow())
+    fn checked_mul(&self, rhs: &U) -> Result<Self::Output, TranscriptError> {
+        Ok(self.clone() * rhs.clone())
     }
 }
 
-impl<Rhs: Borrow<TaggedValue>> std::ops::Sub<Rhs> for &TaggedValue {
-    type Output = Result<TaggedValue, TranscriptError>;
+impl CheckedAdd for Value {
+    type Output = Value;
 
-    fn sub(self, other: Rhs) -> Self::Output {
-        self.checked_sub(other.borrow())
+    fn checked_add(&self, rhs: &Value) -> Result<Value, TranscriptError> {
+        match (self, rhs) {
+            (Value::Integer(a), Value::Integer(b)) => Ok(Value::Integer(a + b)),
+            (Value::Point(a), Value::Point(b)) => Ok(Value::Point(*a + *b)),
+            _ => Err(TranscriptError::TypeError("Unsupported types for addition!".to_string())),
+        }
     }
 }
 
-impl<Rhs: Borrow<TaggedValue>> std::ops::Mul<Rhs> for TaggedValue {
-    type Output = Result<TaggedValue, TranscriptError>;
+impl CheckedSub for Value {
+    type Output = Value;
 
-    fn mul(self, other: Rhs) -> Self::Output {
-        self.checked_mul(other.borrow())
+    fn checked_sub(&self, rhs: &Value) -> Result<Value, TranscriptError> {
+        match (self, rhs) {
+            (Value::Integer(a), Value::Integer(b)) => Ok(Value::Integer(a - b)),
+            (Value::Point(a), Value::Point(b)) => Ok(Value::Point(*a - *b)),
+            _ => Err(TranscriptError::TypeError("Unsupported types for substraction!".to_string())),
+        }
     }
 }
 
-impl<Rhs: Borrow<TaggedValue>> std::ops::Mul<Rhs> for &TaggedValue {
-    type Output = Result<TaggedValue, TranscriptError>;
+impl CheckedMul for Value {
+    type Output = Value;
 
-    fn mul(self, other: Rhs) -> Self::Output {
-        self.checked_mul(other.borrow())
+    fn checked_mul(&self, rhs: &Value) -> Result<Value, TranscriptError> {
+        match (self, rhs) {
+            (Value::Integer(a), Value::Integer(b)) => Ok(Value::Integer(a * b)),
+            (Value::Integer(a), Value::Point(point)) => Ok(Value::Point(*point * bigint_to_scalar(a))),
+            (Value::Point(point), Value::Integer(a)) => Ok(Value::Point(*point * bigint_to_scalar(a))),
+            _ => Err(TranscriptError::TypeError("Unsupported types for multiplication!".to_string())),
+        }
     }
 }
+
+macro_rules! impl_tagged_binary_operator {
+    ($operator:ident, $method:ident, $checked_method:ident) => {
+        impl<Rhs: Borrow<TaggedValue>> std::ops::$operator<Rhs> for TaggedValue {
+            type Output = Result<TaggedValue, TranscriptError>;
+
+            fn $method(self, other: Rhs) -> Self::Output {
+                self.$checked_method(other.borrow())
+            }
+        }
+
+        impl<Rhs: Borrow<TaggedValue>> std::ops::$operator<Rhs> for &TaggedValue {
+            type Output = Result<TaggedValue, TranscriptError>;
+
+            fn $method(self, other: Rhs) -> Self::Output {
+                self.$checked_method(other.borrow())
+            }
+        }
+
+        impl<T, U> std::ops::$operator<TaggedValue<U>> for TaggedValue<T>
+        where T: Clone + std::ops::$operator<U>, U: Clone {
+            type Output = Result<TaggedValue<<T as std::ops::$operator<U>>::Output>, TranscriptError>;
+
+            fn $method(self, other: TaggedValue<U>) -> Self::Output {
+                self.$checked_method(&other)
+            }
+        }
+
+        impl<T, U> std::ops::$operator<&TaggedValue<U>> for TaggedValue<T>
+        where T: Clone + std::ops::$operator<U>, U: Clone {
+            type Output = Result<TaggedValue<<T as std::ops::$operator<U>>::Output>, TranscriptError>;
+
+            fn $method(self, other: &TaggedValue<U>) -> Self::Output {
+                self.$checked_method(other)
+            }
+        }
+
+        impl<T, U> std::ops::$operator<TaggedValue<U>> for &TaggedValue<T>
+        where T: Clone + std::ops::$operator<U>, U: Clone {
+            type Output = Result<TaggedValue<<T as std::ops::$operator<U>>::Output>, TranscriptError>;
+
+            fn $method(self, other: TaggedValue<U>) -> Self::Output {
+                self.$checked_method(&other)
+            }
+        }
+
+        impl<T, U> std::ops::$operator<&TaggedValue<U>> for &TaggedValue<T>
+        where T: Clone + std::ops::$operator<U>, U: Clone {
+            type Output = Result<TaggedValue<<T as std::ops::$operator<U>>::Output>, TranscriptError>;
+
+            fn $method(self, other: &TaggedValue<U>) -> Self::Output {
+                self.$checked_method(other)
+            }
+        }
+    };
+}
+
+impl_tagged_binary_operator!(Add, add, checked_add);
+impl_tagged_binary_operator!(Sub, sub, checked_sub);
+impl_tagged_binary_operator!(Mul, mul, checked_mul);
 
 
 // operation kinds and inspection summaries belong to one inspector-owned journal
 #[derive(Debug, Clone, PartialEq, Eq)]
 enum OriginOperation {
     Registered { element_index: usize, source: Option<usize> },
+    CommittedValue { commitment: usize, source: Option<usize> },
+    LocalInput,
     Add(usize, usize),
     Sub(usize, usize),
     Mul(usize, usize),
     Modulo(usize, usize),
     ListElement { list: usize, index: usize },
     ModPowUntrackedParameters(usize),
+    NativeUnary(usize),
+    NativeBinary(usize, usize),
     #[cfg(test)]
     TestInput,
 }
@@ -573,7 +695,8 @@ impl ValueOrigin {
         let get = |id| origins.get(id).ok_or(TranscriptError::InspectionUnavailable);
         let (submitted_rounds, latest_challenge) = match operation {
             OriginOperation::Add(left, right) | OriginOperation::Sub(left, right)
-                | OriginOperation::Mul(left, right) | OriginOperation::Modulo(left, right) =>
+                | OriginOperation::Mul(left, right) | OriginOperation::Modulo(left, right)
+                | OriginOperation::NativeBinary(left, right) =>
             {
                 let left_origin = get(left)?;
                 let right_origin = get(right)?;
@@ -585,13 +708,16 @@ impl ValueOrigin {
                 let list = get(list)?;
                 (list.submitted_rounds.clone(), list.latest_challenge)
             }
-            OriginOperation::ModPowUntrackedParameters(base) => {
-                // only the base is observed, raw exponent and modulus stay outside the journal
+            OriginOperation::ModPowUntrackedParameters(base) | OriginOperation::NativeUnary(base) => {
+                // only the explicit operand is observed, additional raw parameters stay outside the journal
                 let base = get(base)?;
                 (base.submitted_rounds.clone(), base.latest_challenge)
             }
             // registration metadata must be assigned by the inspector, never by arithmetic
-            OriginOperation::Registered { .. } => return Err(TranscriptError::InspectionUnavailable),
+            OriginOperation::Registered { .. } | OriginOperation::CommittedValue { .. } => {
+                return Err(TranscriptError::InspectionUnavailable);
+            }
+            OriginOperation::LocalInput => (None, None),
             #[cfg(test)]
             OriginOperation::TestInput => (None, None)
         };
@@ -605,8 +731,7 @@ struct TranscriptElement {
     category: ObjectCategory,
     #[allow(dead_code)] index: usize,
     #[allow(dead_code)] round: usize,
-    #[allow(dead_code)]
-    tagged_value: TaggedValue,
+    origin_id: Option<usize>,
 }
 
 /// transcript state and inspection metadata
@@ -619,44 +744,19 @@ struct TranscriptElement {
 /// let mut transcript = TranscriptInspector::new(b"compile-time-check");
 /// transcript.add_response("response", Value::int(1)).unwrap();
 /// ```
-pub struct TranscriptInspector {
+pub struct TranscriptInspector<B = ScalarTranscript> {
     transcript_id: Uuid,
     mode: InspectionMode,
+    require_generator: bool,
     elements: HashMap<String, TranscriptElement>,
     challenges: HashMap<String, HashSet<usize>>,
     index: usize,
     round: usize,
     constant_num: usize,
-    transcript: Vec<u8>,
+    backend: B,
     inspection: Arc<Mutex<Vec<ValueOrigin>>>,
 }
 
-
-fn serialize_value_into(buf: &mut Vec<u8>, v: &Value) {
-    match v {
-        Value::Integer(b) => {
-            buf.push(0x01);
-            buf.extend_from_slice(&bigint_to_be32(b));
-        }
-        Value::Point(p) => {
-            buf.push(0x02);
-            match serialize_point(p) {
-                Some((x, y)) => {
-                    buf.extend_from_slice(&x);
-                    buf.extend_from_slice(&y);
-                }
-                None => buf.extend_from_slice(&[0u8; 64]),
-            }
-        }
-        Value::List(items) => {
-            buf.push(0x03);
-            buf.extend_from_slice(&(items.len() as u32).to_be_bytes());
-            for it in items {
-                serialize_value_into(buf, it);
-            }
-        }
-    }
-}
 
 impl TranscriptInspector {
     /// create a transcript with full inspection enabled
@@ -666,9 +766,23 @@ impl TranscriptInspector {
 
     /// create a transcript with an explicit inspection mode
     pub fn with_mode(protocol_label: &[u8], mode: InspectionMode) -> Self {
-        let mut transcript = Vec::new();
-        transcript.extend_from_slice(&(protocol_label.len() as u32).to_be_bytes());
-        transcript.extend_from_slice(protocol_label);
+        Self::with_backend_and_mode(ScalarTranscript::new(protocol_label), mode)
+    }
+
+    /// return the original scalar transcript's bytes without inspection metadata
+    pub fn transcript_bytes(&self) -> &[u8] {
+        self.backend.bytes()
+    }
+}
+
+impl<B> TranscriptInspector<B> {
+    /// inspect an initialized native transcript without adding another domain separator
+    pub fn with_backend(backend: B) -> Self {
+        Self::with_backend_and_mode(backend, InspectionMode::Full)
+    }
+
+    /// select inspection without changing the backend's protocol operations
+    pub fn with_backend_and_mode(backend: B, mode: InspectionMode) -> Self {
         Self {
             transcript_id: if mode == InspectionMode::Full {
                 Uuid::new_v4()
@@ -676,13 +790,60 @@ impl TranscriptInspector {
                 Uuid::nil()
             },
             mode,
+            require_generator: true,
             elements: HashMap::new(),
             challenges: HashMap::new(),
             index: 0,
             round: 0,
             constant_num: 0,
-            transcript,
+            backend,
             inspection: Arc::new(Mutex::new(Vec::new())),
+        }
+    }
+
+    /// configure whether full inspection requires a generator in the first challenge
+    ///
+    /// the default is true and this flag does not change transcript operations
+    /// other checks remain enabled when the generator requirement is disabled
+    /// configure the requirement before registering any values or challenges
+    /// panics if registration has already started
+    #[must_use]
+    pub fn require_generator(mut self, required: bool) -> Self {
+        assert_eq!(self.index, 0, "configure generator requirements before registration");
+        self.require_generator = required;
+        self
+    }
+
+    /// inspect the backend without providing an unchecked mutable access path
+    pub fn backend(&self) -> &B {
+        &self.backend
+    }
+
+    /// finish inspection and recover the native transcript
+    pub fn into_backend(self) -> B {
+        self.backend
+    }
+
+    /// change the backend adapter while retaining the same inspection context
+    ///
+    /// the caller must continue the same underlying protocol transcript
+    /// no observations, samples or domain separation are performed by this method
+    /// mapping to () can park inspection metadata between borrowed backend scopes
+    /// tagged values remain connected to the same journal while that context lives
+    /// a panicking mapping closure consumes the inspector and does not roll back the backend
+    #[must_use]
+    pub fn map_backend<C>(self, map: impl FnOnce(B) -> C) -> TranscriptInspector<C> {
+        TranscriptInspector {
+            transcript_id: self.transcript_id,
+            mode: self.mode,
+            require_generator: self.require_generator,
+            elements: self.elements,
+            challenges: self.challenges,
+            index: self.index,
+            round: self.round,
+            constant_num: self.constant_num,
+            backend: map(self.backend),
+            inspection: self.inspection,
         }
     }
 
@@ -716,37 +877,32 @@ impl TranscriptInspector {
         }
     }
 
-    /// return the cryptographic transcript without inspection metadata
-    pub fn transcript_bytes(&self) -> &[u8] {
-        &self.transcript 
-    }
-
     // add object to transcript (who did it, its category (pubkey, challenge, ...), its number in transcript and round number)
-    fn add(
+    fn add<T>(
         &mut self,
         name: &str,
         subject: &str,
         category: ObjectCategory,
-        value: Value
-    ) -> Result<TaggedValue, TranscriptError> {
+        value: T
+    ) -> Result<TaggedValue<B::Value>, TranscriptError>
+    where
+        B: TranscriptInput<T>
+    {
+        self.validate_element(name, category)?;
+        let value = B::into_value(value);
         let inspection = Arc::clone(&self.inspection);
         let mut origins = if self.inspections_enabled() {
             Some(inspection.lock().map_err(|_| TranscriptError::InspectionStatePoisoned)?)
         } else {
             None
         };
-        self.add_with_origin(name, subject, category, value, None, origins.as_deref_mut())
+        if category != ObjectCategory::Constant {
+            self.backend.observe(name, &value);
+        }
+        self.register_with_origin(name, subject, category, value, None, origins.as_deref_mut())
     }
 
-    fn add_with_origin(
-        &mut self,
-        name: &str,
-        subject: &str,
-        category: ObjectCategory,
-        value: Value,
-        source: Option<usize>,
-        origins: Option<&mut Vec<ValueOrigin>>
-    ) -> Result<TaggedValue, TranscriptError> {
+    fn validate_element(&self, name: &str, category: ObjectCategory) -> Result<(), TranscriptError> {
         if name.is_empty() {
             return Err(TranscriptError::EmptyElementLabel);
         }
@@ -760,7 +916,20 @@ impl TranscriptInspector {
             return Err(TranscriptError::ElementAddedAfterChallenge(
                 name.to_string(), category.to_string()));
         }
+        Ok(())
+    }
 
+    // only inspection metadata is committed here, the backend owns all cryptographic updates
+    fn register_with_origin<T>(
+        &mut self,
+        name: &str,
+        subject: &str,
+        category: ObjectCategory,
+        value: T,
+        source: Option<usize>,
+        origins: Option<&mut Vec<ValueOrigin>>
+    ) -> Result<TaggedValue<T>, TranscriptError> {
+        self.validate_element(name, category)?;
         let mut tagged = TaggedValue::new(value, self.transcript_id);
         if let Some(origins) = origins {
             let mut origin = match source {
@@ -785,13 +954,10 @@ impl TranscriptInspector {
             tagged.inspection = Arc::downgrade(&self.inspection);
             origins.push(origin);
         }
-        if category != ObjectCategory::Constant {
-            serialize_value_into(&mut self.transcript, &tagged.value);
-        }
         self.elements.insert(name.to_string(), TranscriptElement {
             subject: subject.to_string(),
             category, index: self.index, round: self.round,
-            tagged_value: tagged.clone(),
+            origin_id: tagged.origin_id,
         });
         if category == ObjectCategory::Constant { self.constant_num += 1; }
         self.index += 1;
@@ -800,102 +966,126 @@ impl TranscriptInspector {
 
     /// add a fixed protocol generator, neutral to rounds but included in transcript bytes
     /// the caller must validate protocol parameters rather than relabel fresh prover inputs
-    pub fn add_generator<V: Into<Value>>(
+    pub fn add_generator<V>(
         &mut self,
         label: &str,
         value: V
-    ) -> Result<TaggedValue, TranscriptError> {
+    ) -> Result<TaggedValue<B::Value>, TranscriptError>
+    where
+        B: TranscriptInput<V>
+    {
         self.add_generator_for(label, "verifier", value)
     }
 
     /// add a fixed protocol generator associated with an explicitly named participant
-    pub fn add_generator_for<V: Into<Value>>(
+    pub fn add_generator_for<V>(
         &mut self,
         label: &str,
         subject: &str,
         value: V
-    ) -> Result<TaggedValue, TranscriptError> {
-        self.add(label, subject, ObjectCategory::Generator, value.into())
+    ) -> Result<TaggedValue<B::Value>, TranscriptError>
+    where
+        B: TranscriptInput<V>
+    {
+        self.add(label, subject, ObjectCategory::Generator, value)
     }
 
     /// add a public key owned by the default prover
-    pub fn add_public_key<V: Into<Value>>(
+    pub fn add_public_key<V>(
         &mut self,
         label: &str,
         value: V
-    ) -> Result<TaggedValue, TranscriptError> {
+    ) -> Result<TaggedValue<B::Value>, TranscriptError>
+    where
+        B: TranscriptInput<V>
+    {
         self.add_public_key_for(label, "prover", value)
     }
 
     /// add a public key owned by an explicitly named participant
-    pub fn add_public_key_for<V: Into<Value>>(
+    pub fn add_public_key_for<V>(
         &mut self,
         label: &str,
         subject: &str,
         value: V
-    ) -> Result<TaggedValue, TranscriptError> {
-        self.add(label, subject, ObjectCategory::Pubkey, value.into())
+    ) -> Result<TaggedValue<B::Value>, TranscriptError>
+    where
+        B: TranscriptInput<V>
+    {
+        self.add(label, subject, ObjectCategory::Pubkey, value)
     }
 
     /// add a commitment owned by the default prover
-    pub fn add_commitment<V: Into<Value>>(&mut self, label: &str, value: V) -> Result<TaggedValue, TranscriptError> {
+    pub fn add_commitment<V>(&mut self, label: &str, value: V) -> Result<TaggedValue<B::Value>, TranscriptError>
+    where
+        B: TranscriptInput<V>
+    {
         self.add_commitment_for(label, "prover", value)
     }
 
     /// add a commitment owned by an explicitly named participant
-    pub fn add_commitment_for<V: Into<Value>>(
+    pub fn add_commitment_for<V>(
         &mut self,
         label: &str,
         subject: &str,
         value: V
-    ) -> Result<TaggedValue, TranscriptError> {
-        self.add(label, subject, ObjectCategory::Commitment, value.into())
+    ) -> Result<TaggedValue<B::Value>, TranscriptError>
+    where
+        B: TranscriptInput<V>
+    {
+        self.add(label, subject, ObjectCategory::Commitment, value)
     }
 
     /// add a message owned by the default prover
-    pub fn add_message<V: Into<Value>>(&mut self, label: &str, value: V) -> Result<TaggedValue, TranscriptError> {
+    pub fn add_message<V>(&mut self, label: &str, value: V) -> Result<TaggedValue<B::Value>, TranscriptError>
+    where
+        B: TranscriptInput<V>
+    {
         self.add_message_for(label, "prover", value)
     }
 
     /// add a message owned by an explicitly named participant
-    pub fn add_message_for<V: Into<Value>>(
+    pub fn add_message_for<V>(
         &mut self,
         label: &str,
         subject: &str,
         value: V
-    ) -> Result<TaggedValue, TranscriptError> {
-        self.add(label, subject, ObjectCategory::Message, value.into())
+    ) -> Result<TaggedValue<B::Value>, TranscriptError>
+    where
+        B: TranscriptInput<V>
+    {
+        self.add(label, subject, ObjectCategory::Message, value)
     }
 
     /// add a constant owned by the default prover
-    pub fn add_constant<V: Into<Value>>(&mut self, label: &str, value: V) -> Result<TaggedValue, TranscriptError> {
+    pub fn add_constant<V>(&mut self, label: &str, value: V) -> Result<TaggedValue<B::Value>, TranscriptError>
+    where
+        B: TranscriptInput<V>
+    {
         self.add_constant_for(label, "prover", value)
     }
 
     /// add a constant owned by an explicitly named participant
-    pub fn add_constant_for<V: Into<Value>>(
+    pub fn add_constant_for<V>(
         &mut self,
         label: &str,
         subject: &str,
         value: V
-    ) -> Result<TaggedValue, TranscriptError> {
-        self.add(label, subject, ObjectCategory::Constant, value.into())
+    ) -> Result<TaggedValue<B::Value>, TranscriptError>
+    where
+        B: TranscriptInput<V>
+    {
+        self.add(label, subject, ObjectCategory::Constant, value)
     }
 
     fn validate_challenge_batch(
         &self,
         challenge_names: &[&str],
-        used_names: &[&str],
-        order: &BigInt
+        used_names: &[&str]
     ) -> Result<HashSet<usize>, TranscriptError> {
         if challenge_names.is_empty() {
             return Err(TranscriptError::TypeError(
                 "At least one challenge name is required".to_string(),
-            ));
-        }
-        if order <= &BigInt::one() {
-            return Err(TranscriptError::TypeError(
-                "Order must be greater than one".to_string(),
             ));
         }
         let distinct_challenge_names: HashSet<&str> =
@@ -956,7 +1146,9 @@ impl TranscriptInspector {
         }
         if self.challenges.is_empty() {
             if !pt_found { return Err(TranscriptError::PlaintextNotInFirstChallenge); } // error if plaintext was not hashed in the first challenge
-            if !gen_found { return Err(TranscriptError::GeneratorNotInFirstChallenge); } // error if generator (of a group or an ellicptic curve) was not hashed in the first challenge
+            if self.require_generator && !gen_found {
+                return Err(TranscriptError::GeneratorNotInFirstChallenge);
+            }
         }
 
         Ok(used_set
@@ -965,35 +1157,22 @@ impl TranscriptInspector {
             .collect())
     }
 
-    /// create several scalar Fiat-Shamir challenges in one logical protocol round
-    ///
-    /// every hash output is reduced modulo the supplied `order`
-    ///
-    /// the `order` applies only to this call, is shared by the batch and is not stored in the transcript
-    pub fn record_challenges<H: FSHash>(
+    fn generate_challenges<T>(
         &mut self,
         challenge_names: &[&str],
         used_names: &[&str],
-        order: &BigInt
-    ) -> Result<Vec<TaggedValue>, TranscriptError> {
-        let used_set = self.validate_challenge_batch(
-            challenge_names,
-            used_names,
-            order
-        )?;
-        // prepare the complete batch before committing either bytes or origin records
-        // hashing runs outside the metadata lock because FSHash is supplied by the caller
-        let mut next_transcript = self.transcript.clone();
-        let mut values = Vec::with_capacity(challenge_names.len());
-        for _ in challenge_names {
-            let digest = H::hash(&next_transcript);
-            let value = Value::Integer(
-                BigInt::from_bytes_be(num_bigint::Sign::Plus, &digest).mod_floor(order)
-            );
-            serialize_value_into(&mut next_transcript, &value);
-            values.push(value);
-        }
+        generate: impl FnOnce(&mut B) -> Vec<T>
+    ) -> Result<Vec<TaggedValue<T>>, TranscriptError> {
+        let used_set = self.validate_challenge_batch(challenge_names, used_names)?;
         let inspection = Arc::clone(&self.inspection);
+        if self.inspections_enabled() {
+            // reject an unavailable journal before changing the native transcript
+            drop(inspection.lock().map_err(|_| TranscriptError::InspectionStatePoisoned)?);
+        }
+        // the backend owns sampling and any associated cryptographic state changes
+        // callbacks run without the journal lock, as the original hash implementation did
+        let values = generate(&mut self.backend);
+        debug_assert_eq!(values.len(), challenge_names.len());
         let mut origins = if self.inspections_enabled() {
             Some(inspection.lock().map_err(|_| TranscriptError::InspectionStatePoisoned)?)
         } else {
@@ -1001,7 +1180,7 @@ impl TranscriptInspector {
         };
         let mut tagged_challenges = Vec::with_capacity(challenge_names.len());
         for (challenge_name, value) in challenge_names.iter().zip(values) {
-            let tagged = self.add_with_origin(
+            let tagged = self.register_with_origin(
                 challenge_name, "verifier",
                 ObjectCategory::Challenge, value, None, origins.as_deref_mut()
             )?;
@@ -1014,11 +1193,35 @@ impl TranscriptInspector {
         Ok(tagged_challenges)
     }
 
-    /// create one scalar challenge and finish the current logical round
+    /// sample native challenges once each and finish one logical round
     ///
-    /// the hash output is reduced modulo `order` for this challenge only
-    pub fn record_challenge<H: FSHash>(&mut self, challenge_name: &str, used_names: &[&str], order: &BigInt) -> Result<TaggedValue, TranscriptError> {
-        self.record_challenges::<H>(&[challenge_name], used_names, order)?
+    /// configured first-challenge and declared-input checks still apply
+    /// output values are tagged without observing them again or converting them to integers
+    pub fn sample_challenges<T>(
+        &mut self,
+        challenge_names: &[&str],
+        used_names: &[&str],
+        parameters: &B::Parameters
+    ) -> Result<Vec<TaggedValue<T>>, TranscriptError>
+    where
+        B: ChallengeSource<T>
+    {
+        self.generate_challenges(challenge_names, used_names, |backend| {
+            challenge_names.iter().map(|name| backend.sample(name, parameters)).collect()
+        })
+    }
+
+    /// obtain one challenge from the native backend and preserve its value and type
+    pub fn sample_challenge<T>(
+        &mut self,
+        challenge_name: &str,
+        used_names: &[&str],
+        parameters: &B::Parameters
+    ) -> Result<TaggedValue<T>, TranscriptError>
+    where
+        B: ChallengeSource<T>
+    {
+        self.sample_challenges(&[challenge_name], used_names, parameters)?
             .into_iter()
             .next()
             .ok_or_else(|| TranscriptError::TypeError(
@@ -1026,14 +1229,123 @@ impl TranscriptInspector {
             ))
     }
 
+    /// start arithmetic tracking at an opaque native computation boundary
+    ///
+    /// prior provenance is unknown, not proven neutral or independent of challenges
+    /// this value is not declared constant, included in the transcript or committed
+    /// checks cannot recover dependencies from computations before this boundary
+    /// the caller must preserve existing tagged values rather than discard and retag them
+    pub fn track_local_value<T>(&self, value: T) -> Result<TaggedValue<T>, TranscriptError> {
+        if !self.inspections_enabled() {
+            return Ok(TaggedValue::new(value, self.transcript_id));
+        }
+        let mut origins = self.inspection.lock()
+            .map_err(|_| TranscriptError::InspectionStatePoisoned)?;
+        let origin = ValueOrigin::from_operation(OriginOperation::LocalInput, &origins)?;
+        let origin_id = origins.len();
+        origins.push(origin);
+        Ok(TaggedValue {
+            value,
+            transcript_id: self.transcript_id,
+            origin_id: Some(origin_id),
+            inspection: Arc::downgrade(&self.inspection)
+        })
+    }
+
+    /// associate native payload with an already observed commitment
+    ///
+    /// this is a trusted integration assertion, not a commitment verification
+    /// the caller must have committed this value or authenticate it in the native verifier
+    /// binding performs no observation or sampling and creates no transcript element
+    /// use bind_committed_response for a value whose computation is already tracked
+    pub fn bind_committed_value<T>(
+        &self,
+        commitment_label: &str,
+        value: T
+    ) -> Result<TaggedValue<T>, TranscriptError> {
+        self.bind_value_to_commitment(commitment_label, value, None)
+    }
+
+    /// bind a computed value to a new commitment while retaining its journal edge
+    ///
+    /// the caller must establish that the commitment covers this exact value
+    /// the computation must precede the recorded commitment, including before its challenges
+    /// later arithmetic uses the commitment's submission round, as for authenticated openings
+    /// previous arithmetic remains in the journal and no challenge dependency is invented
+    pub fn bind_committed_response<T>(
+        &self,
+        commitment_label: &str,
+        response: TaggedValue<T>
+    ) -> Result<TaggedValue<T>, TranscriptError> {
+        let source = if self.inspections_enabled() {
+            if response.transcript_id != self.transcript_id
+                || !Weak::ptr_eq(&response.inspection, &Arc::downgrade(&self.inspection))
+            {
+                return Err(TranscriptError::DifferentTranscripts);
+            }
+            Some(response.origin_id.ok_or(TranscriptError::InspectionUnavailable)?)
+        } else {
+            None
+        };
+        self.bind_value_to_commitment(commitment_label, response.value, source)
+    }
+
+    fn bind_value_to_commitment<T>(
+        &self,
+        commitment_label: &str,
+        value: T,
+        source: Option<usize>
+    ) -> Result<TaggedValue<T>, TranscriptError> {
+        let commitment = self.elements.get(commitment_label)
+            .ok_or_else(|| TranscriptError::UnknownElement(commitment_label.to_string()))?;
+        if commitment.category != ObjectCategory::Commitment {
+            return Err(TranscriptError::TypeError(format!(
+                "Transcript element '{commitment_label}' is not a commitment"
+            )));
+        }
+        if !self.inspections_enabled() {
+            return Ok(TaggedValue::new(value, self.transcript_id));
+        }
+        let commitment_id = commitment.origin_id.ok_or(TranscriptError::InspectionUnavailable)?;
+        let mut origins = self.inspection.lock()
+            .map_err(|_| TranscriptError::InspectionStatePoisoned)?;
+        if source.is_some_and(|id| id >= origins.len()) {
+            return Err(TranscriptError::InspectionUnavailable);
+        }
+        if source.is_some_and(|id| id >= commitment_id) {
+            return Err(TranscriptError::TypeError(
+                "A computed value must precede the commitment that binds it".to_string()
+            ));
+        }
+        let commitment_origin = origins.get(commitment_id)
+            .ok_or(TranscriptError::InspectionUnavailable)?;
+        let origin = ValueOrigin {
+            operation: OriginOperation::CommittedValue { commitment: commitment_id, source },
+            submitted_rounds: commitment_origin.submitted_rounds.clone(),
+            latest_challenge: commitment_origin.latest_challenge,
+            label: Some(commitment_label.to_string())
+        };
+        let origin_id = origins.len();
+        origins.push(origin);
+        Ok(TaggedValue {
+            value,
+            transcript_id: self.transcript_id,
+            origin_id: Some(origin_id),
+            inspection: Arc::downgrade(&self.inspection)
+        })
+    }
+
     /// preserve the computed origin when registering a prover response
     /// arithmetic has already applied the heuristic to every recorded interaction
     /// registration preserves the source provenance and does not invent new dependencies
-    pub fn add_response(
+    pub fn add_response<T>(
         &mut self,
         name: &str,
-        response: TaggedValue
-    ) -> Result<TaggedValue, TranscriptError> {
+        response: TaggedValue<T>
+    ) -> Result<TaggedValue<T>, TranscriptError>
+    where
+        B: TranscriptInput<T, Value = T>
+    {
         if self.inspections_enabled() && response.transcript_id != self.transcript_id {
             return Err(TranscriptError::DifferentTranscripts);
         }
@@ -1043,8 +1355,12 @@ impl TranscriptInspector {
                 name,
             )));
         }
+        self.validate_element(name, ObjectCategory::Response)?;
         if !self.inspections_enabled() {
-            return self.add(name, "prover", ObjectCategory::Response, response.value);
+            self.backend.observe(name, &response.value);
+            return self.register_with_origin(
+                name, "prover", ObjectCategory::Response, response.value, None, None
+            );
         }
         let source = response.origin_id.ok_or(TranscriptError::InspectionUnavailable)?;
         if !Weak::ptr_eq(&response.inspection, &Arc::downgrade(&self.inspection)) {
@@ -1056,7 +1372,8 @@ impl TranscriptInspector {
         if source >= origins.len() {
             return Err(TranscriptError::InspectionUnavailable);
         }
-        self.add_with_origin(
+        self.backend.observe(name, &response.value);
+        self.register_with_origin(
             name, "prover", ObjectCategory::Response, response.value,
             Some(source), Some(&mut origins)
         )
@@ -1064,12 +1381,15 @@ impl TranscriptInspector {
 
     /// register an externally received response without assuming how the prover computed it
     /// the protocol verifier must still validate the response using its verification equations
-    pub fn add_received_response<V: Into<Value>>(
+    pub fn add_received_response<V>(
         &mut self,
         label: &str,
         value: V
-    ) -> Result<TaggedValue, TranscriptError> {
-        self.add(label, "prover", ObjectCategory::Response, value.into())
+    ) -> Result<TaggedValue<B::Value>, TranscriptError>
+    where
+        B: TranscriptInput<V>
+    {
+        self.add(label, "prover", ObjectCategory::Response, value)
     }
 
     /// optionally inspect registered operands without performing an arithmetic operation
@@ -1086,13 +1406,51 @@ impl TranscriptInspector {
             TranscriptError::UnknownElement(object2.into()))?;
         let origins = self.inspection.lock()
             .map_err(|_| TranscriptError::InspectionStatePoisoned)?;
-        let origin1 = info1.tagged_value.origin_id.ok_or(TranscriptError::InspectionUnavailable)?;
-        let origin2 = info2.tagged_value.origin_id.ok_or(TranscriptError::InspectionUnavailable)?;
+        let origin1 = info1.origin_id.ok_or(TranscriptError::InspectionUnavailable)?;
+        let origin2 = info2.origin_id.ok_or(TranscriptError::InspectionUnavailable)?;
         let left = origins.get(origin1).ok_or(TranscriptError::InspectionUnavailable)?;
         let right = origins.get(origin2).ok_or(TranscriptError::InspectionUnavailable)?;
         ValueOrigin::check_interaction(left, right, origin1, origin2)
     }
 
+}
+
+impl TranscriptInspector {
+    /// create several scalar challenges in one logical round using the original encoding
+    /// the supplied order applies only to this batch
+    pub fn record_challenges<H: FSHash>(
+        &mut self,
+        challenge_names: &[&str],
+        used_names: &[&str],
+        order: &BigInt
+    ) -> Result<Vec<TaggedValue>, TranscriptError> {
+        if challenge_names.is_empty() {
+            return Err(TranscriptError::TypeError(
+                "At least one challenge name is required".to_string()
+            ));
+        }
+        if order <= &BigInt::one() {
+            return Err(TranscriptError::TypeError("Order must be greater than one".to_string()));
+        }
+        self.generate_challenges(challenge_names, used_names, |backend| {
+            backend.challenges::<H>(challenge_names.len(), order)
+        })
+    }
+
+    /// create one scalar challenge and finish the current logical round
+    pub fn record_challenge<H: FSHash>(
+        &mut self,
+        challenge_name: &str,
+        used_names: &[&str],
+        order: &BigInt
+    ) -> Result<TaggedValue, TranscriptError> {
+        self.record_challenges::<H>(&[challenge_name], used_names, order)?
+            .into_iter()
+            .next()
+            .ok_or_else(|| TranscriptError::TypeError(
+                "Challenge generation returned no value".to_string()
+            ))
+    }
 }
 
 // allow using arbitrary hash-function compatible to Digest
@@ -1133,6 +1491,65 @@ mod tests {
         let transcript = test_transcript(b"full-by-default");
 
         assert_eq!(transcript.mode(), InspectionMode::Full);
+    }
+
+    #[test]
+    fn committed_response_keeps_source_at_a_new_submission_boundary() {
+        let mut transcript = test_transcript(b"commitment-binding");
+        transcript.add_generator("g", Value::int(2)).unwrap();
+        let message = transcript.add_message("m", Value::int(3)).unwrap();
+        let alpha = transcript.record_challenge::<sha3::Sha3_256>(
+            "alpha", &["g", "m"], &BigInt::from(17)
+        ).unwrap();
+        let response = (message * alpha).unwrap();
+        let source = response.origin_id.unwrap();
+        let commitment = transcript.add_commitment("c", Value::int(9)).unwrap();
+        let commitment_id = commitment.origin_id.unwrap();
+        let index = transcript.index;
+        let round = transcript.round;
+        let bytes = transcript.transcript_bytes().to_vec();
+        let elements = transcript.elements.len();
+
+        let bound = transcript.bind_committed_response("c", response).unwrap();
+        let origins = transcript.inspection.lock().unwrap();
+        let origin = &origins[bound.origin_id.unwrap()];
+        assert_eq!(origin.operation, OriginOperation::CommittedValue {
+            commitment: commitment_id, source: Some(source)
+        });
+        assert_eq!(origin.submitted_rounds.as_deref(), Some([1].as_slice()));
+        assert_eq!(origin.latest_challenge, None);
+        assert_eq!(origins[source].submitted_rounds.as_deref(), Some([0].as_slice()));
+        assert_eq!(origins[source].latest_challenge, Some(0));
+        assert_eq!(transcript.index, index);
+        assert_eq!(transcript.round, round);
+        assert_eq!(transcript.elements.len(), elements);
+        assert_eq!(transcript.transcript_bytes(), bytes);
+    }
+
+    #[test]
+    fn local_input_keeps_unknown_provenance_without_registration() {
+        for mode in [InspectionMode::Full, InspectionMode::Disabled] {
+            let transcript = TranscriptInspector::with_mode(b"local-input", mode);
+            let bytes = transcript.transcript_bytes().to_vec();
+            let value = transcript.track_local_value(Value::int(9)).unwrap();
+            assert_eq!(value.as_bigint(), Some(&BigInt::from(9)));
+            assert_eq!(transcript.index, 0);
+            assert_eq!(transcript.round, 0);
+            assert!(transcript.elements.is_empty());
+            assert!(transcript.challenges.is_empty());
+            assert_eq!(transcript.constant_num, 0);
+            assert_eq!(transcript.transcript_bytes(), bytes);
+            let origins = transcript.inspection.lock().unwrap();
+            if mode == InspectionMode::Full {
+                let origin = &origins[value.origin_id.unwrap()];
+                assert_eq!(origin.operation, OriginOperation::LocalInput);
+                assert!(origin.submitted_rounds.is_none());
+                assert!(origin.latest_challenge.is_none());
+            } else {
+                assert!(origins.is_empty());
+                assert!(value.origin_id.is_none());
+            }
+        }
     }
 
     #[test]
@@ -1363,10 +1780,10 @@ mod tests {
         let later = transcript.add_message("later", Value::int(5)).unwrap();
         let next = transcript.record_challenge::<Sha3_256>("next", &["g", "m", "later"], &BigInt::from(97)).unwrap();
         let response = ((challenge + next).unwrap() + message).unwrap();
-        transcript.add_response("z", response).unwrap();
+        let response = transcript.add_response("z", response).unwrap();
 
         assert!(transcript.check_cross_round_interaction("z", "later").is_ok());
-        assert!((transcript.elements["z"].tagged_value.clone() + later).is_ok());
+        assert!((response + later).is_ok());
     }
 
     #[test]
@@ -1465,7 +1882,7 @@ mod tests {
     fn add_response_rejects_repeated_response_name() {
         let mut transcript = test_transcript(b"repeated-response-name");
         let response = transcript.tag(Value::int(5));
-        transcript.add_response("z", response).unwrap();
+        let registered = transcript.add_response("z", response).unwrap();
         let before = transcript.transcript_bytes().to_vec();
 
         let response = transcript.tag(Value::int(7));
@@ -1474,7 +1891,8 @@ mod tests {
             Err(TranscriptError::TypeError(_))
         ));
         assert_eq!(transcript.transcript_bytes(), before);
-        assert_eq!(transcript.elements["z"].tagged_value.as_bigint(), Some(&BigInt::from(5)));
+        assert_eq!(transcript.elements["z"].origin_id, registered.origin_id);
+        assert_eq!(registered.as_bigint(), Some(&BigInt::from(5)));
     }
 
     #[test]
@@ -1625,7 +2043,7 @@ mod tests {
             .check_cross_round_interaction("mixed", "g")
             .is_ok());
         let origins = transcript.inspection.lock().unwrap();
-        let mixed = &origins[transcript.elements["mixed"].tagged_value.origin_id.unwrap()];
+        let mixed = &origins[transcript.elements["mixed"].origin_id.unwrap()];
         assert_eq!(mixed.submitted_rounds.as_deref(), Some((0..ROUND_COUNT).collect::<Vec<_>>().as_slice()));
         assert_eq!(mixed.latest_challenge, Some(ROUND_COUNT - 1));
     }

@@ -1,0 +1,505 @@
+From 16ae185feede4b62238d4a4f7fab080c7f7e1e40 Mon Sep 17 00:00:00 2001
+From: vareee <tikhrv@gmail.com>
+Date: Sun, 29 Nov 2026 19:54:54 +0300
+Subject: [PATCH] added field integration tests
+
+---
+ uni-stark/Cargo.toml                        |   2 +
+ uni-stark/README.md                         |  38 +++-
+ uni-stark/tests/fib_air.rs                  | 201 ++++++++++++++++++++
+ uni-stark/tests/preprocessed_no_next_row.rs | 190 ++++++++++++++++++
+ 4 files changed, 422 insertions(+), 9 deletions(-)
+
+diff --git a/uni-stark/Cargo.toml b/uni-stark/Cargo.toml
+index 61244f01f8120f44489a9b68543a86c30b9b6a7b..60b182e4577787cc1b887bbbacad07d688c70829 100644
+--- a/uni-stark/Cargo.toml
++++ b/uni-stark/Cargo.toml
+@@ -36,7 +36,9 @@ p3-circle = { path = "../circle" }
+ p3-commit = { path = "../commit", features = ["test-utils"] }
+ p3-dft = { path = "../dft" }
+ p3-fri = { path = "../fri", features = ["test-utils"] }
++p3-goldilocks = { path = "../goldilocks" }
+ p3-keccak = { path = "../keccak" }
++p3-koala-bear = { path = "../koala-bear" }
+ p3-matrix = { path = "../matrix" }
+ p3-merkle-tree = { path = "../merkle-tree" }
+ p3-mersenne-31 = { path = "../mersenne-31" }
+diff --git a/uni-stark/README.md b/uni-stark/README.md
+index 60f5739e16a194f5f17bc9e85de3773a3d424146..a7b7b07946ba022aad41cc28b7a4f0065cceea08 100644
+--- a/uni-stark/README.md
++++ b/uni-stark/README.md
+@@ -61,11 +61,26 @@ grinding difficulties. Driver tests compare challenges, witnesses, query indices
+ and the next sponge output on both sides. The uni-STARK driver test also covers
+ preprocessing. Full preprocessing runs now reuse the existing `CopyAir` in
+ `tests/preprocessed_no_next_row.rs`, whose main column must equal its prepared
+-column. At heights 8 and 32, three independently configured setups produce the
+-same preprocessing commitment and proof bytes in the original, `Full` and
+-`Disabled` paths; each proof verifies with every mode's independently prepared
+-verifier key. This covers current-row preprocessing with BabyBear and its
+-quartic extension, not hiding PCS or every preprocessed opening layout.
++column. BabyBear/quartic runs at heights 8 and 32. Goldilocks/quadratic and
++KoalaBear/quartic each run all nine combinations of heights 8/32/128 and maximum
++FRI folding arities 2/4/8. Every configuration independently prepares prover
++data and a verifier key in the original, `Full` and `Disabled` paths. Their
++widths, degrees and preprocessing commitments agree, proof bytes are identical,
++and each proof verifies with every mode's independently prepared key. The new
++field matrix adds 54 complete preprocessing proofs and 162 verifications.
++Assertions also check the actual current-row preprocessing opening and absence
++of an unused next-row opening. This covers non-hiding TwoAdicFriPcs; other
++preprocessed opening layouts and hiding PCS are outside this fixture.
++
++Full Fibonacci cycles also cover Goldilocks with its quadratic extension and
++KoalaBear with its quartic extension, using each field's native Poseidon2/MMCS
++configuration. For each new field, all nine combinations of heights 8/32/128 and
++maximum FRI folding arities 2/4/8 run the original, `Full` and `Disabled` paths.
++Every combination produces three byte-identical proofs and accepts all nine
++producer/verifier pairs: 54 proofs and 162 verifications across the two fields.
++The Goldilocks and KoalaBear matrices, both Fibonacci and preprocessing, use a
++final polynomial length of one and zero grinding bits. All configurations are
++test parameters, not recommended production security settings.
+ 
+ The `test-utils` feature supplies a scoped omission hook for negative tests. It
+ skips a real observation and its inspector registration together, leaving the
+@@ -75,6 +90,8 @@ Both prover and verifier return the mechanism's missing-input error before the
+ next native sample, without editing a journal. Those tests use zero grinding
+ difficulty so the inspector reaches that boundary before native pattern checks.
+ They model implementation mistakes, not discovered vulnerabilities in upstream.
++The same four omission scenarios run on Goldilocks and KoalaBear on both sides
++and require the inspector's `UnknownElementInChallenge`, not a native failure.
+ 
+ Preprocessing omission uses `with_unabsorbed_commitment_for_testing` from
+ `p3-challenger/test-utils`. Skipping the whole native call here is already caught
+@@ -84,8 +101,9 @@ opaque step while omitting its actual challenger absorption and inspector
+ registration. It preserves the native pattern, independently declared required
+ inputs and journal. Both complete prover and verifier entry points then return
+ `UnknownElementInChallenge("stark/alpha", "stark/preprocessed_commitment")`.
+-With `Disabled`, the faulted prover creates a different proof that the original
+-native verifier rejects. Subsequent correct runs reproduce the original proof
++These omission tests run on BabyBear/quartic, Goldilocks/quadratic and
++KoalaBear/quartic, using height 32 and binary FRI. With `Disabled`, the faulted
++prover creates a different proof that the original native verifier rejects. Subsequent correct runs reproduce the original proof
+ bytes. The one-shot fault is thread-local and restored on return or panic.
+ It adds no production inspection API or protocol operation and is inactive
+ without an explicitly enabled test hook.
+@@ -126,8 +144,10 @@ preceding FRI commitment before the second round's first addition. `Full`
+ returns `SuspiciousCrossRoundInteraction` directly from arithmetic on both
+ sides; `Disabled` proceeds and the invalid computation is rejected by native
+ verification. The scoped `p3-fri/test-utils` hook replaces an operand, never a
+-journal entry. Kernel tests compare three field combinations and arities 2–16,
+-including interpolation-point beta and retained query-index provenance.
++journal entry. These full-cycle arithmetic faults run on BabyBear, Goldilocks
++and KoalaBear with binary FRI and height 32. Kernel tests separately compare
++three field combinations and arities 2–16, including interpolation-point beta
++and retained query-index provenance.
+ 
+ Other PCS implementations, including `HidingFriPcs`, Circle and STIR, return
+ `InspectionUnsupported` when an inspected path is requested, including `Disabled`.
+diff --git a/uni-stark/tests/fib_air.rs b/uni-stark/tests/fib_air.rs
+index 52c7a1f38e69019c0d4ff7b736ed8fdba0f122b6..6a7ea6ce08f061f96df2b4f193382caaeceb9735 100644
+--- a/uni-stark/tests/fib_air.rs
++++ b/uni-stark/tests/fib_air.rs
+@@ -916,4 +916,205 @@ mod fs_inspection_tests {
+         )));
+         verify(&full, &FibonacciAir {}, &proof, &public_values).unwrap();
+     }
++
++    macro_rules! field_inspection_tests {
++        ($module:ident, $val:ty, $perm:ty, $degree:literal, $width:literal, $rate:literal, $digest:literal) => {
++            mod $module {
++                use super::*;
++
++                type Val = $val;
++                type Perm = $perm;
++                type MyHash = PaddingFreeSponge<Perm, $width, $rate, $digest>;
++                type MyCompress = TruncatedPermutation<Perm, 2, $digest, $width>;
++                type ValMmcs = MerkleTreeMmcs<
++                    <Val as Field>::Packing,
++                    <Val as Field>::Packing,
++                    MyHash,
++                    MyCompress,
++                    2,
++                    $digest
++                >;
++                type Challenge = BinomialExtensionField<Val, $degree>;
++                type ChallengeMmcs = ExtensionMmcs<Val, Challenge, ValMmcs>;
++                type Challenger = DuplexChallenger<Val, Perm, $width, $rate>;
++                type Pcs = TwoAdicFriPcs<Val, Radix2DitParallel<Val>, ValMmcs, ChallengeMmcs>;
++                type MyConfig = StarkConfig<Pcs, Challenge, Challenger>;
++
++                fn make_config(max_log_arity: usize) -> MyConfig {
++                    let mut rng = SmallRng::seed_from_u64(1);
++                    let perm = Perm::new_from_rng_128(&mut rng);
++                    let hash = MyHash::new(perm.clone());
++                    let compress = MyCompress::new(perm.clone());
++                    let val_mmcs = ValMmcs::new(hash, compress, 0);
++                    let challenge_mmcs = ChallengeMmcs::new(val_mmcs.clone());
++                    let fri_params = FriParameters {
++                        log_blowup: 2,
++                        log_final_poly_len: 0,
++                        max_log_arity,
++                        num_queries: 2,
++                        batch_proof_of_work_bits: 0,
++                        commit_proof_of_work_bits: 0,
++                        query_proof_of_work_bits: 0,
++                        mmcs: challenge_mmcs,
++                    };
++                    let pcs = Pcs::new(Radix2DitParallel::default(), val_mmcs, fri_params);
++                    MyConfig::new(pcs, Challenger::new(perm))
++                }
++
++                #[test]
++                fn inspection_preserves_proof_bytes() {
++                    for height in [8, 32, 128] {
++                        for max_log_arity in [1, 2, 3] {
++                            let arity = 1 << max_log_arity;
++                            let configs = [
++                                make_config(max_log_arity),
++                                make_config(max_log_arity)
++                                    .with_transcript_inspection(InspectionMode::Full),
++                                make_config(max_log_arity)
++                                    .with_transcript_inspection(InspectionMode::Disabled)
++                            ];
++                            let trace = generate_trace_rows::<Val>(0, 1, height);
++                            let public_values = vec![Val::ZERO, Val::ONE, *trace.values.last().unwrap()];
++                            let proofs: Vec<_> = configs.iter().enumerate().map(|(producer, config)| {
++                                prove(config, &FibonacciAir {}, trace.clone(), &public_values)
++                                    .unwrap_or_else(|error| panic!(
++                                        "{}: height={height}, max_log_arity={max_log_arity}, arity={arity}, producer={producer}: {error:?}",
++                                        stringify!($module)
++                                    ))
++                            }).collect();
++                            let bytes = postcard::to_allocvec(&proofs[0]).unwrap();
++
++                            // each producer is checked by all three verifier modes
++                            for (producer, proof) in proofs.iter().enumerate() {
++                                assert_eq!(
++                                    postcard::to_allocvec(proof).unwrap(), bytes,
++                                    "{}: height={height}, max_log_arity={max_log_arity}, arity={arity}, producer={producer}",
++                                    stringify!($module)
++                                );
++                                for (verifier, config) in configs.iter().enumerate() {
++                                    verify(config, &FibonacciAir {}, proof, &public_values)
++                                        .unwrap_or_else(|error| panic!(
++                                            "{}: height={height}, max_log_arity={max_log_arity}, arity={arity}, producer={producer}, verifier={verifier}: {error:?}",
++                                            stringify!($module)
++                                        ));
++                                }
++                            }
++                        }
++                    }
++                }
++
++                #[test]
++                fn inspection_detects_omitted_prover_inputs() {
++                    let config = make_config(1).with_transcript_inspection(InspectionMode::Full);
++                    for label in [
++                        "stark/quotient_commitment", "pcs/opening/2", "fri/commitment/1", "fri/final_poly"
++                    ] {
++                        let trace = generate_trace_rows::<Val>(0, 1, 32);
++                        let public_values = vec![Val::ZERO, Val::ONE, *trace.values.last().unwrap()];
++                        let result = with_omitted_input_for_testing(label, || {
++                            prove(&config, &FibonacciAir {}, trace, &public_values)
++                        });
++                        match result.err().expect("the missing native operation must be detected") {
++                            ProvingError::TranscriptInspection { source }
++                            | ProvingError::Pcs { source: p3_fri::FriProverError::Inspection(source), .. } => {
++                                assert_missing_input(source, label);
++                            }
++                            error => panic!("expected inspector rejection for {label}, got {error:?}"),
++                        }
++                    }
++                }
++
++                #[test]
++                fn inspection_detects_omitted_verifier_inputs() {
++                    let config = make_config(1).with_transcript_inspection(InspectionMode::Full);
++                    let trace = generate_trace_rows::<Val>(0, 1, 32);
++                    let public_values = vec![Val::ZERO, Val::ONE, *trace.values.last().unwrap()];
++                    let proof = prove(&config, &FibonacciAir {}, trace, &public_values).unwrap();
++                    verify(&config, &FibonacciAir {}, &proof, &public_values).unwrap();
++                    for label in [
++                        "stark/quotient_commitment", "pcs/opening/2", "fri/commitment/1", "fri/final_poly"
++                    ] {
++                        let result = with_omitted_input_for_testing(label, || {
++                            verify(&config, &FibonacciAir {}, &proof, &public_values)
++                        });
++                        match result.expect_err("the missing native operation must be detected") {
++                            VerificationError::TranscriptInspection { source }
++                            | VerificationError::InvalidOpeningArgument(p3_fri::verifier::FriError::Inspection(source)) => {
++                                assert_missing_input(source, label);
++                            }
++                            error => panic!("expected inspector rejection for {label}, got {error:?}"),
++                        }
++                    }
++                    verify(&config, &FibonacciAir {}, &proof, &public_values).unwrap();
++                }
++
++                #[test]
++                fn inspection_detects_previous_round_value_in_prover() {
++                    let full = make_config(1).with_transcript_inspection(InspectionMode::Full);
++                    let disabled = make_config(1).with_transcript_inspection(InspectionMode::Disabled);
++                    let native = make_config(1);
++                    let trace = generate_trace_rows::<Val>(0, 1, 32);
++                    let public_values = vec![Val::ZERO, Val::ONE, *trace.values.last().unwrap()];
++                    let error = with_previous_round_value_for_testing(|| {
++                        prove(&full, &FibonacciAir {}, trace.clone(), &public_values)
++                    }).err().expect("the real stale operand must be rejected by arithmetic");
++                    assert!(matches!(error, ProvingError::Pcs {
++                        source: p3_fri::FriProverError::Inspection(
++                            TranscriptError::SuspiciousCrossRoundInteraction(_, _)
++                        ), ..
++                    }));
++
++                    let proof = with_previous_round_value_for_testing(|| {
++                        prove(&disabled, &FibonacciAir {}, trace.clone(), &public_values)
++                    }).unwrap();
++                    assert!(verify(&native, &FibonacciAir {}, &proof, &public_values).is_err());
++                    let proof = prove(&full, &FibonacciAir {}, trace, &public_values).unwrap();
++                    verify(&full, &FibonacciAir {}, &proof, &public_values).unwrap();
++                }
++
++                #[test]
++                fn inspection_detects_previous_round_value_in_verifier() {
++                    let full = make_config(1).with_transcript_inspection(InspectionMode::Full);
++                    let disabled = make_config(1).with_transcript_inspection(InspectionMode::Disabled);
++                    let trace = generate_trace_rows::<Val>(0, 1, 32);
++                    let public_values = vec![Val::ZERO, Val::ONE, *trace.values.last().unwrap()];
++                    let proof = prove(&full, &FibonacciAir {}, trace, &public_values).unwrap();
++                    let error = with_previous_round_value_for_testing(|| {
++                        verify(&full, &FibonacciAir {}, &proof, &public_values)
++                    }).expect_err("the real stale operand must be rejected by arithmetic");
++                    assert!(matches!(error, VerificationError::InvalidOpeningArgument(
++                        p3_fri::verifier::FriError::Inspection(
++                            TranscriptError::SuspiciousCrossRoundInteraction(_, _)
++                        )
++                    )));
++                    let error = with_previous_round_value_for_testing(|| {
++                        verify(&disabled, &FibonacciAir {}, &proof, &public_values)
++                    }).expect_err("native verification must still reject the wrong fold");
++                    assert!(matches!(error, VerificationError::InvalidOpeningArgument(
++                        p3_fri::verifier::FriError::FinalPolyMismatch
++                    )));
++                    verify(&full, &FibonacciAir {}, &proof, &public_values).unwrap();
++                }
++            }
++        };
++    }
++
++    field_inspection_tests!(
++        goldilocks,
++        p3_goldilocks::Goldilocks,
++        p3_goldilocks::Poseidon2Goldilocks<8>,
++        2,
++        8,
++        4,
++        4
++    );
++    field_inspection_tests!(
++        koala_bear,
++        p3_koala_bear::KoalaBear,
++        p3_koala_bear::Poseidon2KoalaBear<16>,
++        4,
++        16,
++        8,
++        8
++    );
+ }
+diff --git a/uni-stark/tests/preprocessed_no_next_row.rs b/uni-stark/tests/preprocessed_no_next_row.rs
+index a7c6c4b53c0c47d227aca79ebea2257308f4a81e..eee1847c41e54b9cb96dbaf2fa0300ec32ca8f26 100644
+--- a/uni-stark/tests/preprocessed_no_next_row.rs
++++ b/uni-stark/tests/preprocessed_no_next_row.rs
+@@ -298,4 +298,194 @@ mod fs_inspection_tests {
+         assert_eq!(postcard::to_allocvec(&recovered).unwrap(), bytes);
+         verify_with_preprocessed(&config, &air, &recovered, &[], Some(&vk)).unwrap();
+     }
++
++    macro_rules! field_preprocessing_tests {
++        ($module:ident, $val:ty, $perm:ty, $degree:literal, $width:literal, $rate:literal, $digest:literal) => {
++            mod $module {
++                use super::*;
++
++                type Val = $val;
++                type Perm = $perm;
++                type MyHash = PaddingFreeSponge<Perm, $width, $rate, $digest>;
++                type MyCompress = TruncatedPermutation<Perm, 2, $digest, $width>;
++                type ValMmcs = MerkleTreeMmcs<
++                    <Val as Field>::Packing,
++                    <Val as Field>::Packing,
++                    MyHash,
++                    MyCompress,
++                    2,
++                    $digest
++                >;
++                type Challenge = BinomialExtensionField<Val, $degree>;
++                type ChallengeMmcs = ExtensionMmcs<Val, Challenge, ValMmcs>;
++                type Challenger = DuplexChallenger<Val, Perm, $width, $rate>;
++                type Pcs = TwoAdicFriPcs<Val, Radix2DitParallel<Val>, ValMmcs, ChallengeMmcs>;
++                type MyConfig = StarkConfig<Pcs, Challenge, Challenger>;
++
++                fn make_config(max_log_arity: usize) -> MyConfig {
++                    let mut rng = SmallRng::seed_from_u64(1);
++                    let perm = Perm::new_from_rng_128(&mut rng);
++                    let hash = MyHash::new(perm.clone());
++                    let compress = MyCompress::new(perm.clone());
++                    let val_mmcs = ValMmcs::new(hash, compress, 0);
++                    let challenge_mmcs = ChallengeMmcs::new(val_mmcs.clone());
++                    let fri_params = FriParameters {
++                        log_blowup: 2,
++                        log_final_poly_len: 0,
++                        max_log_arity,
++                        num_queries: 2,
++                        batch_proof_of_work_bits: 0,
++                        commit_proof_of_work_bits: 0,
++                        query_proof_of_work_bits: 0,
++                        mmcs: challenge_mmcs,
++                    };
++                    let pcs = Pcs::new(Radix2DitParallel::default(), val_mmcs, fri_params);
++                    MyConfig::new(pcs, Challenger::new(perm))
++                }
++
++                fn copy_trace(num_rows: usize) -> RowMajorMatrix<Val> {
++                    RowMajorMatrix::new((0..num_rows).map(Val::from_usize).collect(), 1)
++                }
++
++                #[test]
++                fn inspection_preserves_preprocessed_proof_bytes() {
++                    for degree_bits in [3, 5, 7] {
++                        let num_rows = 1 << degree_bits;
++                        let air = CopyAir { num_rows };
++                        for max_log_arity in [1, 2, 3] {
++                            let arity = 1 << max_log_arity;
++                            let context = format!(
++                                "{}: height={num_rows}, max_log_arity={max_log_arity}, arity={arity}",
++                                stringify!($module)
++                            );
++                            let configs = [
++                                make_config(max_log_arity),
++                                make_config(max_log_arity)
++                                    .with_transcript_inspection(InspectionMode::Full),
++                                make_config(max_log_arity)
++                                    .with_transcript_inspection(InspectionMode::Disabled)
++                            ];
++                            // each mode prepares its own committed column and verifier key
++                            let setups: Vec<_> = configs.iter().enumerate().map(|(mode, config)| {
++                                setup_preprocessed::<MyConfig, _>(config, &air, degree_bits)
++                                    .unwrap_or_else(|error| panic!("{context}, setup_mode={mode}: {error:?}"))
++                                    .unwrap_or_else(|| panic!("{context}, setup_mode={mode}: missing preprocessing"))
++                            }).collect();
++                            let commitment = postcard::to_allocvec(&setups[0].1.commitment).unwrap();
++                            for (mode, (data, vk)) in setups.iter().enumerate() {
++                                assert_eq!(data.width, 1, "{context}, setup_mode={mode}");
++                                assert_eq!(vk.width, 1, "{context}, setup_mode={mode}");
++                                assert_eq!(data.degree_bits, degree_bits, "{context}, setup_mode={mode}");
++                                assert_eq!(vk.degree_bits, degree_bits, "{context}, setup_mode={mode}");
++                                assert_eq!(
++                                    postcard::to_allocvec(&data.commitment).unwrap(), commitment,
++                                    "{context}, setup_mode={mode}"
++                                );
++                                assert_eq!(
++                                    postcard::to_allocvec(&vk.commitment).unwrap(), commitment,
++                                    "{context}, setup_mode={mode}"
++                                );
++                            }
++                            let proofs: Vec<_> = configs.iter().zip(&setups).enumerate().map(|(producer, (config, (data, _)))| {
++                                prove_with_preprocessed(config, &air, copy_trace(num_rows), &[], Some(data))
++                                    .unwrap_or_else(|error| panic!("{context}, producer={producer}: {error:?}"))
++                            }).collect();
++                            let bytes = postcard::to_allocvec(&proofs[0]).unwrap();
++                            for (producer, proof) in proofs.iter().enumerate() {
++                                assert_eq!(
++                                    postcard::to_allocvec(proof).unwrap(), bytes,
++                                    "{context}, producer={producer}"
++                                );
++                                let openings = proof.opened_values.preprocessed.as_ref()
++                                    .unwrap_or_else(|| panic!("{context}, producer={producer}: missing preprocessing openings"));
++                                assert_eq!(openings.local.len(), 1, "{context}, producer={producer}");
++                                assert!(openings.next.is_none(), "{context}, producer={producer}");
++                                // every producer is checked with each independently prepared verifier key
++                                for (verifier, (config, (_, vk))) in configs.iter().zip(&setups).enumerate() {
++                                    verify_with_preprocessed(config, &air, proof, &[], Some(vk))
++                                        .unwrap_or_else(|error| panic!(
++                                            "{context}, producer={producer}, verifier={verifier}: {error:?}"
++                                        ));
++                                }
++                            }
++                        }
++                    }
++                }
++
++                #[test]
++                fn inspection_detects_omitted_preprocessing_in_prover() {
++                    let config = make_config(1).with_transcript_inspection(InspectionMode::Full);
++                    let air = CopyAir { num_rows: 32 };
++                    let (data, vk) = setup_preprocessed::<MyConfig, _>(&config, &air, 5).unwrap().unwrap();
++                    let proof = prove_with_preprocessed(&config, &air, copy_trace(32), &[], Some(&data)).unwrap();
++                    verify_with_preprocessed(&config, &air, &proof, &[], Some(&vk)).unwrap();
++                    let bytes = postcard::to_allocvec(&proof).unwrap();
++
++                    // the actual data and key remain present while the commitment absorption is skipped
++                    let error = with_unabsorbed_commitment_for_testing("stark/preprocessed_commitment", || {
++                        prove_with_preprocessed(&config, &air, copy_trace(32), &[], Some(&data))
++                    }).err().expect("the missing preprocessing commitment must be detected");
++                    match error {
++                        ProvingError::TranscriptInspection { source } => assert_missing_preprocessing(source),
++                        error => panic!("expected inspector rejection before alpha, got {error:?}"),
++                    }
++
++                    // the disabled path exposes the changed native transcript to the original verifier
++                    let disabled = make_config(1).with_transcript_inspection(InspectionMode::Disabled);
++                    let native = make_config(1);
++                    let changed = with_unabsorbed_commitment_for_testing("stark/preprocessed_commitment", || {
++                        prove_with_preprocessed(&disabled, &air, copy_trace(32), &[], Some(&data))
++                    }).expect("the disabled path must complete the altered native transcript");
++                    assert_ne!(postcard::to_allocvec(&changed).unwrap(), bytes);
++                    assert!(verify_with_preprocessed(&native, &air, &changed, &[], Some(&vk)).is_err());
++
++                    let recovered = prove_with_preprocessed(&config, &air, copy_trace(32), &[], Some(&data)).unwrap();
++                    assert_eq!(postcard::to_allocvec(&recovered).unwrap(), bytes);
++                    verify_with_preprocessed(&config, &air, &recovered, &[], Some(&vk)).unwrap();
++                }
++
++                #[test]
++                fn inspection_detects_omitted_preprocessing_in_verifier() {
++                    let config = make_config(1).with_transcript_inspection(InspectionMode::Full);
++                    let air = CopyAir { num_rows: 32 };
++                    let (data, vk) = setup_preprocessed::<MyConfig, _>(&config, &air, 5).unwrap().unwrap();
++                    let proof = prove_with_preprocessed(&config, &air, copy_trace(32), &[], Some(&data)).unwrap();
++                    verify_with_preprocessed(&config, &air, &proof, &[], Some(&vk)).unwrap();
++                    let bytes = postcard::to_allocvec(&proof).unwrap();
++
++                    let error = with_unabsorbed_commitment_for_testing("stark/preprocessed_commitment", || {
++                        verify_with_preprocessed(&config, &air, &proof, &[], Some(&vk))
++                    }).expect_err("the missing preprocessing commitment must be detected");
++                    match error {
++                        VerificationError::TranscriptInspection { source } => assert_missing_preprocessing(source),
++                        error => panic!("expected inspector rejection before alpha, got {error:?}"),
++                    }
++
++                    verify_with_preprocessed(&config, &air, &proof, &[], Some(&vk)).unwrap();
++                    let recovered = prove_with_preprocessed(&config, &air, copy_trace(32), &[], Some(&data)).unwrap();
++                    assert_eq!(postcard::to_allocvec(&recovered).unwrap(), bytes);
++                    verify_with_preprocessed(&config, &air, &recovered, &[], Some(&vk)).unwrap();
++                }
++            }
++        };
++    }
++
++    field_preprocessing_tests!(
++        goldilocks,
++        p3_goldilocks::Goldilocks,
++        p3_goldilocks::Poseidon2Goldilocks<8>,
++        2,
++        8,
++        4,
++        4
++    );
++    field_preprocessing_tests!(
++        koala_bear,
++        p3_koala_bear::KoalaBear,
++        p3_koala_bear::Poseidon2KoalaBear<16>,
++        4,
++        16,
++        8,
++        8
++    );
+ }

@@ -1,0 +1,4057 @@
+From 4e32b6eafd9b548fc9073e5ced1959e9a47b6085 Mon Sep 17 00:00:00 2001
+From: vareee <tikhrv@gmail.com>
+Date: Sun, 29 Nov 2026 19:54:53 +0300
+Subject: [PATCH] added transcript inspection to plonky3
+
+---
+ challenger/Cargo.toml           |   2 +
+ challenger/src/fs/inspection.rs | 432 +++++++++++++++++++++++++
+ challenger/src/fs/mod.rs        |   2 +
+ commit/Cargo.toml               |   3 +-
+ commit/src/pcs/univariate.rs    |  40 +++
+ fri/Cargo.toml                  |   3 +
+ fri/src/config.rs               |  37 ++-
+ fri/src/hiding_pcs.rs           |   3 +-
+ fri/src/pcs_transcript.rs       | 180 +++++++++--
+ fri/src/prover.rs               | 321 ++++++++++++++++++-
+ fri/src/transcript.rs           | 408 +++++++++++++++++++++---
+ fri/src/two_adic_pcs.rs         | 543 ++++++++++++++++++++++++++++----
+ fri/src/verifier.rs             | 220 ++++++++++++-
+ uni-stark/Cargo.toml            |   4 +-
+ uni-stark/README.md             | 109 +++++++
+ uni-stark/src/config.rs         |  30 ++
+ uni-stark/src/error.rs          |  20 ++
+ uni-stark/src/lib.rs            |   2 +
+ uni-stark/src/prover.rs         |  54 +++-
+ uni-stark/src/transcript.rs     | 443 ++++++++++++++++++++++++++
+ uni-stark/src/verifier.rs       |  57 ++++
+ uni-stark/tests/fib_air.rs      | 214 ++++++++++++-
+ 22 files changed, 2963 insertions(+), 164 deletions(-)
+ create mode 100644 challenger/src/fs/inspection.rs
+
+diff --git a/challenger/Cargo.toml b/challenger/Cargo.toml
+index 2749ecf37bfef62bb20170dec956137b070ef27c..191667752d62f4cc371b38f7ea92fcd8f2326b9f 100644
+--- a/challenger/Cargo.toml
++++ b/challenger/Cargo.toml
+@@ -10,11 +10,13 @@ keywords.workspace = true
+ categories.workspace = true
+ 
+ [features]
++fs-inspection = ["dep:fs_vuln_detection"]
+ parallel = ["p3-maybe-rayon/parallel"]
+ # Shared transcript-seed checks, pulled in as a dev-dependency by consumers.
+ test-utils = []
+ 
+ [dependencies]
++fs_vuln_detection = { path = "../../nir", optional = true }
+ p3-field.workspace = true
+ p3-keccak.workspace = true
+ p3-maybe-rayon.workspace = true
+diff --git a/challenger/src/fs/inspection.rs b/challenger/src/fs/inspection.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..3d810e6f963afd633611e34ec08a1968010d7f43
+--- /dev/null
++++ b/challenger/src/fs/inspection.rs
+@@ -0,0 +1,432 @@
++//! scoped native operations using one inspector throughout a composed protocol
++
++use alloc::string::{String, ToString};
++use alloc::format;
++use alloc::vec::Vec;
++use core::marker::PhantomData;
++
++use fs_vuln_detection::{
++    ChallengeSource, InspectionMode, TaggedValue, TranscriptError, TranscriptInput, TranscriptInspector,
++};
++
++/// omit one native input operation in contexts created by a test closure
++///
++/// fault injection skips both the real observation and its inspector registration
++/// expected-input declarations remain intact and no journal entries are edited
++/// the thread-local setting is restored when the closure returns or unwinds
++#[cfg(feature = "test-utils")]
++pub fn with_omitted_input_for_testing<R>(label: &str, run: impl FnOnce() -> R) -> R {
++    faults::with_omitted_input(label, run)
++}
++
++#[cfg(feature = "test-utils")]
++mod faults {
++    extern crate std;
++
++    use alloc::string::{String, ToString};
++    use core::cell::RefCell;
++
++    std::thread_local! {
++        static OMITTED_INPUT: RefCell<Option<String>> = const { RefCell::new(None) };
++    }
++
++    struct Restore(Option<String>);
++
++    impl Drop for Restore {
++        fn drop(&mut self) {
++            OMITTED_INPUT.with(|slot| {
++                slot.replace(self.0.take());
++            });
++        }
++    }
++
++    pub(super) fn snapshot() -> Option<String> {
++        OMITTED_INPUT.with(|slot| slot.borrow().clone())
++    }
++
++    pub(super) fn with_omitted_input<R>(label: &str, run: impl FnOnce() -> R) -> R {
++        let previous = OMITTED_INPUT.with(|slot| slot.replace(Some(label.to_string())));
++        let _restore = Restore(previous);
++        run()
++    }
++}
++
++/// one inspector and independently declared inputs shared by protocol phases
++///
++/// the context carries no cryptographic transcript and creates no second journal
++/// each operation temporarily attaches the actual native observation or sampler
++/// names are diagnostic identities and are not passed to the native operation
++/// after a native callback panics, discard this context and the native transcript
++pub struct InspectionContext {
++    inspector: Option<TranscriptInspector<()>>,
++    required_inputs: Vec<String>,
++    constant_count: usize,
++    #[cfg(feature = "test-utils")]
++    omitted_input: Option<String>,
++}
++
++impl InspectionContext {
++    /// create a context for a protocol without a separate generator input
++    pub fn new(mode: InspectionMode) -> Self {
++        Self {
++            inspector: Some(
++                TranscriptInspector::with_backend_and_mode((), mode).require_generator(false)
++            ),
++            required_inputs: Vec::new(),
++            constant_count: 0,
++            #[cfg(feature = "test-utils")]
++            omitted_input: faults::snapshot(),
++        }
++    }
++
++    /// declare an input from protocol structure before attempting its observation
++    ///
++    /// declarations are cumulative across phases and independent of observed events
++    /// repeated declarations remain visible to the inspector's duplicate-input check
++    pub fn expect_input(&mut self, label: &str) {
++        self.required_inputs.push(label.to_string());
++    }
++
++    #[cfg(feature = "test-utils")]
++    fn omit_input(&mut self, label: &str) -> bool {
++        if self.omitted_input.as_deref() == Some(label) {
++            self.omitted_input = None;
++            true
++        } else {
++            false
++        }
++    }
++
++    /// include a commitment through exactly one real native observation
++    pub fn observe_commitment<T>(
++        &mut self,
++        label: &str,
++        value: T,
++        observe: impl FnOnce(&T)
++    ) -> Result<(), TranscriptError> {
++        #[cfg(feature = "test-utils")]
++        if self.omit_input(label) {
++            return Ok(());
++        }
++        let mut inspector = self.inspector.take()
++            .ok_or(TranscriptError::InspectionUnavailable)?
++            .map_backend(|()| Observation::new(observe));
++        let result = inspector.add_commitment(label, value).map(|_| ());
++        self.inspector = Some(inspector.map_backend(|_| ()));
++        result
++    }
++
++    /// include a message through exactly one real native observation
++    pub fn observe_message<T>(
++        &mut self,
++        label: &str,
++        value: T,
++        observe: impl FnOnce(&T)
++    ) -> Result<(), TranscriptError> {
++        self.observe_message_tagged(label, value, observe).map(|_| ())
++    }
++
++    /// preserve an observed message's origin, or return none for a test omission
++    pub fn observe_message_tagged<T>(
++        &mut self,
++        label: &str,
++        value: T,
++        observe: impl FnOnce(&T)
++    ) -> Result<Option<TaggedValue<T>>, TranscriptError> {
++        #[cfg(feature = "test-utils")]
++        if self.omit_input(label) {
++            return Ok(None);
++        }
++        let mut inspector = self.inspector.take()
++            .ok_or(TranscriptError::InspectionUnavailable)?
++            .map_backend(|()| Observation::new(observe));
++        let result = inspector.add_message(label, value).map(Some);
++        self.inspector = Some(inspector.map_backend(|_| ()));
++        result
++    }
++
++    /// observe a computed response once while preserving its arithmetic provenance
++    pub fn observe_response<T>(
++        &mut self,
++        label: &str,
++        value: TaggedValue<T>,
++        observe: impl FnOnce(&T)
++    ) -> Result<(), TranscriptError> {
++        #[cfg(feature = "test-utils")]
++        if self.omit_input(label) {
++            return Ok(());
++        }
++        let mut inspector = self.inspector.take()
++            .ok_or(TranscriptError::InspectionUnavailable)?
++            .map_backend(|()| Observation::new(observe));
++        let result = inspector.add_response(label, value).map(|_| ());
++        self.inspector = Some(inspector.map_backend(|_| ()));
++        result
++    }
++
++    /// validate declared inputs before performing exactly one native sampling request
++    ///
++    /// a native request can return a scalar, an extension element or a query batch
++    /// the returned value is never absorbed or converted by the inspector
++    pub fn sample<T>(
++        &mut self,
++        label: &str,
++        sample: impl FnOnce() -> T
++    ) -> Result<T, TranscriptError> {
++        self.sample_tagged(label, sample).map(TaggedValue::into_value)
++    }
++
++    /// retain the provenance of the value returned by the native sampler
++    pub fn sample_tagged<T>(
++        &mut self,
++        label: &str,
++        sample: impl FnOnce() -> T
++    ) -> Result<TaggedValue<T>, TranscriptError> {
++        let mut inspector = self.inspector.take()
++            .ok_or(TranscriptError::InspectionUnavailable)?
++            .map_backend(|()| Sampling::new(sample));
++        let required: Vec<_> = self.required_inputs.iter().map(String::as_str).collect();
++        let result = inspector.sample_challenge::<T>(label, &required, &());
++        self.inspector = Some(inspector.map_backend(|_| ()));
++        result
++    }
++
++    /// tag a fixed arithmetic parameter without observing it in the native transcript
++    pub fn constant<T>(&mut self, value: T) -> Result<TaggedValue<T>, TranscriptError> {
++        let mut inspector = self.inspector.take()
++            .ok_or(TranscriptError::InspectionUnavailable)?
++            .map_backend(|()| Observation::new(|_: &T| unreachable!("constants are not observed")));
++        let label = format!("inspection/constant/{}", self.constant_count);
++        let result = inspector.add_constant(&label, value);
++        self.inspector = Some(inspector.map_backend(|_| ()));
++        if result.is_ok() {
++            self.constant_count += 1;
++        }
++        result
++    }
++
++    /// enter a local value whose computation before this boundary was not instrumented
++    /// this records neither inclusion in a transcript nor a dependency on a challenge
++    pub fn track_local_value<T>(&self, value: T) -> Result<TaggedValue<T>, TranscriptError> {
++        self.inspector.as_ref().ok_or(TranscriptError::InspectionUnavailable)?
++            .track_local_value(value)
++    }
++
++    /// associate native payload with its actual commitment, subject to native authentication
++    pub fn bind_committed_value<T>(
++        &self,
++        label: &str,
++        value: T
++    ) -> Result<TaggedValue<T>, TranscriptError> {
++        self.inspector.as_ref().ok_or(TranscriptError::InspectionUnavailable)?
++            .bind_committed_value(label, value)
++    }
++
++    /// retain the computed source when its value is committed in a subsequent round
++    pub fn bind_committed_response<T>(
++        &self,
++        label: &str,
++        value: TaggedValue<T>
++    ) -> Result<TaggedValue<T>, TranscriptError> {
++        self.inspector.as_ref().ok_or(TranscriptError::InspectionUnavailable)?
++            .bind_committed_response(label, value)
++    }
++}
++
++struct Observation<T, O> {
++    observe: Option<O>,
++    _value: PhantomData<fn(T)>,
++}
++
++impl<T, O: FnOnce(&T)> Observation<T, O> {
++    fn new(observe: O) -> Self {
++        Self { observe: Some(observe), _value: PhantomData }
++    }
++}
++
++impl<T, O: FnOnce(&T)> TranscriptInput<T> for Observation<T, O> {
++    type Value = T;
++
++    fn into_value(value: T) -> T {
++        value
++    }
++
++    fn observe(&mut self, _: &str, value: &T) {
++        self.observe.take().expect("one native observation per input")(value);
++    }
++}
++
++struct Sampling<T, S> {
++    sample: Option<S>,
++    _value: PhantomData<fn() -> T>,
++}
++
++impl<T, S: FnOnce() -> T> Sampling<T, S> {
++    fn new(sample: S) -> Self {
++        Self { sample: Some(sample), _value: PhantomData }
++    }
++}
++
++impl<T, S: FnOnce() -> T> ChallengeSource<T> for Sampling<T, S> {
++    type Parameters = ();
++
++    fn sample(&mut self, _: &str, _: &()) -> T {
++        self.sample.take().expect("one native sample per request")()
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use core::cell::Cell;
++
++    use super::*;
++
++    #[test]
++    fn native_operations_run_once_across_phases() {
++        for mode in [InspectionMode::Full, InspectionMode::Disabled] {
++            let mut context = InspectionContext::new(mode);
++            let observations = Cell::new(0);
++            let samples = Cell::new(0);
++            context.expect_input("uni/public");
++            context.observe_message("uni/public", 3u32, |value| {
++                assert_eq!(*value, 3);
++                observations.set(observations.get() + 1);
++            }).unwrap();
++            let alpha = context.sample("uni/alpha", || {
++                samples.set(samples.get() + 1);
++                11u32
++            }).unwrap();
++            assert_eq!(alpha, 11);
++
++            context.expect_input("fri/commitment/0");
++            context.observe_commitment("fri/commitment/0", [7u8; 8], |value| {
++                assert_eq!(*value, [7; 8]);
++                observations.set(observations.get() + 1);
++            }).unwrap();
++            let queries = context.sample("fri/queries", || {
++                samples.set(samples.get() + 1);
++                alloc::vec![1usize, 4, 9]
++            }).unwrap();
++            assert_eq!(queries, [1, 4, 9]);
++            assert_eq!(observations.get(), 2);
++            assert_eq!(samples.get(), 2);
++        }
++    }
++
++    #[test]
++    fn missing_declared_input_is_rejected_before_sampling() {
++        let mut context = InspectionContext::new(InspectionMode::Full);
++        let observed = Cell::new(0);
++        context.expect_input("uni/public");
++        context.observe_message("uni/public", 3u32, |value| observed.set(*value)).unwrap();
++        context.sample("uni/alpha", || 11u32).unwrap();
++
++        context.expect_input("fri/commitment/0");
++        let samples = Cell::new(0);
++        let result = context.sample("fri/beta/0", || {
++            samples.set(samples.get() + 1);
++            13u32
++        });
++        assert!(matches!(result, Err(TranscriptError::UnknownElementInChallenge(_, _))));
++        assert_eq!(samples.get(), 0);
++
++        context.observe_commitment("fri/commitment/0", [7u8; 8], |value| {
++            observed.set(observed.get() + u32::from(value[0]));
++        }).unwrap();
++        assert_eq!(context.sample("fri/beta/0", || 13u32).unwrap(), 13);
++        assert_eq!(observed.get(), 10);
++    }
++
++    #[test]
++    fn repeated_input_declarations_are_not_silently_removed() {
++        let mut context = InspectionContext::new(InspectionMode::Full);
++        let observed = Cell::new(0);
++        context.expect_input("public");
++        context.expect_input("public");
++        context.observe_message("public", 3u32, |value| observed.set(*value)).unwrap();
++        assert!(matches!(
++            context.sample("alpha", || 11u32),
++            Err(TranscriptError::DuplicateElementsInChallenge)
++        ));
++        assert_eq!(observed.get(), 3);
++    }
++
++    #[cfg(panic = "unwind")]
++    #[test]
++    fn panicking_native_callback_makes_context_unavailable() {
++        use std::panic::{AssertUnwindSafe, catch_unwind};
++
++        let mut context = InspectionContext::new(InspectionMode::Full);
++        context.expect_input("public");
++        let observed = Cell::new(0);
++        let panic = catch_unwind(AssertUnwindSafe(|| {
++            let _ = context.observe_message("public", 3u32, |value| {
++                observed.set(*value);
++                panic!("native observation failed after mutation");
++            });
++        }));
++        assert!(panic.is_err());
++        assert_eq!(observed.get(), 3);
++
++        let sampled = Cell::new(false);
++        assert!(matches!(
++            context.sample("alpha", || { sampled.set(true); 11u32 }),
++            Err(TranscriptError::InspectionUnavailable)
++        ));
++        assert!(!sampled.get());
++    }
++
++    #[cfg(feature = "test-utils")]
++    #[test]
++    fn fault_injection_skips_the_whole_observation_once() {
++        with_omitted_input_for_testing("fri/commitment/0", || {
++            let mut context = InspectionContext::new(InspectionMode::Full);
++            let observations = Cell::new(0);
++            context.expect_input("uni/public");
++            context.observe_message("uni/public", 3u32, |_| {
++                observations.set(observations.get() + 1);
++            }).unwrap();
++            context.sample("uni/alpha", || 11u32).unwrap();
++
++            context.expect_input("fri/commitment/0");
++            context.observe_commitment("fri/commitment/0", [7u8; 8], |_| {
++                observations.set(observations.get() + 1);
++            }).unwrap();
++            assert_eq!(observations.get(), 1);
++            let sampled = Cell::new(false);
++            assert!(matches!(
++                context.sample("fri/beta/0", || { sampled.set(true); 13u32 }),
++                Err(TranscriptError::UnknownElementInChallenge(_, _))
++            ));
++            assert!(!sampled.get());
++
++            // retrying the actual operation succeeds because the one omission was consumed
++            context.observe_commitment("fri/commitment/0", [7u8; 8], |_| {
++                observations.set(observations.get() + 1);
++            }).unwrap();
++            assert_eq!(context.sample("fri/beta/0", || 13u32).unwrap(), 13);
++            assert_eq!(observations.get(), 2);
++        });
++    }
++
++    #[cfg(all(feature = "test-utils", panic = "unwind"))]
++    #[test]
++    fn fault_scope_is_thread_local_and_restored_after_unwind() {
++        use std::panic::{AssertUnwindSafe, catch_unwind};
++
++        assert_eq!(faults::snapshot(), None);
++        with_omitted_input_for_testing("outer", || {
++            assert_eq!(faults::snapshot().as_deref(), Some("outer"));
++            assert_eq!(std::thread::spawn(faults::snapshot).join().unwrap(), None);
++            let panic = catch_unwind(AssertUnwindSafe(|| {
++                with_omitted_input_for_testing("inner", || {
++                    assert_eq!(faults::snapshot().as_deref(), Some("inner"));
++                    panic!("test the fault-scope guard");
++                });
++            }));
++            assert!(panic.is_err());
++            assert_eq!(faults::snapshot().as_deref(), Some("outer"));
++        });
++        assert_eq!(faults::snapshot(), None);
++    }
++}
+diff --git a/challenger/src/fs/mod.rs b/challenger/src/fs/mod.rs
+index 7339e0527372121132679c6348e0a157a9ad4ec9..b8dcc8d446e4e8bb3f457d68d9bcb6370e35df63 100644
+--- a/challenger/src/fs/mod.rs
++++ b/challenger/src/fs/mod.rs
+@@ -8,6 +8,8 @@ mod bound;
+ mod codecs;
+ mod domain_separator;
+ mod error;
++#[cfg(feature = "fs-inspection")]
++pub mod inspection;
+ mod pattern;
+ mod state;
+ mod transcript_field;
+diff --git a/commit/Cargo.toml b/commit/Cargo.toml
+index 06178753aad4d5fb93b0cb0627833095b828920f..d72f08ce5209ad0dba5009fed9a4671a6f06ee82 100644
+--- a/commit/Cargo.toml
++++ b/commit/Cargo.toml
+@@ -11,7 +11,8 @@ categories.workspace = true
+ 
+ [features]
+ default = []
+-test-utils = ["p3-challenger"]
++fs-inspection = ["dep:p3-challenger", "p3-challenger/fs-inspection"]
++test-utils = ["dep:p3-challenger"]
+ 
+ [dependencies]
+ p3-dft.workspace = true
+diff --git a/commit/src/pcs/univariate.rs b/commit/src/pcs/univariate.rs
+index 668dba113807332aa0decc4e7b00950eef2f3fd8..3dc617ab5c895d2f155a492d05734a34338d44b0 100644
+--- a/commit/src/pcs/univariate.rs
++++ b/commit/src/pcs/univariate.rs
+@@ -13,6 +13,16 @@ use crate::{PeriodicColumns, PeriodicLdeTable, PolynomialSpace};
+ 
+ pub type Val<D> = <D as PolynomialSpace>::Val;
+ 
++/// failure of an explicitly inspected opening or an unsupported inspection path
++#[cfg(feature = "fs-inspection")]
++#[derive(Debug, thiserror::Error)]
++pub enum InspectedPcsError<E> {
++    #[error("native opening failed: {0:?}")]
++    Native(E),
++    #[error("this PCS does not support transcript inspection")]
++    Unsupported,
++}
++
+ /// A polynomial commitment scheme, for committing to batches of polynomials defined by their evaluations
+ /// over some domain.
+ ///
+@@ -254,6 +264,36 @@ where
+         self.verify(rounds, proof, challenger)
+     }
+ 
++    /// open with the caller's ongoing inspection context and preprocessing metadata
++    ///
++    /// unsupported implementations reject without falling back to an unchecked path
++    #[cfg(feature = "fs-inspection")]
++    #[allow(clippy::type_complexity)]
++    fn open_with_inspection(
++        &self,
++        _requests: Vec<OpeningRequest<'_, Self::ProverData, Challenge>>,
++        _challenger: &mut Challenger,
++        _preprocessed_commitment: Option<usize>,
++        _inspection: &mut p3_challenger::fs::inspection::InspectionContext
++    ) -> Result<(OpenedValues<Challenge>, Self::Proof), InspectedPcsError<Self::ProverError>> {
++        Err(InspectedPcsError::Unsupported)
++    }
++
++    /// verify with the caller's ongoing inspection context and preprocessing metadata
++    ///
++    /// unsupported implementations reject without observing or sampling the challenger
++    #[cfg(feature = "fs-inspection")]
++    fn verify_with_inspection(
++        &self,
++        _claims: Vec<CommitmentOpening<Challenge, Self::Commitment, Self::Domain>>,
++        _proof: &Self::Proof,
++        _challenger: &mut Challenger,
++        _preprocessed_commitment: Option<usize>,
++        _inspection: &mut p3_challenger::fs::inspection::InspectionContext
++    ) -> Result<(), InspectedPcsError<Self::Error>> {
++        Err(InspectedPcsError::Unsupported)
++    }
++
+     #[allow(clippy::type_complexity)]
+     fn get_opt_randomization_poly_commitment(
+         &self,
+diff --git a/fri/Cargo.toml b/fri/Cargo.toml
+index 020ea8bc50e9a12422d01c399f143e301d8ed267..7583a9e2a025e9de3980419d2f8a4d37091ee8c3 100644
+--- a/fri/Cargo.toml
++++ b/fri/Cargo.toml
+@@ -10,9 +10,12 @@ keywords.workspace = true
+ categories.workspace = true
+ 
+ [features]
++fs-inspection = ["dep:fs_vuln_detection", "p3-challenger/fs-inspection", "p3-commit/fs-inspection"]
++test-utils = []
+ parallel = ["p3-maybe-rayon/parallel"]
+ 
+ [dependencies]
++fs_vuln_detection = { path = "../../nir", optional = true }
+ p3-challenger.workspace = true
+ p3-commit.workspace = true
+ p3-dft.workspace = true
+diff --git a/fri/src/config.rs b/fri/src/config.rs
+index 7ca64e10c080cab4db97b913b723ea350d6c269a..5fe2baf56f189e701dd826a3553eb56d4b120db9 100644
+--- a/fri/src/config.rs
++++ b/fri/src/config.rs
+@@ -7,8 +7,12 @@ use p3_security::fri::FriRegime;
+ use p3_security::grinding::GrindingSites;
+ 
+ /// A proving input cannot be folded with the configured terminal polynomial size.
+-#[derive(Clone, Copy, Debug, PartialEq, Eq, thiserror::Error)]
++#[derive(Clone, Debug, PartialEq, Eq, thiserror::Error)]
++#[cfg_attr(not(feature = "fs-inspection"), derive(Copy))]
+ pub enum FriProverError {
++    #[cfg(feature = "fs-inspection")]
++    #[error("transcript inspection failed: {0}")]
++    Inspection(#[from] fs_vuln_detection::TranscriptError),
+     #[error(
+         "FRI input log height {log_input_height} must exceed terminal log height {log_final_height}"
+     )]
+@@ -246,6 +250,37 @@ pub trait FriFoldingStrategy<F: Field, EF: ExtensionField<F>> {
+     /// Fold an entire matrix with the specified arity.
+     /// The matrix has width `2^log_arity` and the result has length `matrix.height()`.
+     fn fold_matrix<M: Matrix<EF>>(&self, beta: EF, log_arity: usize, m: M) -> Vec<EF>;
++
++    /// fold a row using tracked operands and reject unsupported inspection explicitly
++    #[cfg(feature = "fs-inspection")]
++    #[allow(clippy::too_many_arguments)]
++    fn fold_row_with_inspection(
++        &self,
++        _index: &fs_vuln_detection::TaggedValue<usize>,
++        _log_height: usize,
++        _log_arity: usize,
++        _beta: &fs_vuln_detection::TaggedValue<EF>,
++        _evals: impl Iterator<Item = fs_vuln_detection::TaggedValue<EF>>,
++        _inspection: &mut p3_challenger::fs::inspection::InspectionContext
++    ) -> Result<fs_vuln_detection::TaggedValue<EF>, fs_vuln_detection::TranscriptError> {
++        Err(fs_vuln_detection::TranscriptError::TypeError(
++            "this FRI folding strategy does not support arithmetic inspection".into()
++        ))
++    }
++
++    /// fold a row-major matrix without discarding the tracked arithmetic origins
++    #[cfg(feature = "fs-inspection")]
++    fn fold_matrix_with_inspection(
++        &self,
++        _beta: &fs_vuln_detection::TaggedValue<EF>,
++        _log_arity: usize,
++        _values: Vec<fs_vuln_detection::TaggedValue<EF>>,
++        _inspection: &mut p3_challenger::fs::inspection::InspectionContext
++    ) -> Result<Vec<fs_vuln_detection::TaggedValue<EF>>, fs_vuln_detection::TranscriptError> {
++        Err(fs_vuln_detection::TranscriptError::TypeError(
++            "this FRI folding strategy does not support arithmetic inspection".into()
++        ))
++    }
+ }
+ 
+ /// Computes the log_arity for the current round.
+diff --git a/fri/src/hiding_pcs.rs b/fri/src/hiding_pcs.rs
+index 92bd863ea19919dddd558cc3aa57cd19ac2f08ca..3ad821cca3dd437b82d19d5564ca7bf3cadfe65e 100644
+--- a/fri/src/hiding_pcs.rs
++++ b/fri/src/hiding_pcs.rs
+@@ -25,7 +25,8 @@ use crate::verifier::FriError;
+ use crate::{BatchMultiOpening, FriParameters, FriProof, FriProverError, TwoAdicFriPcs};
+ 
+ /// A hiding commitment cannot safely support the requested disclosure budget.
+-#[derive(Clone, Copy, Debug, PartialEq, Eq, thiserror::Error)]
++#[derive(Clone, Debug, PartialEq, Eq, thiserror::Error)]
++#[cfg_attr(not(feature = "fs-inspection"), derive(Copy))]
+ pub enum HidingFriProverError {
+     /// The inner FRI parameters cannot fold every committed input.
+     #[error(transparent)]
+diff --git a/fri/src/pcs_transcript.rs b/fri/src/pcs_transcript.rs
+index b9c3764a67c70cfac054fca58fe4fdf6630d0cac..3a3014e4eabd7812757fe4f0659d37c5502b7433 100644
+--- a/fri/src/pcs_transcript.rs
++++ b/fri/src/pcs_transcript.rs
+@@ -48,6 +48,10 @@
+ //! The grinding step in between prices each retry at `2^batch_pow_bits`.
+ 
+ use alloc::vec::Vec;
++#[cfg(feature = "fs-inspection")]
++use alloc::format;
++#[cfg(feature = "fs-inspection")]
++use p3_challenger::fs::inspection::InspectionContext;
+ use core::marker::PhantomData;
+ 
+ use p3_challenger::fs::{
+@@ -291,6 +295,9 @@ pub struct PcsProverTranscript<'a, C, F: PrimeField64, EF> {
+     shape: PcsShape,
+     /// Marker for the extension field the claims and challenge live in.
+     _ef: PhantomData<EF>,
++    #[cfg(feature = "fs-inspection")]
++    inspection: Option<&'a mut InspectionContext>,
++
+ }
+ 
+ impl<'a, C, F, EF> PcsProverTranscript<'a, C, F, EF>
+@@ -306,19 +313,62 @@ where
+             state: ProverState::new(challenger, &separator),
+             shape,
+             _ef: PhantomData,
++            #[cfg(feature = "fs-inspection")]
++            inspection: None,
++
+         }
+     }
+ 
++    /// continue the caller's inspection context without changing the native seed
++    #[cfg(feature = "fs-inspection")]
++    pub(crate) fn new_with_inspection(
++        challenger: &'a mut C,
++        shape: PcsShape,
++        inspection: Option<&'a mut InspectionContext>
++    ) -> Self {
++        let mut transcript = Self::new(challenger, shape);
++        transcript.inspection = inspection;
++        transcript
++    }
++
+     /// Bind every claimed evaluation, in commitment, matrix and point order.
+     ///
+     /// # Panics
+     ///
+     /// When the values do not group exactly as the shape describes.
+     pub fn claimed_openings(&mut self, opened_values: &OpenedValues<EF>) {
+-        for values in opened_values.iter().flatten().flatten() {
+-            self.state
+-                .observe_extensions::<F, EF, FieldToFieldCodec<F>>(CLAIMED_EVALUATIONS, values);
++        self.claimed_openings_checked(opened_values).expect("native PCS transcript has no inspector");
++    }
++
++    pub(crate) fn claimed_openings_checked(
++        &mut self,
++        opened_values: &OpenedValues<EF>
++    ) -> Result<(), crate::FriProverError> {
++        #[cfg(feature = "fs-inspection")]
++        if let Some(inspection) = self.inspection.as_deref_mut() {
++            for index in 0..self.shape.claimed_evaluation_counts.iter().flatten().flatten().count() {
++                inspection.expect_input(&format!("pcs/opening/{index}"));
++            }
+         }
++        for (index, values) in opened_values.iter().flatten().flatten().enumerate() {
++            #[cfg(feature = "fs-inspection")]
++            if let Some(inspection) = self.inspection.as_deref_mut() {
++                if let Err(error) = inspection.observe_message(&format!("pcs/opening/{index}"), values, |values| {
++                    self.state.observe_extensions::<F, EF, FieldToFieldCodec<F>>(CLAIMED_EVALUATIONS, values);
++                }) {
++                    self.state.abort();
++                    return Err(error.into());
++                }
++            } else {
++                self.state.observe_extensions::<F, EF, FieldToFieldCodec<F>>(CLAIMED_EVALUATIONS, values);
++            }
++            #[cfg(not(feature = "fs-inspection"))]
++            {
++                let _ = index;
++                self.state.observe_extensions::<F, EF, FieldToFieldCodec<F>>(CLAIMED_EVALUATIONS, values);
++            }
++        }
++        Ok(())
+     }
+ 
+     /// Grind, then draw the challenge that batches every claim.
+@@ -328,15 +378,24 @@ where
+     /// - The batching challenge.
+     /// - The grinding witness, when the difficulty is positive.
+     pub fn batch_phase(&mut self) -> (EF, Option<F>) {
++        self.batch_phase_checked().expect("native PCS transcript has no inspector")
++    }
++
++    pub(crate) fn batch_phase_checked(&mut self) -> Result<(EF, Option<F>), crate::FriProverError> {
+         let witness = (self.shape.batch_pow_bits > 0)
+             .then(|| self.state.observe_pow(BATCH_POW, self.shape.batch_pow_bits));
+-
+-        let alpha = self
+-            .state
+-            .challenge_extension::<F, EF, FieldToFieldCodec<F>>(ALPHA)
+-            .into_inner();
+-
+-        (alpha, witness)
++        let mut sample = || self.state
++            .challenge_extension::<F, EF, FieldToFieldCodec<F>>(ALPHA).into_inner();
++        #[cfg(feature = "fs-inspection")]
++        let alpha = if let Some(inspection) = self.inspection.as_deref_mut() {
++            match inspection.sample("pcs/alpha", sample) {
++                Ok(alpha) => alpha,
++                Err(error) => { self.state.abort(); return Err(error.into()); }
++            }
++        } else { sample() };
++        #[cfg(not(feature = "fs-inspection"))]
++        let alpha = sample();
++        Ok((alpha, witness))
+     }
+ 
+     /// Lend the sponge to the low-degree test, bracketed as a sub-protocol.
+@@ -353,6 +412,18 @@ where
+         output
+     }
+ 
++    /// lend the same inspection context to the native low-degree test
++    #[cfg(feature = "fs-inspection")]
++    pub(crate) fn delegate_with_inspection<R>(
++        &mut self,
++        run: impl FnOnce(&mut C, Option<&mut InspectionContext>) -> R
++    ) -> R {
++        self.state.begin_protocol::<LowDegreeTest>(LOW_DEGREE_TEST);
++        let output = run(self.state.challenger_mut(), self.inspection.as_deref_mut());
++        self.state.end_protocol::<LowDegreeTest>(LOW_DEGREE_TEST);
++        output
++    }
++
+     /// Abandon proof generation after a recoverable error, releasing the drop check.
+     pub fn abort(&mut self) {
+         self.state.abort();
+@@ -383,6 +454,9 @@ pub struct PcsVerifierTranscript<'a, C, F: PrimeField64, EF> {
+     shape: PcsShape,
+     /// Marker for the extension field the claims and challenge live in.
+     _ef: PhantomData<EF>,
++    #[cfg(feature = "fs-inspection")]
++    inspection: Option<&'a mut InspectionContext>,
++
+ }
+ 
+ impl<'a, C, F, EF> PcsVerifierTranscript<'a, C, F, EF>
+@@ -398,9 +472,24 @@ where
+             state: VerifierState::new(challenger, &separator, &[]),
+             shape,
+             _ef: PhantomData,
++            #[cfg(feature = "fs-inspection")]
++            inspection: None,
++
+         }
+     }
+ 
++    /// continue the caller's inspection context without changing the native seed
++    #[cfg(feature = "fs-inspection")]
++    pub(crate) fn new_with_inspection(
++        challenger: &'a mut C,
++        shape: PcsShape,
++        inspection: Option<&'a mut InspectionContext>
++    ) -> Self {
++        let mut transcript = Self::new(challenger, shape);
++        transcript.inspection = inspection;
++        transcript
++    }
++
+     /// Replay every claimed evaluation, in commitment, matrix and point order.
+     ///
+     /// # Errors
+@@ -410,6 +499,12 @@ where
+         &mut self,
+         claims: &[CommitmentWithOpeningPoints<EF, Com, Domain>],
+     ) -> Result<(), PcsTranscriptFailure> {
++        #[cfg(feature = "fs-inspection")]
++        if let Some(inspection) = self.inspection.as_deref_mut() {
++            for index in 0..self.shape.claimed_evaluation_counts.iter().flatten().flatten().count() {
++                inspection.expect_input(&format!("pcs/opening/{index}"));
++            }
++        }
+         // Walk the described counts flat, in the same order the claims are visited.
+         //
+         //     claims  : commitment -> matrix -> point
+@@ -430,17 +525,28 @@ where
+                     // The count this opening was described with, taken in visit order.
+                     let expected = described.next().copied().unwrap_or_default();
+ 
+-                    // A count outside the described one is a rejection, not an absorb.
+-                    self.state
+-                        .observe_extensions::<F, EF, FieldToFieldCodec<F>>(
+-                            CLAIMED_EVALUATIONS,
+-                            values,
+-                        )
+-                        .map_err(|_| PcsTranscriptFailure::ClaimedEvaluationCount {
+-                            opening,
+-                            expected,
+-                            got: values.len(),
+-                        })?;
++                    if values.len() != expected {
++                        self.state.abort();
++                        return Err(PcsTranscriptFailure::ClaimedEvaluationCount {
++                            opening, expected, got: values.len(),
++                        });
++                    }
++                    #[cfg(feature = "fs-inspection")]
++                    if let Some(inspection) = self.inspection.as_deref_mut() {
++                        if let Err(error) = inspection.observe_message(&format!("pcs/opening/{opening}"), values, |values| {
++                            self.state.observe_extensions::<F, EF, FieldToFieldCodec<F>>(CLAIMED_EVALUATIONS, values)
++                                .expect("claimed evaluation count was validated");
++                        }) {
++                            self.state.abort();
++                            return Err(error.into());
++                        }
++                    } else {
++                        self.state.observe_extensions::<F, EF, FieldToFieldCodec<F>>(CLAIMED_EVALUATIONS, values)
++                            .expect("claimed evaluation count was validated");
++                    }
++                    #[cfg(not(feature = "fs-inspection"))]
++                    self.state.observe_extensions::<F, EF, FieldToFieldCodec<F>>(CLAIMED_EVALUATIONS, values)
++                        .expect("claimed evaluation count was validated");
+                     opening += 1;
+                 }
+             }
+@@ -477,10 +583,16 @@ where
+                 })?;
+         }
+ 
+-        Ok(self
+-            .state
+-            .challenge_extension::<F, EF, FieldToFieldCodec<F>>(ALPHA)
+-            .into_inner())
++        let mut sample = || self.state
++            .challenge_extension::<F, EF, FieldToFieldCodec<F>>(ALPHA).into_inner();
++        #[cfg(feature = "fs-inspection")]
++        if let Some(inspection) = self.inspection.as_deref_mut() {
++            return inspection.sample("pcs/alpha", sample).map_err(|error| {
++                self.state.abort();
++                error.into()
++            });
++        }
++        Ok(sample())
+     }
+ 
+     /// Lend the sponge to the low-degree test, bracketed as a sub-protocol.
+@@ -498,6 +610,18 @@ where
+         output
+     }
+ 
++    /// lend the same inspection context to the native low-degree test
++    #[cfg(feature = "fs-inspection")]
++    pub(crate) fn delegate_with_inspection<R>(
++        &mut self,
++        run: impl FnOnce(&mut C, Option<&mut InspectionContext>) -> R
++    ) -> R {
++        self.state.begin_protocol::<LowDegreeTest>(LOW_DEGREE_TEST);
++        let output = run(self.state.challenger_mut(), self.inspection.as_deref_mut());
++        self.state.end_protocol::<LowDegreeTest>(LOW_DEGREE_TEST);
++        output
++    }
++
+     /// Close the transcript once every described step has been replayed.
+     ///
+     /// # Panics
+@@ -511,9 +635,13 @@ where
+ }
+ 
+ /// A transcript step the proof failed to satisfy.
+-#[derive(Clone, Copy, Debug, PartialEq, Eq, Error)]
++#[derive(Clone, Debug, PartialEq, Eq, Error)]
++#[cfg_attr(not(feature = "fs-inspection"), derive(Copy))]
+ #[non_exhaustive]
+ pub enum PcsTranscriptFailure {
++    #[cfg(feature = "fs-inspection")]
++    #[error("transcript inspection failed: {0}")]
++    Inspection(#[from] fs_vuln_detection::TranscriptError),
+     /// One opening carries a claimed-evaluation count the run never described.
+     #[error("opening {opening}: claimed evaluation count mismatch: expected {expected}, got {got}")]
+     ClaimedEvaluationCount {
+diff --git a/fri/src/prover.rs b/fri/src/prover.rs
+index 7618593c0694e68cc459c542dad9d1a236970edc..b3580647cc1ad685430bb5ee9b2b019a333bbfa6 100644
+--- a/fri/src/prover.rs
++++ b/fri/src/prover.rs
+@@ -10,12 +10,56 @@ use p3_matrix::dense::RowMajorMatrix;
+ use p3_maybe_rayon::prelude::*;
+ use p3_util::{log2_strict_usize, reverse_slice_index_bits};
+ use tracing::{debug_span, info_span, instrument};
++#[cfg(feature = "fs-inspection")]
++use alloc::format;
++#[cfg(feature = "fs-inspection")]
++use fs_vuln_detection::{TaggedValue, TranscriptError};
+ 
+ use crate::{
+     BatchMultiOpening, CommitPhaseMultiStep, FriFoldingStrategy, FriParameters, FriProof,
+     FriProverError, FriShape, ProverDataWithOpeningPoints, ProverTranscript,
+ };
+ 
++/// substitute an actual operand retained from the previous FRI commitment in a test
++#[cfg(all(feature = "fs-inspection", feature = "test-utils"))]
++pub fn with_previous_round_value_for_testing<R>(run: impl FnOnce() -> R) -> R {
++    arithmetic_fault::with_previous_round_value(run)
++}
++
++#[cfg(all(feature = "fs-inspection", feature = "test-utils"))]
++pub(crate) mod arithmetic_fault {
++    extern crate std;
++    use core::cell::Cell;
++
++    std::thread_local! {
++        static REUSE_VALUE: Cell<bool> = const { Cell::new(false) };
++    }
++
++    struct Restore(bool);
++    impl Drop for Restore {
++        fn drop(&mut self) {
++            REUSE_VALUE.with(|slot| slot.set(self.0));
++        }
++    }
++
++    pub(super) fn with_previous_round_value<R>(run: impl FnOnce() -> R) -> R {
++        let _restore = Restore(REUSE_VALUE.with(|slot| slot.replace(true)));
++        run()
++    }
++
++    /// exchange the operand itself, including its existing provenance, without editing a journal
++    pub(crate) fn substitute<T: Clone>(
++        current: &mut [fs_vuln_detection::TaggedValue<T>],
++        previous: &mut Option<fs_vuln_detection::TaggedValue<T>>
++    ) {
++        let retained = current[0].clone();
++        if previous.is_some() && REUSE_VALUE.with(|slot| slot.replace(false)) {
++            current[0] = previous.take().expect("a preceding round exists");
++        }
++        *previous = Some(retained);
++    }
++}
++
+ /// Create a proof that an opening `f(zeta)` is correct by proving that the
+ /// function `(f(x) - f(zeta))/(x - zeta)` is low degree.
+ ///
+@@ -110,6 +154,40 @@ pub(crate) fn prove_fri_with_schedule<Folding, Val, Challenge, InputMmcs, FriMmc
+     batch_pow_witness: Challenger::Witness,
+     schedule: Option<Vec<usize>>,
+ ) -> Result<FriProof<Challenge, FriMmcs, Val, Folding::InputProof>, FriProverError>
++where
++    Val: TwoAdicField + PrimeField64,
++    Challenge: ExtensionField<Val>,
++    InputMmcs: Mmcs<Val>,
++    FriMmcs: Mmcs<Challenge>,
++    Challenger:
++        FieldChallenger<Val> + GrindingChallenger<Witness = Val> + CanObserve<FriMmcs::Commitment>,
++    Folding:
++        FriFoldingStrategy<Val, Challenge, InputProof = Vec<BatchMultiOpening<Val, InputMmcs>>>,
++{
++    prove_fri_with_schedule_and_inspection(
++        folding, params, inputs, challenger, log_global_max_height,
++        prover_data_with_opening_points, input_mmcs, batch_pow_witness, schedule,
++        #[cfg(feature = "fs-inspection")] None
++    )
++}
++
++#[allow(clippy::too_many_arguments)]
++pub(crate) fn prove_fri_with_schedule_and_inspection<Folding, Val, Challenge, InputMmcs, FriMmcs, Challenger>(
++    folding: &Folding,
++    params: &FriParameters<FriMmcs>,
++    inputs: Vec<Vec<Challenge>>,
++    challenger: &mut Challenger,
++    log_global_max_height: usize,
++    prover_data_with_opening_points: &[ProverDataWithOpeningPoints<
++        '_,
++        Challenge,
++        InputMmcs::ProverData<RowMajorMatrix<Val>>,
++    >],
++    input_mmcs: &InputMmcs,
++    batch_pow_witness: Challenger::Witness,
++    schedule: Option<Vec<usize>>,
++    #[cfg(feature = "fs-inspection")] inspection: Option<&mut p3_challenger::fs::inspection::InspectionContext>
++) -> Result<FriProof<Challenge, FriMmcs, Val, Folding::InputProof>, FriProverError>
+ where
+     Val: TwoAdicField + PrimeField64,
+     Challenge: ExtensionField<Val>,
+@@ -174,17 +252,33 @@ where
+     // Folding walks the described schedule, so the two cannot drift apart.
+     let log_arities = shape.log_arities.clone();
+ 
++    #[cfg(feature = "fs-inspection")]
++    let mut transcript = ProverTranscript::<Challenger, Val, Challenge>::new_with_inspection(challenger, shape, inspection);
++    #[cfg(not(feature = "fs-inspection"))]
+     let mut transcript = ProverTranscript::<Challenger, Val, Challenge>::new(challenger, shape);
+ 
+     // Fold the inputs down until the degree reaches the final polynomial's.
+     // Every commitment and folding challenge passes through the transcript.
+-    let commit_phase_result = commit_phase(folding, params, inputs, &log_arities, &mut transcript);
++    let commit_phase_result = match commit_phase(folding, params, inputs, &log_arities, &mut transcript) {
++        Ok(result) => result,
++        Err(error) => {
++            #[cfg(feature = "fs-inspection")]
++            transcript.abort();
++            return Err(error);
++        }
++    };
+ 
+     // Bind the final polynomial, grind, and draw every query index.
+     //
+     // Indices are drawn in one block, so the birthday bound applies.
+     // At 100 queries over 2^20 positions, two collide about 0.5% of the time.
+-    let (indices, pow_witness) = transcript.query_phase(&commit_phase_result.final_poly);
++    #[cfg(feature = "fs-inspection")]
++    let (indices, pow_witness) = match commit_phase_result.final_poly_origin {
++        Some(final_poly) => transcript.query_phase_computed(final_poly)?,
++        None => transcript.query_phase_checked(&commit_phase_result.final_poly)?,
++    };
++    #[cfg(not(feature = "fs-inspection"))]
++    let (indices, pow_witness) = transcript.query_phase_checked(&commit_phase_result.final_poly)?;
+     let pow_witness = pow_witness.unwrap_or(Val::ZERO);
+ 
+     // Every described step has now been played.
+@@ -231,6 +325,8 @@ struct CommitPhaseResult<F: Field, M: Mmcs<F>, Witness> {
+     log_arities: Vec<usize>,
+     pow_witnesses: Vec<Witness>,
+     final_poly: Vec<F>,
++    #[cfg(feature = "fs-inspection")]
++    final_poly_origin: Option<TaggedValue<Vec<F>>>,
+ }
+ 
+ /// Perform the commit phase of the FRI protocol.
+@@ -262,7 +358,7 @@ fn commit_phase<Folding, Val, Challenge, M, Challenger>(
+     inputs: Vec<Vec<Challenge>>,
+     log_arities: &[usize],
+     transcript: &mut ProverTranscript<'_, Challenger, Val, Challenge>,
+-) -> CommitPhaseResult<Challenge, M, Val>
++) -> Result<CommitPhaseResult<Challenge, M, Val>, FriProverError>
+ where
+     Val: TwoAdicField + PrimeField64,
+     Challenge: ExtensionField<Val>,
+@@ -276,6 +372,11 @@ where
+         "max_log_arity must be at least 1 to guarantee folding progress"
+     );
+ 
++    #[cfg(feature = "fs-inspection")]
++    if transcript.inspection_context().is_some() {
++        return commit_phase_with_inspection(folding, params, inputs, log_arities, transcript);
++    }
++
+     let mut inputs_iter = inputs.into_iter().peekable();
+     let mut folded = inputs_iter.next().unwrap();
+     let mut commits = vec![];
+@@ -293,7 +394,7 @@ where
+         let (commit, prover_data) = params.mmcs.commit_matrix(leaves);
+ 
+         // One call binds the commitment, grinds, and draws the folding challenge.
+-        let (beta, witness) = transcript.commit_round(commit.clone());
++        let (beta, witness) = transcript.commit_round_checked(commit.clone())?;
+         commits.push(commit);
+         // A zero difficulty still occupies a slot, keeping the proof shape fixed.
+         pow_witnesses.push(witness.unwrap_or(Val::ZERO));
+@@ -333,13 +434,121 @@ where
+     let final_poly = debug_span!("idft final poly")
+         .in_scope(|| Radix2DFTSmallBatch::default().idft_algebra(folded));
+ 
+-    CommitPhaseResult {
++    Ok(CommitPhaseResult {
++        commits,
++        data,
++        log_arities: log_arities.to_vec(),
++        pow_witnesses,
++        final_poly,
++        #[cfg(feature = "fs-inspection")]
++        final_poly_origin: None,
++    })
++}
++
++/// fold the real codeword with tagged arithmetic and preserve the native commitments
++#[cfg(feature = "fs-inspection")]
++fn commit_phase_with_inspection<Folding, Val, Challenge, M, Challenger>(
++    folding: &Folding,
++    params: &FriParameters<M>,
++    inputs: Vec<Vec<Challenge>>,
++    log_arities: &[usize],
++    transcript: &mut ProverTranscript<'_, Challenger, Val, Challenge>
++) -> Result<CommitPhaseResult<Challenge, M, Val>, FriProverError>
++where
++    Val: TwoAdicField + PrimeField64,
++    Challenge: ExtensionField<Val>,
++    M: Mmcs<Challenge>,
++    Challenger:
++        FieldChallenger<Val> + GrindingChallenger<Witness = Val> + CanObserve<M::Commitment>,
++    Folding: FriFoldingStrategy<Val, Challenge>
++{
++    // pcs reduction is an explicit opaque boundary until its own arithmetic is instrumented
++    let context = transcript.inspection_context().ok_or(TranscriptError::InspectionUnavailable)?;
++    let mut inputs_iter = inputs.into_iter().map(|values| {
++        values.into_iter().map(|value| context.track_local_value(value))
++            .collect::<Result<Vec<_>, _>>()
++    }).collect::<Result<Vec<_>, _>>()?.into_iter().peekable();
++    let mut folded = inputs_iter.next().expect("FRI inputs were validated");
++    let mut commits = Vec::with_capacity(log_arities.len());
++    let mut data = Vec::with_capacity(log_arities.len());
++    let mut pow_witnesses = Vec::with_capacity(log_arities.len());
++    #[cfg(feature = "test-utils")]
++    let mut previous_committed_value = None;
++
++    for (round, &log_arity) in log_arities.iter().enumerate() {
++        let arity = 1 << log_arity;
++        // commit the same field values, retaining their computed origins outside the MMCS
++        let leaves = RowMajorMatrix::new(folded.iter().map(|value| *value.value()).collect(), arity);
++        let (commit, prover_data) = params.mmcs.commit_matrix(leaves);
++        let (_, witness) = transcript.commit_round_checked(commit.clone())?;
++        let beta = transcript.tagged_betas().last()
++            .ok_or(TranscriptError::InspectionUnavailable)?.clone();
++        let context = transcript.inspection_context().ok_or(TranscriptError::InspectionUnavailable)?;
++        let label = format!("fri/commitment/{round}");
++        let committed = folded.into_iter().map(|value| {
++            context.bind_committed_response(&label, value)
++        }).collect::<Result<Vec<_>, _>>()?;
++        #[cfg(feature = "test-utils")]
++        let committed = {
++            let mut values = committed;
++            arithmetic_fault::substitute(&mut values, &mut previous_committed_value);
++            values
++        };
++        folded = folding.fold_matrix_with_inspection(&beta, log_arity, committed, context)?;
++        commits.push(commit);
++        data.push(prover_data);
++        pow_witnesses.push(witness.unwrap_or(Val::ZERO));
++
++        if let Some(values) = inputs_iter.next_if(|values| values.len() == folded.len()) {
++            let beta_pow = beta.map(|value| value.exp_power_of_2(log_arity))?;
++            folded = folded.into_iter().zip(values).map(|(current, incoming)| {
++                let weighted = (&beta_pow * incoming)?;
++                current + weighted
++            }).collect::<Result<Vec<_>, _>>()?;
++        }
++    }
++
++    folded.truncate(params.final_poly_len());
++    reverse_slice_index_bits(&mut folded);
++    // the native IDFT remains one explicit unary operation on the entire tracked vector
++    let final_poly_origin = collect_tagged_values(folded)?.map(|values| {
++        Radix2DFTSmallBatch::default().idft_algebra(values.clone())
++    })?;
++    let final_poly = final_poly_origin.value().clone();
++    Ok(CommitPhaseResult {
+         commits,
+         data,
+         log_arities: log_arities.to_vec(),
+         pow_witnesses,
+         final_poly,
++        final_poly_origin: Some(final_poly_origin),
++    })
++}
++
++/// collect all real operands through a balanced tree of provenance-preserving operations
++#[cfg(feature = "fs-inspection")]
++fn collect_tagged_values<F: Clone>(
++    values: Vec<TaggedValue<F>>
++) -> Result<TaggedValue<Vec<F>>, TranscriptError> {
++    let mut level = values.into_iter().map(|value| value.map(|value| vec![value.clone()]))
++        .collect::<Result<Vec<_>, _>>()?;
++    while level.len() > 1 {
++        let mut next = Vec::with_capacity(level.len().div_ceil(2));
++        let mut nodes = level.into_iter();
++        while let Some(left) = nodes.next() {
++            next.push(match nodes.next() {
++                Some(right) => left.zip_map(&right, |left, right| {
++                    let mut combined = Vec::with_capacity(left.len() + right.len());
++                    combined.extend_from_slice(left);
++                    combined.extend_from_slice(right);
++                    combined
++                })?,
++                None => left,
++            });
++        }
++        level = next;
+     }
++    level.pop().ok_or_else(|| TranscriptError::TypeError("empty final polynomial".into()))
+ }
+ 
+ /// Given the query indices, produce a proof that every chain of folds is correct.
+@@ -475,3 +684,105 @@ where
+         )
+         .collect()
+ }
++
++#[cfg(all(test, feature = "fs-inspection"))]
++mod inspection_tests {
++    use core::marker::PhantomData;
++
++    use fs_vuln_detection::InspectionMode;
++    use p3_baby_bear::{BabyBear, Poseidon2BabyBear};
++    use p3_challenger::{CanSample, DuplexChallenger};
++    use p3_challenger::fs::inspection::InspectionContext;
++    use p3_commit::ExtensionMmcs;
++    use p3_field::PrimeCharacteristicRing;
++    use p3_field::extension::BinomialExtensionField;
++    use p3_merkle_tree::MerkleTreeMmcs;
++    use p3_symmetric::{PaddingFreeSponge, TruncatedPermutation};
++    use rand::SeedableRng;
++    use rand::rngs::SmallRng;
++
++    use super::*;
++    use crate::TwoAdicFriFolding;
++
++    type Val = BabyBear;
++    type Challenge = BinomialExtensionField<Val, 4>;
++    type Perm = Poseidon2BabyBear<16>;
++    type Hash = PaddingFreeSponge<Perm, 16, 8, 8>;
++    type Compress = TruncatedPermutation<Perm, 2, 8, 16>;
++    type ValMmcs = MerkleTreeMmcs<
++        <Val as Field>::Packing, <Val as Field>::Packing, Hash, Compress, 2, 8
++    >;
++    type ChallengeMmcs = ExtensionMmcs<Val, Challenge, ValMmcs>;
++    type Challenger = DuplexChallenger<Val, Perm, 16, 8>;
++
++    #[test]
++    fn inspection_preserves_commit_phase_boundaries() {
++        let mut rng = SmallRng::seed_from_u64(0xF21);
++        let permutation = Perm::new_from_rng_128(&mut rng);
++        let params = FriParameters {
++            log_blowup: 1,
++            log_final_poly_len: 0,
++            max_log_arity: 3,
++            num_queries: 3,
++            batch_proof_of_work_bits: 0,
++            commit_proof_of_work_bits: 0,
++            query_proof_of_work_bits: 0,
++            mmcs: ChallengeMmcs::new(ValMmcs::new(
++                Hash::new(permutation.clone()), Compress::new(permutation.clone()), 0
++            )),
++        };
++        let folding = TwoAdicFriFolding::<(), ()>(PhantomData);
++
++        for heights in [vec![1], vec![6, 3]] {
++            let shape = FriShape::new(&params, &heights, heights[0]);
++            // the second case rolls a smaller polynomial into a nonuniform folding schedule
++            assert_eq!(shape.log_arities, if heights.len() == 1 { vec![] } else { vec![3, 2] });
++            let inputs: Vec<Vec<Challenge>> = heights.iter().enumerate().map(|(input, &height)| {
++                let constant = Challenge::from_usize(7 + input);
++                let mut values: Vec<_> = Val::two_adic_generator(height).powers()
++                    .take(1 << height)
++                    .map(|x| {
++                        if height == 1 { constant }
++                        else { constant + Challenge::from_usize(3 + input) * x }
++                    }).collect();
++                reverse_slice_index_bits(&mut values);
++                values
++            }).collect();
++
++            let run = |mode: Option<InspectionMode>| {
++                let mut challenger = Challenger::new(permutation.clone());
++                let mut inspection = mode.map(InspectionContext::new);
++                if let Some(context) = inspection.as_mut() {
++                    context.expect_input("outer/message");
++                    context.observe_message("outer/message", Val::from_u8(7), |value| {
++                        challenger.observe(*value);
++                    }).unwrap();
++                    let _: Val = context.sample("outer/challenge", || challenger.sample()).unwrap();
++                } else {
++                    challenger.observe(Val::from_u8(7));
++                    let _: Val = challenger.sample();
++                }
++                let mut transcript = ProverTranscript::<Challenger, Val, Challenge>::new_with_inspection(
++                    &mut challenger, shape.clone(), inspection.as_mut()
++                );
++                let result = commit_phase(
++                    &folding, &params, inputs.clone(), &shape.log_arities, &mut transcript
++                ).unwrap();
++                assert_eq!(result.commits.len(), shape.log_arities.len());
++                if heights.len() == 1 {
++                    assert_eq!(result.final_poly, vec![Challenge::from_u8(7)]);
++                }
++                let (queries, witness) = match result.final_poly_origin {
++                    Some(polynomial) => transcript.query_phase_computed(polynomial).unwrap(),
++                    None => transcript.query_phase_checked(&result.final_poly).unwrap(),
++                };
++                transcript.finish();
++                let next: Val = challenger.sample();
++                (result.commits, result.final_poly, result.pow_witnesses, queries, witness, next)
++            };
++            let native = run(None);
++            assert_eq!(run(Some(InspectionMode::Full)), native);
++            assert_eq!(run(Some(InspectionMode::Disabled)), native);
++        }
++    }
++}
+diff --git a/fri/src/transcript.rs b/fri/src/transcript.rs
+index 739224657bc48b5337225ed63baf7d5fc7c15df1..d0359230f83ddeedd355088b0d644ab83f8e0387 100644
+--- a/fri/src/transcript.rs
++++ b/fri/src/transcript.rs
+@@ -51,6 +51,12 @@
+ //! That is what gives the two runs distinct seeds.
+ 
+ use alloc::vec::Vec;
++#[cfg(feature = "fs-inspection")]
++use alloc::format;
++#[cfg(feature = "fs-inspection")]
++use p3_challenger::fs::inspection::InspectionContext;
++#[cfg(feature = "fs-inspection")]
++use fs_vuln_detection::{TaggedValue, TranscriptError};
+ use core::marker::PhantomData;
+ 
+ use p3_challenger::fs::{
+@@ -297,6 +303,12 @@ pub struct ProverTranscript<'a, C, F: PrimeField64, EF> {
+     shape: FriShape,
+     /// Marker for the extension field the challenges live in.
+     _ef: PhantomData<EF>,
++    #[cfg(feature = "fs-inspection")]
++    inspection: Option<&'a mut InspectionContext>,
++    #[cfg(feature = "fs-inspection")]
++    inspection_round: usize,
++    #[cfg(feature = "fs-inspection")]
++    tagged_betas: Vec<TaggedValue<EF>>,
+ }
+ 
+ impl<'a, C, F, EF> ProverTranscript<'a, C, F, EF>
+@@ -312,9 +324,44 @@ where
+             state: ProverState::new(challenger, &separator),
+             shape,
+             _ef: PhantomData,
++            #[cfg(feature = "fs-inspection")]
++            inspection: None,
++            #[cfg(feature = "fs-inspection")]
++            inspection_round: 0,
++            #[cfg(feature = "fs-inspection")]
++            tagged_betas: Vec::new(),
+         }
+     }
+ 
++    /// continue the caller's inspection context without changing the native seed
++    #[cfg(feature = "fs-inspection")]
++    pub(crate) fn new_with_inspection(
++        challenger: &'a mut C,
++        shape: FriShape,
++        inspection: Option<&'a mut InspectionContext>
++    ) -> Self {
++        let mut transcript = Self::new(challenger, shape);
++        transcript.inspection = inspection;
++        transcript
++    }
++
++    /// retain the actual sampled challenges for subsequent tracked arithmetic
++    #[cfg(feature = "fs-inspection")]
++    pub(crate) fn tagged_betas(&self) -> &[TaggedValue<EF>] {
++        &self.tagged_betas
++    }
++
++    #[cfg(feature = "fs-inspection")]
++    pub(crate) fn inspection_context(&mut self) -> Option<&mut InspectionContext> {
++        self.inspection.as_deref_mut()
++    }
++
++    /// release the native sequence check after a tracked computation fails
++    #[cfg(feature = "fs-inspection")]
++    pub(crate) fn abort(&mut self) {
++        self.state.abort();
++    }
++
+     /// Play one commit round: bind the commitment, grind, draw the challenge.
+     ///
+     /// # Returns
+@@ -326,20 +373,57 @@ where
+         Com: Clone,
+         C: CanObserve<Com>,
+     {
+-        // Bind the commitment before the challenge that folds against it.
++        self.commit_round_checked(commitment).expect("native FRI transcript has no inspector")
++    }
++
++    pub(crate) fn commit_round_checked<Com>(
++        &mut self,
++        commitment: Com
++    ) -> Result<(EF, Option<F>), crate::FriProverError>
++    where
++        Com: Clone,
++        C: CanObserve<Com>,
++    {
++        #[cfg(feature = "fs-inspection")]
++        if let Some(inspection) = self.inspection.as_deref_mut() {
++            let label = format!("fri/commitment/{}", self.inspection_round);
++            inspection.expect_input(&label);
++            if let Err(error) = inspection.observe_commitment(&label, commitment, |value| {
++                self.state.observe_opaque(COMMITMENT, value.clone());
++            }) {
++                self.state.abort();
++                return Err(error.into());
++            }
++        } else {
++            self.state.observe_opaque(COMMITMENT, commitment);
++        }
++        #[cfg(not(feature = "fs-inspection"))]
+         self.state.observe_opaque(COMMITMENT, commitment);
+ 
+         let witness = (self.shape.commit_pow_bits > 0).then(|| {
+-            self.state
+-                .observe_pow(COMMIT_POW, self.shape.commit_pow_bits)
++            self.state.observe_pow(COMMIT_POW, self.shape.commit_pow_bits)
+         });
+-
+-        let challenge = self
+-            .state
+-            .challenge_extension::<F, EF, FieldToFieldCodec<F>>(FOLD_CHALLENGE)
+-            .into_inner();
+-
+-        (challenge, witness)
++        #[cfg(feature = "fs-inspection")]
++        let challenge = if let Some(inspection) = self.inspection.as_deref_mut() {
++            let label = format!("fri/beta/{}", self.inspection_round);
++            match inspection.sample_tagged(&label, || self.state
++                .challenge_extension::<F, EF, FieldToFieldCodec<F>>(FOLD_CHALLENGE).into_inner())
++            {
++                Ok(challenge) => {
++                    let value = *challenge.value();
++                    self.tagged_betas.push(challenge);
++                    value
++                }
++                Err(error) => { self.state.abort(); return Err(error.into()); }
++            }
++        } else {
++            self.state.challenge_extension::<F, EF, FieldToFieldCodec<F>>(FOLD_CHALLENGE).into_inner()
++        };
++        #[cfg(not(feature = "fs-inspection"))]
++        let challenge = self.state.challenge_extension::<F, EF, FieldToFieldCodec<F>>(FOLD_CHALLENGE).into_inner();
++        #[cfg(feature = "fs-inspection")]
++        { self.inspection_round += 1; }
++        Ok((challenge, witness))
+     }
+ 
+     /// Bind the final polynomial, grind, and draw every query index.
+@@ -349,20 +433,66 @@ where
+     /// - The query indices.
+     /// - The grinding witness, when the difficulty is positive.
+     pub fn query_phase(&mut self, final_poly: &[EF]) -> (Vec<usize>, Option<F>) {
+-        self.state
+-            .observe_extensions::<F, EF, FieldToFieldCodec<F>>(FINAL_POLY, final_poly);
++        self.query_phase_checked(final_poly).expect("native FRI transcript has no inspector")
++    }
++
++    pub(crate) fn query_phase_checked(
++        &mut self,
++        final_poly: &[EF]
++    ) -> Result<(Vec<usize>, Option<F>), crate::FriProverError> {
++        #[cfg(feature = "fs-inspection")]
++        if let Some(inspection) = self.inspection.as_deref_mut() {
++            inspection.expect_input("fri/final_poly");
++            if let Err(error) = inspection.observe_message("fri/final_poly", final_poly, |values| {
++                self.state.observe_extensions::<F, EF, FieldToFieldCodec<F>>(FINAL_POLY, values);
++            }) {
++                self.state.abort();
++                return Err(error.into());
++            }
++        } else {
++            self.state.observe_extensions::<F, EF, FieldToFieldCodec<F>>(FINAL_POLY, final_poly);
++        }
++        #[cfg(not(feature = "fs-inspection"))]
++        self.state.observe_extensions::<F, EF, FieldToFieldCodec<F>>(FINAL_POLY, final_poly);
++        self.finish_query_phase()
++    }
++
++    /// observe the computed final polynomial without replacing its arithmetic provenance
++    #[cfg(feature = "fs-inspection")]
++    pub(crate) fn query_phase_computed(
++        &mut self,
++        final_poly: TaggedValue<Vec<EF>>
++    ) -> Result<(Vec<usize>, Option<F>), crate::FriProverError> {
++        let Some(inspection) = self.inspection.as_deref_mut() else {
++            self.state.abort();
++            return Err(TranscriptError::InspectionUnavailable.into());
++        };
++        inspection.expect_input("fri/final_poly");
++        if let Err(error) = inspection.observe_response("fri/final_poly", final_poly, |values| {
++            self.state.observe_extensions::<F, EF, FieldToFieldCodec<F>>(FINAL_POLY, values);
++        }) {
++            self.state.abort();
++            return Err(error.into());
++        }
++        self.finish_query_phase()
++    }
+ 
++    fn finish_query_phase(&mut self) -> Result<(Vec<usize>, Option<F>), crate::FriProverError> {
+         let witness = (self.shape.query_pow_bits > 0)
+             .then(|| self.state.observe_pow(QUERY_POW, self.shape.query_pow_bits));
+-
+-        let indices = self
+-            .state
++        let mut sample = || self.state
+             .challenge_bits(QUERY_INDICES, self.shape.index_bits, self.shape.num_queries)
+-            .into_iter()
+-            .map(TranscriptBound::into_inner)
+-            .collect();
+-
+-        (indices, witness)
++            .into_iter().map(TranscriptBound::into_inner).collect::<Vec<_>>();
++        #[cfg(feature = "fs-inspection")]
++        let indices = if let Some(inspection) = self.inspection.as_deref_mut() {
++            match inspection.sample("fri/queries", sample) {
++                Ok(indices) => indices,
++                Err(error) => { self.state.abort(); return Err(error.into()); }
++            }
++        } else { sample() };
++        #[cfg(not(feature = "fs-inspection"))]
++        let indices = sample();
++        Ok((indices, witness))
+     }
+ 
+     /// Close the transcript once every described step has been played.
+@@ -390,6 +520,16 @@ pub struct VerifierTranscript<'a, C, F: PrimeField64, EF> {
+     shape: FriShape,
+     /// Marker for the extension field the challenges live in.
+     _ef: PhantomData<EF>,
++    #[cfg(feature = "fs-inspection")]
++    inspection: Option<&'a mut InspectionContext>,
++    #[cfg(feature = "fs-inspection")]
++    inspection_round: usize,
++    #[cfg(feature = "fs-inspection")]
++    tagged_betas: Vec<TaggedValue<EF>>,
++    #[cfg(feature = "fs-inspection")]
++    tagged_final_poly: Option<TaggedValue<Vec<EF>>>,
++    #[cfg(feature = "fs-inspection")]
++    tagged_queries: Option<TaggedValue<Vec<usize>>>,
+ }
+ 
+ impl<'a, C, F, EF> VerifierTranscript<'a, C, F, EF>
+@@ -405,9 +545,48 @@ where
+             state: VerifierState::new(challenger, &separator, &[]),
+             shape,
+             _ef: PhantomData,
++            #[cfg(feature = "fs-inspection")]
++            inspection: None,
++            #[cfg(feature = "fs-inspection")]
++            inspection_round: 0,
++            #[cfg(feature = "fs-inspection")]
++            tagged_betas: Vec::new(),
++            #[cfg(feature = "fs-inspection")]
++            tagged_final_poly: None,
++            #[cfg(feature = "fs-inspection")]
++            tagged_queries: None,
+         }
+     }
+ 
++    /// continue the caller's inspection context without changing the native seed
++    #[cfg(feature = "fs-inspection")]
++    pub(crate) fn new_with_inspection(
++        challenger: &'a mut C,
++        shape: FriShape,
++        inspection: Option<&'a mut InspectionContext>
++    ) -> Self {
++        let mut transcript = Self::new(challenger, shape);
++        transcript.inspection = inspection;
++        transcript
++    }
++
++    /// retain the actual sampled challenges for subsequent tracked arithmetic
++    #[cfg(feature = "fs-inspection")]
++    pub(crate) fn tagged_betas(&self) -> &[TaggedValue<EF>] {
++        &self.tagged_betas
++    }
++
++    /// expose the received coefficients without inventing the prover's computation history
++    #[cfg(feature = "fs-inspection")]
++    pub(crate) const fn tagged_final_poly(&self) -> Option<&TaggedValue<Vec<EF>>> {
++        self.tagged_final_poly.as_ref()
++    }
++
++    #[cfg(feature = "fs-inspection")]
++    pub(crate) const fn tagged_queries(&self) -> Option<&TaggedValue<Vec<usize>>> {
++        self.tagged_queries.as_ref()
++    }
++
+     /// Replay every commit round the run was described with.
+     ///
+     /// # Overview
+@@ -523,18 +702,46 @@ where
+         Com: Clone,
+         C: CanObserve<Com>,
+     {
++        #[cfg(feature = "fs-inspection")]
++        if let Some(inspection) = self.inspection.as_deref_mut() {
++            let label = format!("fri/commitment/{}", self.inspection_round);
++            inspection.expect_input(&label);
++            if let Err(error) = inspection.observe_commitment(&label, commitment, |value| {
++                self.state.observe_opaque(COMMITMENT, value.clone());
++            }) {
++                self.state.abort();
++                return Err(error.into());
++            }
++        } else {
++            self.state.observe_opaque(COMMITMENT, commitment);
++        }
++        #[cfg(not(feature = "fs-inspection"))]
+         self.state.observe_opaque(COMMITMENT, commitment);
+-
+         if self.shape.commit_pow_bits > 0 {
+-            self.state
+-                .observe_pow(COMMIT_POW, self.shape.commit_pow_bits, witness)
++            self.state.observe_pow(COMMIT_POW, self.shape.commit_pow_bits, witness)
+                 .map_err(|_| TranscriptFailure::PowWitness(PowPhase::CommitPhase))?;
+         }
+-
+-        Ok(self
+-            .state
+-            .challenge_extension::<F, EF, FieldToFieldCodec<F>>(FOLD_CHALLENGE)
+-            .into_inner())
++        #[cfg(feature = "fs-inspection")]
++        let challenge = if let Some(inspection) = self.inspection.as_deref_mut() {
++            let label = format!("fri/beta/{}", self.inspection_round);
++            match inspection.sample_tagged(&label, || self.state
++                .challenge_extension::<F, EF, FieldToFieldCodec<F>>(FOLD_CHALLENGE).into_inner())
++            {
++                Ok(challenge) => {
++                    let value = *challenge.value();
++                    self.tagged_betas.push(challenge);
++                    value
++                }
++                Err(error) => { self.state.abort(); return Err(error.into()); }
++            }
++        } else {
++            self.state.challenge_extension::<F, EF, FieldToFieldCodec<F>>(FOLD_CHALLENGE).into_inner()
++        };
++        #[cfg(not(feature = "fs-inspection"))]
++        let challenge = self.state.challenge_extension::<F, EF, FieldToFieldCodec<F>>(FOLD_CHALLENGE).into_inner();
++        #[cfg(feature = "fs-inspection")]
++        { self.inspection_round += 1; }
++        Ok(challenge)
+     }
+ 
+     /// Replay the closing steps and redraw every query index.
+@@ -549,13 +756,33 @@ where
+         final_poly: &[EF],
+         witness: Option<F>,
+     ) -> Result<Vec<usize>, TranscriptFailure> {
+-        // The coefficient count comes from the proof, so a mismatch is a rejection.
+-        self.state
+-            .observe_extensions::<F, EF, FieldToFieldCodec<F>>(FINAL_POLY, final_poly)
+-            .map_err(|_| TranscriptFailure::FinalPolyLen {
+-                expected: self.shape.final_poly_len,
+-                got: final_poly.len(),
+-            })?;
++        if final_poly.len() != self.shape.final_poly_len {
++            self.state.abort();
++            return Err(TranscriptFailure::FinalPolyLen {
++                expected: self.shape.final_poly_len, got: final_poly.len(),
++            });
++        }
++        #[cfg(feature = "fs-inspection")]
++        if let Some(inspection) = self.inspection.as_deref_mut() {
++            inspection.expect_input("fri/final_poly");
++            let observed = inspection.observe_message_tagged("fri/final_poly", final_poly.to_vec(), |values| {
++                self.state.observe_extensions::<F, EF, FieldToFieldCodec<F>>(FINAL_POLY, values)
++                    .expect("final polynomial length was validated");
++            });
++            match observed {
++                Ok(final_poly) => self.tagged_final_poly = final_poly,
++                Err(error) => {
++                    self.state.abort();
++                    return Err(error.into());
++                }
++            }
++        } else {
++            self.state.observe_extensions::<F, EF, FieldToFieldCodec<F>>(FINAL_POLY, final_poly)
++                .expect("final polynomial length was validated");
++        }
++        #[cfg(not(feature = "fs-inspection"))]
++        self.state.observe_extensions::<F, EF, FieldToFieldCodec<F>>(FINAL_POLY, final_poly)
++            .expect("final polynomial length was validated");
+ 
+         if self.shape.query_pow_bits > 0 {
+             // With no witness the described step cannot be played at all.
+@@ -570,12 +797,24 @@ where
+                 .map_err(|_| TranscriptFailure::PowWitness(PowPhase::Query))?;
+         }
+ 
+-        Ok(self
+-            .state
++        let mut sample = || self.state
+             .challenge_bits(QUERY_INDICES, self.shape.index_bits, self.shape.num_queries)
+-            .into_iter()
+-            .map(TranscriptBound::into_inner)
+-            .collect())
++            .into_iter().map(TranscriptBound::into_inner).collect::<Vec<_>>();
++        #[cfg(feature = "fs-inspection")]
++        if let Some(inspection) = self.inspection.as_deref_mut() {
++            return match inspection.sample_tagged("fri/queries", sample) {
++                Ok(queries) => {
++                    let values = queries.value().clone();
++                    self.tagged_queries = Some(queries);
++                    Ok(values)
++                }
++                Err(error) => {
++                    self.state.abort();
++                    Err(error.into())
++                }
++            };
++        }
++        Ok(sample())
+     }
+ 
+     /// Close the transcript once every described step has been played.
+@@ -594,9 +833,13 @@ where
+ ///
+ /// Only the two grinding steps a FRI run replays are reachable here.
+ /// The one guarding the batching challenge is drawn before the run starts.
+-#[derive(Clone, Copy, Debug, PartialEq, Eq, Error)]
++#[derive(Clone, Debug, PartialEq, Eq, Error)]
++#[cfg_attr(not(feature = "fs-inspection"), derive(Copy))]
+ #[non_exhaustive]
+ pub enum TranscriptFailure {
++    #[cfg(feature = "fs-inspection")]
++    #[error("transcript inspection failed: {0}")]
++    Inspection(#[from] fs_vuln_detection::TranscriptError),
+     /// A grinding witness did not meet the difficulty its step requires.
+     #[error("{0} phase PoW witness does not meet the required difficulty")]
+     PowWitness(PowPhase),
+@@ -668,6 +911,89 @@ mod tests {
+         Ch::new(Perm::new_from_rng_128(&mut rng))
+     }
+ 
++    #[cfg(feature = "fs-inspection")]
++    #[test]
++    fn inspection_preserves_fri_rounds_and_queries() {
++        use fs_vuln_detection::InspectionMode;
++
++        for arities in [vec![], vec![1], vec![3, 2, 1, 1]] {
++            for pow_bits in [0, 1] {
++                let mut shape = shape_with(arities.clone());
++                shape.commit_pow_bits = pow_bits;
++                shape.query_pow_bits = pow_bits;
++                let commitments: Vec<_> = (0..arities.len())
++                    .map(|index| [F::from_usize(index + 1); 8]).collect();
++                let final_poly = [EF::ONE];
++
++                let run = |mode: Option<InspectionMode>, computed_final: bool| {
++                    // model an actual outer message and challenge before entering FRI
++                    let prepare = || {
++                        let mut challenger = fresh_challenger();
++                        let mut inspection = mode.map(InspectionContext::new);
++                        if let Some(context) = inspection.as_mut() {
++                            context.expect_input("outer/message");
++                            context.observe_message("outer/message", F::from_u8(7), |value| {
++                                challenger.observe(*value);
++                            }).unwrap();
++                            let _: F = context.sample("outer/challenge", || challenger.sample()).unwrap();
++                        } else {
++                            challenger.observe(F::from_u8(7));
++                            let _: F = challenger.sample();
++                        }
++                        (challenger, inspection)
++                    };
++                    let (mut prover_challenger, mut prover_inspection) = prepare();
++                    let mut prover = ProverTranscript::<Ch, F, EF>::new_with_inspection(
++                        &mut prover_challenger, shape.clone(), prover_inspection.as_mut()
++                    );
++                    let mut betas = Vec::new();
++                    let mut witnesses = Vec::new();
++                    for commitment in &commitments {
++                        let (beta, witness) = prover.commit_round_checked(*commitment).unwrap();
++                        betas.push(beta);
++                        witnesses.push(witness.unwrap_or(F::ZERO));
++                    }
++                    if mode.is_some() {
++                        assert_eq!(prover.tagged_betas().iter().map(|beta| *beta.value()).collect::<Vec<_>>(), betas);
++                    }
++                    let (indices, witness) = if computed_final {
++                        let tagged = prover.inspection_context().unwrap()
++                            .constant(final_poly.to_vec()).unwrap();
++                        prover.query_phase_computed(tagged).unwrap()
++                    } else {
++                        prover.query_phase_checked(&final_poly).unwrap()
++                    };
++                    prover.finish();
++                    let prover_next: F = prover_challenger.sample();
++
++                    let (mut verifier_challenger, mut verifier_inspection) = prepare();
++                    let mut verifier = VerifierTranscript::<Ch, F, EF>::new_with_inspection(
++                        &mut verifier_challenger, shape.clone(), verifier_inspection.as_mut()
++                    );
++                    let verifier_betas = verifier.commit_rounds(&commitments, &witnesses).unwrap();
++                    let verifier_indices = verifier.query_phase(&final_poly, witness).unwrap();
++                    if mode.is_some() {
++                        assert_eq!(verifier.tagged_betas().iter().map(|beta| *beta.value()).collect::<Vec<_>>(), verifier_betas);
++                        assert_eq!(verifier.tagged_final_poly().unwrap().value(), &final_poly);
++                        assert_eq!(verifier.tagged_queries().unwrap().value(), &verifier_indices);
++                    }
++                    verifier.finish();
++                    let verifier_next: F = verifier_challenger.sample();
++                    assert_eq!(betas, verifier_betas);
++                    assert_eq!(indices, verifier_indices);
++                    assert_eq!(prover_next, verifier_next);
++                    (betas, witnesses, indices, witness, prover_next)
++                };
++
++                let direct = run(None, false);
++                for mode in [InspectionMode::Full, InspectionMode::Disabled] {
++                    assert_eq!(run(Some(mode), false), direct);
++                    assert_eq!(run(Some(mode), true), direct);
++                }
++            }
++        }
++    }
++
+     /// A shape with the given schedule and no grinding.
+     fn shape_with(log_arities: Vec<usize>) -> FriShape {
+         FriShape {
+diff --git a/fri/src/two_adic_pcs.rs b/fri/src/two_adic_pcs.rs
+index c7b9e1534075830a73bc383755a743e2dbad3fab..25f353bad0d340270b0e53c335dbfe00baf764d3 100644
+--- a/fri/src/two_adic_pcs.rs
++++ b/fri/src/two_adic_pcs.rs
+@@ -39,6 +39,11 @@ use p3_util::linear_map::LinearMap;
+ use p3_util::{log2_strict_usize, reverse_bits_len, reverse_slice_index_bits};
+ use tracing::{debug_span, instrument};
+ 
++#[cfg(feature = "fs-inspection")]
++use fs_vuln_detection::{TaggedValue, TranscriptError};
++#[cfg(feature = "fs-inspection")]
++use p3_challenger::fs::inspection::InspectionContext;
++
+ use crate::periodic::build_periodic_lde_table_two_adic;
+ use crate::verifier::{self, FriError};
+ use crate::{
+@@ -237,6 +242,136 @@ impl<F: TwoAdicField, InputProof: Sync, InputError: Debug + Sync, EF: ExtensionF
+             data
+         }
+     }
++
++    #[cfg(feature = "fs-inspection")]
++    fn fold_row_with_inspection(
++        &self,
++        index: &TaggedValue<usize>,
++        log_height: usize,
++        log_arity: usize,
++        beta: &TaggedValue<EF>,
++        mut evals: impl Iterator<Item = TaggedValue<EF>>,
++        inspection: &mut InspectionContext
++    ) -> Result<TaggedValue<EF>, TranscriptError> {
++        let arity = 1 << log_arity;
++        let subgroup_start = index.map(|index| {
++            F::two_adic_generator(log_height + log_arity)
++                .exp_u64(reverse_bits_len(*index, log_height) as u64)
++        })?;
++
++        if log_arity == 1 {
++            let (lo, hi) = evals.next_tuple().expect("Expected 2 evaluations");
++            assert!(evals.next().is_none(), "Expected 2 evaluations");
++            let factor = subgroup_start.map(|value| value.double().inverse())?;
++            return fold_pair_with_inspection(&lo, &hi, beta, &factor);
++        }
++
++        let evals: Vec<_> = evals.collect();
++        assert_eq!(evals.len(), arity, "Expected {} evaluations", arity);
++        let mut xs: Vec<_> = F::two_adic_generator(log_arity).powers().take(arity)
++            .map(|power| inspection.constant(power)? * &subgroup_start)
++            .collect::<Result<_, _>>()?;
++        reverse_slice_index_bits(&mut xs);
++        lagrange_interpolate_with_inspection(&xs, &evals, beta, inspection)
++    }
++
++    #[cfg(feature = "fs-inspection")]
++    fn fold_matrix_with_inspection(
++        &self,
++        beta: &TaggedValue<EF>,
++        log_arity: usize,
++        mut values: Vec<TaggedValue<EF>>,
++        inspection: &mut InspectionContext
++    ) -> Result<Vec<TaggedValue<EF>>, TranscriptError> {
++        let arity = 1 << log_arity;
++        assert!(log_arity > 0 && !values.is_empty() && values.len().is_multiple_of(arity));
++
++        // use the scalar binary-fold formula so every field operation retains its origin
++        // the native path keeps its packed kernel, while inspected values have the same results
++        let initial_height = values.len() / 2;
++        let g_inv = F::two_adic_generator(log2_strict_usize(initial_height) + 1).inverse();
++        let mut factors = g_inv.shifted_powers(F::ONE.halve()).collect_n(initial_height);
++        reverse_slice_index_bits(&mut factors);
++        let factors: Vec<_> = factors.into_iter()
++            .map(|factor| inspection.constant(factor))
++            .collect::<Result<_, _>>()?;
++
++        let mut current_beta = beta.clone();
++        for round in 0..log_arity {
++            values = values.chunks_exact(2).zip(&factors)
++                .map(|(pair, factor)| {
++                    fold_pair_with_inspection(&pair[0], &pair[1], &current_beta, factor)
++                })
++                .collect::<Result<_, _>>()?;
++            if round + 1 < log_arity {
++                current_beta = current_beta.map(|value| value.square())?;
++            }
++        }
++        Ok(values)
++    }
++}
++
++#[cfg(feature = "fs-inspection")]
++fn fold_pair_with_inspection<F: TwoAdicField, EF: ExtensionField<F>>(
++    lo: &TaggedValue<EF>,
++    hi: &TaggedValue<EF>,
++    beta: &TaggedValue<EF>,
++    halve_inv_power: &TaggedValue<F>
++) -> Result<TaggedValue<EF>, TranscriptError> {
++    let even = (lo + hi)?.map(|value| value.halve())?;
++    let odd = ((lo - hi)? * beta)? * halve_inv_power;
++    even + odd?
++}
++
++#[cfg(feature = "fs-inspection")]
++fn lagrange_interpolate_with_inspection<F: TwoAdicField, EF: ExtensionField<F>>(
++    xs: &[TaggedValue<F>],
++    ys: &[TaggedValue<EF>],
++    z: &TaggedValue<EF>,
++    inspection: &mut InspectionContext
++) -> Result<TaggedValue<EF>, TranscriptError> {
++    debug_assert_eq!(xs.len(), ys.len());
++    let n = xs.len();
++    if n == 0 {
++        return inspection.constant(EF::ZERO);
++    }
++    for (x, y) in xs.iter().zip(ys) {
++        if (z - x)?.value().is_zero() {
++            return Ok(y.clone());
++        }
++    }
++
++    let log_n = log2_strict_usize(n);
++    let coset_power = xs[0].map(|value| value.exp_power_of_2(log_n))?;
++    let weight_scale = (inspection.constant(F::from_usize(n))? * coset_power)?
++        .map(|value| value.inverse())?;
++    let diffs: Vec<_> = xs.iter().map(|x| z - x).collect::<Result<_, _>>()?;
++
++    // scalar Montgomery inversion keeps every multiplication and the inverse tracked
++    let mut prefixes = Vec::with_capacity(n);
++    let mut product = inspection.constant(EF::ONE)?;
++    for diff in &diffs {
++        prefixes.push(product.clone());
++        product = (product * diff)?;
++    }
++    let mut inverse = product.map(|value| value.inverse())?;
++    let mut diff_invs = Vec::with_capacity(n);
++    for (prefix, diff) in prefixes.into_iter().zip(&diffs).rev() {
++        diff_invs.push((prefix * &inverse)?);
++        inverse = (inverse * diff)?;
++    }
++    diff_invs.reverse();
++
++    let mut l_z = inspection.constant(EF::ONE)?;
++    for diff in &diffs {
++        l_z = (l_z * diff)?;
++    }
++    let mut result = inspection.constant(EF::ZERO)?;
++    for ((x, y), diff_inv) in xs.iter().zip(ys).zip(diff_invs) {
++        let weight = (x * &weight_scale)?;
++        result = (result + ((y * weight)? * diff_inv)?)?;
++    }
++    result * l_z
+ }
+ 
+ /// Whether `fold_matrix` folds a matrix of `height` rows over a base field of `field_bits`
+@@ -397,7 +532,28 @@ fn lagrange_interpolate_at<F: TwoAdicField, EF: ExtensionField<F>>(
+     result * l_z
+ }
+ 
+-impl<Val, Dft, InputMmcs, FriMmcs, Challenge, Challenger> Pcs<Challenge, Challenger>
++// both public entry points use these bodies so inspection cannot change PCS arithmetic
++trait FriPcsOperations<Challenge, Challenger>: Pcs<Challenge, Challenger>
++where
++    Challenge: ExtensionField<p3_commit::Val<Self::Domain>>,
++{
++    fn open_internal(
++        &self,
++        requests: Vec<OpeningRequest<'_, Self::ProverData, Challenge>>,
++        challenger: &mut Challenger,
++        #[cfg(feature = "fs-inspection")] inspection: Option<&mut p3_challenger::fs::inspection::InspectionContext>
++    ) -> Result<(OpenedValues<Challenge>, Self::Proof), Self::ProverError>;
++
++    fn verify_internal(
++        &self,
++        claims: Vec<CommitmentOpening<Challenge, Self::Commitment, Self::Domain>>,
++        proof: &Self::Proof,
++        challenger: &mut Challenger,
++        #[cfg(feature = "fs-inspection")] inspection: Option<&mut p3_challenger::fs::inspection::InspectionContext>
++    ) -> Result<(), Self::Error>;
++}
++
++impl<Val, Dft, InputMmcs, FriMmcs, Challenge, Challenger> FriPcsOperations<Challenge, Challenger>
+     for TwoAdicFriPcs<Val, Dft, InputMmcs, FriMmcs>
+ where
+     Val: TwoAdicField + PrimeField64,
+@@ -408,69 +564,12 @@ where
+     Challenger:
+         FieldChallenger<Val> + CanObserve<FriMmcs::Commitment> + GrindingChallenger<Witness = Val>,
+ {
+-    type Domain = TwoAdicMultiplicativeCoset<Val>;
+-    type Commitment = InputMmcs::Commitment;
+-    type ProverData = InputMmcs::ProverData<RowMajorMatrix<Val>>;
+-    type Proof = FriProof<Challenge, FriMmcs, Val, Vec<BatchMultiOpening<Val, InputMmcs>>>;
+-    type Error = FriError<FriMmcs::Error, InputMmcs::Error>;
+-    type ProverError = FriProverError;
+-
+-    /// Get the unique subgroup `H` of size `|H| = degree`.
+-    ///
+-    /// # Panics:
+-    /// This function will panic if `degree` is not a power of 2 or `degree > (1 << Val::TWO_ADICITY)`.
+-    fn natural_domain_for_degree(&self, degree: usize) -> Self::Domain {
+-        TwoAdicMultiplicativeCoset::new(Val::ONE, log2_strict_usize(degree)).unwrap()
+-    }
+-
+-    /// Commit to a collection of evaluation matrices.
+-    ///
+-    /// Each element of `evaluations` contains a coset `shift * H` and a matrix `mat` with `mat.height() = |H|`.
+-    /// Interpreting each column of `mat` as the evaluations of a polynomial `p_i(x)` over `shift * H`,
+-    /// this computes the evaluations of `p_i` over `gK` where `g` is the chosen generator of the multiplicative group
+-    /// of `Val` and `K` is the unique subgroup of order `|H| << self.fri.log_blowup`.
+-    ///
+-    /// This then outputs a Merkle commitment to these evaluations.
+-    fn commit(
+-        &self,
+-        evaluations: impl IntoIterator<Item = (Self::Domain, RowMajorMatrix<Val>)>,
+-    ) -> Result<(Self::Commitment, Self::ProverData), Self::ProverError> {
+-        let ldes: Vec<_> = evaluations
+-            .into_iter()
+-            .map(|(domain, evals)| {
+-                assert_eq!(domain.size(), evals.height());
+-                // coset_lde_batch converts from evaluations over `xH` to evaluations over `shift * x * K`.
+-                // Hence, letting `shift = g/x` the output will be evaluations over `gK` as desired.
+-                // When `x = g`, we could just use the standard LDE but currently this doesn't seem
+-                // to give a meaningful performance boost.
+-                let shift = Val::GENERATOR / domain.shift();
+-                // Compute the LDE with blowup factor fri.log_blowup.
+-                // We bit reverse as this is required by our implementation of the FRI protocol.
+-                self.dft
+-                    .coset_lde_batch(evals, self.fri.log_blowup, shift)
+-                    .bit_reverse_rows()
+-                    .to_row_major_matrix()
+-            })
+-            .collect();
+-
+-        Ok(
+-            // Commit to the bit-reversed LDEs.
+-            self.mmcs.commit(ldes),
+-        )
+-    }
+-
+-    /// Open a batch of matrices at a collection of points.
+-    ///
+-    /// Returns the opened values along with a proof.
+-    ///
+-    /// This function assumes that all matrices correspond to evaluations over the
+-    /// coset `gH` where `g = Val::GENERATOR` and `H` is a subgroup of appropriate size depending on the
+-    /// matrix.
+-    fn open(
++    fn open_internal(
+         &self,
+         // For each multi-matrix commitment,
+         commitment_data_with_opening_points: Vec<OpeningRequest<'_, Self::ProverData, Challenge>>,
+         challenger: &mut Challenger,
++        #[cfg(feature = "fs-inspection")] inspection: Option<&mut p3_challenger::fs::inspection::InspectionContext>
+     ) -> Result<(OpenedValues<Challenge>, Self::Proof), Self::ProverError> {
+         /*
+ 
+@@ -634,13 +733,20 @@ where
+         //
+         // Every number comes from the parameters and the matrices this prover holds.
+         // The verifier builds the identical description from the claims it is handed.
++        #[cfg(feature = "fs-inspection")]
++        let mut transcript = PcsProverTranscript::<Challenger, Val, Challenge>::new_with_inspection(
++            challenger,
++            PcsShape::from_opened_values(&self.fri, &all_opened_values),
++            inspection
++        );
++        #[cfg(not(feature = "fs-inspection"))]
+         let mut transcript = PcsProverTranscript::<Challenger, Val, Challenge>::new(
+             challenger,
+             PcsShape::from_opened_values(&self.fri, &all_opened_values),
+         );
+ 
+         // Bind every claimed evaluation, in commitment, matrix and point order.
+-        transcript.claimed_openings(&all_opened_values);
++        transcript.claimed_openings_checked(&all_opened_values)?;
+ 
+         // Grind, then draw the challenge that batches the claims just bound.
+         //
+@@ -657,7 +763,7 @@ where
+         //
+         // This site's error grows with the batch, unlike the query phase's.
+         // On a wide instance over a small field it is what limits proven soundness.
+-        let (alpha, batch_pow_witness) = transcript.batch_phase();
++        let (alpha, batch_pow_witness) = transcript.batch_phase_checked()?;
+         // A zero difficulty still occupies a slot in the proof, keeping its shape fixed.
+         let batch_pow_witness = batch_pow_witness.unwrap_or(Val::ZERO);
+ 
+@@ -782,6 +888,17 @@ where
+         // Produce the FRI proof, bracketed as a sub-protocol of this transcript.
+         //
+         // FRI seeds its own description from the sponge state reached here.
++        #[cfg(feature = "fs-inspection")]
++        let fri_proof = transcript.delegate_with_inspection(|challenger, inspection| {
++            prover::prove_fri_with_schedule_and_inspection(
++                &folding, &self.fri, fri_input, challenger, log_global_max_height,
++                &commitment_data_with_opening_points, &self.mmcs, batch_pow_witness,
++                #[cfg(test)] self.forged_fold_schedule.clone(),
++                #[cfg(not(test))] None,
++                inspection
++            )
++        });
++        #[cfg(not(feature = "fs-inspection"))]
+         let fri_proof = transcript.delegate(|challenger| {
+             #[cfg(test)]
+             {
+@@ -829,7 +946,7 @@ where
+         Ok((all_opened_values, fri_proof))
+     }
+ 
+-    fn verify(
++    fn verify_internal(
+         &self,
+         // For each commitment:
+         commitments_with_opening_points: Vec<
+@@ -837,6 +954,7 @@ where
+         >,
+         proof: &Self::Proof,
+         challenger: &mut Challenger,
++        #[cfg(feature = "fs-inspection")] inspection: Option<&mut p3_challenger::fs::inspection::InspectionContext>
+     ) -> Result<(), Self::Error> {
+         // A zero grinding budget leaves the witness unread, so every field is pinned here
+         // rather than by its grind.
+@@ -850,6 +968,13 @@ where
+         // Describe the transcript from the claims, which are this verifier's own input.
+         //
+         // The prover built the identical description from the matrices it opened.
++        #[cfg(feature = "fs-inspection")]
++        let mut transcript = PcsVerifierTranscript::<Challenger, Val, Challenge>::new_with_inspection(
++            challenger,
++            PcsShape::from_claims(&self.fri, &commitments_with_opening_points),
++            inspection
++        );
++        #[cfg(not(feature = "fs-inspection"))]
+         let mut transcript = PcsVerifierTranscript::<Challenger, Val, Challenge>::new(
+             challenger,
+             PcsShape::from_claims(&self.fri, &commitments_with_opening_points),
+@@ -872,6 +997,14 @@ where
+         //     delegate  -> Begin, run, End      (End is recorded on any outcome)
+         //     finish    -> every described step replayed
+         //     rejection -> propagated afterwards, never across an unfinished driver
++        #[cfg(feature = "fs-inspection")]
++        let result = transcript.delegate_with_inspection(|challenger, inspection| {
++            verifier::verify_fri_with_inspection(
++                &folding, &self.fri, proof, challenger,
++                &commitments_with_opening_points, &self.mmcs, alpha, inspection
++            )
++        });
++        #[cfg(not(feature = "fs-inspection"))]
+         let result = transcript.delegate(|challenger| {
+             verifier::verify_fri(
+                 &folding,
+@@ -891,6 +1024,104 @@ where
+     }
+ }
+ 
++impl<Val, Dft, InputMmcs, FriMmcs, Challenge, Challenger> Pcs<Challenge, Challenger>
++    for TwoAdicFriPcs<Val, Dft, InputMmcs, FriMmcs>
++where
++    Val: TwoAdicField + PrimeField64,
++    Dft: TwoAdicSubgroupDft<Val>,
++    InputMmcs: Mmcs<Val, MultiProof: Sync, Error: Sync>,
++    FriMmcs: Mmcs<Challenge>,
++    Challenge: ExtensionField<Val>,
++    Challenger:
++        FieldChallenger<Val> + CanObserve<FriMmcs::Commitment> + GrindingChallenger<Witness = Val>,
++{
++    type Domain = TwoAdicMultiplicativeCoset<Val>;
++    type Commitment = InputMmcs::Commitment;
++    type ProverData = InputMmcs::ProverData<RowMajorMatrix<Val>>;
++    type Proof = FriProof<Challenge, FriMmcs, Val, Vec<BatchMultiOpening<Val, InputMmcs>>>;
++    type Error = FriError<FriMmcs::Error, InputMmcs::Error>;
++    type ProverError = FriProverError;
++
++    /// Get the unique subgroup `H` of size `|H| = degree`.
++    ///
++    /// # Panics:
++    /// This function will panic if `degree` is not a power of 2 or `degree > (1 << Val::TWO_ADICITY)`.
++    fn natural_domain_for_degree(&self, degree: usize) -> Self::Domain {
++        TwoAdicMultiplicativeCoset::new(Val::ONE, log2_strict_usize(degree)).unwrap()
++    }
++
++    /// Commit to a collection of evaluation matrices.
++    ///
++    /// Each element of `evaluations` contains a coset `shift * H` and a matrix `mat` with `mat.height() = |H|`.
++    /// Interpreting each column of `mat` as the evaluations of a polynomial `p_i(x)` over `shift * H`,
++    /// this computes the evaluations of `p_i` over `gK` where `g` is the chosen generator of the multiplicative group
++    /// of `Val` and `K` is the unique subgroup of order `|H| << self.fri.log_blowup`.
++    ///
++    /// This then outputs a Merkle commitment to these evaluations.
++    fn commit(
++        &self,
++        evaluations: impl IntoIterator<Item = (Self::Domain, RowMajorMatrix<Val>)>,
++    ) -> Result<(Self::Commitment, Self::ProverData), Self::ProverError> {
++        let ldes: Vec<_> = evaluations
++            .into_iter()
++            .map(|(domain, evals)| {
++                assert_eq!(domain.size(), evals.height());
++                // coset_lde_batch converts from evaluations over `xH` to evaluations over `shift * x * K`.
++                // Hence, letting `shift = g/x` the output will be evaluations over `gK` as desired.
++                // When `x = g`, we could just use the standard LDE but currently this doesn't seem
++                // to give a meaningful performance boost.
++                let shift = Val::GENERATOR / domain.shift();
++                // Compute the LDE with blowup factor fri.log_blowup.
++                // We bit reverse as this is required by our implementation of the FRI protocol.
++                self.dft
++                    .coset_lde_batch(evals, self.fri.log_blowup, shift)
++                    .bit_reverse_rows()
++                    .to_row_major_matrix()
++            })
++            .collect();
++
++        Ok(
++            // Commit to the bit-reversed LDEs.
++            self.mmcs.commit(ldes),
++        )
++    }
++
++    /// Open a batch of matrices at a collection of points.
++    ///
++    /// Returns the opened values along with a proof.
++    ///
++    /// This function assumes that all matrices correspond to evaluations over the
++    /// coset `gH` where `g = Val::GENERATOR` and `H` is a subgroup of appropriate size depending on the
++    /// matrix.
++    fn open(
++        &self,
++        // For each multi-matrix commitment,
++        commitment_data_with_opening_points: Vec<OpeningRequest<'_, Self::ProverData, Challenge>>,
++        challenger: &mut Challenger,
++    ) -> Result<(OpenedValues<Challenge>, Self::Proof), Self::ProverError> {
++        self.open_internal(
++            commitment_data_with_opening_points, challenger,
++            #[cfg(feature = "fs-inspection")] None
++        )
++    }
++
++    fn verify(
++        &self,
++        // For each commitment:
++        commitments_with_opening_points: Vec<
++            CommitmentOpening<Challenge, Self::Commitment, Self::Domain>,
++        >,
++        proof: &Self::Proof,
++        challenger: &mut Challenger,
++    ) -> Result<(), Self::Error> {
++        self.verify_internal(
++            commitments_with_opening_points, proof, challenger,
++            #[cfg(feature = "fs-inspection")] None
++        )
++    }
++
++}
++
+ impl<Val, Dft, InputMmcs, FriMmcs, Challenge, Challenger> UnivariateStarkPcs<Challenge, Challenger>
+     for TwoAdicFriPcs<Val, Dft, InputMmcs, FriMmcs>
+ where
+@@ -906,6 +1137,32 @@ where
+ 
+     const ZK: bool = false;
+ 
++    #[cfg(feature = "fs-inspection")]
++    fn open_with_inspection(
++        &self,
++        requests: Vec<OpeningRequest<'_, Self::ProverData, Challenge>>,
++        challenger: &mut Challenger,
++        _preprocessed_commitment: Option<usize>,
++        inspection: &mut p3_challenger::fs::inspection::InspectionContext
++    ) -> Result<(OpenedValues<Challenge>, Self::Proof), p3_commit::InspectedPcsError<Self::ProverError>> {
++        self.open_internal(requests, challenger, Some(inspection))
++            .map_err(p3_commit::InspectedPcsError::Native)
++    }
++
++    #[cfg(feature = "fs-inspection")]
++    fn verify_with_inspection(
++        &self,
++        claims: Vec<CommitmentOpening<Challenge, Self::Commitment, Self::Domain>>,
++        proof: &Self::Proof,
++        challenger: &mut Challenger,
++        _preprocessed_commitment: Option<usize>,
++        inspection: &mut p3_challenger::fs::inspection::InspectionContext
++    ) -> Result<(), p3_commit::InspectedPcsError<Self::Error>> {
++        self.verify_internal(claims, proof, challenger, Some(inspection))
++            .map_err(p3_commit::InspectedPcsError::Native)
++    }
++
++
+     fn log_max_trace_height(&self) -> usize {
+         Val::TWO_ADICITY
+     }
+@@ -1478,6 +1735,166 @@ mod tests {
+         check::<Goldilocks, BinomialExtensionField<Goldilocks, 2>>();
+     }
+ 
++    #[cfg(feature = "fs-inspection")]
++    #[test]
++    fn inspected_folding_matches_native() {
++        fn check<Base: TwoAdicField, Ext: ExtensionField<Base>>()
++        where StandardUniform: Distribution<Ext> {
++            use fs_vuln_detection::InspectionMode;
++
++            let mut rng = SmallRng::seed_from_u64(13);
++            let folding = TwoAdicFriFolding::<(), ()>(PhantomData);
++            for mode in [InspectionMode::Full, InspectionMode::Disabled] {
++                for log_arity in 1..=4 {
++                    for log_height in 0..=3 {
++                        let raw_beta: Ext = rng.random();
++                        let matrix = RowMajorMatrix::<Ext>::rand(
++                            &mut rng, 1 << log_height, 1 << log_arity
++                        );
++                        let mut context = InspectionContext::new(mode);
++                        let mut native_inputs = Vec::new();
++                        context.expect_input("public");
++                        context.observe_message("public", 5u32, |value| native_inputs.push(*value)).unwrap();
++                        context.expect_input("commitment");
++                        context.observe_commitment("commitment", 7u32, |value| native_inputs.push(*value)).unwrap();
++                        let beta = context.sample_tagged("beta", || raw_beta).unwrap();
++                        let tagged: Vec<_> = matrix.values.iter().map(|&value| {
++                            context.bind_committed_value("commitment", value).unwrap()
++                        }).collect();
++                        let expected = FriFoldingStrategy::<Base, Ext>::fold_matrix(
++                            &folding, raw_beta, log_arity, matrix.as_view()
++                        );
++                        let actual = FriFoldingStrategy::<Base, Ext>::fold_matrix_with_inspection(
++                            &folding, &beta, log_arity, tagged.clone(), &mut context
++                        ).unwrap();
++                        assert_eq!(actual.iter().map(|value| *value.value()).collect::<Vec<_>>(), expected);
++                        for (index, row) in tagged.chunks_exact(1 << log_arity).enumerate() {
++                            let tagged_index = context.constant(index).unwrap();
++                            let actual = FriFoldingStrategy::<Base, Ext>::fold_row_with_inspection(
++                                &folding, &tagged_index, log_height, log_arity, &beta,
++                                row.iter().cloned(), &mut context
++                            ).unwrap();
++                            assert_eq!(*actual.value(), expected[index]);
++                        }
++                        assert_eq!(native_inputs, [5, 7]);
++                    }
++                }
++            }
++        }
++
++        check::<F, EF>();
++        check::<F, F>();
++        check::<Goldilocks, BinomialExtensionField<Goldilocks, 2>>();
++    }
++
++    #[cfg(feature = "fs-inspection")]
++    #[test]
++    fn inspected_folding_handles_interpolation_points() {
++        use fs_vuln_detection::InspectionMode;
++
++        let folding = TwoAdicFriFolding::<(), ()>(PhantomData);
++        for mode in [InspectionMode::Full, InspectionMode::Disabled] {
++            for log_arity in 1..=4 {
++                let mut xs: Vec<_> = F::two_adic_generator(log_arity).powers()
++                    .take(1 << log_arity).collect();
++                reverse_slice_index_bits(&mut xs);
++                for (point, &x) in xs.iter().enumerate() {
++                    let values: Vec<_> = (0..xs.len()).map(|i| EF::from_usize(i + 17)).collect();
++                    let mut context = InspectionContext::new(mode);
++                    let mut native_inputs = Vec::new();
++                    context.expect_input("public");
++                    context.observe_message("public", 5u32, |value| native_inputs.push(*value)).unwrap();
++                    context.expect_input("commitment");
++                    context.observe_commitment("commitment", 7u32, |value| native_inputs.push(*value)).unwrap();
++                    let beta = context.sample_tagged("beta", || EF::from(x)).unwrap();
++                    let tagged = values.iter().map(|&value| {
++                        context.bind_committed_value("commitment", value)
++                    }).collect::<Result<Vec<_>, _>>().unwrap();
++                    let index = context.constant(0usize).unwrap();
++                    let actual = FriFoldingStrategy::<F, EF>::fold_row_with_inspection(
++                        &folding, &index, 0, log_arity, &beta, tagged.into_iter(), &mut context
++                    ).unwrap();
++                    assert_eq!(*actual.value(), values[point]);
++                    assert_eq!(native_inputs, [5, 7]);
++                }
++            }
++        }
++    }
++
++    #[cfg(feature = "fs-inspection")]
++    #[test]
++    fn inspected_folding_rejects_mixed_rounds() {
++        use fs_vuln_detection::InspectionMode;
++
++        for mode in [InspectionMode::Full, InspectionMode::Disabled] {
++            let mut context = InspectionContext::new(mode);
++            let mut native_inputs = Vec::new();
++            context.expect_input("public");
++            context.observe_message("public", 5u32, |value| native_inputs.push(*value)).unwrap();
++            context.expect_input("first");
++            context.observe_commitment("first", 7u32, |value| native_inputs.push(*value)).unwrap();
++            let old = context.bind_committed_value("first", EF::from_u32(3)).unwrap();
++            let _ = context.sample_tagged("first_beta", || EF::from_u32(11)).unwrap();
++            context.expect_input("second");
++            context.observe_commitment("second", 13u32, |value| native_inputs.push(*value)).unwrap();
++            let current = context.bind_committed_value("second", EF::from_u32(5)).unwrap();
++            let beta = context.sample_tagged("second_beta", || EF::from_u32(17)).unwrap();
++            let folding = TwoAdicFriFolding::<(), ()>(PhantomData);
++            let result = FriFoldingStrategy::<F, EF>::fold_matrix_with_inspection(
++                &folding, &beta, 1, vec![old.clone(), current.clone()], &mut context
++            );
++            let index = context.constant(0usize).unwrap();
++            let row_result = FriFoldingStrategy::<F, EF>::fold_row_with_inspection(
++                &folding, &index, 0, 1, &beta, [old, current].into_iter(), &mut context
++            );
++            if mode == InspectionMode::Full {
++                assert!(matches!(result, Err(TranscriptError::SuspiciousCrossRoundInteraction(..))));
++                assert!(matches!(row_result, Err(TranscriptError::SuspiciousCrossRoundInteraction(..))));
++            } else {
++                let expected = FriFoldingStrategy::<F, EF>::fold_row(
++                    &folding, 0, 0, 1, EF::from_u32(17),
++                    [EF::from_u32(3), EF::from_u32(5)].into_iter()
++                );
++                assert_eq!(*result.unwrap()[0].value(), expected);
++                assert_eq!(*row_result.unwrap().value(), expected);
++            }
++            assert_eq!(native_inputs, [5, 7, 13]);
++        }
++    }
++
++    #[cfg(feature = "fs-inspection")]
++    #[test]
++    fn inspected_folding_preserves_query_origin() {
++        use fs_vuln_detection::InspectionMode;
++
++        let folding = TwoAdicFriFolding::<(), ()>(PhantomData);
++        for log_arity in 1..=3 {
++            let mut context = InspectionContext::new(InspectionMode::Full);
++            let mut native_inputs = Vec::new();
++            context.expect_input("public");
++            context.observe_message("public", 5u32, |value| native_inputs.push(*value)).unwrap();
++            context.expect_input("codeword");
++            context.observe_commitment("codeword", 7u32, |value| native_inputs.push(*value)).unwrap();
++            let beta = context.sample_tagged("beta", || EF::from_u32(17)).unwrap();
++            context.expect_input("later");
++            context.observe_commitment("later", 13u32, |value| native_inputs.push(*value)).unwrap();
++            let later = context.bind_committed_value("later", EF::from_u32(19)).unwrap();
++            let index = context.sample_tagged("query", || 0usize).unwrap();
++            let raw: Vec<_> = (0..1 << log_arity).map(|i| EF::from_usize(i + 23)).collect();
++            let tagged = raw.iter().map(|&value| {
++                context.bind_committed_value("codeword", value)
++            }).collect::<Result<Vec<_>, _>>().unwrap();
++            let actual = FriFoldingStrategy::<F, EF>::fold_row_with_inspection(
++                &folding, &index, 0, log_arity, &beta, tagged.into_iter(), &mut context
++            ).unwrap();
++            let expected = FriFoldingStrategy::<F, EF>::fold_row(
++                &folding, 0, 0, log_arity, EF::from_u32(17), raw.into_iter()
++            );
++            assert_eq!(*(actual + later).unwrap().value(), expected + EF::from_u32(19));
++            assert_eq!(native_inputs, [5, 7, 13]);
++        }
++    }
++
+     /// Check that `fold` folds each row of random matrices exactly as `fold_row` folds that
+     /// row on its own, for arities 2 to 16 and heights from `2^min_log_height` up to eight
+     /// packing widths.
+diff --git a/fri/src/verifier.rs b/fri/src/verifier.rs
+index 5bbfa2cd9a1bf3a8adadd1b971c371095db3b635..aa0fbb519428b0adc954a6b70033971c3884bd46 100644
+--- a/fri/src/verifier.rs
++++ b/fri/src/verifier.rs
+@@ -1,4 +1,6 @@
+ use alloc::collections::btree_map::BTreeMap;
++#[cfg(feature = "fs-inspection")]
++use alloc::format;
+ use alloc::vec;
+ use alloc::vec::Vec;
+ 
+@@ -13,6 +15,10 @@ use p3_field::{
+ use p3_matrix::Dimensions;
+ use p3_util::{log2_strict_usize, reverse_bits_len};
+ use thiserror::Error;
++#[cfg(feature = "fs-inspection")]
++use fs_vuln_detection::{TaggedValue, TranscriptError};
++#[cfg(feature = "fs-inspection")]
++use p3_challenger::fs::inspection::InspectionContext;
+ 
+ use crate::{
+     BatchMultiOpening, CommitPhaseMultiStep, CommitmentWithOpeningPoints, FriFoldingStrategy,
+@@ -26,6 +32,9 @@ where
+     CommitMmcsErr: core::fmt::Debug,
+     InputError: core::fmt::Debug,
+ {
++    #[cfg(feature = "fs-inspection")]
++    #[error("transcript inspection failed: {0}")]
++    Inspection(#[from] fs_vuln_detection::TranscriptError),
+     /// The proof does not carry one commit-phase opening set per commit round.
+     ///
+     /// The round count comes from the folding schedule.
+@@ -336,6 +345,8 @@ where
+ {
+     fn from(failure: TranscriptFailure) -> Self {
+         match failure {
++            #[cfg(feature = "fs-inspection")]
++            TranscriptFailure::Inspection(error) => Self::Inspection(error),
+             // A witness that is absent and one that is too weak fail the same step.
+             TranscriptFailure::PowWitness(phase) | TranscriptFailure::MissingPowWitness(phase) => {
+                 Self::InvalidPowWitness(phase)
+@@ -360,6 +371,8 @@ where
+ {
+     fn from(failure: PcsTranscriptFailure) -> Self {
+         match failure {
++            #[cfg(feature = "fs-inspection")]
++            PcsTranscriptFailure::Inspection(error) => Self::Inspection(error),
+             // A witness that is absent and one that is too weak fail the same step.
+             PcsTranscriptFailure::PowWitness { .. }
+             | PcsTranscriptFailure::MissingPowWitness { .. } => {
+@@ -487,6 +500,42 @@ pub fn verify_fri<Folding, Val, Challenge, InputMmcs, FriMmcs, Challenger>(
+     input_mmcs: &InputMmcs,
+     alpha: Challenge,
+ ) -> Result<(), FriError<FriMmcs::Error, InputMmcs::Error>>
++where
++    Val: TwoAdicField + PrimeField64,
++    Challenge: ExtensionField<Val>,
++    InputMmcs: Mmcs<Val>,
++    FriMmcs: Mmcs<Challenge>,
++    Challenger:
++        FieldChallenger<Val> + GrindingChallenger<Witness = Val> + CanObserve<FriMmcs::Commitment>,
++    Folding: FriFoldingStrategy<
++            Val,
++            Challenge,
++            InputError = InputMmcs::Error,
++            InputProof = Vec<BatchMultiOpening<Val, InputMmcs>>,
++        >,
++{
++    verify_fri_with_inspection(
++        folding, params, proof, challenger, commitments_with_opening_points,
++        input_mmcs, alpha,
++        #[cfg(feature = "fs-inspection")] None
++    )
++}
++
++#[allow(clippy::too_many_arguments)]
++pub(crate) fn verify_fri_with_inspection<Folding, Val, Challenge, InputMmcs, FriMmcs, Challenger>(
++    folding: &Folding,
++    params: &FriParameters<FriMmcs>,
++    proof: &FriProof<Challenge, FriMmcs, Challenger::Witness, Folding::InputProof>,
++    challenger: &mut Challenger,
++    commitments_with_opening_points: &[CommitmentWithOpeningPoints<
++        Challenge,
++        InputMmcs::Commitment,
++        TwoAdicMultiplicativeCoset<Val>,
++    >],
++    input_mmcs: &InputMmcs,
++    alpha: Challenge,
++    #[cfg(feature = "fs-inspection")] mut inspection: Option<&mut InspectionContext>
++) -> Result<(), FriError<FriMmcs::Error, InputMmcs::Error>>
+ where
+     Val: TwoAdicField + PrimeField64,
+     Challenge: ExtensionField<Val>,
+@@ -693,6 +742,17 @@ where
+     //
+     // The batching challenge above belongs to the caller's transcript, not to
+     // FRI's, so seeding starts here.
++    #[cfg(feature = "fs-inspection")]
++    let mut transcript = VerifierTranscript::<Challenger, Val, Challenge>::new_with_inspection(
++        challenger,
++        FriShape::with_schedule(
++            params,
++            log_arities.clone(),
++            log_global_max_height + folding.extra_query_index_bits(),
++        ),
++        inspection.as_deref_mut()
++    );
++    #[cfg(not(feature = "fs-inspection"))]
+     let mut transcript = VerifierTranscript::<Challenger, Val, Challenge>::new(
+         challenger,
+         FriShape::with_schedule(
+@@ -713,6 +773,13 @@ where
+     // Bind the final polynomial, re-check the query grind, redraw the indices.
+     let indices = transcript.query_phase(&proof.final_poly, Some(proof.query_pow_witness))?;
+ 
++    #[cfg(feature = "fs-inspection")]
++    let tagged_betas = transcript.tagged_betas().to_vec();
++    #[cfg(feature = "fs-inspection")]
++    let tagged_final_poly = transcript.tagged_final_poly().cloned();
++    #[cfg(feature = "fs-inspection")]
++    let tagged_queries = transcript.tagged_queries().cloned();
++
+     // Every described step has now been replayed.
+     transcript.finish();
+ 
+@@ -755,10 +822,22 @@ where
+         // If we queried extra bits, shift them off now.
+         let mut domain_index = index >> folding.extra_query_index_bits();
+ 
++        #[cfg(feature = "fs-inspection")]
++        let arithmetic_inspection = match inspection.as_deref_mut() {
++            Some(context) => {
++                let query_shift = folding.extra_query_index_bits();
++                let index = tagged_queries.as_ref()
++                    .ok_or(TranscriptError::InspectionUnavailable)?
++                    .map(|queries| queries[query] >> query_shift)?;
++                Some((context, tagged_betas.as_slice(), index))
++            }
++            None => None
++        };
++
+         // Starting at the evaluation at `index` of the initial domain,
+         // perform FRI folds until the domain size reaches the final domain size,
+         // recording the reconstructed evaluation row of every round.
+-        let folded_eval = fold_query(
++        let folded_eval = fold_query_internal(
+             folding,
+             query,
+             &mut domain_index,
+@@ -770,19 +849,49 @@ where
+             log_final_height,
+             &mut group_indices_by_round,
+             &mut rows_by_round,
++            #[cfg(feature = "fs-inspection")]
++            arithmetic_inspection
+         )?;
+ 
+         // We open the final polynomial at index `domain_index`, which corresponds to evaluating
+         // the polynomial at x^k, where x is the 2-adic generator of order `max_height` and k is
+         // `reverse_bits_len(domain_index, log_global_max_height)`.
+-        let x = Val::two_adic_generator(log_global_max_height)
+-            .exp_u64(reverse_bits_len(domain_index, log_global_max_height) as u64);
+-
+         // Assuming all the checks passed, the final check is to ensure that the folded evaluation
+         // matches the evaluation of the final polynomial sent by the prover.
+ 
+         // Evaluate the final polynomial at x.
+-        let eval: Challenge = proof.final_poly.iter().copied().horner(x);
++        #[cfg(feature = "fs-inspection")]
++        let eval: Challenge = if let Some(context) = inspection.as_deref_mut() {
++            let coefficients = tagged_final_poly.as_ref()
++                .ok_or(TranscriptError::InspectionUnavailable)?;
++            let queries = tagged_queries.as_ref()
++                .ok_or(TranscriptError::InspectionUnavailable)?;
++            let query_shift = folding.extra_query_index_bits();
++            let x = queries.map(|queries| {
++                let mut index = queries[query] >> query_shift;
++                for &log_arity in &log_arities {
++                    index >>= log_arity;
++                }
++                Val::two_adic_generator(log_global_max_height)
++                    .exp_u64(reverse_bits_len(index, log_global_max_height) as u64)
++            })?;
++            let mut result = context.constant(Challenge::ZERO)?;
++            for coefficient in (0..proof.final_poly.len()).rev() {
++                let coefficient = coefficients.map(|values| values[coefficient])?;
++                result = ((result * &x)? + coefficient)?;
++            }
++            result.into_value()
++        } else {
++            let x = Val::two_adic_generator(log_global_max_height)
++                .exp_u64(reverse_bits_len(domain_index, log_global_max_height) as u64);
++            proof.final_poly.iter().copied().horner(x)
++        };
++        #[cfg(not(feature = "fs-inspection"))]
++        let eval: Challenge = {
++            let x = Val::two_adic_generator(log_global_max_height)
++                .exp_u64(reverse_bits_len(domain_index, log_global_max_height) as u64);
++            proof.final_poly.iter().copied().horner(x)
++        };
+ 
+         if eval != folded_eval {
+             return Err(FriError::FinalPolyMismatch);
+@@ -902,6 +1011,37 @@ pub fn fold_query<Folding, F, EF, M>(
+     group_indices_by_round: &mut [Vec<usize>],
+     rows_by_round: &mut [Vec<Vec<Vec<EF>>>],
+ ) -> Result<EF, FriError<M::Error, Folding::InputError>>
++where
++    F: Field,
++    EF: ExtensionField<F>,
++    M: Mmcs<EF>,
++    Folding: FriFoldingStrategy<F, EF>,
++{
++    fold_query_internal(
++        folding, query, start_index, betas, log_arities, commit_phase_openings,
++        reduced_openings, log_global_max_height, log_final_height,
++        group_indices_by_round, rows_by_round,
++        #[cfg(feature = "fs-inspection")] None
++    )
++}
++
++// keep native shape checks and row authentication inputs common to both execution paths
++#[allow(clippy::too_many_arguments, clippy::type_complexity)]
++fn fold_query_internal<Folding, F, EF, M>(
++    folding: &Folding,
++    query: usize,
++    start_index: &mut usize,
++    betas: &[EF],
++    log_arities: &[usize],
++    commit_phase_openings: &[CommitPhaseMultiStep<EF, M>],
++    reduced_openings: FriOpenings<EF>,
++    log_global_max_height: usize,
++    log_final_height: usize,
++    group_indices_by_round: &mut [Vec<usize>],
++    rows_by_round: &mut [Vec<Vec<Vec<EF>>>],
++    #[cfg(feature = "fs-inspection")]
++    mut inspection: Option<(&mut InspectionContext, &[TaggedValue<EF>], TaggedValue<usize>)>
++) -> Result<EF, FriError<M::Error, Folding::InputError>>
+ where
+     F: Field,
+     EF: ExtensionField<F>,
+@@ -982,6 +1122,12 @@ where
+     }
+     let mut folded_eval = ro_iter.next().unwrap().1;
+ 
++    #[cfg(feature = "fs-inspection")]
++    let mut tagged_folded = inspection.as_ref()
++        .map(|(context, _, _)| context.track_local_value(folded_eval)).transpose()?;
++    #[cfg(all(feature = "fs-inspection", feature = "test-utils"))]
++    let mut previous_committed_value = None;
++
+     // Track the current log_height as we fold down
+     let mut log_current_height = log_global_max_height;
+ 
+@@ -1016,13 +1162,40 @@ where
+ 
+         // Fold the sibling group into the parent FRI node's evaluation.
+         // Borrowing the row keeps ownership for the collector below.
+-        folded_eval = folding.fold_row(
+-            *start_index,
+-            log_folded_height,
+-            log_arity,
+-            beta,
+-            evals.iter().copied(),
+-        );
++        #[cfg(feature = "fs-inspection")]
++        if let Some((context, tagged_betas, tagged_index)) = inspection.as_mut() {
++            *tagged_index = tagged_index.map(|index| *index >> log_arity)?;
++            let commitment_label = format!("fri/commitment/{round}");
++            // this is the claimed committed row, authenticated by the unchanged MMCS pass
++            // binding does not invent a prover computation for the received siblings
++            let tagged_row = evals.iter().map(|&value| {
++                context.bind_committed_value(&commitment_label, value)
++            }).collect::<Result<Vec<_>, _>>()?;
++            #[cfg(feature = "test-utils")]
++            let tagged_row = {
++                let mut row = tagged_row;
++                crate::prover::arithmetic_fault::substitute(&mut row, &mut previous_committed_value);
++                row
++            };
++            let tagged_beta = tagged_betas.get(round)
++                .ok_or(TranscriptError::InspectionUnavailable)?;
++            let folded = folding.fold_row_with_inspection(
++                tagged_index, log_folded_height, log_arity,
++                tagged_beta, tagged_row.into_iter(), context
++            )?;
++            folded_eval = *folded.value();
++            tagged_folded = Some(folded);
++        } else {
++            folded_eval = folding.fold_row(
++                *start_index, log_folded_height, log_arity, beta, evals.iter().copied()
++            );
++        }
++        #[cfg(not(feature = "fs-inspection"))]
++        {
++            folded_eval = folding.fold_row(
++                *start_index, log_folded_height, log_arity, beta, evals.iter().copied()
++            );
++        }
+ 
+         // Hand this query's group index and reconstructed row to the collector.
+         // The round's shared proof authenticates every query at once.
+@@ -1041,8 +1214,27 @@ where
+         //
+         // We use `beta^arity` as the random factor to maintain independence.
+         if let Some((_, ro)) = ro_iter.next_if(|(lh, _)| *lh == log_folded_height) {
+-            let beta_pow = beta.exp_power_of_2(log_arity);
+-            folded_eval += beta_pow * ro;
++            #[cfg(feature = "fs-inspection")]
++            if let Some((context, tagged_betas, _)) = inspection.as_mut() {
++                let beta_pow = tagged_betas.get(round)
++                    .ok_or(TranscriptError::InspectionUnavailable)?
++                    .map(|beta| beta.exp_power_of_2(log_arity))?;
++                // pcs reduction precedes this boundary and its arithmetic is still opaque
++                let incoming = context.track_local_value(ro)?;
++                let previous = tagged_folded.take()
++                    .ok_or(TranscriptError::InspectionUnavailable)?;
++                let folded = (previous + (beta_pow * incoming)?)?;
++                folded_eval = *folded.value();
++                tagged_folded = Some(folded);
++            } else {
++                let beta_pow = beta.exp_power_of_2(log_arity);
++                folded_eval += beta_pow * ro;
++            }
++            #[cfg(not(feature = "fs-inspection"))]
++            {
++                let beta_pow = beta.exp_power_of_2(log_arity);
++                folded_eval += beta_pow * ro;
++            }
+         }
+     }
+ 
+diff --git a/uni-stark/Cargo.toml b/uni-stark/Cargo.toml
+index 55e544219c56a25591464fbf8727be490d5d8651..61244f01f8120f44489a9b68543a86c30b9b6a7b 100644
+--- a/uni-stark/Cargo.toml
++++ b/uni-stark/Cargo.toml
+@@ -10,9 +10,11 @@ keywords.workspace = true
+ categories.workspace = true
+ 
+ [features]
++fs-inspection = ["dep:fs_vuln_detection", "p3-challenger/fs-inspection", "p3-commit/fs-inspection", "p3-fri/fs-inspection"]
+ parallel = ["p3-maybe-rayon/parallel"]
+ 
+ [dependencies]
++fs_vuln_detection = { path = "../../nir", optional = true }
+ p3-air.workspace = true
+ p3-challenger.workspace = true
+ p3-commit.workspace = true
+@@ -33,7 +35,7 @@ p3-challenger = { path = "../challenger", features = ["test-utils"] }
+ p3-circle = { path = "../circle" }
+ p3-commit = { path = "../commit", features = ["test-utils"] }
+ p3-dft = { path = "../dft" }
+-p3-fri = { path = "../fri" }
++p3-fri = { path = "../fri", features = ["test-utils"] }
+ p3-keccak = { path = "../keccak" }
+ p3-matrix = { path = "../matrix" }
+ p3-merkle-tree = { path = "../merkle-tree" }
+diff --git a/uni-stark/README.md b/uni-stark/README.md
+index aaa60b5d792bb2fc4b32624d884e8fa97a28c6ed..78e27c58afb8985a228038e1562d93907417c52d 100644
+--- a/uni-stark/README.md
++++ b/uni-stark/README.md
+@@ -15,3 +15,112 @@ panics on adversarial inputs are not yet ruled out; see the repository
+ README's known-issues section.
+ 
+ Part of [Plonky3](https://github.com/Plonky3/Plonky3), dual-licensed under MIT and Apache 2.0.
++
++## Local transcript inspection experiment
++
++This checkout is based on `a21e3ed42905040ad49c519e402f018381c12d0c`.
++The optional `fs-inspection` feature uses the existing `fs_vuln_detection`
++mechanism from the sibling `nir` directory. The integration is in the uni-STARK
++prover and verifier call sites and is independent of the AIR.
++
++Enable it on a freshly constructed configuration:
++
++```rust,ignore
++use p3_uni_stark::InspectionMode;
++
++let config = config.with_transcript_inspection(InspectionMode::Full);
++```
++
++With the feature compiled, an unmodified configuration still uses the original
++path. For non-hiding `TwoAdicFriPcs`, both `Full` and `Disabled` route the actual
++transcript operations through the existing `TranscriptInspector`:
++
++- uni-STARK: trace/preprocessing commitments and public values before `alpha`,
++  quotient/randomization commitments before `zeta`
++- PCS: all claimed evaluations before the batching challenge
++- FRI: each round's commitment before its folding challenge, then the final
++  polynomial before the block of query indices
++
++One `InspectionContext` is passed from uni-STARK through PCS into FRI. It parks
++the same inspector between borrowed native operations using `map_backend`; UUID,
++rounds and journal are retained. The context adds no second graph or hash state.
++Expected input labels come from the phase and configured shape before the actual
++observations. They are cumulative and are not reconstructed from a recorded log.
++Qualified diagnostic labels do not replace native transcript labels.
++
++The native domain separators, encoding, sampling, query batching and proof format
++remain unchanged. No challenge is absorbed a second time and no generator is
++inserted. The context explicitly uses `require_generator(false)`; the mechanism's
++default remains `true`. `Full` applies the configured input checks, while
++`Disabled` forwards the same native operations without those security checks.
++
++The Fibonacci regressions compare serialized proofs in the original, `Full` and
++`Disabled` paths and verify every proof through all three paths. Further cases
++exercise different trace heights, final polynomial lengths, folding arities and
++grinding difficulties. Driver tests compare challenges, witnesses, query indices
++and the next sponge output on both sides. The uni-STARK driver test also covers
++preprocessing; this is not yet a full preprocessing prove/verify regression with
++inspection enabled.
++
++The `test-utils` feature supplies a scoped omission hook for negative tests. It
++skips a real observation and its inspector registration together, leaving the
++independent input declaration in place. Full-cycle tests omit the quotient
++commitment, a PCS claimed opening, a FRI round commitment or the final polynomial.
++Both prover and verifier return the mechanism's missing-input error before the
++next native sample, without editing a journal. Those tests use zero grinding
++difficulty so the inspector reaches that boundary before native pattern checks.
++They model implementation mistakes, not discovered vulnerabilities in upstream.
++
++FRI now also executes its folding arithmetic through `TaggedValue`: binary
++folds, higher-arity row interpolation, reduced-polynomial roll-in and final
++Horner evaluation use checked operators. Beta and query indices retain their
++native sampler origins. Query-dependent subgroup coordinates also retain that
++origin; only fixed public parameters are tagged as constants. The prover's
++final IDFT is one explicit native unary operation on the collected tagged vector;
++its internal butterflies are not separately instrumented.
++
++The native MMCS commits the actual computed field values. Binding those values
++to the observed commitment establishes the new codeword's submission round.
++For the prover, a journal edge preserves the computation that preceded that
++commitment; retroactive computed bindings are rejected. The verifier starts
++each reconstructed row at its claimed commitment and the unchanged MMCS pass
++authenticates that exact row afterwards. It does not recover prover history.
++These bindings are trusted integration assertions, not cryptographic checks
++performed by the inspector.
++
++PCS reduction still returns raw values. `LocalInput` explicitly marks this
++opaque entry into FRI: it claims no prior submission or challenge dependency.
++Quotient and PCS arithmetic remain outside the tracked boundary, so violations
++requiring their missing provenance cannot be inferred. The heuristic tracks
++executed data operations, not arbitrary control-flow dependencies; it does not
++guarantee detection of every omitted or wrong beta.
++
++The inspected matrix path uses scalar binary folds instead of the native SIMD
++kernel. Field results and proof bytes are preserved, while performance and
++memory overhead of this arithmetic instrumentation have not been measured.
++Leaving inspection unset retains the original optimized path. Grinding remains
++native and its witnesses are not separately registered with the inspector.
++Native shape, sequence and PoW failures remain native errors.
++
++Additional full-cycle tests substitute a real tagged operand retained from the
++preceding FRI commitment before the second round's first addition. `Full`
++returns `SuspiciousCrossRoundInteraction` directly from arithmetic on both
++sides; `Disabled` proceeds and the invalid computation is rejected by native
++verification. The scoped `p3-fri/test-utils` hook replaces an operand, never a
++journal entry. Kernel tests compare three field combinations and arities 2–16,
++including interpolation-point beta and retained query-index provenance.
++
++Other PCS implementations, including `HidingFriPcs`, Circle and STIR, return
++`InspectionUnsupported` when an inspected path is requested, including `Disabled`.
++Leaving inspection unset preserves their original execution. No unchecked PCS
++fallback is silently used for an explicitly inspected proof.
++
++Run the integration regressions and the affected native suites:
++
++```sh
++cargo test -p p3-uni-stark --features fs-inspection --test fib_air fs_inspection_tests
++cargo test -p p3-uni-stark -p p3-fri --features fs-inspection
++cargo test -p p3-challenger --features fs-inspection,test-utils --lib fs::inspection
++```
++
++No separate manifest-based checker or external journal audit is used here.
+diff --git a/uni-stark/src/config.rs b/uni-stark/src/config.rs
+index 0dfdf7b7562c8fdb944be9a3a385508b7a6e0888..bce2a2bf1d6037406ab5cd27b3ea99b090a88ffa 100644
+--- a/uni-stark/src/config.rs
++++ b/uni-stark/src/config.rs
+@@ -57,6 +57,12 @@ pub trait StarkGenericConfig: Clone {
+     /// Get an initialisation of the [`FieldChallenger`] used by this proof configuration.
+     fn initialise_challenger(&self) -> Self::Challenger;
+ 
++    /// optional inspection of uni-STARK and supported PCS transcript phases
++    #[cfg(feature = "fs-inspection")]
++    fn transcript_inspection(&self) -> Option<fs_vuln_detection::InspectionMode> {
++        None
++    }
++
+     /// Returns 1 if the [`Pcs`] is zero-knowledge, 0 otherwise.
+     fn is_zk(&self) -> usize {
+         Self::Pcs::ZK as usize
+@@ -108,6 +114,8 @@ pub struct StarkConfig<Pcs, Challenge, Challenger> {
+     lookup_proof_of_work_bits: usize,
+     /// See [`StarkGenericConfig::ood_proof_of_work_bits`].
+     ood_proof_of_work_bits: usize,
++    #[cfg(feature = "fs-inspection")]
++    transcript_inspection: Option<fs_vuln_detection::InspectionMode>,
+     _phantom: PhantomData<Challenge>,
+ }
+ 
+@@ -123,10 +131,27 @@ impl<Pcs: Clone, Challenge: Clone, Challenger: Clone> StarkConfig<Pcs, Challenge
+             challenger,
+             lookup_proof_of_work_bits: 0,
+             ood_proof_of_work_bits: 0,
++            #[cfg(feature = "fs-inspection")]
++            transcript_inspection: None,
+             _phantom: PhantomData,
+         }
+     }
+ 
++    /// route transcript phases through one inspector and the native challenger
++    ///
++    /// full mode checks these phases without requiring a separate generator input
++    /// the native transcript and its challenge values remain unchanged
++    /// unsupported PCS implementations return an explicit error when inspection is selected
++    #[cfg(feature = "fs-inspection")]
++    #[must_use]
++    pub const fn with_transcript_inspection(
++        mut self,
++        mode: fs_vuln_detection::InspectionMode
++    ) -> Self {
++        self.transcript_inspection = Some(mode);
++        self
++    }
++
+     /// Grind `bits` before sampling the DEEP out-of-domain point.
+     ///
+     /// Both the prover and the verifier read this from the config, so the two
+@@ -178,6 +203,11 @@ where
+         self.challenger.clone()
+     }
+ 
++    #[cfg(feature = "fs-inspection")]
++    fn transcript_inspection(&self) -> Option<fs_vuln_detection::InspectionMode> {
++        self.transcript_inspection
++    }
++
+     fn lookup_proof_of_work_bits(&self) -> usize {
+         self.lookup_proof_of_work_bits
+     }
+diff --git a/uni-stark/src/error.rs b/uni-stark/src/error.rs
+index 7ac9ea8b66fcc0a525cd7ef66b40aa46d1516eaf..8ed1e0dfc9f57ec67fd9c51f000c29d0c4c6922d 100644
+--- a/uni-stark/src/error.rs
++++ b/uni-stark/src/error.rs
+@@ -11,6 +11,16 @@ use crate::StarkTranscriptFailure;
+ /// A recoverable PCS configuration or budget failure during proof generation.
+ #[derive(Debug, Error)]
+ pub enum ProvingError<E> {
++    /// the optional inspector rejected a transcript phase
++    #[cfg(feature = "fs-inspection")]
++    #[error("transcript inspection failed: {source}")]
++    TranscriptInspection {
++        source: fs_vuln_detection::TranscriptError,
++    },
++    /// the selected PCS cannot continue the shared inspection context
++    #[cfg(feature = "fs-inspection")]
++    #[error("the selected PCS does not support transcript inspection")]
++    InspectionUnsupported,
+     /// The backend error, annotated with the failing proving phase.
+     #[error("PCS {phase} failed: {source:?}")]
+     Pcs { phase: &'static str, source: E },
+@@ -157,6 +167,16 @@ pub enum VerificationError<PcsErr>
+ where
+     PcsErr: core::fmt::Debug,
+ {
++    /// the optional inspector rejected a transcript phase
++    #[cfg(feature = "fs-inspection")]
++    #[error("transcript inspection failed: {source}")]
++    TranscriptInspection {
++        source: fs_vuln_detection::TranscriptError,
++    },
++    /// the selected PCS cannot continue the shared inspection context
++    #[cfg(feature = "fs-inspection")]
++    #[error("the selected PCS does not support transcript inspection")]
++    InspectionUnsupported,
+     /// The proof shape is invalid.
+     #[error(transparent)]
+     InvalidProofShape(#[from] InvalidProofShapeError),
+diff --git a/uni-stark/src/lib.rs b/uni-stark/src/lib.rs
+index 1c3b745bc425934ec8a7ccac3e38ccfc42aaff79..35601c39ff89491d13ba2910a7ab5f24a4357ed3 100644
+--- a/uni-stark/src/lib.rs
++++ b/uni-stark/src/lib.rs
+@@ -17,6 +17,8 @@ mod verifier;
+ 
+ pub use config::*;
+ pub use error::*;
++#[cfg(feature = "fs-inspection")]
++pub use fs_vuln_detection::InspectionMode;
+ pub use folder::*;
+ pub use p3_air::symbolic::*;
+ pub use preprocessed::*;
+diff --git a/uni-stark/src/prover.rs b/uni-stark/src/prover.rs
+index 95c6df771fdb2fb36c83b7e748a799a5b11c82ea..d63bd852c96362e8bb9531ecee322734ecaf0254 100644
+--- a/uni-stark/src/prover.rs
++++ b/uni-stark/src/prover.rs
+@@ -269,6 +269,23 @@ where
+     // What the seed does not carry is the constraint polynomials themselves.
+     // A prover may claim another AIR of the same shape without moving this sample.
+     // The verifier evaluates the AIR it holds, so checking that AIR is its job regardless.
++    #[cfg(feature = "fs-inspection")]
++    let alpha = match config.transcript_inspection() {
++        Some(mode) => transcript
++            .constraint_phase_with_inspection::<Com<SC>>(
++                trace_commit.clone(),
++                preprocessed_commit.filter(|_| preprocessed_width > 0),
++                public_values,
++                mode
++            )
++            .map_err(|source| ProvingError::TranscriptInspection { source })?,
++        None => transcript.constraint_phase::<Com<SC>>(
++            trace_commit.clone(),
++            preprocessed_commit.filter(|_| preprocessed_width > 0),
++            public_values
++        ),
++    };
++    #[cfg(not(feature = "fs-inspection"))]
+     let alpha = transcript.constraint_phase::<Com<SC>>(
+         trace_commit.clone(),
+         preprocessed_commit.filter(|_| preprocessed_width > 0),
+@@ -386,6 +403,14 @@ where
+     // Grinding before the sample makes each attempt at a favourable `zeta` cost
+     // `2^ood_proof_of_work_bits` work, adding that many bits to the round's error above. `dN/|EF|`
+     // is fixed by the AIR and the trace height, so this grind is the only parameter that moves it.
++    #[cfg(feature = "fs-inspection")]
++    let (zeta, ood_pow_witness) = match config.transcript_inspection() {
++        Some(_) => transcript.ood_phase_with_inspection::<Com<SC>>(
++            commitments.quotient_chunks.clone(), opt_r_commit
++        ).map_err(|source| ProvingError::TranscriptInspection { source })?,
++        None => transcript.ood_phase::<Com<SC>>(commitments.quotient_chunks.clone(), opt_r_commit),
++    };
++    #[cfg(not(feature = "fs-inspection"))]
+     let (zeta, ood_pow_witness) =
+         transcript.ood_phase::<Com<SC>>(commitments.quotient_chunks.clone(), opt_r_commit);
+     // A zero difficulty still occupies a slot in the proof, keeping its shape fixed.
+@@ -426,21 +451,36 @@ where
+         // Run the opening argument inside the bracket, lending it the sponge.
+         //
+         // It seeds its own description from the sponge state reached here.
++        #[cfg(feature = "fs-inspection")]
++        {
++            transcript.delegate_with_inspection(|challenger, inspection| {
++                let preprocessed_index = preprocessed_data_ref.map(|_| opening_layout.preprocessed);
++                match inspection {
++                    Some(inspection) => pcs.open_with_inspection(
++                        rounds, challenger, preprocessed_index, inspection
++                    ).map_err(|error| match error {
++                        p3_commit::InspectedPcsError::Native(source) => ProvingError::Pcs {
++                            phase: "opening", source,
++                        },
++                        p3_commit::InspectedPcsError::Unsupported => ProvingError::InspectionUnsupported,
++                    }),
++                    None => pcs.open_with_preprocessing(rounds, challenger, preprocessed_index)
++                        .map_err(|source| ProvingError::Pcs { phase: "opening", source }),
++                }
++            })
++        }
++        #[cfg(not(feature = "fs-inspection"))]
+         transcript.delegate(|challenger| {
+             pcs.open_with_preprocessing(
+                 rounds,
+                 challenger,
+-                preprocessed_data_ref.map(|_| opening_layout.preprocessed),
+-            )
++                preprocessed_data_ref.map(|_| opening_layout.preprocessed)
++            ).map_err(|source| ProvingError::Pcs { phase: "opening", source })
+         })
+     });
+ 
+     let (opened_values, opening_proof) = opening_result
+-        .inspect_err(|_| transcript.abort())
+-        .map_err(|source| ProvingError::Pcs {
+-            phase: "opening",
+-            source,
+-        })?;
++        .inspect_err(|_| transcript.abort())?;
+ 
+     // Every described step has now been played.
+     transcript.finish();
+diff --git a/uni-stark/src/transcript.rs b/uni-stark/src/transcript.rs
+index aeeaa52bca9465dbf492b2bf397ec72c231bb375..68edb989a7016d31f829e0e1dbb4d5faf6ef3ccf 100644
+--- a/uni-stark/src/transcript.rs
++++ b/uni-stark/src/transcript.rs
+@@ -70,6 +70,13 @@ use p3_challenger::{CanObserve, CanSample, CanSampleBits, GrindingChallenger};
+ use p3_field::{ExtensionField, PrimeField64};
+ use thiserror::Error;
+ 
++#[cfg(feature = "fs-inspection")]
++use fs_vuln_detection::{InspectionMode, TranscriptError};
++#[cfg(feature = "fs-inspection")]
++use p3_challenger::fs::inspection::InspectionContext;
++#[cfg(feature = "fs-inspection")]
++use p3_challenger::fs::SymmetricSteps;
++
+ /// Version byte bound into the transcript seed.
+ const VERSION: u8 = 1;
+ 
+@@ -88,6 +95,100 @@ const PUBLIC_VALUES: &str = "public_values";
+ /// Step label of the constraint-batching challenge.
+ const ALPHA: &str = "alpha";
+ 
++// native public-value steps differ only in which transcript driver owns them
++#[cfg(feature = "fs-inspection")]
++trait ConstraintPublicValues<F>: SymmetricSteps {
++    fn observe_constraint_public_values(&mut self, values: &[F]);
++}
++
++#[cfg(feature = "fs-inspection")]
++impl<C, F> ConstraintPublicValues<F> for ProverState<C, Alphabet<F>>
++where
++    F: PrimeField64,
++    C: CanObserve<F> + CanSample<F>,
++{
++    fn observe_constraint_public_values(&mut self, values: &[F]) {
++        self.add_public_scalars::<F, FieldToFieldCodec<F>>(PUBLIC_VALUES, values);
++    }
++}
++
++#[cfg(feature = "fs-inspection")]
++impl<C, F> ConstraintPublicValues<F> for VerifierState<'_, C, Alphabet<F>>
++where
++    F: PrimeField64,
++    C: CanObserve<F> + CanSample<F>,
++{
++    fn observe_constraint_public_values(&mut self, values: &[F]) {
++        self.observe_public_scalars::<F, FieldToFieldCodec<F>>(PUBLIC_VALUES, values);
++    }
++}
++
++// declarations come from the protocol phase, independently of its observations
++#[cfg(feature = "fs-inspection")]
++fn inspect_constraint_phase<S, F, EF, Com>(
++    state: &mut S,
++    inspection: &mut InspectionContext,
++    trace_commitment: Com,
++    preprocessed_commitment: Option<Com>,
++    public_values: &[F],
++    has_preprocessing: bool
++) -> Result<EF, TranscriptError>
++where
++    S: ConstraintPublicValues<F>,
++    S::Challenger: CanObserve<F> + CanSample<F> + CanObserve<Com>,
++    F: PrimeField64,
++    EF: ExtensionField<F>,
++    Com: Clone,
++{
++    inspection.expect_input("stark/trace_commitment");
++    if has_preprocessing {
++        inspection.expect_input("stark/preprocessed_commitment");
++    }
++    inspection.expect_input("stark/public_values");
++    inspection.observe_commitment("stark/trace_commitment", trace_commitment, |value| {
++        state.observe_opaque(TRACE_COMMITMENT, value.clone());
++    })?;
++    if let Some(commitment) = preprocessed_commitment {
++        inspection.observe_commitment("stark/preprocessed_commitment", commitment, |value| {
++            state.observe_opaque(PREPROCESSED_COMMITMENT, value.clone());
++        })?;
++    }
++    inspection.observe_message("stark/public_values", public_values, |values| {
++        state.observe_constraint_public_values(values);
++    })?;
++    inspection.sample("stark/alpha", || {
++        state.challenge_extension::<F, EF, FieldToFieldCodec<F>>(ALPHA).into_inner()
++    })
++}
++
++#[cfg(feature = "fs-inspection")]
++fn inspect_ood_commitments<S, Com>(
++    state: &mut S,
++    inspection: &mut InspectionContext,
++    quotient_commitment: Com,
++    random_commitment: Option<Com>,
++    has_randomization: bool
++) -> Result<(), TranscriptError>
++where
++    S: SymmetricSteps,
++    S::Challenger: CanObserve<Com>,
++    Com: Clone,
++{
++    inspection.expect_input("stark/quotient_commitment");
++    if has_randomization {
++        inspection.expect_input("stark/randomization_commitment");
++    }
++    inspection.observe_commitment("stark/quotient_commitment", quotient_commitment, |value| {
++        state.observe_opaque(QUOTIENT_COMMITMENT, value.clone());
++    })?;
++    if let Some(commitment) = random_commitment {
++        inspection.observe_commitment("stark/randomization_commitment", commitment, |value| {
++            state.observe_opaque(RANDOM_COMMITMENT, value.clone());
++        })?;
++    }
++    Ok(())
++}
++
+ /// Step label of the quotient-chunk commitment.
+ const QUOTIENT_COMMITMENT: &str = "quotient_commitment";
+ 
+@@ -352,6 +453,8 @@ pub struct StarkProverTranscript<'a, C, F: PrimeField64, EF> {
+     state: ProverState<&'a mut C, Alphabet<F>>,
+     /// The numbers this run was described with.
+     shape: StarkShape,
++    #[cfg(feature = "fs-inspection")]
++    inspection: Option<InspectionContext>,
+     /// Marker for the extension field the challenges live in.
+     _ef: PhantomData<EF>,
+ }
+@@ -368,6 +471,8 @@ where
+         Self {
+             state: ProverState::new(challenger, &separator),
+             shape,
++            #[cfg(feature = "fs-inspection")]
++            inspection: None,
+             _ef: PhantomData,
+         }
+     }
+@@ -413,6 +518,38 @@ where
+             .into_inner()
+     }
+ 
++    /// inspect the real initial phase and return the native constraint challenge
++    ///
++    /// the native domain separator and sampling procedure remain unchanged
++    /// this protocol does not require a separate generator input before alpha
++    /// the inspector persists across the following transcript phases
++    #[cfg(feature = "fs-inspection")]
++    pub fn constraint_phase_with_inspection<Com>(
++        &mut self,
++        trace_commitment: Com,
++        preprocessed_commitment: Option<Com>,
++        public_values: &[F],
++        mode: InspectionMode
++    ) -> Result<EF, TranscriptError>
++    where
++        Com: Clone,
++        C: CanObserve<Com>,
++    {
++        let inspection = self.inspection.get_or_insert_with(|| InspectionContext::new(mode));
++        let result = inspect_constraint_phase(
++            &mut self.state,
++            inspection,
++            trace_commitment,
++            preprocessed_commitment,
++            public_values,
++            self.shape.preprocessed_width > 0
++        );
++        if result.is_err() {
++            self.state.abort();
++        }
++        result
++    }
++
+     /// Bind the quotient commitment, grind, and draw `zeta`.
+     ///
+     /// # Arguments
+@@ -455,6 +592,50 @@ where
+         (zeta, witness)
+     }
+ 
++    /// inspect quotient commitments and zeta using the context established at alpha
++    /// native grinding stays unchanged and is not a separate inspector input
++    #[cfg(feature = "fs-inspection")]
++    pub fn ood_phase_with_inspection<Com>(
++        &mut self,
++        quotient_commitment: Com,
++        random_commitment: Option<Com>
++    ) -> Result<(EF, Option<F>), TranscriptError>
++    where
++        Com: Clone,
++        C: CanObserve<Com>,
++    {
++        let result = (|| {
++            let inspection = self.inspection.as_mut()
++                .ok_or(TranscriptError::InspectionUnavailable)?;
++            inspect_ood_commitments(
++                &mut self.state, inspection, quotient_commitment, random_commitment,
++                self.shape.has_randomization
++            )?;
++            let witness = (self.shape.ood_pow_bits > 0)
++                .then(|| self.state.observe_pow(OOD_POW, self.shape.ood_pow_bits));
++            let zeta = inspection.sample("stark/zeta", || {
++                self.state.challenge_extension::<F, EF, FieldToFieldCodec<F>>(ZETA).into_inner()
++            })?;
++            Ok((zeta, witness))
++        })();
++        if result.is_err() {
++            self.state.abort();
++        }
++        result
++    }
++
++    /// lend the same native sponge and inspection context to the opening argument
++    #[cfg(feature = "fs-inspection")]
++    pub fn delegate_with_inspection<R>(
++        &mut self,
++        run: impl FnOnce(&mut C, Option<&mut InspectionContext>) -> R
++    ) -> R {
++        self.state.begin_protocol::<OpeningArgument>(OPENING_ARGUMENT);
++        let output = run(self.state.challenger_mut(), self.inspection.as_mut());
++        self.state.end_protocol::<OpeningArgument>(OPENING_ARGUMENT);
++        output
++    }
++
+     /// Lend the sponge to the opening argument, bracketed as a sub-protocol.
+     ///
+     /// The callee seeds its own driver from the state this one has reached.
+@@ -498,6 +679,8 @@ pub struct StarkVerifierTranscript<'a, C, F: PrimeField64, EF> {
+     state: VerifierState<'static, &'a mut C, Alphabet<F>>,
+     /// The numbers this run was described with.
+     shape: StarkShape,
++    #[cfg(feature = "fs-inspection")]
++    inspection: Option<InspectionContext>,
+     /// Marker for the extension field the challenges live in.
+     _ef: PhantomData<EF>,
+ }
+@@ -514,6 +697,8 @@ where
+         Self {
+             state: VerifierState::new(challenger, &separator, &[]),
+             shape,
++            #[cfg(feature = "fs-inspection")]
++            inspection: None,
+             _ef: PhantomData,
+         }
+     }
+@@ -603,6 +788,52 @@ where
+             .into_inner())
+     }
+ 
++    /// inspect replayed inputs through the native verifier transcript
++    ///
++    /// preprocessing shape failures retain their native errors
++    /// this protocol does not require a separate generator input before alpha
++    /// the inspector persists across the following transcript phases
++    #[cfg(feature = "fs-inspection")]
++    pub fn constraint_phase_with_inspection<Com>(
++        &mut self,
++        trace_commitment: Com,
++        preprocessed_commitment: Option<Com>,
++        public_values: &[F],
++        mode: InspectionMode
++    ) -> Result<EF, InspectedConstraintError>
++    where
++        Com: Clone,
++        C: CanObserve<Com>,
++    {
++        let shape_error = match (
++            self.shape.preprocessed_width > 0,
++            preprocessed_commitment.is_some()
++        ) {
++            (true, false) => Some(StarkTranscriptFailure::MissingPreprocessedCommitment {
++                width: self.shape.preprocessed_width,
++            }),
++            (false, true) => Some(StarkTranscriptFailure::UnexpectedPreprocessedCommitment),
++            _ => None,
++        };
++        if let Some(error) = shape_error {
++            self.state.abort();
++            return Err(InspectedConstraintError::Native(error));
++        }
++        let inspection = self.inspection.get_or_insert_with(|| InspectionContext::new(mode));
++        let result = inspect_constraint_phase(
++            &mut self.state,
++            inspection,
++            trace_commitment,
++            preprocessed_commitment,
++            public_values,
++            self.shape.preprocessed_width > 0
++        );
++        if result.is_err() {
++            self.state.abort();
++        }
++        result.map_err(InspectedConstraintError::Inspection)
++    }
++
+     /// Replay the quotient commitment and the grind, then redraw `zeta`.
+     ///
+     /// # Arguments
+@@ -652,6 +883,61 @@ where
+             .into_inner())
+     }
+ 
++    /// inspect quotient commitments and zeta without replacing native verification
++    #[cfg(feature = "fs-inspection")]
++    pub fn ood_phase_with_inspection<Com>(
++        &mut self,
++        quotient_commitment: Com,
++        random_commitment: Option<Com>,
++        witness: F
++    ) -> Result<EF, InspectedConstraintError>
++    where
++        Com: Clone,
++        C: CanObserve<Com>,
++    {
++        let result = (|| {
++            let shape_error = match (self.shape.has_randomization, random_commitment.is_some()) {
++                (true, false) => Some(StarkTranscriptFailure::MissingRandomCommitment),
++                (false, true) => Some(StarkTranscriptFailure::UnexpectedRandomCommitment),
++                _ => None,
++            };
++            if let Some(error) = shape_error {
++                return Err(InspectedConstraintError::Native(error));
++            }
++            let inspection = self.inspection.as_mut()
++                .ok_or(InspectedConstraintError::Inspection(TranscriptError::InspectionUnavailable))?;
++            inspect_ood_commitments(
++                &mut self.state, inspection, quotient_commitment, random_commitment,
++                self.shape.has_randomization
++            ).map_err(InspectedConstraintError::Inspection)?;
++            if self.shape.ood_pow_bits > 0 {
++                self.state.observe_pow(OOD_POW, self.shape.ood_pow_bits, witness)
++                    .map_err(|_| InspectedConstraintError::Native(StarkTranscriptFailure::OodPowWitness {
++                        bits: self.shape.ood_pow_bits,
++                    }))?;
++            }
++            inspection.sample("stark/zeta", || {
++                self.state.challenge_extension::<F, EF, FieldToFieldCodec<F>>(ZETA).into_inner()
++            }).map_err(InspectedConstraintError::Inspection)
++        })();
++        if result.is_err() {
++            self.state.abort();
++        }
++        result
++    }
++
++    /// lend the same native sponge and inspection context to the opening argument
++    #[cfg(feature = "fs-inspection")]
++    pub fn delegate_with_inspection<R>(
++        &mut self,
++        run: impl FnOnce(&mut C, Option<&mut InspectionContext>) -> R
++    ) -> R {
++        self.state.begin_protocol::<OpeningArgument>(OPENING_ARGUMENT);
++        let output = run(self.state.challenger_mut(), self.inspection.as_mut());
++        self.state.end_protocol::<OpeningArgument>(OPENING_ARGUMENT);
++        output
++    }
++
+     /// Lend the sponge to the opening argument, bracketed as a sub-protocol.
+     ///
+     /// The bracket closes whatever the delegated run returned.
+@@ -680,6 +966,16 @@ where
+     }
+ }
+ 
++/// failure of inspection or a native uni-STARK transcript check
++#[cfg(feature = "fs-inspection")]
++#[derive(Debug, Error)]
++pub enum InspectedConstraintError {
++    #[error(transparent)]
++    Native(StarkTranscriptFailure),
++    #[error(transparent)]
++    Inspection(TranscriptError),
++}
++
+ /// A transcript step the proof failed to satisfy.
+ #[derive(Clone, Copy, Debug, PartialEq, Eq, Error)]
+ #[non_exhaustive]
+@@ -992,6 +1288,78 @@ mod tests {
+         assert_eq!(prover_next, verifier_next);
+     }
+ 
++    #[cfg(feature = "fs-inspection")]
++    #[test]
++    fn inspection_preserves_native_challenges() {
++        for has_preprocessing in [false, true] {
++            let mut shape = plain_shape();
++            shape.preprocessed_width = if has_preprocessing { 3 } else { 0 };
++            shape.has_randomization = true;
++            shape.ood_pow_bits = 1;
++            let preprocessed = has_preprocessing.then_some([F::TWO; 8]);
++            let public_values = [F::from_u8(9)];
++
++            let run = |mode| {
++                let mut prover_challenger = fresh_challenger();
++                let mut prover = StarkProverTranscript::<Ch, F, EF>::new(
++                    &mut prover_challenger,
++                    shape.clone()
++                );
++                let alpha = match mode {
++                    Some(mode) => prover.constraint_phase_with_inspection(
++                        [F::ONE; 8], preprocessed, &public_values, mode
++                    ).unwrap(),
++                    None => prover.constraint_phase([F::ONE; 8], preprocessed, &public_values),
++                };
++                let (zeta, witness) = match mode {
++                    Some(_) => prover.ood_phase_with_inspection(
++                        [F::from_u8(3); 8], Some([F::from_u8(4); 8])
++                    ).unwrap(),
++                    None => prover.ood_phase([F::from_u8(3); 8], Some([F::from_u8(4); 8])),
++                };
++                // this driver test checks subsequent native state without exercising FRI
++                prover.delegate(|_| ());
++                prover.finish();
++                let prover_next: F = prover_challenger.sample();
++
++                let mut verifier_challenger = fresh_challenger();
++                let mut verifier = StarkVerifierTranscript::<Ch, F, EF>::new(
++                    &mut verifier_challenger,
++                    shape.clone()
++                );
++                let verifier_alpha = match mode {
++                    Some(mode) => verifier.constraint_phase_with_inspection(
++                        [F::ONE; 8], preprocessed, &public_values, mode
++                    ).unwrap(),
++                    None => verifier.constraint_phase(
++                        [F::ONE; 8], preprocessed, &public_values
++                    ).unwrap(),
++                };
++                let verifier_zeta = match mode {
++                    Some(_) => verifier.ood_phase_with_inspection(
++                        [F::from_u8(3); 8], Some([F::from_u8(4); 8]), witness.unwrap()
++                    ).unwrap(),
++                    None => verifier.ood_phase(
++                        [F::from_u8(3); 8], Some([F::from_u8(4); 8]), witness.unwrap()
++                    ).unwrap(),
++                };
++                verifier.delegate(|_| ());
++                verifier.finish();
++                let verifier_next: F = verifier_challenger.sample();
++
++                assert_eq!(alpha, verifier_alpha);
++                assert_eq!(zeta, verifier_zeta);
++                assert_eq!(prover_next, verifier_next);
++                (alpha, zeta, witness, prover_next)
++            };
++
++            let direct = run(None);
++            for mode in [InspectionMode::Full, InspectionMode::Disabled] {
++                assert_eq!(run(Some(mode)), direct);
++            }
++        }
++    }
++
+     #[test]
+     fn a_described_preprocessed_commitment_that_never_arrives_is_rejected() {
+         // Described run: an AIR with three preprocessed columns, so the step exists.
+@@ -1029,6 +1397,81 @@ mod tests {
+         );
+     }
+ 
++    #[cfg(feature = "fs-inspection")]
++    #[test]
++    fn inspection_rejects_missing_preprocessed_commitment() {
++        for mode in [InspectionMode::Full, InspectionMode::Disabled] {
++            let mut shape = plain_shape();
++            shape.preprocessed_width = 3;
++            let mut challenger = fresh_challenger();
++            let mut transcript = StarkVerifierTranscript::<Ch, F, EF>::new(&mut challenger, shape);
++
++            let error = transcript
++                .constraint_phase_with_inspection([F::ONE; 8], None, &[F::ONE], mode)
++                .expect_err("the native preprocessing requirement must remain in force");
++
++            assert!(matches!(
++                error,
++                InspectedConstraintError::Native(
++                    StarkTranscriptFailure::MissingPreprocessedCommitment { width: 3 }
++                )
++            ));
++            // dropping the failed transcript must not report an unfinished native pattern
++        }
++    }
++
++    #[cfg(feature = "fs-inspection")]
++    #[test]
++    fn inspection_rejects_unexpected_preprocessed_commitment() {
++        for mode in [InspectionMode::Full, InspectionMode::Disabled] {
++            let mut challenger = fresh_challenger();
++            let mut transcript =
++                StarkVerifierTranscript::<Ch, F, EF>::new(&mut challenger, plain_shape());
++
++            let error = transcript
++                .constraint_phase_with_inspection(
++                    [F::ONE; 8],
++                    Some([F::TWO; 8]),
++                    &[F::ONE],
++                    mode
++                )
++                .expect_err("inspection must not add an undescribed preprocessing step");
++
++            assert!(matches!(
++                error,
++                InspectedConstraintError::Native(
++                    StarkTranscriptFailure::UnexpectedPreprocessedCommitment
++                )
++            ));
++            // dropping the failed transcript must not report an unfinished native pattern
++        }
++    }
++
++    #[cfg(feature = "fs-inspection")]
++    #[test]
++    fn inspection_preserves_native_ood_errors() {
++        for mode in [InspectionMode::Full, InspectionMode::Disabled] {
++            for (has_randomization, random_commitment, pow_bits, expected) in [
++                (true, None, 0, StarkTranscriptFailure::MissingRandomCommitment),
++                (false, Some([F::TWO; 8]), 0, StarkTranscriptFailure::UnexpectedRandomCommitment),
++                (false, None, 16, StarkTranscriptFailure::OodPowWitness { bits: 16 })
++            ] {
++                let mut shape = plain_shape();
++                shape.has_randomization = has_randomization;
++                shape.ood_pow_bits = pow_bits;
++                let mut challenger = fresh_challenger();
++                let mut transcript = StarkVerifierTranscript::<Ch, F, EF>::new(&mut challenger, shape);
++                let _ = transcript.constraint_phase_with_inspection([F::ONE; 8], None, &[F::ONE], mode)
++                    .unwrap();
++                let result = transcript.ood_phase_with_inspection(
++                    [F::TWO; 8], random_commitment, F::ZERO
++                );
++                assert!(matches!(result, Err(InspectedConstraintError::Native(error)) if error == expected));
++                // dropping a rejected driver must not introduce another failure
++            }
++        }
++    }
++
+     #[test]
+     fn a_missing_randomization_commitment_is_rejected() {
+         // Described run: a zero-knowledge PCS, so the randomization step exists.
+diff --git a/uni-stark/src/verifier.rs b/uni-stark/src/verifier.rs
+index de2bc19df0e6fd88940024ab7faffc5a51ffb640..d5c73873da1ade9ab2130ae4eef12f4e69a0ee4e 100644
+--- a/uni-stark/src/verifier.rs
++++ b/uni-stark/src/verifier.rs
+@@ -650,6 +650,28 @@ where
+     // Replay both committed traces and the public values, then redraw the batching challenge.
+     //
+     // Soundness Error: n/|EF| where n is the number of constraints.
++    #[cfg(feature = "fs-inspection")]
++    let alpha = match config.transcript_inspection() {
++        Some(mode) => transcript
++            .constraint_phase_with_inspection::<Com<SC>>(
++                commitments.trace.clone(),
++                preprocessed_commit,
++                public_values,
++                mode
++            )
++            .map_err(|error| match error {
++                crate::InspectedConstraintError::Native(source) => source.into(),
++                crate::InspectedConstraintError::Inspection(source) => {
++                    VerificationError::TranscriptInspection { source }
++                }
++            })?,
++        None => transcript.constraint_phase::<Com<SC>>(
++            commitments.trace.clone(),
++            preprocessed_commit,
++            public_values
++        )?,
++    };
++    #[cfg(not(feature = "fs-inspection"))]
+     let alpha = transcript.constraint_phase::<Com<SC>>(
+         commitments.trace.clone(),
+         preprocessed_commit,
+@@ -660,6 +682,21 @@ where
+     //
+     // Soundness Error: dN/|EF| where `N` is the trace length and our constraint polynomial has
+     // degree `d`, plus `ood_proof_of_work_bits` from the grind checked here.
++    #[cfg(feature = "fs-inspection")]
++    let zeta = match config.transcript_inspection() {
++        Some(_) => transcript.ood_phase_with_inspection::<Com<SC>>(
++            commitments.quotient_chunks.clone(), commitments.random.clone(), *ood_pow_witness
++        ).map_err(|error| match error {
++            crate::InspectedConstraintError::Native(source) => source.into(),
++            crate::InspectedConstraintError::Inspection(source) => {
++                VerificationError::TranscriptInspection { source }
++            }
++        })?,
++        None => transcript.ood_phase::<Com<SC>>(
++            commitments.quotient_chunks.clone(), commitments.random.clone(), *ood_pow_witness
++        )?,
++    };
++    #[cfg(not(feature = "fs-inspection"))]
+     let zeta = transcript.ood_phase::<Com<SC>>(
+         commitments.quotient_chunks.clone(),
+         commitments.random.clone(),
+@@ -687,6 +724,26 @@ where
+     );
+ 
+     // Run the opening argument inside the bracket, lending it the sponge.
++    #[cfg(feature = "fs-inspection")]
++    let checked: Result<_, VerificationError<PcsError<SC>>> = transcript.delegate_with_inspection(
++        |challenger, inspection| {
++            let OpeningClaims { periodic_values, claims } = prepared?;
++            match inspection {
++                Some(inspection) => pcs.verify_with_inspection(
++                    claims, opening_proof, challenger, preprocessed_index, inspection
++                ).map_err(|error| match error {
++                    p3_commit::InspectedPcsError::Native(source) => {
++                        VerificationError::InvalidOpeningArgument(source)
++                    }
++                    p3_commit::InspectedPcsError::Unsupported => VerificationError::InspectionUnsupported,
++                })?,
++                None => pcs.verify_with_preprocessing(claims, opening_proof, challenger, preprocessed_index)
++                    .map_err(VerificationError::InvalidOpeningArgument)?,
++            }
++            Ok(periodic_values)
++        }
++    );
++    #[cfg(not(feature = "fs-inspection"))]
+     let checked: Result<_, VerificationError<PcsError<SC>>> = transcript.delegate(|challenger| {
+         let OpeningClaims {
+             periodic_values,
+diff --git a/uni-stark/tests/fib_air.rs b/uni-stark/tests/fib_air.rs
+index 69e82d5b08b9e334d17b290d126adb7b33748883..52c7a1f38e69019c0d4ff7b736ed8fdba0f122b6 100644
+--- a/uni-stark/tests/fib_air.rs
++++ b/uni-stark/tests/fib_air.rs
+@@ -133,6 +133,15 @@ const TWO_ADIC_FIXTURE: &str = "tests/fixtures/uni_stark_two_adic_v0_8_0.postcar
+ const CIRCLE_FIXTURE: &str = "tests/fixtures/uni_stark_circle_v0_8_0.postcard";
+ 
+ fn make_two_adic_config(log_final_poly_len: usize) -> MyConfig {
++    make_two_adic_config_with_params(log_final_poly_len, 1, 0, 1)
++}
++
++fn make_two_adic_config_with_params(
++    log_final_poly_len: usize,
++    max_log_arity: usize,
++    batch_pow_bits: usize,
++    fri_pow_bits: usize
++) -> MyConfig {
+     let mut rng = SmallRng::seed_from_u64(1);
+     let perm = Perm::new_from_rng_128(&mut rng);
+     let hash = MyHash::new(perm.clone());
+@@ -143,11 +152,11 @@ fn make_two_adic_config(log_final_poly_len: usize) -> MyConfig {
+     let fri_params = FriParameters {
+         log_blowup: 2,
+         log_final_poly_len,
+-        max_log_arity: 1,
++        max_log_arity,
+         num_queries: 2,
+-        batch_proof_of_work_bits: 0,
+-        commit_proof_of_work_bits: 1,
+-        query_proof_of_work_bits: 1,
++        batch_proof_of_work_bits: batch_pow_bits,
++        commit_proof_of_work_bits: fri_pow_bits,
++        query_proof_of_work_bits: fri_pow_bits,
+         mmcs: challenge_mmcs,
+     };
+     let pcs = Pcs::new(dft, val_mmcs, fri_params);
+@@ -711,3 +720,200 @@ fn test_incorrect_public_value() {
+     ];
+     prove(&config, &FibonacciAir {}, trace, &pis).unwrap();
+ }
++
++#[cfg(feature = "fs-inspection")]
++mod fs_inspection_tests {
++    use super::*;
++    use fs_vuln_detection::{InspectionMode, TranscriptError};
++    use p3_challenger::fs::inspection::with_omitted_input_for_testing;
++    use p3_uni_stark::{ProvingError, VerificationError};
++    use p3_fri::prover::with_previous_round_value_for_testing;
++
++    #[test]
++    fn inspection_preserves_proof_bytes() {
++        // fresh configurations use the same seed without cloning a running protocol
++        let configs = [
++            make_two_adic_config(0),
++            make_two_adic_config(0).with_transcript_inspection(InspectionMode::Full),
++            make_two_adic_config(0).with_transcript_inspection(InspectionMode::Disabled),
++        ];
++        let trace = generate_trace_rows::<Val>(0, 1, 32);
++        let public_values = vec![Val::ZERO, Val::ONE, *trace.values.last().unwrap()];
++        let proofs: Vec<_> = configs.iter().map(|config| {
++            prove(
++                config,
++                &FibonacciAir {},
++                generate_trace_rows::<Val>(0, 1, 32),
++                &public_values
++            ).unwrap()
++        }).collect();
++        let direct_bytes = postcard::to_allocvec(&proofs[0]).unwrap();
++
++        // all three proof producers and all three verifier paths must agree
++        for proof in &proofs {
++            assert_eq!(postcard::to_allocvec(proof).unwrap(), direct_bytes);
++            for config in &configs {
++                verify(config, &FibonacciAir {}, proof, &public_values).unwrap();
++            }
++        }
++    }
++
++    #[test]
++    fn inspection_preserves_fri_parameters() {
++        for (height, final_log, arity, pow_bits) in [
++            (8, 2, 1, 0),
++            (32, 1, 2, 0),
++            (128, 0, 3, 1)
++        ] {
++            let configs = [
++                make_two_adic_config_with_params(final_log, arity, pow_bits, pow_bits)
++                    .with_ood_proof_of_work_bits(pow_bits),
++                make_two_adic_config_with_params(final_log, arity, pow_bits, pow_bits)
++                    .with_ood_proof_of_work_bits(pow_bits)
++                    .with_transcript_inspection(InspectionMode::Full),
++                make_two_adic_config_with_params(final_log, arity, pow_bits, pow_bits)
++                    .with_ood_proof_of_work_bits(pow_bits)
++                    .with_transcript_inspection(InspectionMode::Disabled)
++            ];
++            let trace = generate_trace_rows::<Val>(0, 1, height);
++            let public_values = vec![Val::ZERO, Val::ONE, *trace.values.last().unwrap()];
++            let proofs: Vec<_> = configs.iter().map(|config| {
++                prove(config, &FibonacciAir {}, trace.clone(), &public_values).unwrap()
++            }).collect();
++            let bytes = postcard::to_allocvec(&proofs[0]).unwrap();
++            for proof in &proofs {
++                assert_eq!(postcard::to_allocvec(proof).unwrap(), bytes);
++                for config in &configs {
++                    verify(config, &FibonacciAir {}, proof, &public_values).unwrap();
++                }
++            }
++        }
++    }
++
++    fn assert_missing_input(error: TranscriptError, expected: &str) {
++        match error {
++            TranscriptError::UnknownElementInChallenge(_, input) => assert_eq!(input, expected),
++            error => panic!("expected a missing inspector input, got {error:?}"),
++        }
++    }
++
++    #[test]
++    fn inspection_detects_omitted_prover_inputs() {
++        let config = make_two_adic_config_with_params(0, 1, 0, 0)
++            .with_transcript_inspection(InspectionMode::Full);
++        for label in [
++            "stark/quotient_commitment", "pcs/opening/2", "fri/commitment/1", "fri/final_poly"
++        ] {
++            let trace = generate_trace_rows::<Val>(0, 1, 32);
++            let public_values = vec![Val::ZERO, Val::ONE, *trace.values.last().unwrap()];
++            let result = with_omitted_input_for_testing(label, || {
++                prove(&config, &FibonacciAir {}, trace, &public_values)
++            });
++            match result.err().expect("the missing native operation must be detected") {
++                ProvingError::TranscriptInspection { source }
++                | ProvingError::Pcs { source: p3_fri::FriProverError::Inspection(source), .. } => {
++                    assert_missing_input(source, label);
++                }
++                error => panic!("expected inspector rejection for {label}, got {error:?}"),
++            }
++        }
++    }
++
++    #[test]
++    fn inspection_detects_omitted_verifier_inputs() {
++        let config = make_two_adic_config_with_params(0, 1, 0, 0)
++            .with_transcript_inspection(InspectionMode::Full);
++        let trace = generate_trace_rows::<Val>(0, 1, 32);
++        let public_values = vec![Val::ZERO, Val::ONE, *trace.values.last().unwrap()];
++        let proof = prove(&config, &FibonacciAir {}, trace, &public_values).unwrap();
++        verify(&config, &FibonacciAir {}, &proof, &public_values).unwrap();
++        for label in [
++            "stark/quotient_commitment", "pcs/opening/2", "fri/commitment/1", "fri/final_poly"
++        ] {
++            let result = with_omitted_input_for_testing(label, || {
++                verify(&config, &FibonacciAir {}, &proof, &public_values)
++            });
++            match result.expect_err("the missing native operation must be detected") {
++                VerificationError::TranscriptInspection { source }
++                | VerificationError::InvalidOpeningArgument(p3_fri::verifier::FriError::Inspection(source)) => {
++                    assert_missing_input(source, label);
++                }
++                error => panic!("expected inspector rejection for {label}, got {error:?}"),
++            }
++        }
++        // fault injection ends with its scope and leaves the valid verifier path usable
++        verify(&config, &FibonacciAir {}, &proof, &public_values).unwrap();
++    }
++
++    #[test]
++    fn unsupported_pcs_does_not_silently_skip_inspection() {
++        let direct = make_circle_config();
++        let trace = generate_trace_rows::<CircleVal>(0, 1, 8);
++        let public_values = vec![CircleVal::ZERO, CircleVal::ONE, *trace.values.last().unwrap()];
++        let proof = prove(&direct, &FibonacciAir {}, trace.clone(), &public_values).unwrap();
++        for mode in [InspectionMode::Full, InspectionMode::Disabled] {
++            let config = make_circle_config().with_transcript_inspection(mode);
++            assert!(matches!(
++                prove(&config, &FibonacciAir {}, trace.clone(), &public_values),
++                Err(ProvingError::InspectionUnsupported)
++            ));
++            assert!(matches!(
++                verify(&config, &FibonacciAir {}, &proof, &public_values),
++                Err(VerificationError::InspectionUnsupported)
++            ));
++        }
++    }
++
++    #[test]
++    fn inspection_detects_previous_round_value_in_prover() {
++        let full = make_two_adic_config_with_params(0, 1, 0, 0)
++            .with_transcript_inspection(InspectionMode::Full);
++        let disabled = make_two_adic_config_with_params(0, 1, 0, 0)
++            .with_transcript_inspection(InspectionMode::Disabled);
++        let native = make_two_adic_config_with_params(0, 1, 0, 0);
++        let trace = generate_trace_rows::<Val>(0, 1, 32);
++        let public_values = vec![Val::ZERO, Val::ONE, *trace.values.last().unwrap()];
++        let error = with_previous_round_value_for_testing(|| {
++            prove(&full, &FibonacciAir {}, trace.clone(), &public_values)
++        }).err().expect("the real stale operand must be rejected by arithmetic");
++        assert!(matches!(error, ProvingError::Pcs {
++            source: p3_fri::FriProverError::Inspection(
++                TranscriptError::SuspiciousCrossRoundInteraction(_, _)
++            ), ..
++        }));
++
++        // without inspection the same actual arithmetic substitution produces a rejected proof
++        let proof = with_previous_round_value_for_testing(|| {
++            prove(&disabled, &FibonacciAir {}, trace.clone(), &public_values)
++        }).unwrap();
++        assert!(verify(&native, &FibonacciAir {}, &proof, &public_values).is_err());
++        let proof = prove(&full, &FibonacciAir {}, trace, &public_values).unwrap();
++        verify(&full, &FibonacciAir {}, &proof, &public_values).unwrap();
++    }
++
++    #[test]
++    fn inspection_detects_previous_round_value_in_verifier() {
++        let full = make_two_adic_config_with_params(0, 1, 0, 0)
++            .with_transcript_inspection(InspectionMode::Full);
++        let disabled = make_two_adic_config_with_params(0, 1, 0, 0)
++            .with_transcript_inspection(InspectionMode::Disabled);
++        let trace = generate_trace_rows::<Val>(0, 1, 32);
++        let public_values = vec![Val::ZERO, Val::ONE, *trace.values.last().unwrap()];
++        let proof = prove(&full, &FibonacciAir {}, trace, &public_values).unwrap();
++        let error = with_previous_round_value_for_testing(|| {
++            verify(&full, &FibonacciAir {}, &proof, &public_values)
++        }).expect_err("the real stale operand must be rejected by arithmetic");
++        assert!(matches!(error, VerificationError::InvalidOpeningArgument(
++            p3_fri::verifier::FriError::Inspection(
++                TranscriptError::SuspiciousCrossRoundInteraction(_, _)
++            )
++        )));
++        let error = with_previous_round_value_for_testing(|| {
++            verify(&disabled, &FibonacciAir {}, &proof, &public_values)
++        }).expect_err("native verification must still reject the wrong fold");
++        assert!(matches!(error, VerificationError::InvalidOpeningArgument(
++            p3_fri::verifier::FriError::FinalPolyMismatch
++        )));
++        verify(&full, &FibonacciAir {}, &proof, &public_values).unwrap();
++    }
++}

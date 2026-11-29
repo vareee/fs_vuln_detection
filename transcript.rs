@@ -206,7 +206,7 @@ pub struct TaggedValue<T = Value> {
     /// opaque identity in the inspector's journal, absent when inspection is disabled
     origin_id: Option<usize>,
     /// non-owning connection to inspection metadata, never to another arithmetic wrapper
-    inspection: Weak<Mutex<Vec<ValueOrigin>>>,
+    inspection: Weak<Mutex<OriginJournal>>,
 }
 
 impl<T> TaggedValue<T> {
@@ -648,6 +648,77 @@ struct ValueOrigin {
     label: Option<Arc<str>>,
 }
 
+// only the last chunk may be partial, so global origin ids stay stable
+const JOURNAL_CHUNK_SIZE: usize = 4096;
+
+#[derive(Debug, Default)]
+#[cfg_attr(test, derive(Clone, PartialEq, Eq))]
+struct OriginJournal {
+    chunks: Vec<Vec<ValueOrigin>>,
+}
+
+impl OriginJournal {
+    #[inline]
+    fn len(&self) -> usize {
+        self.chunks.last().map_or(0, |last| {
+            (self.chunks.len() - 1) * JOURNAL_CHUNK_SIZE + last.len()
+        })
+    }
+
+    #[inline]
+    fn get(&self, id: usize) -> Option<&ValueOrigin> {
+        self.chunks.get(id / JOURNAL_CHUNK_SIZE)?.get(id % JOURNAL_CHUNK_SIZE)
+    }
+
+    #[inline]
+    fn push(&mut self, origin: ValueOrigin) {
+        if self.chunks.last().is_none_or(|chunk| chunk.len() == JOURNAL_CHUNK_SIZE) {
+            self.add_chunk();
+        }
+        self.chunks.last_mut().unwrap().push(origin);
+    }
+
+    #[cold]
+    fn add_chunk(&mut self) {
+        // grow the first chunk gradually for small transcripts
+        let chunk = if self.chunks.is_empty() {
+            Vec::new()
+        } else {
+            Vec::with_capacity(JOURNAL_CHUNK_SIZE)
+        };
+        self.chunks.push(chunk);
+    }
+
+    #[cfg(test)]
+    fn is_empty(&self) -> bool {
+        self.len() == 0
+    }
+
+    #[cfg(test)]
+    fn iter(&self) -> impl Iterator<Item = &ValueOrigin> {
+        self.chunks.iter().flatten()
+    }
+}
+
+impl std::ops::Index<usize> for OriginJournal {
+    type Output = ValueOrigin;
+
+    fn index(&self, id: usize) -> &Self::Output {
+        self.get(id).expect("origin id outside the journal")
+    }
+}
+
+#[cfg(test)]
+impl FromIterator<ValueOrigin> for OriginJournal {
+    fn from_iter<T: IntoIterator<Item = ValueOrigin>>(origins: T) -> Self {
+        let mut journal = Self::default();
+        for origin in origins {
+            journal.push(origin);
+        }
+        journal
+    }
+}
+
 impl ValueOrigin {
     fn check_interaction(
         left: &Self,
@@ -735,7 +806,7 @@ impl ValueOrigin {
 
     fn from_operation(
         operation: OriginOperation,
-        origins: &[Self]
+        origins: &OriginJournal
     ) -> Result<Self, TranscriptError> {
         let get = |id| origins.get(id).ok_or(TranscriptError::InspectionUnavailable);
         let (submitted_rounds, latest_challenge, required_challenge_round) = match operation {
@@ -823,7 +894,7 @@ pub struct TranscriptInspector<B = ScalarTranscript> {
     round: usize,
     constant_num: usize,
     backend: B,
-    inspection: Arc<Mutex<Vec<ValueOrigin>>>,
+    inspection: Arc<Mutex<OriginJournal>>,
 }
 
 
@@ -866,7 +937,7 @@ impl<B> TranscriptInspector<B> {
             round: 0,
             constant_num: 0,
             backend,
-            inspection: Arc::new(Mutex::new(Vec::new())),
+            inspection: Arc::new(Mutex::new(OriginJournal::default())),
         }
     }
 
@@ -937,7 +1008,8 @@ impl<B> TranscriptInspector<B> {
         }
         let mut origins = self.inspection.lock().unwrap();
         let origin_id = origins.len();
-        origins.push(ValueOrigin::from_operation(OriginOperation::TestInput, &[]).unwrap());
+        let origin = ValueOrigin::from_operation(OriginOperation::TestInput, &origins).unwrap();
+        origins.push(origin);
         TaggedValue {
             value,
             transcript_id: self.transcript_id,
@@ -996,7 +1068,7 @@ impl<B> TranscriptInspector<B> {
         category: ObjectCategory,
         value: T,
         source: Option<usize>,
-        origins: Option<&mut Vec<ValueOrigin>>
+        origins: Option<&mut OriginJournal>
     ) -> Result<TaggedValue<T>, TranscriptError> {
         self.validate_element(name, category)?;
         let mut tagged = TaggedValue::new(value, self.transcript_id);
@@ -1563,6 +1635,10 @@ impl<D: Digest> FSHash for D {
     }
 }
 
+
+#[cfg(test)]
+#[path = "tests/support/journal_storage.rs"]
+mod journal_storage_tests;
 
 #[cfg(test)]
 mod tests {
@@ -2779,7 +2855,7 @@ mod tests {
 
             let sum = factor.mul_sum(&a, &b).unwrap();
             let origins = transcript.inspection.lock().unwrap();
-            assert_eq!(&origins[..before.len()], before.as_slice());
+            assert!(origins.iter().take(before.len()).eq(before.iter()));
             match mode {
                 InspectionMode::Full => {
                     assert_eq!(origins.len(), before.len() + 1);
@@ -2863,7 +2939,7 @@ mod tests {
                     let accepted = submitted_left.is_empty() || submitted_right.is_empty()
                         || submitted_left == submitted_right
                         || challenges.iter().any(|challenge| submitted.iter().all(|round| round <= challenge));
-                    let origins = [
+                    let origins = OriginJournal::from_iter([
                         ValueOrigin {
                             operation: OriginOperation::TestInput,
                             submitted_rounds: compact(&submitted_left),
@@ -2878,7 +2954,7 @@ mod tests {
                             required_challenge_round: submitted_right.iter().copied().max().unwrap_or(0),
                             label: None
                         }
-                    ];
+                    ]);
                     for operation in [OriginOperation::Add(0, 1), OriginOperation::Sub(0, 1),
                         OriginOperation::Mul(0, 1), OriginOperation::Modulo(0, 1)] {
                         match ValueOrigin::from_operation(operation, &origins) {

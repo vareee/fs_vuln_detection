@@ -1,0 +1,11 @@
+{
+  "mechanism_before_commit": "30949cdda76e915a13eb67fbf3d49f25498e9bfb",
+  "mechanism_after_state": "local working tree; chunked inspector-owned journal, inline len/get/push and cold block allocation",
+  "plonky3_head": "7607d4717ec00d72958a17b8e48ac6482dc5103c",
+  "plonky3_source_changes_between_versions": false,
+  "source_hash_method": "before mechanism files from the clean saved HEAD (ignored unchanged Cargo.lock included); before Plonky3 source equals after; transcript.before.rs snapshot checked against HEAD; after source captured by the measurement runner",
+  "build_command": "RUSTFLAGS='-C target-cpu=native' CARGO_TARGET_DIR=/tmp/fs-plonky-metrics/target cargo bench --offline --locked -p p3-uni-stark --features fs-inspection --bench inspection_time --bench inspection_memory --no-run --message-format=json",
+  "before_snapshot": "/tmp/fs-journal-work/transcript.before.rs",
+  "validation": "each executable compares every generated proof byte-for-byte to its own native reference and verifies it; the runner compares proof sizes across versions, not proof bytes between executables",
+  "earlier_trials": "initial chunked and inline-only candidates are retained in /tmp/fs-journal-work/results and /tmp/fs-journal-work/final-results; this dataset measures the final code in /tmp/fs-journal-work/optimized"
+}

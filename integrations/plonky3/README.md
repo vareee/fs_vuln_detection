@@ -26,6 +26,7 @@ measurement harness and recorded results.
 - [PERFORMANCE.md](PERFORMANCE.md): measurement scope, method, results and reproduction commands
 - [PROFILING.md](PROFILING.md): allocation-site attribution and isolated FRI folding diagnosis
 - [OPTIMIZATION.md](OPTIMIZATION.md): arithmetic constant/label optimization and before/after results
+- [JOURNAL.md](JOURNAL.md): chunked journal storage with preserved history and before/after measurements
 - `measurements/`: raw samples, summary CSV, environment and source fingerprints
 
 The patches are separated by functionality:

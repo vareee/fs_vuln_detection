@@ -68,7 +68,7 @@ The forged Bulletproof scenario is expected to stop at the first detected
 transcript violation. Code after that violation is intentionally unreachable in
 the negative test, which explains the lower coverage of that example.
 
-The current suite contains 72 unit tests, 112 integration tests, 3
+The current suite contains 77 unit tests, 112 integration tests, 3
 compile-fail documentation tests and 6 Python/Rust scenario comparisons.
 Coverage percentages are the file-level figures reported by `cargo-llvm-cov`,
 including executed inline unit tests; they are not a proof of protocol security.
@@ -119,6 +119,12 @@ the maximum-round boundary without incrementing or overflowing round indices.
 `test_shared_origin_storage` verifies shared allocations through arithmetic,
 response aliases, list indexing and `modpow`, with no allocations for empty sets.
 `test_origin_layout` guards the reduction in the record's fixed-size storage.
+The five private tests in `tests/support/journal_storage.rs` verify chunked
+journal storage across IDs 4095/4096 and 8191/8192: complete record contents and
+iteration order, arithmetic/list/compound edges, registration and commitment
+source links, chronology, failed-operation atomicity and bounded spare capacity.
+They also check safe out-of-range lookup at `usize::MAX` and gradual allocation
+for the first record. These tests run as unit tests inside the transcript module.
 These finite tests supplement the unbounded collection-based implementation;
 32 or four rounds are test sizes, not protocol limits.
 

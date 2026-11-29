@@ -1,0 +1,375 @@
+From 70ccddab991feb1ba15f6092f640a8afaaf5c59e Mon Sep 17 00:00:00 2001
+From: vareee <tikhrv@gmail.com>
+Date: Sun, 29 Nov 2026 19:54:54 +0300
+Subject: [PATCH] added preprocessing integration tests
+
+---
+ challenger/src/fs/inspection.rs             | 101 ++++++++++++++++-
+ challenger/src/fs/state/prover.rs           |   4 +
+ challenger/src/fs/state/verifier.rs         |   4 +
+ uni-stark/README.md                         |  25 +++-
+ uni-stark/tests/preprocessed_no_next_row.rs | 119 ++++++++++++++++++++
+ 5 files changed, 249 insertions(+), 4 deletions(-)
+
+diff --git a/challenger/src/fs/inspection.rs b/challenger/src/fs/inspection.rs
+index 3d810e6f963afd633611e34ec08a1968010d7f43..85671617baf0781a690797f27a6bf82523d8e46f 100644
+--- a/challenger/src/fs/inspection.rs
++++ b/challenger/src/fs/inspection.rs
+@@ -19,15 +19,31 @@ pub fn with_omitted_input_for_testing<R>(label: &str, run: impl FnOnce() -> R) -
+     faults::with_omitted_input(label, run)
+ }
+ 
++/// skip a commitment's absorption and registration while retaining its native pattern step
++///
++/// the selected commitment must use a native prover or verifier observe_opaque callback
++/// independent expected inputs and the operation journal are not changed
++#[cfg(feature = "test-utils")]
++pub fn with_unabsorbed_commitment_for_testing<R>(label: &str, run: impl FnOnce() -> R) -> R {
++    faults::with_unabsorbed_commitment(label, run)
++}
++
++#[cfg(feature = "test-utils")]
++pub(crate) fn take_opaque_omission_for_testing() -> bool {
++    faults::take_opaque_omission()
++}
++
+ #[cfg(feature = "test-utils")]
+ mod faults {
+     extern crate std;
+ 
+     use alloc::string::{String, ToString};
+-    use core::cell::RefCell;
++    use core::cell::{Cell, RefCell};
+ 
+     std::thread_local! {
+         static OMITTED_INPUT: RefCell<Option<String>> = const { RefCell::new(None) };
++        static UNABSORBED_COMMITMENT: RefCell<Option<String>> = const { RefCell::new(None) };
++        static OMIT_NEXT_OPAQUE: Cell<bool> = const { Cell::new(false) };
+     }
+ 
+     struct Restore(Option<String>);
+@@ -40,6 +56,45 @@ mod faults {
+         }
+     }
+ 
++    struct RestoreCommitment(Option<String>);
++
++    impl Drop for RestoreCommitment {
++        fn drop(&mut self) {
++            UNABSORBED_COMMITMENT.with(|slot| {
++                slot.replace(self.0.take());
++            });
++        }
++    }
++
++    struct RestoreOpaque(bool);
++
++    impl Drop for RestoreOpaque {
++        fn drop(&mut self) {
++            OMIT_NEXT_OPAQUE.with(|slot| slot.set(self.0));
++        }
++    }
++
++    pub(super) fn unabsorbed_commitment() -> Option<String> {
++        UNABSORBED_COMMITMENT.with(|slot| slot.borrow().clone())
++    }
++
++    pub(super) fn with_unabsorbed_commitment<R>(label: &str, run: impl FnOnce() -> R) -> R {
++        let previous = UNABSORBED_COMMITMENT.with(|slot| slot.replace(Some(label.to_string())));
++        let _restore = RestoreCommitment(previous);
++        run()
++    }
++
++    pub(super) fn without_opaque_absorption(run: impl FnOnce()) {
++        let previous = OMIT_NEXT_OPAQUE.with(|slot| slot.replace(true));
++        let _restore = RestoreOpaque(previous);
++        run();
++        assert!(!OMIT_NEXT_OPAQUE.with(Cell::get), "fault callback did not reach native observe_opaque");
++    }
++
++    pub(super) fn take_opaque_omission() -> bool {
++        OMIT_NEXT_OPAQUE.with(|slot| slot.replace(false))
++    }
++
+     pub(super) fn snapshot() -> Option<String> {
+         OMITTED_INPUT.with(|slot| slot.borrow().clone())
+     }
+@@ -63,6 +118,8 @@ pub struct InspectionContext {
+     constant_count: usize,
+     #[cfg(feature = "test-utils")]
+     omitted_input: Option<String>,
++    #[cfg(feature = "test-utils")]
++    unabsorbed_commitment: Option<String>,
+ }
+ 
+ impl InspectionContext {
+@@ -76,6 +133,8 @@ impl InspectionContext {
+             constant_count: 0,
+             #[cfg(feature = "test-utils")]
+             omitted_input: faults::snapshot(),
++            #[cfg(feature = "test-utils")]
++            unabsorbed_commitment: faults::unabsorbed_commitment(),
+         }
+     }
+ 
+@@ -108,6 +167,12 @@ impl InspectionContext {
+         if self.omit_input(label) {
+             return Ok(());
+         }
++        #[cfg(feature = "test-utils")]
++        if self.unabsorbed_commitment.as_deref() == Some(label) {
++            self.unabsorbed_commitment = None;
++            faults::without_opaque_absorption(|| observe(&value));
++            return Ok(());
++        }
+         let mut inspector = self.inspector.take()
+             .ok_or(TranscriptError::InspectionUnavailable)?
+             .map_backend(|()| Observation::new(observe));
+@@ -409,6 +474,40 @@ mod tests {
+         });
+     }
+ 
++    #[cfg(all(feature = "test-utils", panic = "unwind"))]
++    #[test]
++    fn unabsorbed_commitment_fault_is_scoped() {
++        use std::panic::{AssertUnwindSafe, catch_unwind};
++
++        assert_eq!(faults::unabsorbed_commitment(), None);
++        assert!(!take_opaque_omission_for_testing());
++        with_unabsorbed_commitment_for_testing("outer", || {
++            assert_eq!(faults::unabsorbed_commitment().as_deref(), Some("outer"));
++            assert_eq!(std::thread::spawn(faults::unabsorbed_commitment).join().unwrap(), None);
++            faults::without_opaque_absorption(|| {
++                assert!(!std::thread::spawn(take_opaque_omission_for_testing).join().unwrap());
++                assert!(take_opaque_omission_for_testing());
++                assert!(!take_opaque_omission_for_testing());
++            });
++            let panic = catch_unwind(AssertUnwindSafe(|| {
++                with_unabsorbed_commitment_for_testing("inner", || {
++                    assert_eq!(faults::unabsorbed_commitment().as_deref(), Some("inner"));
++                    faults::without_opaque_absorption(|| panic!("native callback failed"));
++                });
++            }));
++            assert!(panic.is_err());
++            assert_eq!(faults::unabsorbed_commitment().as_deref(), Some("outer"));
++            assert!(!take_opaque_omission_for_testing());
++
++            // a callback that never reaches the native observation must not silently consume the fault
++            let unused = catch_unwind(|| faults::without_opaque_absorption(|| {}));
++            assert!(unused.is_err());
++            assert!(!take_opaque_omission_for_testing());
++        });
++        assert_eq!(faults::unabsorbed_commitment(), None);
++        assert!(!take_opaque_omission_for_testing());
++    }
++
+     #[cfg(all(feature = "test-utils", panic = "unwind"))]
+     #[test]
+     fn fault_scope_is_thread_local_and_restored_after_unwind() {
+diff --git a/challenger/src/fs/state/prover.rs b/challenger/src/fs/state/prover.rs
+index d10ec988bc03c299605e74437010d3185452ff3e..7aab5c7b042f268668efe908af8987ebe2e6d980 100644
+--- a/challenger/src/fs/state/prover.rs
++++ b/challenger/src/fs/state/prover.rs
+@@ -501,6 +501,10 @@ impl<C, U: Unit> ProverState<C, U> {
+             label,
+             Length::Scalar,
+         ));
++        #[cfg(all(feature = "test-utils", feature = "fs-inspection"))]
++        if crate::fs::inspection::take_opaque_omission_for_testing() {
++            return TranscriptBound::wrap(value);
++        }
+         // The challenger owns the encoding, so hand the value over whole.
+         self.challenger.observe(value.clone());
+         TranscriptBound::wrap(value)
+diff --git a/challenger/src/fs/state/verifier.rs b/challenger/src/fs/state/verifier.rs
+index e2ebf8b7a1620529267a2f12de478f8fd3a78601..0a455f1915c6b4740e0b3d70b3a15bc4a2cf61aa 100644
+--- a/challenger/src/fs/state/verifier.rs
++++ b/challenger/src/fs/state/verifier.rs
+@@ -401,6 +401,10 @@ impl<'a, C, U: Unit> VerifierState<'a, C, U> {
+             label,
+             Length::Scalar,
+         ));
++        #[cfg(all(feature = "test-utils", feature = "fs-inspection"))]
++        if crate::fs::inspection::take_opaque_omission_for_testing() {
++            return TranscriptBound::wrap(value);
++        }
+         // The challenger owns the encoding, so hand the value over whole.
+         self.challenger.observe(value.clone());
+         TranscriptBound::wrap(value)
+diff --git a/uni-stark/README.md b/uni-stark/README.md
+index 78e27c58afb8985a228038e1562d93907417c52d..60f5739e16a194f5f17bc9e85de3773a3d424146 100644
+--- a/uni-stark/README.md
++++ b/uni-stark/README.md
+@@ -59,8 +59,13 @@ The Fibonacci regressions compare serialized proofs in the original, `Full` and
+ exercise different trace heights, final polynomial lengths, folding arities and
+ grinding difficulties. Driver tests compare challenges, witnesses, query indices
+ and the next sponge output on both sides. The uni-STARK driver test also covers
+-preprocessing; this is not yet a full preprocessing prove/verify regression with
+-inspection enabled.
++preprocessing. Full preprocessing runs now reuse the existing `CopyAir` in
++`tests/preprocessed_no_next_row.rs`, whose main column must equal its prepared
++column. At heights 8 and 32, three independently configured setups produce the
++same preprocessing commitment and proof bytes in the original, `Full` and
++`Disabled` paths; each proof verifies with every mode's independently prepared
++verifier key. This covers current-row preprocessing with BabyBear and its
++quartic extension, not hiding PCS or every preprocessed opening layout.
+ 
+ The `test-utils` feature supplies a scoped omission hook for negative tests. It
+ skips a real observation and its inspector registration together, leaving the
+@@ -71,6 +76,20 @@ next native sample, without editing a journal. Those tests use zero grinding
+ difficulty so the inspector reaches that boundary before native pattern checks.
+ They model implementation mistakes, not discovered vulnerabilities in upstream.
+ 
++Preprocessing omission uses `with_unabsorbed_commitment_for_testing` from
++`p3-challenger/test-utils`. Skipping the whole native call here is already caught
++by Plonky3's pattern check at the following public-values step, before inspection
++can check `alpha`. The new test-only fault instead consumes the expected native
++opaque step while omitting its actual challenger absorption and inspector
++registration. It preserves the native pattern, independently declared required
++inputs and journal. Both complete prover and verifier entry points then return
++`UnknownElementInChallenge("stark/alpha", "stark/preprocessed_commitment")`.
++With `Disabled`, the faulted prover creates a different proof that the original
++native verifier rejects. Subsequent correct runs reproduce the original proof
++bytes. The one-shot fault is thread-local and restored on return or panic.
++It adds no production inspection API or protocol operation and is inactive
++without an explicitly enabled test hook.
++
+ FRI now also executes its folding arithmetic through `TaggedValue`: binary
+ folds, higher-arity row interpolation, reduced-polynomial roll-in and final
+ Horner evaluation use checked operators. Beta and query indices retain their
+@@ -118,7 +137,7 @@ fallback is silently used for an explicitly inspected proof.
+ Run the integration regressions and the affected native suites:
+ 
+ ```sh
+-cargo test -p p3-uni-stark --features fs-inspection --test fib_air fs_inspection_tests
++cargo test -p p3-uni-stark --features fs-inspection --test fib_air --test preprocessed_no_next_row fs_inspection_tests
+ cargo test -p p3-uni-stark -p p3-fri --features fs-inspection
+ cargo test -p p3-challenger --features fs-inspection,test-utils --lib fs::inspection
+ ```
+diff --git a/uni-stark/tests/preprocessed_no_next_row.rs b/uni-stark/tests/preprocessed_no_next_row.rs
+index 7baf24053c5eebb8b3fc2047cd017bd73d324708..a7c6c4b53c0c47d227aca79ebea2257308f4a81e 100644
+--- a/uni-stark/tests/preprocessed_no_next_row.rs
++++ b/uni-stark/tests/preprocessed_no_next_row.rs
+@@ -180,3 +180,122 @@ fn test_no_next_row_rejects_present_trace_next() {
+         "unexpected error: {err:?}"
+     );
+ }
++
++#[cfg(feature = "fs-inspection")]
++mod fs_inspection_tests {
++    use super::*;
++    use fs_vuln_detection::{InspectionMode, TranscriptError};
++    use p3_challenger::fs::inspection::with_unabsorbed_commitment_for_testing;
++    use p3_uni_stark::ProvingError;
++
++    fn copy_trace(num_rows: usize) -> RowMajorMatrix<Val> {
++        RowMajorMatrix::new((0..num_rows).map(Val::from_usize).collect(), 1)
++    }
++
++    fn assert_missing_preprocessing(error: TranscriptError) {
++        match error {
++            TranscriptError::UnknownElementInChallenge(challenge, input) => {
++                assert_eq!(challenge, "stark/alpha");
++                assert_eq!(input, "stark/preprocessed_commitment");
++            }
++            error => panic!("expected a missing preprocessing commitment, got {error:?}"),
++        }
++    }
++
++    #[test]
++    fn inspection_preserves_preprocessed_proof_bytes() {
++        for degree_bits in [3, 5] {
++            let num_rows = 1 << degree_bits;
++            let air = CopyAir { num_rows };
++            // each configuration independently prepares the actual committed column
++            let configs = [
++                make_config(),
++                make_config().with_transcript_inspection(InspectionMode::Full),
++                make_config().with_transcript_inspection(InspectionMode::Disabled)
++            ];
++            let setups: Vec<_> = configs.iter().map(|config| {
++                setup_preprocessed::<MyConfig, _>(config, &air, degree_bits).unwrap().unwrap()
++            }).collect();
++            let commitment = postcard::to_allocvec(&setups[0].1.commitment).unwrap();
++            for (data, vk) in &setups {
++                assert_eq!(data.width, 1);
++                assert_eq!(vk.width, 1);
++                assert_eq!(data.degree_bits, degree_bits);
++                assert_eq!(vk.degree_bits, degree_bits);
++                assert_eq!(postcard::to_allocvec(&data.commitment).unwrap(), commitment);
++                assert_eq!(postcard::to_allocvec(&vk.commitment).unwrap(), commitment);
++            }
++            let proofs: Vec<_> = configs.iter().zip(&setups).map(|(config, (data, _))| {
++                prove_with_preprocessed(config, &air, copy_trace(num_rows), &[], Some(data)).unwrap()
++            }).collect();
++            let bytes = postcard::to_allocvec(&proofs[0]).unwrap();
++            for proof in &proofs {
++                assert_eq!(postcard::to_allocvec(proof).unwrap(), bytes);
++                let openings = proof.opened_values.preprocessed.as_ref().unwrap();
++                assert_eq!(openings.local.len(), 1);
++                assert!(openings.next.is_none());
++                // every producer's proof is accepted with each independently prepared verifier key
++                for (config, (_, vk)) in configs.iter().zip(&setups) {
++                    verify_with_preprocessed(config, &air, proof, &[], Some(vk)).unwrap();
++                }
++            }
++        }
++    }
++
++    #[test]
++    fn inspection_detects_omitted_preprocessing_in_prover() {
++        let config = make_config().with_transcript_inspection(InspectionMode::Full);
++        let air = CopyAir { num_rows: 32 };
++        let (data, vk) = setup_preprocessed::<MyConfig, _>(&config, &air, 5).unwrap().unwrap();
++        let proof = prove_with_preprocessed(&config, &air, copy_trace(32), &[], Some(&data)).unwrap();
++        verify_with_preprocessed(&config, &air, &proof, &[], Some(&vk)).unwrap();
++        let bytes = postcard::to_allocvec(&proof).unwrap();
++
++        // the hook retains the native pattern step but skips absorption and inspector registration
++        // the independently declared requirement remains intact
++        let error = with_unabsorbed_commitment_for_testing("stark/preprocessed_commitment", || {
++            prove_with_preprocessed(&config, &air, copy_trace(32), &[], Some(&data))
++        }).err().expect("the missing preprocessing commitment must be detected");
++        match error {
++            ProvingError::TranscriptInspection { source } => assert_missing_preprocessing(source),
++            error => panic!("expected inspector rejection before alpha, got {error:?}"),
++        }
++
++        // disabling inspection exposes the altered proof to the original native verifier
++        let disabled = make_config().with_transcript_inspection(InspectionMode::Disabled);
++        let native = make_config();
++        let changed = with_unabsorbed_commitment_for_testing("stark/preprocessed_commitment", || {
++            prove_with_preprocessed(&disabled, &air, copy_trace(32), &[], Some(&data))
++        }).expect("the disabled path must complete the altered native transcript");
++        assert_ne!(postcard::to_allocvec(&changed).unwrap(), bytes);
++        assert!(verify_with_preprocessed(&native, &air, &changed, &[], Some(&vk)).is_err());
++
++        // the fault scope must leave a subsequent full proof and verification usable
++        let recovered = prove_with_preprocessed(&config, &air, copy_trace(32), &[], Some(&data)).unwrap();
++        assert_eq!(postcard::to_allocvec(&recovered).unwrap(), bytes);
++        verify_with_preprocessed(&config, &air, &recovered, &[], Some(&vk)).unwrap();
++    }
++
++    #[test]
++    fn inspection_detects_omitted_preprocessing_in_verifier() {
++        let config = make_config().with_transcript_inspection(InspectionMode::Full);
++        let air = CopyAir { num_rows: 32 };
++        let (data, vk) = setup_preprocessed::<MyConfig, _>(&config, &air, 5).unwrap().unwrap();
++        let proof = prove_with_preprocessed(&config, &air, copy_trace(32), &[], Some(&data)).unwrap();
++        verify_with_preprocessed(&config, &air, &proof, &[], Some(&vk)).unwrap();
++        let bytes = postcard::to_allocvec(&proof).unwrap();
++
++        let error = with_unabsorbed_commitment_for_testing("stark/preprocessed_commitment", || {
++            verify_with_preprocessed(&config, &air, &proof, &[], Some(&vk))
++        }).expect_err("the missing preprocessing commitment must be detected");
++        match error {
++            VerificationError::TranscriptInspection { source } => assert_missing_preprocessing(source),
++            error => panic!("expected inspector rejection before alpha, got {error:?}"),
++        }
++
++        verify_with_preprocessed(&config, &air, &proof, &[], Some(&vk)).unwrap();
++        let recovered = prove_with_preprocessed(&config, &air, copy_trace(32), &[], Some(&data)).unwrap();
++        assert_eq!(postcard::to_allocvec(&recovered).unwrap(), bytes);
++        verify_with_preprocessed(&config, &air, &recovered, &[], Some(&vk)).unwrap();
++    }
++}

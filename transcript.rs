@@ -145,10 +145,6 @@ pub fn secp256k1_order() -> BigInt {
     BigInt::parse_bytes(b"FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364141", 16).unwrap()
 }
 
-pub fn secp256k1_field() -> BigInt {
-    BigInt::parse_bytes(b"FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEFFFFFC2F", 16).unwrap()
-}
-
 pub fn bigint_to_scalar(n: &BigInt) -> Scalar {
     let order = secp256k1_order();
     let reduced = n.mod_floor(&order);
@@ -173,16 +169,6 @@ pub fn serialize_point(p: &ProjectivePoint) -> Option<([u8; 32], [u8; 32])> {
     let mut xa = [0u8; 32]; xa.copy_from_slice(x);
     let mut ya = [0u8; 32]; ya.copy_from_slice(y);
     Some((xa, ya))
-}
-
-pub fn bigint_to_be32(v: &BigInt) -> [u8; 32] {
-    let p = secp256k1_field();
-    let reduced = v.mod_floor(&p);
-    let (_, bytes) = reduced.to_bytes_be();
-    let mut out = [0u8; 32];
-    let off = 32 - bytes.len();
-    out[off..].copy_from_slice(&bytes);
-    out
 }
 
 /// arithmetic checks transcript identity and a heuristic round-provenance policy before recording its origin
@@ -1507,7 +1493,7 @@ impl<B> TranscriptInspector<B> {
 }
 
 impl TranscriptInspector {
-    /// create several scalar challenges in one logical round using the original encoding
+    /// create several scalar challenges in one logical round using exact integer encoding
     /// the supplied order applies only to this batch
     pub fn record_challenges<H: FSHash>(
         &mut self,

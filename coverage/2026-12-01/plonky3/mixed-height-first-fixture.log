@@ -1,0 +1,65 @@
+info: cargo-llvm-cov currently setting cfg(coverage); you can opt-out it by passing --no-cfg-coverage
+   Compiling typenum v1.20.1
+   Compiling rand v0.10.3
+   Compiling getrandom v0.4.3
+   Compiling regex-syntax v0.8.11
+   Compiling uuid v1.29.0
+   Compiling p3-field v0.8.0 (/home/vare/projets/plonky3-fs-inspection/field)
+   Compiling generic-array v0.14.7
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling crypto-bigint v0.5.5
+   Compiling sec1 v0.7.3
+   Compiling regex-automata v0.4.18
+   Compiling digest v0.10.7
+   Compiling hmac v0.12.1
+   Compiling signature v2.2.0
+   Compiling sha2 v0.10.9
+   Compiling sha3 v0.10.9
+   Compiling rfc6979 v0.4.0
+   Compiling p3-matrix v0.8.0 (/home/vare/projets/plonky3-fs-inspection/matrix)
+   Compiling p3-symmetric v0.8.0 (/home/vare/projets/plonky3-fs-inspection/symmetric)
+   Compiling elliptic-curve v0.13.8
+   Compiling p3-keccak v0.8.0 (/home/vare/projets/plonky3-fs-inspection/keccak)
+   Compiling ecdsa v0.16.9
+   Compiling p3-dft v0.8.0 (/home/vare/projets/plonky3-fs-inspection/dft)
+   Compiling p3-air v0.8.0 (/home/vare/projets/plonky3-fs-inspection/air)
+   Compiling regex v1.13.1
+   Compiling k256 v0.13.4
+   Compiling criterion v0.8.2
+   Compiling fs_vuln_detection v0.1.0 (/home/vare/projets/nir)
+   Compiling p3-mds v0.8.0 (/home/vare/projets/plonky3-fs-inspection/mds)
+   Compiling p3-poseidon1 v0.8.0 (/home/vare/projets/plonky3-fs-inspection/poseidon1)
+   Compiling p3-poseidon2 v0.8.0 (/home/vare/projets/plonky3-fs-inspection/poseidon2)
+   Compiling p3-monty-31 v0.8.0 (/home/vare/projets/plonky3-fs-inspection/monty-31)
+   Compiling p3-mersenne-31 v0.8.0 (/home/vare/projets/plonky3-fs-inspection/mersenne-31)
+   Compiling p3-goldilocks v0.8.0 (/home/vare/projets/plonky3-fs-inspection/goldilocks)
+   Compiling p3-challenger v0.8.0 (/home/vare/projets/plonky3-fs-inspection/challenger)
+   Compiling p3-baby-bear v0.8.0 (/home/vare/projets/plonky3-fs-inspection/baby-bear)
+   Compiling p3-commit v0.8.0 (/home/vare/projets/plonky3-fs-inspection/commit)
+   Compiling p3-security v0.8.0 (/home/vare/projets/plonky3-fs-inspection/security)
+   Compiling p3-merkle-tree v0.8.0 (/home/vare/projets/plonky3-fs-inspection/merkle-tree)
+   Compiling p3-fri v0.8.0 (/home/vare/projets/plonky3-fs-inspection/fri)
+   Compiling p3-circle v0.8.0 (/home/vare/projets/plonky3-fs-inspection/circle)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.38s
+     Running unittests src/lib.rs (/tmp/fs-scaling-work/plonky-coverage-target/debug/deps/p3_fri-9937c5d741cebf89)
+
+running 1 test
+test two_adic_pcs::tests::test_inspection_mixed_heights ... FAILED
+
+failures:
+
+---- two_adic_pcs::tests::test_inspection_mixed_heights stdout ----
+
+thread 'two_adic_pcs::tests::test_inspection_mixed_heights' (1441) panicked at fri/src/two_adic_pcs.rs:2019:84:
+called `Result::unwrap()` on an `Err` value: PlaintextNotInFirstChallenge
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    two_adic_pcs::tests::test_inspection_mixed_heights
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 116 filtered out; finished in 0.02s
+
+error: test failed, to rerun pass `-p p3-fri --lib`
+error: process didn't exit successfully: `/home/vare/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo test --manifest-path /home/vare/projets/plonky3-fs-inspection/Cargo.toml --target-dir /tmp/fs-scaling-work/plonky-coverage-target --offline --locked -p p3-fri --features fs-inspection,test-utils --lib 'two_adic_pcs::tests::test_inspection_mixed_heights' -- --exact` (exit status: 101)

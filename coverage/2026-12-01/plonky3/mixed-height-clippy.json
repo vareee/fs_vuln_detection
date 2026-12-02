@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "cargo",
+    "clippy",
+    "--offline",
+    "--locked",
+    "--release",
+    "-p",
+    "p3-fri",
+    "--features",
+    "fs-inspection,test-utils",
+    "--lib",
+    "--tests",
+    "--",
+    "-D",
+    "warnings",
+    "-A",
+    "clippy::nonminimal_bool"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 11.367692708969116,
+  "cargo_target_dir": "/tmp/fs-disabled-work/target"
+}

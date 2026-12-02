@@ -1,0 +1,21 @@
+{
+  "started_utc": "2026-12-01T20:53:15Z",
+  "root": "/home/vare/projets/plonky3-fs-inspection",
+  "target": "/tmp/fs-scaling-work/plonky-coverage-target",
+  "command": "CARGO_TARGET_DIR=/tmp/fs-scaling-work/plonky-coverage-target CARGO_LLVM_COV_TARGET_DIR=/tmp/fs-scaling-work/plonky-coverage-target cargo llvm-cov --offline --locked --no-report -p p3-challenger -p p3-fri -p p3-uni-stark --features fs-inspection,test-utils --lib --tests",
+  "rustc": "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.95.0\nLLVM version: 22.1.2\n",
+  "cargo_llvm_cov": "cargo-llvm-cov 0.9.0",
+  "head": "7607d4717ec00d72958a17b8e48ac6482dc5103c",
+  "status": " M challenger/src/fs/inspection.rs\n M fri/src/two_adic_pcs.rs\n M uni-stark/Cargo.toml\n M uni-stark/benches/inspection/common.rs\n?? fri/tests/disabled_inspection.rs\n?? uni-stark/DISABLED.md\n?? uni-stark/FULL.md\n?? uni-stark/JOURNAL.md\n?? uni-stark/JOURNAL_SPEED.md\n?? uni-stark/OPTIMIZATION.md\n?? uni-stark/PROFILING.md\n?? uni-stark/benches/inspection/check_profile.rs\n?? uni-stark/benches/inspection/profile.rs\n?? uni-stark/benches/inspection_fold.rs\n?? uni-stark/benches/inspection_profile.rs\n?? uni-stark/measurements/fs-constants-2026-11-29/\n?? uni-stark/measurements/fs-disabled-2026-12-01/\n?? uni-stark/measurements/fs-full-2026-12-01/\n?? uni-stark/measurements/fs-journal-2026-11-29/\n?? uni-stark/measurements/fs-journal-speed-2026-11-29/\n?? uni-stark/measurements/fs-overhead-2026-11-29/\n?? uni-stark/scripts/compare_inspection.py\n?? uni-stark/scripts/profile_inspection.py\n?? uni-stark/scripts/summarize_profile.py\n",
+  "selected_files": [
+    "challenger/src/fs/inspection.rs",
+    "uni-stark/src/config.rs",
+    "uni-stark/src/prover.rs",
+    "uni-stark/src/verifier.rs",
+    "fri/src/lib.rs",
+    "fri/src/prover.rs",
+    "fri/src/verifier.rs",
+    "fri/src/two_adic_pcs.rs"
+  ],
+  "scope_note": "file totals include native logic and inline unit tests; not exclusively inserted inspector lines, and not a security or all-workspace coverage claim"
+}

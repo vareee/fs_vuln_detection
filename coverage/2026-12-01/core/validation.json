@@ -1,0 +1,33 @@
+{
+  "coverage_runtime_tests": {
+    "passed": 194,
+    "failed": 0,
+    "ignored": 0,
+    "unit": 80,
+    "integration": 114
+  },
+  "separate_doctests": {
+    "passed": 3,
+    "failed": 0,
+    "kind": "compile-fail"
+  },
+  "total_tests_including_separate_doctests": 197,
+  "clippy": {
+    "command": "cargo clippy --all-targets --offline --locked -- -D warnings",
+    "result": "passed without warnings",
+    "evidence": "clippy.log"
+  },
+  "thresholds": {
+    "transcript_lines_min": 90,
+    "backend_lines_min": 90,
+    "project_lines_min": 75,
+    "all_reached": true
+  },
+  "criterion": "benchmark targets ran in test mode; not performance measurements or included in test counts",
+  "production_source_changes_for_coverage_task": [],
+  "new_tests": [
+    "tests/modular_arithmetic.rs::test_negative_modpow",
+    "tests/modular_arithmetic.rs::test_negative_modpow_origin"
+  ],
+  "prior_measurement": "initial/"
+}

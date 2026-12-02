@@ -1,0 +1,7 @@
+file,regions_covered,regions_total,regions_percent,functions_covered,functions_total,functions_percent,lines_covered,lines_total,lines_percent
+main.rs,0,39,0.0,0,1,0.0,0,26,0.0
+transcript.rs,4793,4926,97.300041,209,213,98.122066,2212,2253,98.180204
+transcript_backend.rs,122,122,100.0,7,7,100.0,66,66,100.0
+weak_bulletproofs.rs,457,1010,45.247525,21,59,35.59322,145,290,50.0
+weak_shnorr.rs,553,810,68.271605,15,98,15.306122,192,303,63.366337
+TOTAL,5925,6907,85.782539,252,378,66.666667,2615,2938,89.006127

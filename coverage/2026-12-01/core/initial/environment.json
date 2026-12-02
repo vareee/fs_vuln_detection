@@ -1,0 +1,21 @@
+{
+  "command": "CARGO_TARGET_DIR=/tmp/fs-scaling-work/core-coverage-target CARGO_LLVM_COV_TARGET_DIR=/tmp/fs-scaling-work/core-coverage-target cargo llvm-cov --all-targets --offline --locked --summary-only --fail-under-lines 75",
+  "export_commands": [
+    "cargo llvm-cov report --offline --locked --json --output-path coverage.json",
+    "cargo llvm-cov report --offline --locked --lcov --output-path coverage.lcov"
+  ],
+  "rustc": "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.95.0\nLLVM version: 22.1.2\n",
+  "cargo_llvm_cov": "cargo-llvm-cov 0.9.0",
+  "git_head": "efd1a97296d072af43416fb96bc904e1c972315d",
+  "git_status": " M README.md\n M TESTING.md\n M examples/memory_usage.rs\n M integrations/plonky3/README.md\n M integrations/plonky3/prepare.py\n M integrations/plonky3/series\n M transcript.rs\n?? integrations/plonky3/DISABLED.md\n?? integrations/plonky3/FULL.md\n?? integrations/plonky3/measurements/fs-disabled-2026-12-01/\n?? integrations/plonky3/measurements/fs-full-2026-12-01/\n?? integrations/plonky3/patches/0007-disabled-overhead.patch\n?? tests/support/origin_identity.rs\n",
+  "passed_tests": 192,
+  "failed_tests": 0,
+  "scope": "default cargo-llvm-cov file-level report lists five Rust source files (main, transcript, scalar backend, two protocol examples); inline unit tests contribute to transcript.rs; separate tests/, benches/ and examples/ files are not in the reported denominator; all-targets ran192 runtime tests plus Criterion test mode, not3compile-fail doctests",
+  "branch_coverage": "not enabled; zero counted branches is not100% branch coverage",
+  "thresholds": {
+    "transcript.rs_lines_min": 90,
+    "transcript_backend.rs_lines_min": 90,
+    "project_lines_min": 75
+  },
+  "notes": "missed line list comes from LCOV DA counters; LLVM JSON file summary is authoritative for covered/total line counts; no source changes or tests added for this measurement"
+}

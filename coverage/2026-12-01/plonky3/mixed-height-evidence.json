@@ -1,0 +1,108 @@
+{
+  "source": "fri/src/verifier.rs",
+  "test": "two_adic_pcs::tests::test_inspection_mixed_heights",
+  "modes": [
+    "native",
+    "Full",
+    "Disabled"
+  ],
+  "trace_heights": [
+    16,
+    8
+  ],
+  "log_blowup": 1,
+  "max_log_arity": 1,
+  "num_queries": 2,
+  "line_hits": [
+    {
+      "line": 1219,
+      "before": 0,
+      "after": 4
+    },
+    {
+      "line": 1220,
+      "before": 0,
+      "after": 4
+    },
+    {
+      "line": 1221,
+      "before": 0,
+      "after": 4
+    },
+    {
+      "line": 1222,
+      "before": null,
+      "after": null
+    },
+    {
+      "line": 1223,
+      "before": 0,
+      "after": 4
+    },
+    {
+      "line": 1224,
+      "before": 0,
+      "after": 4
+    },
+    {
+      "line": 1225,
+      "before": 0,
+      "after": 4
+    },
+    {
+      "line": 1226,
+      "before": 0,
+      "after": 4
+    },
+    {
+      "line": 1227,
+      "before": 0,
+      "after": 4
+    },
+    {
+      "line": 1228,
+      "before": 0,
+      "after": 4
+    }
+  ],
+  "note": "line1222 is a comment with no DA entry; other target lines now execute in inspected Full/Disabled runs; no branch coverage was collected",
+  "fixture": "public input heights are observed identically in all modes before first zeta to satisfy the retained first-challenge policy",
+  "proof_equality": "all seven top-level FriProof fields including complete input/commit Merkle opening contents are compared; exhaustive top-level destructuring; opened values, zeta, exact challenger state/buffers and next challenge also equal",
+  "runtime_sources_unchanged": true,
+  "previous_test_lines_unchanged": true,
+  "before_totals": {
+    "lines": {
+      "count": 4583,
+      "covered": 4327,
+      "percent": 94.41413921012438
+    },
+    "functions": {
+      "count": 407,
+      "covered": 386,
+      "percent": 94.84029484029483
+    },
+    "regions": {
+      "count": 7286,
+      "covered": 6847,
+      "percent": 93.9747460883887
+    }
+  },
+  "after_totals": {
+    "lines": {
+      "count": 4697,
+      "covered": 4455,
+      "percent": 94.84777517564403
+    },
+    "functions": {
+      "count": 418,
+      "covered": 398,
+      "percent": 95.21531100478468
+    },
+    "regions": {
+      "count": 7529,
+      "covered": 7124,
+      "percent": 94.62079957497676
+    }
+  },
+  "denominator_change": "new inline test adds114 LLVM-mapped lines in two_adic_pcs.rs; verifier source is unchanged and gains14 covered mapped lines"
+}

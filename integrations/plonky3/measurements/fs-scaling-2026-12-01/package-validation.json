@@ -1,0 +1,30 @@
+{
+  "reproduction": {
+    "passed": true,
+    "patches": 9,
+    "compared_files": 1290,
+    "allowed_dependency_path_changes": [
+      "challenger/Cargo.toml",
+      "fri/Cargo.toml",
+      "uni-stark/Cargo.toml"
+    ],
+    "missing": [],
+    "extra": [],
+    "different": []
+  },
+  "runtime_source_validation": {
+    "passed": true,
+    "files_checked": 819,
+    "only_changed_source": [
+      "/home/vare/projets/plonky3-fs-inspection/fri/src/two_adic_pcs.rs"
+    ],
+    "explanation": "the only changed file appends a cfg(test) regression; reversing the new test patch reproduces its exact initial hash; all other source hashes are unchanged"
+  },
+  "heads_unchanged": {
+    "/home/vare/projets/nir": "efd1a97296d072af43416fb96bc904e1c972315d",
+    "/home/vare/projets/plonky3-fs-inspection": "7607d4717ec00d72958a17b8e48ac6482dc5103c"
+  },
+  "indexes_clean": true,
+  "commits_created": false,
+  "remote_writes": false
+}

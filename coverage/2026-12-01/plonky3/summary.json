@@ -1,0 +1,432 @@
+{
+  "generated_utc": "2026-12-01T21:19:11.995634+00:00",
+  "scope_note": "file totals include native logic and inline unit tests; not exclusively inserted inspector lines, and not a security or all-workspace coverage claim",
+  "branch_coverage": "not instrumented; branch metrics count=0 must not be interpreted as measured branch coverage",
+  "source_files": {
+    "challenger/src/fs/inspection.rs": {
+      "sha256": "25107d95b685c4cee4640f83ebb45443d948fc84e34b9359d690a5fc5a81489c",
+      "summary": {
+        "branches": {
+          "count": 0,
+          "covered": 0,
+          "notcovered": 0,
+          "percent": 0.0
+        },
+        "mcdc": {
+          "count": 0,
+          "covered": 0,
+          "notcovered": 0,
+          "percent": 0.0
+        },
+        "functions": {
+          "count": 80,
+          "covered": 76,
+          "percent": 95.0
+        },
+        "instantiations": {
+          "count": 4588,
+          "covered": 1426,
+          "percent": 31.08108108108108
+        },
+        "lines": {
+          "count": 412,
+          "covered": 402,
+          "percent": 97.57281553398059
+        },
+        "regions": {
+          "count": 765,
+          "covered": 730,
+          "notcovered": 35,
+          "percent": 95.4248366013072
+        }
+      }
+    },
+    "uni-stark/src/config.rs": {
+      "sha256": "9dc821ef8ad19591c901d537d9af1e3d078e5e736c6b75be3d590393e621e611",
+      "summary": {
+        "branches": {
+          "count": 0,
+          "covered": 0,
+          "notcovered": 0,
+          "percent": 0.0
+        },
+        "mcdc": {
+          "count": 0,
+          "covered": 0,
+          "notcovered": 0,
+          "percent": 0.0
+        },
+        "functions": {
+          "count": 14,
+          "covered": 9,
+          "percent": 64.28571428571429
+        },
+        "instantiations": {
+          "count": 199,
+          "covered": 172,
+          "percent": 86.4321608040201
+        },
+        "lines": {
+          "count": 61,
+          "covered": 45,
+          "percent": 73.77049180327869
+        },
+        "regions": {
+          "count": 51,
+          "covered": 35,
+          "notcovered": 16,
+          "percent": 68.62745098039215
+        }
+      }
+    },
+    "uni-stark/src/prover.rs": {
+      "sha256": "01cad0ad00604fe95066d6187812d615cc2e4c0d80acafd3b5bbdf8c5c060ff8",
+      "summary": {
+        "branches": {
+          "count": 0,
+          "covered": 0,
+          "notcovered": 0,
+          "percent": 0.0
+        },
+        "mcdc": {
+          "count": 0,
+          "covered": 0,
+          "notcovered": 0,
+          "percent": 0.0
+        },
+        "functions": {
+          "count": 39,
+          "covered": 34,
+          "percent": 87.17948717948718
+        },
+        "instantiations": {
+          "count": 1232,
+          "covered": 536,
+          "percent": 43.506493506493506
+        },
+        "lines": {
+          "count": 434,
+          "covered": 403,
+          "percent": 92.85714285714286
+        },
+        "regions": {
+          "count": 636,
+          "covered": 581,
+          "notcovered": 55,
+          "percent": 91.35220125786164
+        }
+      }
+    },
+    "uni-stark/src/verifier.rs": {
+      "sha256": "57d9ff8ecfe5f2649a9a2c6ae402f0fe062fe7730940003c47972635db9239ed",
+      "summary": {
+        "branches": {
+          "count": 0,
+          "covered": 0,
+          "notcovered": 0,
+          "percent": 0.0
+        },
+        "mcdc": {
+          "count": 0,
+          "covered": 0,
+          "notcovered": 0,
+          "percent": 0.0
+        },
+        "functions": {
+          "count": 27,
+          "covered": 24,
+          "percent": 88.88888888888889
+        },
+        "instantiations": {
+          "count": 835,
+          "covered": 472,
+          "percent": 56.526946107784426
+        },
+        "lines": {
+          "count": 501,
+          "covered": 424,
+          "percent": 84.63073852295409
+        },
+        "regions": {
+          "count": 632,
+          "covered": 544,
+          "notcovered": 88,
+          "percent": 86.07594936708861
+        }
+      }
+    },
+    "fri/src/lib.rs": {
+      "sha256": "d04d4f610c9a2f8ab32edc0f5c4e2ad54db08e66f4e3efcef3fdd4d268d4be72",
+      "summary": null,
+      "note": "no LLVM-mapped executable lines; file contains module declarations/re-exports only"
+    },
+    "fri/src/prover.rs": {
+      "sha256": "84a1a9b9beb05d28de8687df11cee63af97fcbbac56c9e40ede721da722ef48f",
+      "summary": {
+        "branches": {
+          "count": 0,
+          "covered": 0,
+          "notcovered": 0,
+          "percent": 0.0
+        },
+        "mcdc": {
+          "count": 0,
+          "covered": 0,
+          "notcovered": 0,
+          "percent": 0.0
+        },
+        "functions": {
+          "count": 48,
+          "covered": 47,
+          "percent": 97.91666666666666
+        },
+        "instantiations": {
+          "count": 900,
+          "covered": 502,
+          "percent": 55.77777777777778
+        },
+        "lines": {
+          "count": 490,
+          "covered": 486,
+          "percent": 99.18367346938776
+        },
+        "regions": {
+          "count": 761,
+          "covered": 741,
+          "notcovered": 20,
+          "percent": 97.3718791064389
+        }
+      }
+    },
+    "fri/src/verifier.rs": {
+      "sha256": "b2421f959bbcbee9d788c307ed676481623b14958caaa15411a5cf017feac5cc",
+      "summary": {
+        "branches": {
+          "count": 0,
+          "covered": 0,
+          "notcovered": 0,
+          "percent": 0.0
+        },
+        "mcdc": {
+          "count": 0,
+          "covered": 0,
+          "notcovered": 0,
+          "percent": 0.0
+        },
+        "functions": {
+          "count": 76,
+          "covered": 74,
+          "percent": 97.36842105263156
+        },
+        "instantiations": {
+          "count": 833,
+          "covered": 530,
+          "percent": 63.62545018007203
+        },
+        "lines": {
+          "count": 1574,
+          "covered": 1479,
+          "percent": 93.96442185514613
+        },
+        "regions": {
+          "count": 2254,
+          "covered": 2119,
+          "notcovered": 135,
+          "percent": 94.01064773735581
+        }
+      }
+    },
+    "fri/src/two_adic_pcs.rs": {
+      "sha256": "bd1cd55c3861ee543a309aae1e501ccfa76e1d0b13b4e73220256d84946297bc",
+      "summary": {
+        "branches": {
+          "count": 0,
+          "covered": 0,
+          "notcovered": 0,
+          "percent": 0.0
+        },
+        "mcdc": {
+          "count": 0,
+          "covered": 0,
+          "notcovered": 0,
+          "percent": 0.0
+        },
+        "functions": {
+          "count": 134,
+          "covered": 134,
+          "percent": 100.0
+        },
+        "instantiations": {
+          "count": 1976,
+          "covered": 1220,
+          "percent": 61.74089068825911
+        },
+        "lines": {
+          "count": 1225,
+          "covered": 1216,
+          "percent": 99.26530612244898
+        },
+        "regions": {
+          "count": 2430,
+          "covered": 2374,
+          "notcovered": 56,
+          "percent": 97.6954732510288
+        }
+      }
+    }
+  },
+  "totals": {
+    "lines": {
+      "count": 4697,
+      "covered": 4455,
+      "percent": 94.84777517564403
+    },
+    "functions": {
+      "count": 418,
+      "covered": 398,
+      "percent": 95.21531100478468
+    },
+    "regions": {
+      "count": 7529,
+      "covered": 7124,
+      "percent": 94.62079957497676
+    }
+  },
+  "absent_requested_source_files": [
+    "fri/src/folding.rs"
+  ],
+  "validation": {
+    "run_exit_code": 0,
+    "test_targets": 19,
+    "test_target_executions": 20,
+    "totals": {
+      "passed": 530,
+      "failed": 0,
+      "ignored": 5,
+      "measured": 0,
+      "filtered_out": 116
+    },
+    "statuses": [
+      "ok"
+    ],
+    "source_hashes_match_final_snapshot": true,
+    "source_changes_since_initial_run": {
+      "fri/src/two_adic_pcs.rs": "only appended cfg(test) regression; all prior lines unchanged"
+    },
+    "regression_run": {
+      "argv": [
+        "cargo",
+        "llvm-cov",
+        "test",
+        "--offline",
+        "--locked",
+        "--no-clean",
+        "--json",
+        "--output-path",
+        "/tmp/fs-scaling-work/plonky-coverage/focused-coverage.json",
+        "-p",
+        "p3-fri",
+        "--features",
+        "fs-inspection,test-utils",
+        "--lib",
+        "two_adic_pcs::tests::test_inspection_mixed_heights",
+        "--",
+        "--exact"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 4.157097101211548,
+      "failed_fixture_profile_excluded": "plonky3-fs-inspection-1440-17293065740765266408_0.profraw"
+    },
+    "clippy": {
+      "argv": [
+        "cargo",
+        "clippy",
+        "--offline",
+        "--locked",
+        "--release",
+        "-p",
+        "p3-fri",
+        "--features",
+        "fs-inspection,test-utils",
+        "--lib",
+        "--tests",
+        "--",
+        "-D",
+        "warnings",
+        "-A",
+        "clippy::nonminimal_bool"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 11.367692708969116,
+      "cargo_target_dir": "/tmp/fs-disabled-work/target"
+    },
+    "source_hash_changes": {},
+    "report_runs": [
+      {
+        "format": "json",
+        "argv": [
+          "cargo",
+          "llvm-cov",
+          "report",
+          "--offline",
+          "--locked",
+          "-p",
+          "p3-challenger",
+          "-p",
+          "p3-fri",
+          "-p",
+          "p3-uni-stark",
+          "--json",
+          "--output-path",
+          "/tmp/fs-scaling-work/plonky-coverage/coverage.json"
+        ],
+        "returncode": 0,
+        "elapsed_seconds": 2.9541780948638916
+      },
+      {
+        "format": "lcov",
+        "argv": [
+          "cargo",
+          "llvm-cov",
+          "report",
+          "--offline",
+          "--locked",
+          "-p",
+          "p3-challenger",
+          "-p",
+          "p3-fri",
+          "-p",
+          "p3-uni-stark",
+          "--lcov",
+          "--output-path",
+          "/tmp/fs-scaling-work/plonky-coverage/coverage.lcov"
+        ],
+        "returncode": 0,
+        "elapsed_seconds": 1.31559157371521
+      },
+      {
+        "format": "summary",
+        "argv": [
+          "cargo",
+          "llvm-cov",
+          "report",
+          "--offline",
+          "--locked",
+          "-p",
+          "p3-challenger",
+          "-p",
+          "p3-fri",
+          "-p",
+          "p3-uni-stark"
+        ],
+        "returncode": 0,
+        "elapsed_seconds": 1.219780445098877
+      }
+    ]
+  },
+  "tool": {
+    "rustc": "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.95.0\nLLVM version: 22.1.2\n",
+    "cargo_llvm_cov": "cargo-llvm-cov 0.9.0",
+    "llvm_export_version": "3.1.0"
+  }
+}

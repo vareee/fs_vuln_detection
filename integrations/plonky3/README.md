@@ -20,7 +20,7 @@ measurement harness and recorded results.
 
 ## Package contents
 
-- `patches/`: seven ordered source patches
+- `patches/`: nine ordered source patches
 - `prepare.py`: applies the series to an existing clean checkout at the pinned revision
 - `Cargo.lock.snapshot`: the saved workspace lockfile used with the integration
 - [PERFORMANCE.md](PERFORMANCE.md): measurement scope, method, results and reproduction commands
@@ -30,6 +30,7 @@ measurement harness and recorded results.
 - [JOURNAL_SPEED.md](JOURNAL_SPEED.md): journal append/access optimization with speed and memory comparisons
 - [DISABLED.md](DISABLED.md): Disabled arithmetic/FRI optimization and before/after results
 - [FULL.md](FULL.md): Full response-binding optimization, memory checks and timing confirmation
+- [SCALING.md](SCALING.md): trace size/FRI parameter matrix, time/heap scaling and figures
 - `measurements/`: raw samples, summary CSV, environment and source fingerprints
 
 The patches are separated by functionality:
@@ -41,6 +42,8 @@ The patches are separated by functionality:
 5. allocation stack profiling and isolated native/scalar/Full/Disabled folding measurements
 6. direct arithmetic-constant registration optimization and interleaved before/after comparison
 7. Disabled coefficient-buffer optimization, mode accessor and arithmetic/error regressions
+8. configurable FRI measurement parameters and validated multi-parameter measurement matrices
+9. inspected PCS open/verify regression with mixed input heights
 
 The saved lockfile records the dependencies used with the integration, including
 the mechanism and integration test dependencies.
@@ -122,10 +125,12 @@ path in the same feature-enabled build.
 
 ## Repeat the measurements
 
-The helper restores the report at `uni-stark/PERFORMANCE.md` and the recorded data
+The helper restores the reports, including `uni-stark/PERFORMANCE.md` and
+`uni-stark/SCALING.md`, and the recorded data
 under `uni-stark/measurements/` in the prepared workspace. Follow the report's
 commands from that workspace to build and run `inspection_time` and
-`inspection_memory`. They measure the actual prove/verify calls separately from
+`inspection_memory`. [SCALING.md](SCALING.md) adds four parameter sweeps,
+648 measured cases and plots, with exact source/binary fingerprints. They measure the actual prove/verify calls separately from
 setup, and the memory metric is additional peak requested heap rather than RSS.
 
 The original environment, absolute paths, executable hashes and source fingerprints

@@ -1,0 +1,62 @@
+[
+  {
+    "format": "json",
+    "argv": [
+      "cargo",
+      "llvm-cov",
+      "report",
+      "--offline",
+      "--locked",
+      "-p",
+      "p3-challenger",
+      "-p",
+      "p3-fri",
+      "-p",
+      "p3-uni-stark",
+      "--json",
+      "--output-path",
+      "/tmp/fs-scaling-work/plonky-coverage/coverage.json"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 2.9541780948638916
+  },
+  {
+    "format": "lcov",
+    "argv": [
+      "cargo",
+      "llvm-cov",
+      "report",
+      "--offline",
+      "--locked",
+      "-p",
+      "p3-challenger",
+      "-p",
+      "p3-fri",
+      "-p",
+      "p3-uni-stark",
+      "--lcov",
+      "--output-path",
+      "/tmp/fs-scaling-work/plonky-coverage/coverage.lcov"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 1.31559157371521
+  },
+  {
+    "format": "summary",
+    "argv": [
+      "cargo",
+      "llvm-cov",
+      "report",
+      "--offline",
+      "--locked",
+      "-p",
+      "p3-challenger",
+      "-p",
+      "p3-fri",
+      "-p",
+      "p3-uni-stark"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 1.219780445098877
+  }
+]

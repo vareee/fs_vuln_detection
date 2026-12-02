@@ -1,0 +1,100 @@
+{
+  "uni-stark/src/transcript.rs": [
+    {
+      "line": 613,
+      "source": "            )?;"
+    }
+  ],
+  "fri/src/transcript.rs": [
+    {
+      "line": 394,
+      "source": "                self.state.abort();"
+    },
+    {
+      "line": 395,
+      "source": "                return Err(error.into());"
+    },
+    {
+      "line": 435,
+      "source": "    pub fn query_phase(&mut self, final_poly: &[EF]) -> (Vec<usize>, Option<F>) {"
+    },
+    {
+      "line": 436,
+      "source": "        self.query_phase_checked(final_poly).expect(\"native FRI transcript has no inspector\")"
+    },
+    {
+      "line": 437,
+      "source": "    }"
+    },
+    {
+      "line": 449,
+      "source": "                self.state.abort();"
+    },
+    {
+      "line": 450,
+      "source": "                return Err(error.into());"
+    },
+    {
+      "line": 467,
+      "source": "            self.state.abort();"
+    },
+    {
+      "line": 468,
+      "source": "            return Err(TranscriptError::InspectionUnavailable.into());"
+    },
+    {
+      "line": 474,
+      "source": "            self.state.abort();"
+    },
+    {
+      "line": 475,
+      "source": "            return Err(error.into());"
+    },
+    {
+      "line": 712,
+      "source": "                self.state.abort();"
+    },
+    {
+      "line": 713,
+      "source": "                return Err(error.into());"
+    },
+    {
+      "line": 774,
+      "source": "                Err(error) => {"
+    },
+    {
+      "line": 775,
+      "source": "                    self.state.abort();"
+    },
+    {
+      "line": 776,
+      "source": "                    return Err(error.into());"
+    },
+    {
+      "line": 792,
+      "source": "                self.state.abort();"
+    },
+    {
+      "line": 793,
+      "source": "                return Err(TranscriptFailure::MissingPowWitness(PowPhase::Query));"
+    }
+  ],
+  "fri/src/pcs_transcript.rs": [
+    {
+      "line": 359,
+      "source": "                    self.state.abort();"
+    },
+    {
+      "line": 360,
+      "source": "                    return Err(error.into());"
+    },
+    {
+      "line": 540,
+      "source": "                            self.state.abort();"
+    },
+    {
+      "line": 541,
+      "source": "                            return Err(error.into());"
+    }
+  ]
+}

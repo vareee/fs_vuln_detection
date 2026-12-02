@@ -1,0 +1,10 @@
+{
+  "challenger/src/fs/inspection.rs": "25107d95b685c4cee4640f83ebb45443d948fc84e34b9359d690a5fc5a81489c",
+  "uni-stark/src/config.rs": "9dc821ef8ad19591c901d537d9af1e3d078e5e736c6b75be3d590393e621e611",
+  "uni-stark/src/prover.rs": "01cad0ad00604fe95066d6187812d615cc2e4c0d80acafd3b5bbdf8c5c060ff8",
+  "uni-stark/src/verifier.rs": "57d9ff8ecfe5f2649a9a2c6ae402f0fe062fe7730940003c47972635db9239ed",
+  "fri/src/lib.rs": "d04d4f610c9a2f8ab32edc0f5c4e2ad54db08e66f4e3efcef3fdd4d268d4be72",
+  "fri/src/prover.rs": "84a1a9b9beb05d28de8687df11cee63af97fcbbac56c9e40ede721da722ef48f",
+  "fri/src/verifier.rs": "b2421f959bbcbee9d788c307ed676481623b14958caaa15411a5cf017feac5cc",
+  "fri/src/two_adic_pcs.rs": "ab322c76790003e7e3b39798501e2ebd859f5fcd25061ba39760f54d2b1839c3"
+}

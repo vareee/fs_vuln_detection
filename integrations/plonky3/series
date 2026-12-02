@@ -5,3 +5,5 @@
 0005-profiling.patch
 0006-arithmetic-constants.patch
 0007-disabled-overhead.patch
+0008-scaling-measurements.patch
+0009-mixed-height-inspection-test.patch

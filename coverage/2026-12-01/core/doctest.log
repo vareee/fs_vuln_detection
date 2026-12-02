@@ -1,0 +1,10 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.09s
+   Doc-tests fs_vuln_detection
+
+running 3 tests
+test transcript.rs - transcript::TaggedValue (line 181) - compile fail ... ok
+test transcript.rs - transcript::TaggedValue (line 192) - compile fail ... ok
+test transcript.rs - transcript::TranscriptInspector (line 888) - compile fail ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+

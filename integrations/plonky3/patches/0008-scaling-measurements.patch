@@ -1,0 +1,334 @@
+diff --git a/uni-stark/benches/inspection/common.rs b/uni-stark/benches/inspection/common.rs
+--- a/uni-stark/benches/inspection/common.rs
++++ b/uni-stark/benches/inspection/common.rs
+@@ -6,7 +6,7 @@
+ use p3_commit::ExtensionMmcs;
+ use p3_dft::Radix2DitParallel;
+ use p3_field::extension::BinomialExtensionField;
+-use p3_field::{Field, PackedValue, PrimeCharacteristicRing};
++use p3_field::{Field, PackedValue, PrimeCharacteristicRing, TwoAdicField};
+ use p3_fri::{FriParameters, TwoAdicFriPcs};
+ use p3_matrix::dense::RowMajorMatrix;
+ use p3_merkle_tree::MerkleTreeMmcs;
+@@ -59,6 +59,9 @@
+     pub phase: Phase,
+     pub log_height: usize,
+     pub max_log_arity: usize,
++    pub log_blowup: usize,
++    pub log_final_poly_len: usize,
++    pub num_queries: usize,
+     pub iterations: usize,
+     pub warmup: usize,
+ }
+@@ -68,13 +71,14 @@
+         let mut options = Self {
+             field: "baby-bear".into(), scenario: "fibonacci".into(), mode: Mode::Native,
+             phase: Phase::Prove, log_height: 10, max_log_arity: 1,
++            log_blowup: 2, log_final_poly_len: 0, num_queries: 16,
+             iterations: default_iterations, warmup: 3,
+         };
+         let mut args = std::env::args().skip(1);
+         while let Some(flag) = args.next() {
+             if flag == "--bench" { continue; }
+             if flag == "--help" {
+-                println!("--field baby-bear|goldilocks|koala-bear --scenario fibonacci|preprocessing --mode native|full|disabled --phase prove|verify --log-height N --max-log-arity N --iterations N --warmup N");
++                println!("--field baby-bear|goldilocks|koala-bear --scenario fibonacci|preprocessing --mode native|full|disabled --phase prove|verify --log-height N --max-log-arity N --log-blowup N --log-final-poly-len N --num-queries N --iterations N --warmup N");
+                 std::process::exit(0);
+             }
+             let value = args.next().unwrap_or_else(|| panic!("missing value for {flag}"));
+@@ -91,6 +95,9 @@
+                 },
+                 "--log-height" => options.log_height = value.parse().expect("invalid log height"),
+                 "--max-log-arity" => options.max_log_arity = value.parse().expect("invalid arity"),
++                "--log-blowup" => options.log_blowup = value.parse().expect("invalid log blowup"),
++                "--log-final-poly-len" => options.log_final_poly_len = value.parse().expect("invalid final polynomial length"),
++                "--num-queries" => options.num_queries = value.parse().expect("invalid query count"),
+                 "--iterations" => options.iterations = value.parse().expect("invalid iterations"),
+                 "--warmup" => options.warmup = value.parse().expect("invalid warmup"),
+                 _ => panic!("unknown argument {flag}"),
+@@ -98,6 +105,11 @@
+         }
+         assert!((3..=20).contains(&options.log_height));
+         assert!((1..=4).contains(&options.max_log_arity));
++        assert!(options.log_blowup > 0, "log blowup must be positive");
++        assert!(options.num_queries > 0, "query count must be positive");
++        // both fixtures commit degree-height polynomials before adding the configured blowup
++        assert!(options.log_final_poly_len < options.log_height,
++            "final polynomial log length must be smaller than the trace log height");
+         assert!(options.iterations > 0);
+         assert!(matches!(options.scenario.as_str(), "fibonacci" | "preprocessing"));
+         options
+@@ -109,7 +121,7 @@
+             "mode": self.mode.name(), "phase": self.phase.name(),
+             "log_height": self.log_height, "height": 1usize << self.log_height,
+             "max_log_arity": self.max_log_arity, "max_arity": 1usize << self.max_log_arity,
+-            "log_blowup": 2, "log_final_poly_len": 0, "num_queries": 16,
++            "log_blowup": self.log_blowup, "log_final_poly_len": self.log_final_poly_len, "num_queries": self.num_queries,
+             "pow_bits": 0, "seed": 1, "warmup": self.warmup,
+             "iterations": self.iterations, "iteration": iteration,
+             "proof_bytes": proof_bytes, "packing_width": packing_width,
+@@ -145,8 +157,8 @@
+                 let val_mmcs = ValMmcs::new(Hash::new(perm.clone()), Compress::new(perm.clone()), 0);
+                 let mmcs = ChallengeMmcs::new(val_mmcs.clone());
+                 let fri = FriParameters {
+-                    log_blowup: 2, log_final_poly_len: 0, max_log_arity: options.max_log_arity,
+-                    num_queries: 16, batch_proof_of_work_bits: 0,
++                    log_blowup: options.log_blowup, log_final_poly_len: options.log_final_poly_len,
++                    max_log_arity: options.max_log_arity, num_queries: options.num_queries, batch_proof_of_work_bits: 0,
+                     commit_proof_of_work_bits: 0, query_proof_of_work_bits: 0, mmcs,
+                 };
+                 let pcs = Pcs::new(Radix2DitParallel::default(), val_mmcs, fri);
+@@ -159,6 +171,10 @@
+             }
+ 
+             pub fn run<P: Probe>(options: &Options) {
++                let log_lde_height = options.log_height.checked_add(options.log_blowup)
++                    .expect("FRI input log height overflows usize");
++                assert!(log_lde_height <= Val::TWO_ADICITY,
++                    "FRI input height exceeds the field's two-adicity");
+                 let height = 1 << options.log_height;
+                 match options.scenario.as_str() {
+                     "fibonacci" => {
+diff --git a/uni-stark/scripts/measure_inspection.py b/uni-stark/scripts/measure_inspection.py
+--- a/uni-stark/scripts/measure_inspection.py
++++ b/uni-stark/scripts/measure_inspection.py
+@@ -11,8 +11,20 @@
+ import random
+ import statistics
+ import subprocess
+-import sys
+ import time
++import tomllib
++
++
++PARAMETER_KEYS = ('log_height', 'max_log_arity', 'log_blowup', 'log_final_poly_len', 'num_queries')
++CASE_KEYS = ('field', 'scenario', 'phase') + PARAMETER_KEYS
++MEMORY_METRICS = (
++    'baseline_live_bytes', 'peak_live_bytes', 'peak_extra_bytes', 'end_live_bytes',
++    'phase_allocation_calls', 'phase_requested_bytes',
++)
++FIELDS = ('baby-bear', 'goldilocks', 'koala-bear')
++SCENARIOS = ('fibonacci', 'preprocessing')
++PHASES = ('prove', 'verify')
++MODES = ('native', 'full', 'disabled')
+ 
+ 
+ def command_output(command, root):
+@@ -29,7 +41,7 @@
+ 
+ def summarize(rows, destination):
+     groups = {}
+-    keys = ('field', 'scenario', 'mode', 'phase', 'log_height', 'max_log_arity')
++    keys = ('field', 'scenario', 'mode', 'phase') + PARAMETER_KEYS
+     for row in rows:
+         key = tuple(row[name] for name in keys)
+         groups.setdefault(key, []).append(row)
+@@ -46,23 +58,30 @@
+                 p75_ms=percentile(timed, 0.75) / 1e6,
+                 p90_ms=percentile(timed, 0.9) / 1e6,
+             )
+-        for name in ('baseline_live_bytes', 'peak_live_bytes', 'peak_extra_bytes', 'end_live_bytes'):
++        for name in MEMORY_METRICS:
+             if measured:
+-                result[name] = statistics.median(row[name] for row in measured)
++                values = [row[name] for row in measured]
++                result[name] = statistics.median(values)
++                result[f'{name}_min'] = min(values)
++                result[f'{name}_max'] = max(values)
+         if measured:
+-            result['peak_extra_min_bytes'] = min(row['peak_extra_bytes'] for row in measured)
+-            result['peak_extra_max_bytes'] = max(row['peak_extra_bytes'] for row in measured)
++            # preserve the original summary columns for existing consumers
++            result['peak_extra_min_bytes'] = result['peak_extra_bytes_min']
++            result['peak_extra_max_bytes'] = result['peak_extra_bytes_max']
+         summary.append(result)
+     baseline = {
+-        (r['field'], r['scenario'], r['phase'], r['log_height'], r['max_log_arity']): r
+-        for r in summary if r['mode'] == 'native'
++        tuple(row[name] for name in CASE_KEYS): row
++        for row in summary if row['mode'] == 'native'
+     }
+     for row in summary:
+-        ref = baseline[(row['field'], row['scenario'], row['phase'], row['log_height'], row['max_log_arity'])]
++        ref = baseline[tuple(row[name] for name in CASE_KEYS)]
+         row['time_ratio_to_native'] = row['median_ms'] / ref['median_ms']
+-        row['peak_extra_ratio_to_native'] = row['peak_extra_bytes'] / ref['peak_extra_bytes'] if ref['peak_extra_bytes'] else None
++        for name in ('peak_extra_bytes', 'phase_allocation_calls', 'phase_requested_bytes'):
++            ratio = row[name] / ref[name] if ref[name] else None
++            column = 'peak_extra_ratio_to_native' if name == 'peak_extra_bytes' else f'{name}_ratio_to_native'
++            row[column] = ratio
+     with destination.open('w', newline='') as handle:
+-        writer = csv.DictWriter(handle, fieldnames=list(summary[0]))
++        writer = csv.DictWriter(handle, fieldnames=list(summary[0]), lineterminator='\n')
+         writer.writeheader()
+         writer.writerows(summary)
+ 
+@@ -74,6 +93,10 @@
+     parser.add_argument('--output', type=Path, required=True)
+     parser.add_argument('--cpu', type=int, default=min(os.sched_getaffinity(0)))
+     parser.add_argument('--log-heights', type=int, nargs='+', default=[8, 10, 12])
++    parser.add_argument('--max-log-arities', type=int, nargs='+', default=[1])
++    parser.add_argument('--log-blowups', type=int, nargs='+', default=[2])
++    parser.add_argument('--log-final-poly-lens', type=int, nargs='+', default=[0])
++    parser.add_argument('--query-counts', type=int, nargs='+', default=[16])
+     parser.add_argument('--samples', type=int, default=10)
+     parser.add_argument('--batches', type=int, default=3)
+     parser.add_argument('--memory-repeats', type=int, default=3)
+@@ -83,6 +106,34 @@
+         parser.error('samples, batches, memory repeats and warmup must be positive')
+     if args.cpu not in os.sched_getaffinity(0):
+         parser.error('CPU is outside the current affinity mask')
++    dimensions = {
++        'log_height': args.log_heights,
++        'max_log_arity': args.max_log_arities,
++        'log_blowup': args.log_blowups,
++        'log_final_poly_len': args.log_final_poly_lens,
++        'num_queries': args.query_counts,
++    }
++    for name, values in dimensions.items():
++        if len(values) != len(set(values)):
++            parser.error(f'duplicate values in {name}')
++    if any(not 3 <= value <= 20 for value in args.log_heights):
++        parser.error('log heights must be between 3 and 20')
++    if any(not 1 <= value <= 4 for value in args.max_log_arities):
++        parser.error('max log arities must be between 1 and 4')
++    if min(args.log_blowups) < 1 or min(args.query_counts) < 1:
++        parser.error('log blowups and query counts must be positive')
++    if min(args.log_final_poly_lens) < 0:
++        parser.error('final polynomial log lengths must be nonnegative')
++    if max(args.log_final_poly_lens) >= min(args.log_heights):
++        parser.error('every final polynomial log length must be smaller than every trace log height')
++    # all selected combinations must fit the least two-adic field in this matrix
++    if max(args.log_heights) + max(args.log_blowups) > 24:
++        parser.error('trace log height plus log blowup must not exceed KoalaBear two-adicity 24')
++    cases = [dict(zip(CASE_KEYS, values)) for values in itertools.product(
++        FIELDS, SCENARIOS, PHASES, *(dimensions[name] for name in PARAMETER_KEYS)
++    )]
++    expected_cases = [dict(case, mode=mode) for case in cases for mode in MODES]
++    total = len(expected_cases) * (args.batches + args.memory_repeats)
+     root = Path(__file__).resolve().parents[2]
+     output = args.output.resolve()
+     output.mkdir(parents=True, exist_ok=True)
+@@ -92,9 +143,24 @@
+     for binary in (args.time_bin, args.memory_bin):
+         if not binary.is_file():
+             parser.error(f'no executable at {binary}')
++    case_manifest = {
++        'case_count': len(expected_cases),
++        'process_count': total,
++        'time_samples_per_case': args.samples * args.batches,
++        'memory_samples_per_case': args.memory_repeats,
++        'warmup': args.warmup,
++        'pow_bits': 0,
++        'seed': 1,
++        'cases': expected_cases,
++    }
++    (output / 'case_manifest.json').write_text(json.dumps(case_manifest, indent=2) + '\n')
+     metadata = {
+         'started_utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
+         'parameters': {key: str(value) if isinstance(value, Path) else value for key, value in vars(args).items()},
++        'matrix': dict(dimensions, fields=FIELDS, scenarios=SCENARIOS, phases=PHASES, modes=MODES),
++        'case_count': len(expected_cases),
++        'process_count': total,
++        'expected_sample_rows': len(expected_cases) * (args.samples * args.batches + args.memory_repeats),
+         'rustc': command_output(['rustc', '-Vv'], root),
+         'cargo': command_output(['cargo', '-V'], root),
+         'kernel': command_output(['uname', '-srmo'], root),
+@@ -106,13 +172,23 @@
+         'method': 'serial processes pinned to one CPU; three-mode order shuffled per matched case; warmed phase; separate timing and allocation binaries',
+     }
+     (output / 'environment.json').write_text(json.dumps(metadata, indent=2) + '\n')
++    manifest = root / 'uni-stark/Cargo.toml'
++    dependency = tomllib.loads(manifest.read_text())['dependencies']['fs_vuln_detection']['path']
++    mechanism = (manifest.parent / dependency).resolve()
++    hashes = {}
++    for label, source_root in [('plonky3', root), ('mechanism', mechanism)]:
++        names = set(subprocess.check_output(
++            ['git', 'ls-files', '-z', '--cached', '--others', '--exclude-standard'],
++            cwd=source_root).decode().split('\0'))
++        names.add('Cargo.lock')
++        for name in sorted(names):
++            path = source_root / name
++            if path.is_file() and (path.suffix in ('.rs', '.py') or path.name in ('Cargo.toml', 'Cargo.lock')):
++                hashes[f'{label}/{name}'] = hashlib.sha256(path.read_bytes()).hexdigest()
++    (output / 'source_sha256.json').write_text(json.dumps(hashes, indent=2) + '\n')
+     rows = []
++    proof_sizes = {}
+     rng = random.Random(20261129)
+-    cases = list(itertools.product(
+-        ('baby-bear', 'goldilocks', 'koala-bear'),
+-        ('fibonacci', 'preprocessing'), args.log_heights, ('prove', 'verify')
+-    ))
+-    total = len(cases) * 3 * (args.batches + args.memory_repeats)
+     completed = 0
+     with raw_file.open('w') as raw, (output / 'stderr.log').open('w') as errors:
+         for kind, repeats, binary in (
+@@ -122,37 +198,54 @@
+             for batch in range(repeats):
+                 shuffled = cases.copy()
+                 rng.shuffle(shuffled)
+-                for field, scenario, height, phase in shuffled:
+-                    modes = ['native', 'full', 'disabled']
++                for case in shuffled:
++                    modes = list(MODES)
+                     rng.shuffle(modes)
+                     for mode in modes:
++                        count = args.samples if kind == 'time' else 1
+                         command = [
+                             'taskset', '-c', str(args.cpu), str(binary),
+-                            '--field', field, '--scenario', scenario, '--mode', mode,
+-                            '--phase', phase, '--log-height', str(height), '--max-log-arity', '1',
+-                            '--iterations', str(args.samples if kind == 'time' else 1),
+-                            '--warmup', str(args.warmup),
++                            '--field', case['field'], '--scenario', case['scenario'], '--mode', mode,
++                            '--phase', case['phase'], '--log-height', str(case['log_height']),
++                            '--max-log-arity', str(case['max_log_arity']),
++                            '--log-blowup', str(case['log_blowup']),
++                            '--log-final-poly-len', str(case['log_final_poly_len']),
++                            '--num-queries', str(case['num_queries']),
++                            '--iterations', str(count), '--warmup', str(args.warmup),
+                         ]
+                         errors.write(json.dumps(command) + '\n')
+                         errors.flush()
+                         result = subprocess.run(command, cwd=root, text=True, stdout=subprocess.PIPE, stderr=errors, check=True)
+                         samples = [json.loads(line) for line in result.stdout.splitlines() if line.strip()]
+-                        expected = args.samples if kind == 'time' else 1
+-                        if len(samples) != expected:
+-                            raise RuntimeError(f'expected {expected} samples, received {len(samples)}: {command}')
+-                        for row in samples:
+-                            for name, value in [('field',field),('scenario',scenario),('mode',mode),('phase',phase),('log_height',height),('max_log_arity',1)]:
+-                                if row[name] != value:
+-                                    raise RuntimeError(f'unexpected {name}: {row[name]!r} instead of {value!r}')
++                        if len(samples) != count:
++                            raise RuntimeError(f'expected {count} samples, received {len(samples)}: {command}')
++                        for iteration, row in enumerate(samples):
++                            expected = dict(case, mode=mode, metric='time' if kind == 'time' else 'heap',
++                                            warmup=args.warmup, iterations=count, iteration=iteration,
++                                            height=1 << case['log_height'], max_arity=1 << case['max_log_arity'],
++                                            pow_bits=0, seed=1)
++                            for name, value in expected.items():
++                                if row.get(name) != value:
++                                    raise RuntimeError(f'unexpected {name}: {row.get(name)!r} instead of {value!r}')
+                             if row['debug_assertions'] or row['parallel']:
+                                 raise RuntimeError('measurement requires release, serial execution')
++                            metrics = ('elapsed_ns',) if kind == 'time' else MEMORY_METRICS
++                            for name in ('proof_bytes',) + metrics:
++                                if type(row.get(name)) is not int or row[name] < 0:
++                                    raise RuntimeError(f'expected a nonnegative integer for {name}')
++                            if row['proof_bytes'] == 0 or (kind == 'time' and row['elapsed_ns'] == 0):
++                                raise RuntimeError('proof size and elapsed time must be positive')
++                            proof_key = tuple(case[name] for name in ('field', 'scenario') + PARAMETER_KEYS)
++                            size = proof_sizes.setdefault(proof_key, row['proof_bytes'])
++                            if size != row['proof_bytes']:
++                                raise RuntimeError(f'proof size changed across modes or phases: {proof_key}')
+                             row.update(measurement=kind, batch=batch)
+                             rows.append(row)
+                             raw.write(json.dumps(row, separators=(',', ':')) + '\n')
+                         raw.flush()
+                         completed += 1
+                         if completed % 18 == 0 or completed == total:
+-                            print(f'{completed}/{total} processes: {kind}, {field}, {scenario}, height={1 << height}, {phase}', flush=True)
++                            print(f'{completed}/{total} processes: {kind}, {case}, mode={mode}', flush=True)
+     summarize(rows, output / 'summary.csv')
+     metadata.update(finished_utc=time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), sample_rows=len(rows))
+     (output / 'environment.json').write_text(json.dumps(metadata, indent=2) + '\n')

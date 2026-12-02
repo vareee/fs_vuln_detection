@@ -1,0 +1,119 @@
+{
+  "scope_note": "supplemental transcript runtime source files, including native logic and inline tests; no branch coverage collected; not added to original selected totals",
+  "source_files": {
+    "uni-stark/src/transcript.rs": {
+      "sha256": "576d2f8bcdfee8d3ef59a79df88dd4af520d2c9241fa37cadfa5ea609bedeb44",
+      "summary": {
+        "branches": {
+          "count": 0,
+          "covered": 0,
+          "notcovered": 0,
+          "percent": 0.0
+        },
+        "mcdc": {
+          "count": 0,
+          "covered": 0,
+          "notcovered": 0,
+          "percent": 0.0
+        },
+        "functions": {
+          "count": 73,
+          "covered": 72,
+          "percent": 98.63013698630137
+        },
+        "instantiations": {
+          "count": 1213,
+          "covered": 595,
+          "percent": 49.05193734542457
+        },
+        "lines": {
+          "count": 879,
+          "covered": 870,
+          "percent": 98.97610921501706
+        },
+        "regions": {
+          "count": 1204,
+          "covered": 1190,
+          "notcovered": 14,
+          "percent": 98.83720930232556
+        }
+      }
+    },
+    "fri/src/transcript.rs": {
+      "sha256": "716b4f4932fcbeddbf02ce7e85bcd5a44aab44b3533473b9d88340a83b9dcf00",
+      "summary": {
+        "branches": {
+          "count": 0,
+          "covered": 0,
+          "notcovered": 0,
+          "percent": 0.0
+        },
+        "mcdc": {
+          "count": 0,
+          "covered": 0,
+          "notcovered": 0,
+          "percent": 0.0
+        },
+        "functions": {
+          "count": 70,
+          "covered": 68,
+          "percent": 97.14285714285714
+        },
+        "instantiations": {
+          "count": 789,
+          "covered": 571,
+          "percent": 72.3700887198986
+        },
+        "lines": {
+          "count": 650,
+          "covered": 628,
+          "percent": 96.61538461538461
+        },
+        "regions": {
+          "count": 1010,
+          "covered": 969,
+          "notcovered": 41,
+          "percent": 95.94059405940594
+        }
+      }
+    },
+    "fri/src/pcs_transcript.rs": {
+      "sha256": "c4f43d417eaf84a3f6f53acdd4b023d1aa362799ea846a9ed210826b92a4263d",
+      "summary": {
+        "branches": {
+          "count": 0,
+          "covered": 0,
+          "notcovered": 0,
+          "percent": 0.0
+        },
+        "mcdc": {
+          "count": 0,
+          "covered": 0,
+          "notcovered": 0,
+          "percent": 0.0
+        },
+        "functions": {
+          "count": 60,
+          "covered": 58,
+          "percent": 96.66666666666667
+        },
+        "instantiations": {
+          "count": 643,
+          "covered": 516,
+          "percent": 80.248833592535
+        },
+        "lines": {
+          "count": 495,
+          "covered": 484,
+          "percent": 97.77777777777777
+        },
+        "regions": {
+          "count": 732,
+          "covered": 713,
+          "notcovered": 19,
+          "percent": 97.40437158469946
+        }
+      }
+    }
+  }
+}

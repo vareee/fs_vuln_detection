@@ -1,0 +1,18 @@
+coverage run succeeded: 529 passed, 0 failed, 5 ignored across 19 lib/test targets
+source hashes of all eight originally requested existing files are unchanged
+
+scope: seven executable source files; totals include native Plonky3 code, inspector integration, inline tests and LLVM expansion accounting
+fri/src/lib.rs contains only module declarations/re-exports and has no mapped executable lines (N/A)
+fri/src/folding.rs does not exist
+branch coverage was not collected; zero branch counters are not measured branch coverage
+source DA zero-hit lines in missed-lines.json are useful diagnostics, but do not sum exactly to LLVM JSON line totals because macros/expanded regions are represented differently; selected-summary.json is authoritative for aggregates
+
+remaining useful regression targets:
+- fri/src/verifier.rs:1219-1228: Full inspected merge of a reduced opening at smaller height during FRI; not executed by this suite
+- fri/src/prover.rs:546: odd-width fallback in balanced collection of tagged values; native final polynomial lengths are powers of two
+- fri/src/two_adic_pcs.rs:353: empty interpolation input in inspected helper (outside valid non-empty FRI row input)
+- fri/src/transcript.rs and fri/src/pcs_transcript.rs supplementary missed lines: several inspector-error abort/propagation paths not exercised
+- uni-stark verifier: assorted native invalid-proof shape/error paths also missing, so its lower file metric is not exclusively a shortfall of added inspection code
+- challenger/src/fs/inspection.rs zero-hit source DA lines are deliberately non-executed observation/sample closures in tests checking side-effect suppression; an unexecuted forbidden effect is expected here
+
+coverage does not prove security, exhaustiveness of vulnerability classes, or support for every Plonky3 backend

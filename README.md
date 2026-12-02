@@ -9,6 +9,10 @@ MVP on Python is stored on python_proto dir.
 The complete test matrix and current coverage measurements are documented in
 [`TESTING.md`](TESTING.md).
 
+Trace-size and FRI-parameter scaling, including raw timings, heap measurements
+and figures, is recorded in
+[the scaling report](integrations/plonky3/SCALING.md).
+
 The boundary between compile-time guarantees and dynamic protocol checks is
 documented in [`COMPILE_TIME_CHECKS.md`](COMPILE_TIME_CHECKS.md).
 

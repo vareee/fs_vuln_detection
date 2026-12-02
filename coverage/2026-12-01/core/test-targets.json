@@ -1,0 +1,54 @@
+[
+  {
+    "target": "Running unittests lib.rs (/tmp/fs-scaling-work/core-coverage-target/debug/deps/fs_vuln_detection-e31018780b5b5d15)",
+    "result": "test result: ok. 80 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s"
+  },
+  {
+    "target": "Running unittests main.rs (/tmp/fs-scaling-work/core-coverage-target/debug/deps/fs_vuln_detection-64028bb652ead3b1)",
+    "result": "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+  },
+  {
+    "target": "Running tests/arithmetic_constants.rs (/tmp/fs-scaling-work/core-coverage-target/debug/deps/arithmetic_constants-25d5145a62e07158)",
+    "result": "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+  },
+  {
+    "target": "Running tests/automatic_arithmetic.rs (/tmp/fs-scaling-work/core-coverage-target/debug/deps/automatic_arithmetic-9fd0f98c01fc40fb)",
+    "result": "test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+  },
+  {
+    "target": "Running tests/compound_operations.rs (/tmp/fs-scaling-work/core-coverage-target/debug/deps/compound_operations-53a6b4c6c8fa8cfc)",
+    "result": "test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s"
+  },
+  {
+    "target": "Running tests/integer_encoding.rs (/tmp/fs-scaling-work/core-coverage-target/debug/deps/integer_encoding-87a60249b747c524)",
+    "result": "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+  },
+  {
+    "target": "Running tests/modular_arithmetic.rs (/tmp/fs-scaling-work/core-coverage-target/debug/deps/modular_arithmetic-1723ed2a37756560)",
+    "result": "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+  },
+  {
+    "target": "Running tests/native_backend.rs (/tmp/fs-scaling-work/core-coverage-target/debug/deps/native_backend-b0ed2700ea9cddf2)",
+    "result": "test result: ok. 25 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+  },
+  {
+    "target": "Running tests/protocol_binding.rs (/tmp/fs-scaling-work/core-coverage-target/debug/deps/protocol_binding-bb2e6b3a74677d79)",
+    "result": "test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s"
+  },
+  {
+    "target": "Running tests/provenance_api.rs (/tmp/fs-scaling-work/core-coverage-target/debug/deps/provenance_api-ce19ce71d708a75a)",
+    "result": "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+  },
+  {
+    "target": "Running tests/public_api.rs (/tmp/fs-scaling-work/core-coverage-target/debug/deps/public_api-3ffb79dbae93ddf1)",
+    "result": "test result: ok. 23 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s"
+  },
+  {
+    "target": "Running tests/response_rounds.rs (/tmp/fs-scaling-work/core-coverage-target/debug/deps/response_rounds-6f5d6de87451adfc)",
+    "result": "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+  },
+  {
+    "target": "Running unittests examples/memory_usage.rs (/tmp/fs-scaling-work/core-coverage-target/debug/examples/memory_usage-4aa41225943e636b)",
+    "result": "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "/home/vare/projets/nir": {
+    "head": "efd1a97296d072af43416fb96bc904e1c972315d",
+    "status": " M README.md\n M TESTING.md\n M examples/memory_usage.rs\n M integrations/plonky3/README.md\n M integrations/plonky3/prepare.py\n M integrations/plonky3/series\n M transcript.rs\n?? integrations/plonky3/DISABLED.md\n?? integrations/plonky3/FULL.md\n?? integrations/plonky3/measurements/fs-disabled-2026-12-01/\n?? integrations/plonky3/measurements/fs-full-2026-12-01/\n?? integrations/plonky3/patches/0007-disabled-overhead.patch\n?? tests/modular_arithmetic.rs\n?? tests/support/origin_identity.rs\n"
+  },
+  "/home/vare/projets/plonky3-fs-inspection": {
+    "head": "7607d4717ec00d72958a17b8e48ac6482dc5103c",
+    "status": " M challenger/src/fs/inspection.rs\n M fri/src/two_adic_pcs.rs\n M uni-stark/Cargo.toml\n M uni-stark/benches/inspection/common.rs\n?? fri/tests/disabled_inspection.rs\n?? uni-stark/DISABLED.md\n?? uni-stark/FULL.md\n?? uni-stark/JOURNAL.md\n?? uni-stark/JOURNAL_SPEED.md\n?? uni-stark/OPTIMIZATION.md\n?? uni-stark/PROFILING.md\n?? uni-stark/benches/inspection/check_profile.rs\n?? uni-stark/benches/inspection/profile.rs\n?? uni-stark/benches/inspection_fold.rs\n?? uni-stark/benches/inspection_profile.rs\n?? uni-stark/measurements/fs-constants-2026-11-29/\n?? uni-stark/measurements/fs-disabled-2026-12-01/\n?? uni-stark/measurements/fs-full-2026-12-01/\n?? uni-stark/measurements/fs-journal-2026-11-29/\n?? uni-stark/measurements/fs-journal-speed-2026-11-29/\n?? uni-stark/measurements/fs-overhead-2026-11-29/\n?? uni-stark/scripts/compare_inspection.py\n?? uni-stark/scripts/profile_inspection.py\n?? uni-stark/scripts/summarize_profile.py\n"
+  }
+}

@@ -1,0 +1,121 @@
+--- a/fri/src/two_adic_pcs.rs
++++ b/fri/src/two_adic_pcs.rs
+@@ -1979,4 +1979,118 @@
+         assert!(!use_packed_fold(8, 4, 31));
+         assert!(!use_packed_fold(4, 8, 64));
+     }
++
++    #[cfg(feature = "fs-inspection")]
++    #[test]
++    fn test_inspection_mixed_heights() {
++        let mut rng = SmallRng::seed_from_u64(0xF21);
++        let perm = Perm::new_from_rng_128(&mut rng);
++        let val_mmcs = ValMmcs::new(
++            MyHash::new(perm.clone()), MyCompress::new(perm.clone()), 0
++        );
++        let params = FriParameters {
++            log_blowup: 1,
++            log_final_poly_len: 0,
++            max_log_arity: 1,
++            num_queries: 2,
++            batch_proof_of_work_bits: 0,
++            commit_proof_of_work_bits: 0,
++            query_proof_of_work_bits: 0,
++            mmcs: ChallengeMmcs::new(val_mmcs.clone()),
++        };
++        let pcs = MyPcs::new(Radix2Dit::default(), val_mmcs, params);
++        // the first binary fold reaches the smaller input's LDE height
++        let dimensions = [(16, 2), (8, 3)];
++        let heights = dimensions.map(|(height, _)| F::from_usize(height));
++        let traces = dimensions.map(|(height, width)| {
++            (
++                <MyPcs as Pcs<EF, Challenger>>::natural_domain_for_degree(&pcs, height),
++                RowMajorMatrix::<F>::rand_nonzero(&mut rng, height, width),
++            )
++        });
++        let domains = traces.each_ref().map(|(domain, _)| *domain);
++        let (commitment, data) = <MyPcs as Pcs<EF, Challenger>>::commit(&pcs, traces).unwrap();
++        let initialize = |mode: Option<InspectionMode>| {
++            let mut challenger = Challenger::new(perm.clone());
++            let mut inspection = mode.map(InspectionContext::new);
++            let zeta: EF = if let Some(context) = inspection.as_mut() {
++                context.expect_input("pcs/heights");
++                context.observe_message("pcs/heights", heights, |values| {
++                    challenger.observe_slice(values);
++                }).unwrap();
++                context.expect_input("pcs/input_commitment");
++                context.observe_commitment("pcs/input_commitment", commitment.clone(), |value| {
++                    challenger.observe(value);
++                }).unwrap();
++                context.sample("pcs/zeta", || challenger.sample_algebra_element()).unwrap()
++            } else {
++                challenger.observe_slice(&heights);
++                challenger.observe(&commitment);
++                challenger.sample_algebra_element()
++            };
++            (challenger, inspection, zeta)
++        };
++        // compare every proof component without changing serialization dependencies
++        let proof_contents = |proof: &MyProof| {
++            let FriProof {
++                batch_pow_witness,
++                commit_phase_commits,
++                commit_pow_witnesses,
++                input_openings,
++                commit_phase_openings,
++                final_poly,
++                query_pow_witness,
++            } = proof;
++            (
++                *batch_pow_witness,
++                commit_phase_commits.clone(),
++                commit_pow_witnesses.clone(),
++                input_openings.iter().map(|opening| {
++                    (opening.opened_values.clone(), opening.opening_proof.sibling_hashes.clone())
++                }).collect::<Vec<_>>(),
++                commit_phase_openings.iter().map(|opening| {
++                    (opening.sibling_values.clone(), opening.opening_proof.sibling_hashes.clone())
++                }).collect::<Vec<_>>(),
++                final_poly.clone(),
++                *query_pow_witness,
++            )
++        };
++        let mut native = None;
++        for mode in [None, Some(InspectionMode::Full), Some(InspectionMode::Disabled)] {
++            let (mut prover, mut prover_inspection, zeta) = initialize(mode);
++            let requests = vec![(&data, vec![vec![zeta]; domains.len()]).into()];
++            let (opened, proof) = match prover_inspection.as_mut() {
++                Some(context) => pcs.open_with_inspection(requests, &mut prover, None, context).unwrap(),
++                None => pcs.open(requests, &mut prover).unwrap(),
++            };
++            assert_eq!(proof.commit_phase_commits.len(), 4);
++            let (mut verifier, mut verifier_inspection, verifier_zeta) = initialize(mode);
++            assert_eq!(zeta, verifier_zeta);
++            let claims = vec![(
++                commitment.clone(),
++                domains.iter().zip(&opened[0]).map(|(domain, values)| {
++                    (*domain, vec![(verifier_zeta, values[0].clone())])
++                }).collect::<Vec<_>>(),
++            ).into()];
++            match verifier_inspection.as_mut() {
++                Some(context) => pcs.verify_with_inspection(claims, &proof, &mut verifier, None, context).unwrap(),
++                None => pcs.verify(claims, &proof, &mut verifier).unwrap(),
++            }
++            let state = (
++                prover.sponge_state, prover.input_buffer.clone(), prover.output_buffer.clone()
++            );
++            assert_eq!(state, (
++                verifier.sponge_state, verifier.input_buffer.clone(), verifier.output_buffer.clone()
++            ));
++            let next: EF = prover.sample_algebra_element();
++            assert_eq!(next, verifier.sample_algebra_element());
++            let result = (zeta, opened, proof_contents(&proof), state, next);
++            if let Some(expected) = &native {
++                assert_eq!(&result, expected);
++            } else {
++                native = Some(result);
++            }
++        }
++    }
++
+ }

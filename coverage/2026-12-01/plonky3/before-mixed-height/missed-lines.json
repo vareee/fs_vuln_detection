@@ -1,0 +1,625 @@
+{
+  "challenger/src/fs/inspection.rs": [
+    {
+      "line": 410,
+      "source": "            samples.set(samples.get() + 1);"
+    },
+    {
+      "line": 411,
+      "source": "            13u32"
+    },
+    {
+      "line": 412,
+      "source": "        });"
+    },
+    {
+      "line": 491,
+      "source": "                observations.set(observations.get() + 1);"
+    }
+  ],
+  "uni-stark/src/config.rs": [
+    {
+      "line": 62,
+      "source": "    fn transcript_inspection(&self) -> Option<fs_vuln_detection::InspectionMode> {"
+    },
+    {
+      "line": 63,
+      "source": "        None"
+    },
+    {
+      "line": 64,
+      "source": "    }"
+    },
+    {
+      "line": 84,
+      "source": "    fn lookup_proof_of_work_bits(&self) -> usize {"
+    },
+    {
+      "line": 85,
+      "source": "        0"
+    },
+    {
+      "line": 86,
+      "source": "    }"
+    },
+    {
+      "line": 102,
+      "source": "    fn ood_proof_of_work_bits(&self) -> usize {"
+    },
+    {
+      "line": 103,
+      "source": "        0"
+    },
+    {
+      "line": 104,
+      "source": "    }"
+    },
+    {
+      "line": 178,
+      "source": "    pub const fn with_lookup_proof_of_work_bits(mut self, bits: usize) -> Self {"
+    },
+    {
+      "line": 179,
+      "source": "        self.lookup_proof_of_work_bits = bits;"
+    },
+    {
+      "line": 180,
+      "source": "        self"
+    },
+    {
+      "line": 181,
+      "source": "    }"
+    },
+    {
+      "line": 211,
+      "source": "    fn lookup_proof_of_work_bits(&self) -> usize {"
+    },
+    {
+      "line": 212,
+      "source": "        self.lookup_proof_of_work_bits"
+    },
+    {
+      "line": 213,
+      "source": "    }"
+    }
+  ],
+  "uni-stark/src/prover.rs": [
+    {
+      "line": 131,
+      "source": "                panic!("
+    },
+    {
+      "line": 358,
+      "source": "            source,"
+    },
+    {
+      "line": 359,
+      "source": "        })?;"
+    },
+    {
+      "line": 375,
+      "source": "                source,"
+    },
+    {
+      "line": 376,
+      "source": "            })?"
+    },
+    {
+      "line": 790,
+      "source": "        sels.is_first_row.push(Val::<SC>::default());"
+    },
+    {
+      "line": 791,
+      "source": "        sels.is_last_row.push(Val::<SC>::default());"
+    },
+    {
+      "line": 792,
+      "source": "        sels.is_transition.push(Val::<SC>::default());"
+    },
+    {
+      "line": 793,
+      "source": "        sels.inv_vanishing.push(Val::<SC>::default());"
+    },
+    {
+      "line": 794,
+      "source": "    }"
+    }
+  ],
+  "uni-stark/src/verifier.rs": [
+    {
+      "line": 162,
+      "source": "        return Err(InvalidProofShapeError::PreprocessedTraceWidthMismatch {"
+    },
+    {
+      "line": 163,
+      "source": "            expected_local: preprocessed_local_len,"
+    },
+    {
+      "line": 164,
+      "source": "            expected_next: preprocessed_local_len,"
+    },
+    {
+      "line": 165,
+      "source": "            got_local: preprocessed_local_len,"
+    },
+    {
+      "line": 166,
+      "source": "            got_next: preprocessed_next_len,"
+    },
+    {
+      "line": 167,
+      "source": "        }"
+    },
+    {
+      "line": 168,
+      "source": "        .into());"
+    },
+    {
+      "line": 201,
+      "source": "        return Err(VerificationError::OodEvaluationMismatch { index: None });"
+    },
+    {
+      "line": 252,
+      "source": "            return Err(InvalidProofShapeError::UnexpectedPreprocessedValues { air: None }.into());"
+    },
+    {
+      "line": 262,
+      "source": "                return Err(InvalidProofShapeError::PreprocessedTraceWidthMismatch {"
+    },
+    {
+      "line": 263,
+      "source": "                    expected_local: preprocessed_width,"
+    },
+    {
+      "line": 264,
+      "source": "                    expected_next: expected_next_len,"
+    },
+    {
+      "line": 265,
+      "source": "                    got_local: preprocessed.local.len(),"
+    },
+    {
+      "line": 266,
+      "source": "                    got_next,"
+    },
+    {
+      "line": 267,
+      "source": "                }"
+    },
+    {
+      "line": 268,
+      "source": "                .into());"
+    },
+    {
+      "line": 279,
+      "source": "                expected_local: preprocessed_width,"
+    },
+    {
+      "line": 280,
+      "source": "                expected_next: if preprocessed_next_used {"
+    },
+    {
+      "line": 281,
+      "source": "                    preprocessed_width"
+    },
+    {
+      "line": 283,
+      "source": "                    0"
+    },
+    {
+      "line": 288,
+      "source": "            .into());"
+    },
+    {
+      "line": 313,
+      "source": "        _ => Err(InvalidProofShapeError::PreprocessedVerifierKeyInconsistency.into()),"
+    },
+    {
+      "line": 369,
+      "source": "        return Err(VerificationError::OodPointInDomain);"
+    },
+    {
+      "line": 426,
+      "source": "            )?"
+    },
+    {
+      "line": 511,
+      "source": "        return Err(InvalidProofShapeError::PreprocessedDegreeMismatch {"
+    },
+    {
+      "line": 512,
+      "source": "            vk_degree_bits: vk.degree_bits,"
+    },
+    {
+      "line": 513,
+      "source": "            proof_degree_bits: degree_bits,"
+    },
+    {
+      "line": 514,
+      "source": "        }"
+    },
+    {
+      "line": 515,
+      "source": "        .into());"
+    },
+    {
+      "line": 537,
+      "source": "            air: None,"
+    },
+    {
+      "line": 538,
+      "source": "            maximum: usize::BITS as usize - 1,"
+    },
+    {
+      "line": 539,
+      "source": "            got: log_num_quotient_chunks.saturating_add(config.is_zk()),"
+    },
+    {
+      "line": 540,
+      "source": "        })?;"
+    },
+    {
+      "line": 545,
+      "source": "            InvalidProofShapeError::QuotientDomainTooLarge {"
+    },
+    {
+      "line": 546,
+      "source": "                air: None,"
+    },
+    {
+      "line": 547,
+      "source": "                maximum: usize::BITS as usize - 1,"
+    },
+    {
+      "line": 548,
+      "source": "                got: degree_bits.saturating_add(log_num_quotient_chunks),"
+    },
+    {
+      "line": 549,
+      "source": "            }"
+    },
+    {
+      "line": 550,
+      "source": "        })?;"
+    },
+    {
+      "line": 554,
+      "source": "            air: None,"
+    },
+    {
+      "line": 555,
+      "source": "            maximum: pcs.log_max_trace_height(),"
+    },
+    {
+      "line": 556,
+      "source": "            got: quotient_domain_log_size,"
+    },
+    {
+      "line": 557,
+      "source": "        })?;"
+    },
+    {
+      "line": 570,
+      "source": "        return Err(VerificationError::RandomizationError);"
+    },
+    {
+      "line": 598,
+      "source": "            return Err(InvalidProofShapeError::TraceNextMismatch { air: None }.into());"
+    },
+    {
+      "line": 613,
+      "source": "        return Err(InvalidProofShapeError::OpenedValuesDimensionMismatch.into());"
+    },
+    {
+      "line": 663,
+      "source": "                crate::InspectedConstraintError::Native(source) => source.into(),"
+    },
+    {
+      "line": 672,
+      "source": "        )?,"
+    },
+    {
+      "line": 690,
+      "source": "            crate::InspectedConstraintError::Native(source) => source.into(),"
+    },
+    {
+      "line": 797,
+      "source": "    )?;"
+    }
+  ],
+  "fri/src/lib.rs": [],
+  "fri/src/prover.rs": [
+    {
+      "line": 546,
+      "source": "                None => left,"
+    }
+  ],
+  "fri/src/verifier.rs": [
+    {
+      "line": 332,
+      "source": "    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {"
+    },
+    {
+      "line": 333,
+      "source": "        f.write_str(match self {"
+    },
+    {
+      "line": 334,
+      "source": "            Self::Batch => \"opening-batching\","
+    },
+    {
+      "line": 335,
+      "source": "            Self::CommitPhase => \"commit\","
+    },
+    {
+      "line": 336,
+      "source": "            Self::Query => \"query\","
+    },
+    {
+      "line": 338,
+      "source": "    }"
+    },
+    {
+      "line": 354,
+      "source": "            TranscriptFailure::FinalPolyLen { expected, got } => {"
+    },
+    {
+      "line": 355,
+      "source": "                Self::FinalPolyLengthMismatch { expected, got }"
+    },
+    {
+      "line": 382,
+      "source": "                opening,"
+    },
+    {
+      "line": 383,
+      "source": "                expected,"
+    },
+    {
+      "line": 384,
+      "source": "                got,"
+    },
+    {
+      "line": 385,
+      "source": "            } => Self::ClaimedEvaluationCountMismatch {"
+    },
+    {
+      "line": 386,
+      "source": "                opening,"
+    },
+    {
+      "line": 387,
+      "source": "                expected,"
+    },
+    {
+      "line": 388,
+      "source": "                got,"
+    },
+    {
+      "line": 389,
+      "source": "            },"
+    },
+    {
+      "line": 1074,
+      "source": "            return Err(FriError::CommitPhaseQueryCountMismatch {"
+    },
+    {
+      "line": 1075,
+      "source": "                round,"
+    },
+    {
+      "line": 1076,
+      "source": "                expected: query + 1,"
+    },
+    {
+      "line": 1077,
+      "source": "                got: opening.sibling_values.len(),"
+    },
+    {
+      "line": 1078,
+      "source": "            });"
+    },
+    {
+      "line": 1082,
+      "source": "            return Err(FriError::SiblingValuesLengthMismatch {"
+    },
+    {
+      "line": 1083,
+      "source": "                round,"
+    },
+    {
+      "line": 1084,
+      "source": "                expected: arity - 1,"
+    },
+    {
+      "line": 1085,
+      "source": "                got: siblings.len(),"
+    },
+    {
+      "line": 1086,
+      "source": "            });"
+    },
+    {
+      "line": 1113,
+      "source": "        return Err(FriError::MissingInitialReducedOpening {"
+    },
+    {
+      "line": 1114,
+      "source": "            expected: log_global_max_height,"
+    },
+    {
+      "line": 1115,
+      "source": "        });"
+    },
+    {
+      "line": 1219,
+      "source": "                let beta_pow = tagged_betas.get(round)"
+    },
+    {
+      "line": 1220,
+      "source": "                    .ok_or(TranscriptError::InspectionUnavailable)?"
+    },
+    {
+      "line": 1221,
+      "source": "                    .map(|beta| beta.exp_power_of_2(log_arity))?;"
+    },
+    {
+      "line": 1223,
+      "source": "                let incoming = context.track_local_value(ro)?;"
+    },
+    {
+      "line": 1224,
+      "source": "                let previous = tagged_folded.take()"
+    },
+    {
+      "line": 1225,
+      "source": "                    .ok_or(TranscriptError::InspectionUnavailable)?;"
+    },
+    {
+      "line": 1226,
+      "source": "                let folded = (previous + (beta_pow * incoming)?)?;"
+    },
+    {
+      "line": 1227,
+      "source": "                folded_eval = *folded.value();"
+    },
+    {
+      "line": 1228,
+      "source": "                tagged_folded = Some(folded);"
+    },
+    {
+      "line": 1605,
+      "source": "                return Err(FriError::FinalPolyMismatch);"
+    },
+    {
+      "line": 2031,
+      "source": "            other => panic!(\"wrong error variant: {other:?}\"),"
+    },
+    {
+      "line": 2088,
+      "source": "            other => panic!(\"wrong error variant: {other:?}\"),"
+    },
+    {
+      "line": 2124,
+      "source": "            other => panic!(\"wrong error variant: {other:?}\"),"
+    },
+    {
+      "line": 2167,
+      "source": "            other => panic!(\"wrong error variant: {other:?}\"),"
+    },
+    {
+      "line": 2202,
+      "source": "            other => panic!(\"wrong error variant: {other:?}\"),"
+    },
+    {
+      "line": 2235,
+      "source": "            other => panic!(\"wrong error variant: {other:?}\"),"
+    },
+    {
+      "line": 2274,
+      "source": "            other => panic!(\"wrong error variant: {other:?}\"),"
+    },
+    {
+      "line": 2360,
+      "source": "            other => panic!(\"wrong error variant: {other:?}\"),"
+    },
+    {
+      "line": 2514,
+      "source": "            other => panic!(\"wrong error variant: {other:?}\"),"
+    },
+    {
+      "line": 2577,
+      "source": "            other => panic!(\"wrong error variant: {other:?}\"),"
+    },
+    {
+      "line": 2626,
+      "source": "            other => panic!(\"wrong error variant: {other:?}\"),"
+    },
+    {
+      "line": 2680,
+      "source": "            other => panic!(\"wrong error variant: {other:?}\"),"
+    },
+    {
+      "line": 2718,
+      "source": "            other => panic!(\"wrong error variant: {other:?}\"),"
+    },
+    {
+      "line": 2761,
+      "source": "            other => panic!(\"wrong error variant: {other:?}\"),"
+    },
+    {
+      "line": 2816,
+      "source": "            other => panic!(\"wrong error variant: {other:?}\"),"
+    },
+    {
+      "line": 2897,
+      "source": "            other => panic!(\"wrong error variant: {other:?}\"),"
+    },
+    {
+      "line": 2945,
+      "source": "            other => panic!(\"wrong error variant: {other:?}\"),"
+    },
+    {
+      "line": 3003,
+      "source": "            other => panic!(\"wrong error variant: {other:?}\"),"
+    },
+    {
+      "line": 3030,
+      "source": "            other => panic!(\"wrong error variant: {other:?}\"),"
+    },
+    {
+      "line": 3068,
+      "source": "            other => panic!(\"wrong error variant: {other:?}\"),"
+    },
+    {
+      "line": 3088,
+      "source": "            other => panic!(\"wrong error variant: {other:?}\"),"
+    },
+    {
+      "line": 3118,
+      "source": "            other => panic!(\"wrong error variant: {other:?}\"),"
+    },
+    {
+      "line": 3148,
+      "source": "            other => panic!(\"wrong error variant: {other:?}\"),"
+    },
+    {
+      "line": 3384,
+      "source": "            other => panic!(\"wrong error variant: {other:?}\"),"
+    }
+  ],
+  "fri/src/two_adic_pcs.rs": [
+    {
+      "line": 153,
+      "source": "            return fold_matrix_packed(beta, log_arity, &m);"
+    },
+    {
+      "line": 353,
+      "source": "        return inspection.constant(EF::ZERO);"
+    },
+    {
+      "line": 519,
+      "source": "        return EF::ZERO;"
+    },
+    {
+      "line": 525,
+      "source": "            return ys[i];"
+    },
+    {
+      "line": 1228,
+      "source": "                lde.height()"
+    },
+    {
+      "line": 1662,
+      "source": "            other => panic!(\"wrong error variant: {other:?}\"),"
+    },
+    {
+      "line": 1678,
+      "source": "            other => panic!(\"wrong error variant: {other:?}\"),"
+    },
+    {
+      "line": 1701,
+      "source": "            other => panic!(\"wrong error variant: {other:?}\"),"
+    }
+  ]
+}

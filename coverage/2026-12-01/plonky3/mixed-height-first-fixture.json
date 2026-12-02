@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "cargo",
+    "llvm-cov",
+    "test",
+    "--offline",
+    "--locked",
+    "--no-clean",
+    "--json",
+    "--output-path",
+    "/tmp/fs-scaling-work/plonky-coverage/focused-coverage.json",
+    "-p",
+    "p3-fri",
+    "--features",
+    "fs-inspection,test-utils",
+    "--lib",
+    "two_adic_pcs::tests::test_inspection_mixed_heights",
+    "--",
+    "--exact"
+  ],
+  "exit_code": 101,
+  "elapsed_seconds": 8.532376289367676
+}

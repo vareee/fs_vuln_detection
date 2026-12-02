@@ -23,7 +23,7 @@ venv/bin/python tests/compare_implementations.py
 Measure coverage and enforce the project-wide line target:
 
 ```bash
-cargo llvm-cov --all-targets --summary-only --fail-under-lines 75
+cargo llvm-cov --all-targets --offline --locked --summary-only --fail-under-lines 75
 ```
 
 Run performance and memory measurements:
@@ -43,35 +43,49 @@ paths were executed and is stable for the current Rust toolchain.
 
 | Scope | Target | Measured | Status |
 | --- | ---: | ---: | --- |
-| Core mechanism in `transcript.rs` | 90% | 97.46% | reached |
-| Scalar backend in `transcript_backend.rs` | 90% | 98.00% | reached |
-| Entire Rust project | 75% | 87.05% | reached |
+| Core mechanism file `transcript.rs` | 90% | 98.18% | reached |
+| Scalar backend in `transcript_backend.rs` | 90% | 100.00% | reached |
+| Default project report | 75% | 89.01% | reached |
 
-The project-wide result includes `main.rs`, which is a demonstration binary and
-is not executed by `cargo test`. This makes the total result conservative.
+The current measurement was collected on 2026-12-01 with Rust 1.95.0,
+LLVM 22.1.2 and `cargo-llvm-cov` 0.9.0. Its command is shown above.
 
-The most recent coverage result was measured after separating transcript
-execution and adding generic native values, before the optional generator
-requirement was introduced, using
-`cargo llvm-cov --all-targets --offline --locked --summary-only --fail-under-lines 75`:
+| File | Regions | Functions | Lines | Covered / total lines |
+| --- | ---: | ---: | ---: | ---: |
+| `transcript.rs` | 97.30% | 98.12% | 98.18% | 2212 / 2253 |
+| `transcript_backend.rs` | 100.00% | 100.00% | 100.00% | 66 / 66 |
+| `weak_bulletproofs.rs` | 45.25% | 35.59% | 50.00% | 145 / 290 |
+| `weak_shnorr.rs` | 68.27% | 15.31% | 63.37% | 192 / 303 |
+| `main.rs` | 0.00% | 0.00% | 0.00% | 0 / 26 |
+| Total | 85.78% | 66.67% | 89.01% | 2615 / 2938 |
 
-| File | Regions | Functions | Lines |
-| --- | ---: | ---: | ---: |
-| `transcript.rs` | 96.47% | 97.25% | 97.46% |
-| `transcript_backend.rs` | 96.25% | 100.00% | 98.00% |
-| `weak_bulletproofs.rs` | 45.25% | 35.59% | 50.00% |
-| `weak_shnorr.rs` | 68.27% | 15.31% | 63.37% |
-| `main.rs` | 0.00% | 0.00% | 0.00% |
-| Total | 83.64% | 63.29% | 87.05% |
+These are LLVM file-level totals. `transcript.rs` includes inline unit tests;
+separate `tests/`, `benches/` and `examples/` files are not included in the
+default report's denominator. The figures therefore are not production-only
+coverage. `main.rs` is a demonstration binary whose main function is not executed
+by the test suite. The forged Bulletproof scenario stops at its first detected
+violation; code after that point is intentionally not reached by that negative
+test. Branch coverage was not collected: zero branch counters do not mean 100%
+branch coverage. None of these percentages proves protocol security.
 
-The forged Bulletproof scenario is expected to stop at the first detected
-transcript violation. Code after that violation is intentionally unreachable in
-the negative test, which explains the lower coverage of that example.
+The coverage run passed 194 runtime tests: 80 unit and 114 integration tests.
+The three compile-fail doctests passed in a separate `cargo test --doc` run,
+giving **197 core tests** in total. Clippy passed with
+`cargo clippy --all-targets --offline --locked -- -D warnings`. The all-targets
+coverage command also ran Criterion targets in test mode; these executions are
+not additional unit tests or performance measurements. The six historical
+Python/Rust scenario comparisons remain a separate check and were not rerun by
+this coverage command.
 
-The current suite contains 80 unit tests, 112 integration tests, 3
-compile-fail documentation tests and 6 Python/Rust scenario comparisons.
-Coverage percentages are the file-level figures reported by `cargo-llvm-cov`,
-including executed inline unit tests; they are not a proof of protocol security.
+[The core artifacts](coverage/2026-12-01/core/summary.json) retain exact totals,
+CSV, toolchain/command metadata, source hashes, target-level test results and
+validation logs. Raw LLVM JSON and LCOV reports are stored as `.gz` files in
+the same directory. The `initial/` subdirectory preserves the measurement before
+the two modular-arithmetic regressions: 98.00% for `transcript.rs`, 100.00% for
+the backend and 88.87% overall. The older 97.46% / 98.00% / 87.05% result was
+measured before the optional generator requirement and subsequent optimizations;
+it is historical, not the current coverage result.
+
 The historical cross-round example intentionally differs: Python rejects an
 early value with a later challenge, while Rust accepts it. The other five
 scenario outcomes agree. The comparison script asserts both expected sets of
@@ -167,6 +181,29 @@ Known heuristic boundaries have regression tests, not claims of vulnerability:
   set, unlike a received response, so the two paths can have different diagnostics
 - arithmetic tags describe syntax, not nonzero semantic influence or resistance
   to algebraic cancellation
+
+## Modular arithmetic regressions
+
+The two public integration tests in `tests/modular_arithmetic.rs` run in both
+`Full` and `Disabled`. `test_negative_modpow` checks independent small exact
+vectors for negative exponents, including negative bases and exponents below
+minus one. It exercises successful modular inversion, rejects non-invertible
+bases and a zero modulus, and compares transcript bytes and the following
+challenge with a control transcript that performs no arithmetic.
+
+`test_negative_modpow_origin` checks that an inverse computed in a later round
+retains its base's original provenance. A stale challenge cannot authorize a
+later submitted input in `Full`; the corresponding fresh challenge can. It also
+checks that the new operation retains challenge coverage and does not change
+transcript bytes. After the owning inspector is dropped, checked arithmetic
+fails in `Full`, while `Disabled` continues native arithmetic. The existing
+private atomicity tests retain checks of internal journal state after failures.
+
+These tests add coverage of the successful negative-exponent branch and recursive
+extended-GCD calculation without changing production arithmetic or validation.
+Remaining missed core lines mainly include formatting, accessors, type-error
+branches and defensive states; they were not replaced with artificial test-only
+execution solely to increase percentages.
 
 ## Independent protocol checks
 
@@ -470,6 +507,111 @@ The [allocation and folding diagnostics](integrations/plonky3/PROFILING.md)
 add profiler self-checks, 36 profile/control matches and 1,080 isolated folds
 with output equality checks. They are measurement validations, not additional
 unit tests or an expansion of the supported protocol boundary.
+
+## Measured coverage of the direct Plonky3 integration
+
+The measurement started on 2026-12-01 against the patched Plonky3 checkout,
+including the Disabled and Full optimizations, and was extended with the
+mixed-height regression described below. It uses the same Rust/LLVM/coverage
+tool versions as the core run. From the prepared Plonky3 workspace:
+
+```sh
+export CARGO_TARGET_DIR=/tmp/fs-scaling-work/plonky-coverage-target
+export CARGO_LLVM_COV_TARGET_DIR="$CARGO_TARGET_DIR"
+cargo llvm-cov --offline --locked --no-report \
+  -p p3-challenger -p p3-fri -p p3-uni-stark \
+  --features fs-inspection,test-utils --lib --tests
+cargo llvm-cov report --offline --locked \
+  -p p3-challenger -p p3-fri -p p3-uni-stark \
+  --json --output-path coverage.json
+cargo llvm-cov report --offline --locked \
+  -p p3-challenger -p p3-fri -p p3-uni-stark \
+  --lcov --output-path coverage.lcov
+```
+
+The initial full run passed 529 runtime tests across 19 targets, with five
+preexisting ignored tests. After adding `test_inspection_mixed_heights`, its
+focused run passed one new test and retained the earlier profiles:
+
+```sh
+cargo llvm-cov test --offline --locked --no-clean --json \
+  --output-path focused-coverage.json -p p3-fri \
+  --features fs-inspection,test-utils --lib \
+  two_adic_pcs::tests::test_inspection_mixed_heights -- --exact
+```
+
+The final JSON/LCOV exports were then regenerated using the report commands above.
+The combined evidence covers **530 distinct passing runtime tests**, five ignored
+tests and 20 successful target executions over 19 unique targets. It is the
+initial full run plus the new focused test, not a second full-suite run. This
+broader command includes all challenger unit tests rather than only the eight
+shared-context tests, and excludes doctests. Its count therefore differs from
+the historical 310-test FRI/uni-STARK run, whose seven ignored cases include
+documentation examples. Clippy for the final FRI library/tests passed in release
+mode with `-D warnings` and the existing `-A clippy::nonminimal_bool` exception.
+
+| File | Covered / total lines | Line coverage |
+| --- | ---: | ---: |
+| `challenger/src/fs/inspection.rs` | 402 / 412 | 97.57% |
+| `uni-stark/src/config.rs` | 45 / 61 | 73.77% |
+| `uni-stark/src/prover.rs` | 403 / 434 | 92.86% |
+| `uni-stark/src/verifier.rs` | 424 / 501 | 84.63% |
+| `fri/src/prover.rs` | 486 / 490 | 99.18% |
+| `fri/src/verifier.rs` | 1479 / 1574 | 93.96% |
+| `fri/src/two_adic_pcs.rs` | 1216 / 1225 | 99.27% |
+| Selected executable files | 4455 / 4697 | 94.85% |
+
+These totals include native logic, integration code and inline unit tests;
+they do not isolate newly inserted inspection statements or describe coverage
+of the entire Plonky3 workspace. `fri/src/lib.rs` has no LLVM-mapped executable
+lines and is N/A. No branch coverage was collected. The denominator also includes
+native invalid-proof handling, which contributes to missed verifier lines.
+
+Supplemental transcript files are reported separately and are not added to the
+selected-file total: `uni-stark/src/transcript.rs` reaches 870/879 lines (98.98%),
+`fri/src/transcript.rs` 628/650 (96.62%), and `fri/src/pcs_transcript.rs` 484/495
+(97.78%).
+
+The new `two_adic_pcs::tests::test_inspection_mixed_heights` closes the previously
+unexecuted verifier path in `fri/src/verifier.rs:1219-1228`: a reduced opening of
+a smaller height enters the folded claim through the tracked computation
+`previous + beta^arity * incoming`. It opens and verifies actual PCS/FRI proofs
+for input heights 16 and 8 with binary folds, blowup two and two queries in
+native, Full and Disabled modes. It compares all seven top-level proof fields,
+including complete Merkle-opening contents, opened values, zeta, challenger
+state/buffers and the next sample. Public input heights enter every mode
+identically before the first challenge, preserving the existing first-challenge
+policy.
+
+Every executable source line in that target range now has four recorded hits;
+line 1222 is a comment without an executable counter. The unchanged verifier
+file gains 14 covered mapped lines, from 1465/1574 (93.07%) to 1479/1574 (93.96%).
+The appended inline test also contributes 114 covered mapped lines to
+`two_adic_pcs.rs`. The selected-file increase from 94.41% to 94.85% therefore
+includes test lines and is not solely a production-code coverage improvement.
+This positive regression executes dependency checks on the roll-in path; it does
+not add a dedicated injected dependency fault for that particular merge.
+
+Remaining gaps include inspector-error propagation in the transcript helper
+files and native invalid-proof handling. Zero-hit callbacks in shared-context
+tests can represent deliberately suppressed observations or samples; native
+shape fallbacks outside valid inputs do not justify artificial coverage tests
+by themselves.
+
+[The Plonky3 coverage artifacts](coverage/2026-12-01/plonky3/summary.json) include
+exact selected and supplemental totals, source hashes, commands/environment,
+per-target results, validation and raw compressed LLVM JSON/LCOV reports.
+`before-mixed-height/` preserves the initial 529-test measurement.
+`mixed-height-evidence.json` records exact before/after line hits and denominator
+changes. The first draft of the fixture failed first-challenge validation before
+PCS; its corrected version observes the public heights, and the failed draft's
+profile was excluded from final coverage. Its log is retained alongside the
+successful regression and Clippy evidence.
+`missed-lines.json` lists zero-hit source counters for diagnosis; LLVM summary
+totals remain authoritative because macro/expanded-region accounting can differ
+from simply counting those listed source lines. Coverage adds evidence about
+executed paths; it does not expand the supported PCS boundary or establish the
+absence of Fiat-Shamir vulnerabilities.
 
 ## Arithmetic constants and shared labels
 

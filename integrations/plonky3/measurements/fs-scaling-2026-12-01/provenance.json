@@ -1,0 +1,88 @@
+{
+  "build_command": "RUSTFLAGS=\"-C target-cpu=native\" CARGO_TARGET_DIR=/tmp/fs-disabled-work/target cargo bench --offline --locked -p p3-uni-stark --features fs-inspection --bench inspection_time --bench inspection_memory --no-run --message-format=json",
+  "build_artifacts": [
+    {
+      "reason": "compiler-artifact",
+      "package_id": "path+file:///home/vare/projets/plonky3-fs-inspection/uni-stark#p3-uni-stark@0.8.0",
+      "manifest_path": "/home/vare/projets/plonky3-fs-inspection/uni-stark/Cargo.toml",
+      "target": {
+        "kind": [
+          "bench"
+        ],
+        "crate_types": [
+          "bin"
+        ],
+        "name": "inspection_time",
+        "src_path": "/home/vare/projets/plonky3-fs-inspection/uni-stark/benches/inspection_time.rs",
+        "edition": "2024",
+        "required-features": [
+          "fs-inspection"
+        ],
+        "doc": false,
+        "doctest": false,
+        "test": false
+      },
+      "profile": {
+        "opt_level": "3",
+        "debuginfo": 0,
+        "debug_assertions": false,
+        "overflow_checks": false,
+        "test": true
+      },
+      "features": [
+        "fs-inspection"
+      ],
+      "filenames": [
+        "/tmp/fs-disabled-work/target/release/deps/inspection_time-5f83add5d5f5da6e"
+      ],
+      "executable": "/tmp/fs-disabled-work/target/release/deps/inspection_time-5f83add5d5f5da6e",
+      "fresh": false
+    },
+    {
+      "reason": "compiler-artifact",
+      "package_id": "path+file:///home/vare/projets/plonky3-fs-inspection/uni-stark#p3-uni-stark@0.8.0",
+      "manifest_path": "/home/vare/projets/plonky3-fs-inspection/uni-stark/Cargo.toml",
+      "target": {
+        "kind": [
+          "bench"
+        ],
+        "crate_types": [
+          "bin"
+        ],
+        "name": "inspection_memory",
+        "src_path": "/home/vare/projets/plonky3-fs-inspection/uni-stark/benches/inspection_memory.rs",
+        "edition": "2024",
+        "required-features": [
+          "fs-inspection"
+        ],
+        "doc": false,
+        "doctest": false,
+        "test": false
+      },
+      "profile": {
+        "opt_level": "3",
+        "debuginfo": 0,
+        "debug_assertions": false,
+        "overflow_checks": false,
+        "test": true
+      },
+      "features": [
+        "fs-inspection"
+      ],
+      "filenames": [
+        "/tmp/fs-disabled-work/target/release/deps/inspection_memory-26efe13420e25de7"
+      ],
+      "executable": "/tmp/fs-disabled-work/target/release/deps/inspection_memory-26efe13420e25de7",
+      "fresh": false
+    }
+  ],
+  "executable_sha256": {
+    "inspection_memory": "8f7d1661a8785febf08533bd2d466fa5af7fa1e4a18d5527ab1d000ce5a60d87",
+    "inspection_time": "da6d6c7c4ca0238c011c566f2e9162168749784ec4a4d386b847fcfb5a8cd943"
+  },
+  "measurement_scope": "direct uni-STARK/non-hiding TwoAdicFriPcs/FRI integration; all measured processes serial on CPU 0; no competing task builds, tests or coverage during timed sweeps",
+  "runtime_sources": "unchanged during measurements; source_sha256.json matches across all four sweeps",
+  "date_basis": "artifact directory uses the UTC date of the experiment",
+  "smoke_note": "108 successful Full executions across fields/scenarios/FRI profiles, plus four rejected invalid CLI configurations; validation only, timings excluded",
+  "post_measurement_regression": "mixed-height PCS test prepared before measurements, applied and run afterwards; no runtime source or measured executable changed"
+}

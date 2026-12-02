@@ -1,0 +1,24 @@
+{
+  "generated_utc": "2026-12-01T21:21:19.439335+00:00",
+  "compression": "gzip level 6, mtime 0",
+  "archives": [
+    {
+      "source_name": "coverage.json",
+      "archive": "coverage.json.gz",
+      "source_bytes": 1406397,
+      "source_sha256": "94e6585a729d6f4d3e34621f2fbaf9e77560db0862f386723dabc50750450bc5",
+      "compressed_bytes": 217832,
+      "compressed_sha256": "683778176782501bac9321a22e815adfa5a2db24671ddd457f846ddd64299191",
+      "round_trip_sha256_matches": true
+    },
+    {
+      "source_name": "coverage.lcov",
+      "archive": "coverage.lcov.gz",
+      "source_bytes": 374430,
+      "source_sha256": "fc0b4fbbe2d0a5cbdfdafefebd8b8c39d783cb4c5c591b04a2a9f7709553438f",
+      "compressed_bytes": 34600,
+      "compressed_sha256": "90513c8f50a691c6c5166f1755513ba411a6e34c6fe9a0a5e6879fa702fdcd12",
+      "round_trip_sha256_matches": true
+    }
+  ]
+}

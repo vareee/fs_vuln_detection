@@ -1,0 +1,102 @@
+[
+  {
+    "log": "run.log",
+    "target": "Running unittests src/lib.rs (/tmp/fs-scaling-work/plonky-coverage-target/debug/deps/p3_challenger-85a719713d539667)",
+    "result": "test result: ok. 219 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.58s"
+  },
+  {
+    "log": "run.log",
+    "target": "Running unittests src/lib.rs (/tmp/fs-scaling-work/plonky-coverage-target/debug/deps/p3_fri-4edeb6a2f62928b3)",
+    "result": "test result: ok. 116 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.22s"
+  },
+  {
+    "log": "run.log",
+    "target": "Running tests/disabled_inspection.rs (/tmp/fs-scaling-work/plonky-coverage-target/debug/deps/disabled_inspection-c59c67fd96c255c5)",
+    "result": "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s"
+  },
+  {
+    "log": "run.log",
+    "target": "Running tests/fri.rs (/tmp/fs-scaling-work/plonky-coverage-target/debug/deps/fri-d19711f920af941e)",
+    "result": "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.16s"
+  },
+  {
+    "log": "run.log",
+    "target": "Running tests/pcs.rs (/tmp/fs-scaling-work/plonky-coverage-target/debug/deps/pcs-a9126600b14b4422)",
+    "result": "test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 9.20s"
+  },
+  {
+    "log": "run.log",
+    "target": "Running unittests src/lib.rs (/tmp/fs-scaling-work/plonky-coverage-target/debug/deps/p3_uni_stark-32d31f4d78d88051)",
+    "result": "test result: ok. 57 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s"
+  },
+  {
+    "log": "run.log",
+    "target": "Running tests/fib_air.rs (/tmp/fs-scaling-work/plonky-coverage-target/debug/deps/fib_air-d5bd34dd1b7bab8b)",
+    "result": "test result: ok. 32 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 6.05s"
+  },
+  {
+    "log": "run.log",
+    "target": "Running tests/grinding.rs (/tmp/fs-scaling-work/plonky-coverage-target/debug/deps/grinding-8cedf00ced175831)",
+    "result": "test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s"
+  },
+  {
+    "log": "run.log",
+    "target": "Running tests/mul_air.rs (/tmp/fs-scaling-work/plonky-coverage-target/debug/deps/mul_air-2e4934c9e81d578f)",
+    "result": "test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.15s"
+  },
+  {
+    "log": "run.log",
+    "target": "Running tests/mul_fib_pair.rs (/tmp/fs-scaling-work/plonky-coverage-target/debug/deps/mul_fib_pair-4c8ce01ef1c90986)",
+    "result": "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 26.42s"
+  },
+  {
+    "log": "run.log",
+    "target": "Running tests/no_next_row.rs (/tmp/fs-scaling-work/plonky-coverage-target/debug/deps/no_next_row-2338e405c3a3c0fd)",
+    "result": "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s"
+  },
+  {
+    "log": "run.log",
+    "target": "Running tests/periodic_air.rs (/tmp/fs-scaling-work/plonky-coverage-target/debug/deps/periodic_air-68169e491cf5e8a9)",
+    "result": "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.38s"
+  },
+  {
+    "log": "run.log",
+    "target": "Running tests/periodic_column_shape.rs (/tmp/fs-scaling-work/plonky-coverage-target/debug/deps/periodic_column_shape-317791b13e503444)",
+    "result": "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.46s"
+  },
+  {
+    "log": "run.log",
+    "target": "Running tests/periodic_shape_agreement.rs (/tmp/fs-scaling-work/plonky-coverage-target/debug/deps/periodic_shape_agreement-309635b5d43a84b4)",
+    "result": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+  },
+  {
+    "log": "run.log",
+    "target": "Running tests/preprocessed_no_next_row.rs (/tmp/fs-scaling-work/plonky-coverage-target/debug/deps/preprocessed_no_next_row-1635eed39e1fa50b)",
+    "result": "test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.60s"
+  },
+  {
+    "log": "run.log",
+    "target": "Running tests/rc_sub_builder.rs (/tmp/fs-scaling-work/plonky-coverage-target/debug/deps/rc_sub_builder-b9e22055aeba18ff)",
+    "result": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s"
+  },
+  {
+    "log": "run.log",
+    "target": "Running tests/security_params.rs (/tmp/fs-scaling-work/plonky-coverage-target/debug/deps/security_params-add0dc85b8192878)",
+    "result": "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.35s"
+  },
+  {
+    "log": "run.log",
+    "target": "Running tests/stir_fibonacci.rs (/tmp/fs-scaling-work/plonky-coverage-target/debug/deps/stir_fibonacci-991ff24f1899522f)",
+    "result": "test result: ok. 4 passed; 0 failed; 3 ignored; 0 measured; 0 filtered out; finished in 144.37s"
+  },
+  {
+    "log": "run.log",
+    "target": "Running tests/transcript_binding.rs (/tmp/fs-scaling-work/plonky-coverage-target/debug/deps/transcript_binding-cbf07014879f1daa)",
+    "result": "test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s"
+  },
+  {
+    "log": "mixed-height-test.log",
+    "target": "Running unittests src/lib.rs (/tmp/fs-scaling-work/plonky-coverage-target/debug/deps/p3_fri-9937c5d741cebf89)",
+    "result": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 116 filtered out; finished in 0.04s"
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "cargo",
+    "llvm-cov",
+    "test",
+    "--offline",
+    "--locked",
+    "--no-clean",
+    "--no-report",
+    "-p",
+    "p3-fri",
+    "--features",
+    "fs-inspection,test-utils",
+    "--lib",
+    "two_adic_pcs::tests::test_inspection_mixed_heights",
+    "--",
+    "--exact"
+  ],
+  "exit_code": 1,
+  "elapsed_seconds": 0.020635604858398438
+}

@@ -20,7 +20,7 @@ measurement harness and recorded results.
 
 ## Package contents
 
-- `patches/`: ten ordered source patches
+- `patches/`: eleven ordered source patches
 - `prepare.py`: applies the series to an existing clean checkout at the pinned revision
 - `Cargo.lock.snapshot`: the saved workspace lockfile used with the integration
 - [PERFORMANCE.md](PERFORMANCE.md): measurement scope, method, results and reproduction commands
@@ -30,6 +30,7 @@ measurement harness and recorded results.
 - [JOURNAL_SPEED.md](JOURNAL_SPEED.md): journal append/access optimization with speed and memory comparisons
 - [DISABLED.md](DISABLED.md): Disabled arithmetic/FRI optimization and before/after results
 - [FULL.md](FULL.md): Full response-binding optimization, memory checks and timing confirmation
+- [PCS.md](PCS.md): retained PCS inputs, reduction arithmetic and FRI provenance
 - [SCALING.md](SCALING.md): trace size/FRI parameter matrix, time/heap scaling and figures
 - `measurements/`: raw samples, summary CSV, environment and source fingerprints
 
@@ -45,6 +46,7 @@ The patches are separated by functionality:
 8. configurable FRI measurement parameters and validated multi-parameter measurement matrices
 9. inspected PCS open/verify regression with mixed input heights
 10. mixed-height verifier operand fault and unit-test scope regressions
+11. PCS input/challenge provenance, native reduction kernels and transfer into FRI
 
 The saved lockfile records the dependencies used with the integration, including
 the mechanism and integration test dependencies.
@@ -140,6 +142,9 @@ path in the same feature-enabled build.
 
 ## Repeat the measurements
 
+The saved performance and coverage snapshots predate patch 0011. They are not
+measurements of the expanded PCS arithmetic path.
+
 The helper restores the reports, including `uni-stark/PERFORMANCE.md` and
 `uni-stark/SCALING.md`, and the recorded data
 under `uni-stark/measurements/` in the prepared workspace. Follow the report's
@@ -155,9 +160,12 @@ New measurements should use a new output directory and retain their own environm
 
 ## Supported boundary
 
-The current direct integration covers non-hiding TwoAdicFriPcs. HidingFriPcs,
-Circle and STIR explicitly reject inspection requests. Quotient and PCS reduction
-arithmetic remain outside the tracked FRI arithmetic boundary. The verifier tracks
+The current direct integration covers non-hiding TwoAdicFriPcs, including PCS
+reduction provenance through FRI. HidingFriPcs, Circle and STIR explicitly reject
+inspection requests. Quotient/AIR arithmetic and the internal operations of native
+vector kernels remain outside the tracked arithmetic boundary. Raw standalone FRI
+entry points retain an explicit opaque input boundary. See [PCS.md](PCS.md) for
+source mapping and the added tests. The verifier tracks
 its own operations and authenticates opened rows through native MMCS checks;
 it does not reconstruct the prover's computation history.
 

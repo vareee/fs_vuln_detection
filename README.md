@@ -51,16 +51,18 @@ TwoAdicFriPcs and FRI transcript phases forward actual prover and verifier
 operations through one inspector. The integration explicitly sets
 `require_generator(false)` and preserves native challenges and proof bytes in
 `Full` and `Disabled`. Full-cycle omission tests exercise the mechanism's
-missing-input detection. FRI folding, roll-in and final Horner arithmetic now
-use `TaggedValue`; quotient and PCS reduction remain opaque, and PoW remains
-native-only. Complete preprocessing runs on the existing `CopyAir` now preserve
+missing-input detection. PCS interpolation/reduction and FRI folding, roll-in and final Horner arithmetic
+use `TaggedValue`, preserving sources across the PCS/FRI boundary. Quotient/AIR
+arithmetic remains opaque, and PoW remains native-only. See
+[PCS provenance](integrations/plonky3/PCS.md) for the tracked native kernels. Complete preprocessing runs on the existing `CopyAir` now preserve
 commitments and proof bytes across the original/Full/Disabled paths, and scoped
 omission tests detect a missing preprocessing commitment on both sides. Complete
 Fibonacci and current-row preprocessing runs cover BabyBear/quartic,
 Goldilocks/quadratic and KoalaBear/quartic, including proof-byte equality,
 cross-mode verification and negative tests on both sides. See `TESTING.md` for
 the exact tested boundary and unsupported PCS types. Release time and heap
-measurements are included in the [integration report](integrations/plonky3/PERFORMANCE.md).
+measurements are included in the [integration report](integrations/plonky3/PERFORMANCE.md);
+the saved measurements predate the expanded PCS arithmetic path.
 
 ## Scalar value encoding
 
@@ -220,6 +222,29 @@ copy of each native value.
 only use the tracked operands for protocol data: captured extra inputs are not
 inferred. Raw extraction still leaves the tracked computation boundary. The
 journal, rounds and dependency sets stay inside `TranscriptInspector`.
+
+`TaggedValue::map_batch(&inputs, operation)` runs one native componentwise batch
+operation on a slice of cloned values (`T: Clone`) and returns a vector of tagged
+outputs. For example, with the protocol's existing batch-inversion function:
+
+```rust
+let inverses = TaggedValue::map_batch(&denominators, batch_multiplicative_inverse)?;
+```
+
+Output `i` retains only input `i`'s provenance; the method does not union the
+origins of the whole batch. The callback must implement a unary transformation
+of each corresponding input and fixed parameters. It may share intermediate
+work, as batch inversion does, but must not mix logical outputs, reorder them,
+or capture additional protocol operands. This componentwise property is a
+trusted integration contract, not something the inspector proves from callback
+code. Use `zip_map` for operations that actually combine two tracked inputs.
+
+All input contexts are validated before the callback, which runs exactly once
+outside the journal lock. The output count must equal the input count before
+any output origins are appended. A rejected count or callback panic leaves no
+output records. An empty batch still calls the callback and requires an empty
+result. `Disabled` runs the same callback and count check without recording
+origins. This adds neither an arithmetic wrapper nor a separate dependency graph.
 
 Backend implementations and native value semantics are trusted integration
 code. In particular, interior mutation, an incorrect `observe`, or operations
@@ -475,22 +500,28 @@ or declare arithmetic provenance.
 
 ### Compound arithmetic
 
-`mul_sum` checks `e * (a + b)` as one three-operand operation:
+`mul_sum` and `sub_mul` inspect a complete three-operand expression:
 
 ```rust
-let product = e.mul_sum(&a, &b)?;  // e * (a + b)
+let product = e.mul_sum(&a, &b)?;       // e * (a + b)
+let contribution = a.sub_mul(&b, &c)?;  // (a - b) * c
 ```
 
-It computes the sum before multiplication, preserving the expression's numerical
-evaluation order. It works with the default `Value` representation and compatible
-native types, including mixed types. Arguments can be owned or borrowed;
-borrowing keeps the inputs available without an explicit `clone()`.
+`mul_sum` computes the sum first and then multiplies it by `e`. `sub_mul`
+computes the difference first and then multiplies it by `c`; it does not
+redistribute the product or replace it with a fused arithmetic operation.
+Both preserve the expression's numerical evaluation order and work with the
+default `Value` representation and compatible native types, including mixed
+types. Arguments can be owned or borrowed; borrowing keeps the inputs available
+without an explicit `clone()`.
 
 In `Full`, all three operands must belong to the same inspector. The inspector
 checks each pair of submitted-round sets using the latest challenge actually
 present in any of these three operands. A sufficiently late challenge can thus
-cover `a` and `b` even when the intermediate `a + b` would fail the ordinary
-binary check. A challenge generated elsewhere but absent from these operands
+cover `a` and `b` even when the intermediate `a + b` or `a - b` would fail the
+ordinary binary check. This also applies when the challenge provenance is in
+`sub_mul`'s final multiplier, such as a query-derived inverse denominator.
+A challenge generated elsewhere but absent from these operands
 cannot satisfy the check. Missing or stale challenge provenance still causes
 `SuspiciousCrossRoundInteraction`.
 
@@ -503,7 +534,8 @@ registrations or source origins. `Disabled` performs the same numerical steps
 without recording origins.
 
 Ordinary operators retain their immediate checks: successfully calling
-`e.mul_sum(&a, &b)` does not make a later standalone `a + b` acceptable.
+`e.mul_sum(&a, &b)` or `a.sub_mul(&b, &c)` does not make a later standalone
+`a + b` or `a - b` acceptable.
 For `e * a + b`, ordinary multiplication already propagates the challenge into
 its result, so the following addition sees it:
 
@@ -513,9 +545,11 @@ let response = ((&e * &a)? + &b)?;  // e * a + b
 
 If `a * b` fails the round check, adding `e` afterwards cannot repair that
 operation. No additional public wrapper or expression scope is introduced.
-`mul_sum` applies the existing syntactic heuristic to the complete multiply-sum
-operation; it does not prove that a challenge has nonzero influence or that the
-protocol equation is sound.
+Both methods apply the existing syntactic heuristic to their complete expression;
+they do not prove that a challenge has nonzero influence or that the protocol
+equation is sound. Registration roles still matter: treating a response as a
+fresh message can require a newer challenge even when a compound operation is
+used. The methods do not reclassify inputs or change the journal's round policy.
 
 ### External responses and trust boundaries
 

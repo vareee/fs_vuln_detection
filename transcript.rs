@@ -370,6 +370,93 @@ impl<T> TaggedValue<T> {
         })
     }
 
+    /// compute (self - other) * factor as one checked operation without distributing the product
+    /// all three inputs contribute to the check and only the completed result enters the journal
+    /// ordinary subtraction and multiplication keep their immediate checks
+    #[allow(private_bounds)]
+    pub fn sub_mul<U, V, D, R>(
+        &self,
+        other: impl Borrow<TaggedValue<U>>,
+        factor: impl Borrow<TaggedValue<V>>
+    ) -> Result<TaggedValue<R>, TranscriptError>
+    where
+        T: CheckedSub<U, Output = D>,
+        D: CheckedMul<V, Output = R>
+    {
+        let other = other.borrow();
+        let factor = factor.borrow();
+        self.record_ternary(other, factor, OriginOperation::SubMul, || {
+            let difference = self.value.checked_sub(&other.value)?;
+            difference.checked_mul(&factor.value)
+        })
+    }
+
+    /// run a native componentwise batch operation once, preserving one source per output
+    ///
+    /// the callback must return output i as a unary transformation of input i and fixed parameters
+    /// native batching may share intermediates, as in batch inversion, but must not mix logical outputs
+    /// this is a trusted integration contract, not an automatically verified property of the callback
+    /// no additional protocol operands may be captured by the callback
+    /// all input contexts are validated before the callback and output lengths must match
+    /// an empty batch still invokes the callback once and must produce an empty result
+    pub fn map_batch<U>(
+        inputs: &[Self],
+        operation: impl FnOnce(&[T]) -> Vec<U>
+    ) -> Result<Vec<TaggedValue<U>>, TranscriptError>
+    where
+        T: Clone
+    {
+        let Some(first) = inputs.first() else {
+            let values = operation(&[]);
+            if !values.is_empty() {
+                return Err(TranscriptError::TypeError(
+                    "A componentwise batch must return one value per input".to_string()
+                ));
+            }
+            return Ok(Vec::new());
+        };
+        for input in inputs {
+            first.ensure_same_transcript_id(input)?;
+        }
+        if first.transcript_id.is_nil() {
+            let values: Vec<_> = inputs.iter().map(|input| input.value.clone()).collect();
+            let outputs = operation(&values);
+            if outputs.len() != inputs.len() {
+                return Err(TranscriptError::TypeError(
+                    "A componentwise batch must return one value per input".to_string()
+                ));
+            }
+            return Ok(outputs.into_iter().map(|value| TaggedValue::new(value, Uuid::nil())).collect());
+        }
+        let inspection = first.inspection.upgrade()
+            .ok_or(TranscriptError::InspectionUnavailable)?;
+        let origins = {
+            let journal = inspection.lock().map_err(|_| TranscriptError::InspectionStatePoisoned)?;
+            inputs.iter().map(|input| {
+                if !Weak::ptr_eq(&first.inspection, &input.inspection) {
+                    return Err(TranscriptError::DifferentTranscripts);
+                }
+                let source = input.origin_id.ok_or(TranscriptError::InspectionUnavailable)?;
+                ValueOrigin::from_operation(OriginOperation::NativeUnary(source), &journal)
+            }).collect::<Result<Vec<_>, _>>()?
+        };
+        // execute native arithmetic outside the lock and append nothing until its shape is validated
+        let values: Vec<_> = inputs.iter().map(|input| input.value.clone()).collect();
+        let outputs = operation(&values);
+        if outputs.len() != inputs.len() {
+            return Err(TranscriptError::TypeError(
+                "A componentwise batch must return one value per input".to_string()
+            ));
+        }
+        let mut journal = inspection.lock().map_err(|_| TranscriptError::InspectionStatePoisoned)?;
+        Ok(outputs.into_iter().zip(origins).map(|(value, origin)| TaggedValue {
+            value,
+            transcript_id: first.transcript_id,
+            origin_id: Some(journal.push(origin)),
+            inspection: first.inspection.clone()
+        }).collect())
+    }
+
     /// apply a native unary operation or conversion while preserving its operand's provenance
     /// the closure must not capture additional protocol operands, use zip_map for two tracked inputs
     pub fn map<U>(&self, operation: impl FnOnce(&T) -> U) -> Result<TaggedValue<U>, TranscriptError> {
@@ -631,6 +718,7 @@ enum OriginOperation {
     Sub(usize, usize),
     Mul(usize, usize),
     MulSum(usize, usize, usize),
+    SubMul(usize, usize, usize),
     Modulo(usize, usize),
     ListElement { list: usize, index: usize },
     ModPowUntrackedParameters(usize),
@@ -828,7 +916,7 @@ impl ValueOrigin {
                     left_origin.latest_challenge.max(right_origin.latest_challenge),
                     left_origin.required_challenge_round.max(right_origin.required_challenge_round))
             }
-            OriginOperation::MulSum(first, second, third) => {
+            OriginOperation::MulSum(first, second, third) | OriginOperation::SubMul(first, second, third) => {
                 let first_origin = get(first)?;
                 let second_origin = get(second)?;
                 let third_origin = get(third)?;
@@ -1658,6 +1746,9 @@ mod journal_storage_tests;
 #[cfg(test)]
 #[path = "tests/support/origin_identity.rs"]
 mod origin_identity_tests;
+#[cfg(test)]
+#[path = "tests/support/pcs_arithmetic.rs"]
+mod pcs_arithmetic_tests;
 
 
 #[cfg(test)]

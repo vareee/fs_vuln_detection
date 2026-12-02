@@ -488,9 +488,10 @@ Computed prover values retain a source edge when bound to a later observed
 commitment; a post-commit computation cannot be rebound retroactively. The
 verifier instead begins each claimed row at that commitment and authenticates
 the exact row with the existing MMCS check. It does not reconstruct prover
-history. Raw PCS reduction results enter as explicit opaque `LocalInput` nodes;
-their pre-FRI provenance is unknown. Quotient and PCS arithmetic, control-flow
-taint and internal IDFT operations therefore remain outside this coverage.
+history. The current uni-STARK/PCS route preserves reduction origins into FRI through
+patch 0011; the raw standalone FRI API retains its explicit opaque `LocalInput`
+boundary. Quotient/AIR arithmetic, control-flow taint and internal IDFT operations
+remain outside this coverage. See the PCS provenance section below.
 
 The inspected matrix kernel uses scalar tagged values. The native 31-bit field
 path can use SIMD; Goldilocks native folding is scalar. Current release timing
@@ -654,8 +655,8 @@ unit-test-only additions and must not be presented as a fresh coverage run.
 
 The check remains a provenance heuristic. Replacing only a beta or omitting
 one weight is not what this regression tests: a correctly folded verifier value
-already carries the later query-index challenge, and raw PCS-reduction input
-starts at the documented opaque boundary. This test does not establish detection
+already carries the later query-index challenge. That heuristic limitation
+remains after retaining PCS reduction provenance in patch 0011. This test does not establish detection
 of every incorrect coefficient or dependency in the merge.
 
 ## Arithmetic constants and shared labels
@@ -716,3 +717,22 @@ release, and records an operation reentrantly through a peer value.
 prove/verify measurements, balanced timing confirmation and storage probes.
 The `memory_usage` example adds `unions` for repeated overlapping dependency
 sets; all accepted-version heap measurements match the baseline exactly.
+
+## PCS input and reduction provenance
+
+The 2026-12-03 implementation preserves native zeta/next-point and PCS alpha
+sources, explicitly maps opening requests to commitments, registers computed
+prover and received verifier responses, and retains reduction histories through
+FRI. It adds `sub_mul` and componentwise `map_batch` to the existing TaggedValue
+without another wrapper or graph. The supported native kernels still compute
+the actual values; expected transcript inputs remain independent of observations.
+
+The complete inspected challenger/FRI/uni-STARK run passes **536 runtime tests**,
+with five preexisting ignored tests. The core suite passes **201 runtime tests
+and three doctests**. These are fresh test runs, not refreshed LLVM coverage.
+The coverage percentages and scaling measurements above predate this change.
+
+[PCS.md](integrations/plonky3/PCS.md) records the source boundaries, coefficient-one
+case, native SIMD/batch-inversion handling, complete-protocol regressions and
+remaining heuristic limitations. Prover and verifier retain their own computation
+histories; the verifier still authenticates received rows with native MMCS.

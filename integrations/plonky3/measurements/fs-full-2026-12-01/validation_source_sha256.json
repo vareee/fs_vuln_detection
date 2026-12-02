@@ -1,0 +1,6 @@
+{
+  "transcript.rs": "0644cf150b5807785e7e26044b615ff1095cc3c34342928b63750ae462e7f91c",
+  "tests/support/origin_identity.rs": "4085cfd9901bdcdd0d72b411cf1ebb7fda76bfea55b0ec6c18821b4c32623abb",
+  "tests/support/journal_storage.rs": "ebcbd0b55de3173591567096d211128f46a482e297d1014fa48545a0936a1f7a",
+  "examples/memory_usage.rs": "bc35e2a1391cdcd51f299d32397d53bff753c3c4c8e3be3828b22cb341fc7cd3"
+}

@@ -1,0 +1,302 @@
+diff --git a/challenger/src/fs/inspection.rs b/challenger/src/fs/inspection.rs
+index 5fad00e50c69cc1edfa51f51021299f106614946..5a3c754e31f2a69ad5d76cfe3574f2b6d2582a80 100644
+--- a/challenger/src/fs/inspection.rs
++++ b/challenger/src/fs/inspection.rs
+@@ -135,6 +135,12 @@ impl InspectionContext {
+         }
+     }
+ 
++    /// return the mode while the native inspection context remains available
++    pub fn mode(&self) -> Result<InspectionMode, TranscriptError> {
++        self.inspector.as_ref().map(TranscriptInspector::mode)
++            .ok_or(TranscriptError::InspectionUnavailable)
++    }
++
+     /// declare an input from protocol structure before attempting its observation
+     ///
+     /// declarations are cumulative across phases and independent of observed events
+@@ -371,6 +377,24 @@ mod tests {
+         }
+     }
+ 
++    #[test]
++    fn mode_is_preserved_across_native_operations() {
++        for mode in [InspectionMode::Full, InspectionMode::Disabled] {
++            let mut context = InspectionContext::new(mode);
++            assert_eq!(context.mode().unwrap(), mode);
++            context.expect_input("public");
++            context.observe_message("public", 3u32, |_| ()).unwrap();
++            assert_eq!(context.mode().unwrap(), mode);
++            assert_eq!(context.sample("alpha", || 11u32).unwrap(), 11);
++            assert_eq!(context.mode().unwrap(), mode);
++            context.expect_input("commitment");
++            context.observe_commitment("commitment", [7u8; 8], |_| ()).unwrap();
++            assert_eq!(context.mode().unwrap(), mode);
++            assert_eq!(context.sample("beta", || 13u32).unwrap(), 13);
++            assert_eq!(context.mode().unwrap(), mode);
++        }
++    }
++
+     #[test]
+     fn missing_declared_input_is_rejected_before_sampling() {
+         let mut context = InspectionContext::new(InspectionMode::Full);
+@@ -415,28 +439,39 @@ mod tests {
+     fn panicking_native_callback_makes_context_unavailable() {
+         use std::panic::{AssertUnwindSafe, catch_unwind};
+ 
+-        let mut context = InspectionContext::new(InspectionMode::Full);
+-        context.expect_input("public");
+-        let observed = Cell::new(0);
+-        let panic = catch_unwind(AssertUnwindSafe(|| {
+-            let _ = context.observe_message("public", 3u32, |value| {
+-                observed.set(*value);
+-                panic!("native observation failed after mutation");
+-            });
+-        }));
+-        assert!(panic.is_err());
+-        assert_eq!(observed.get(), 3);
+-
+-        let sampled = Cell::new(false);
+-        assert!(matches!(
+-            context.sample("alpha", || { sampled.set(true); 11u32 }),
+-            Err(TranscriptError::InspectionUnavailable)
+-        ));
+-        assert!(!sampled.get());
+-        assert!(matches!(
+-            context.constant(7u32),
+-            Err(TranscriptError::InspectionUnavailable)
+-        ));
++        for mode in [InspectionMode::Full, InspectionMode::Disabled] {
++            for panic_in_sample in [false, true] {
++                let mut context = InspectionContext::new(mode);
++                assert_eq!(context.mode().unwrap(), mode);
++                context.expect_input("public");
++                let observed = Cell::new(0);
++                let panic = catch_unwind(AssertUnwindSafe(|| {
++                    context.observe_message("public", 3u32, |value| {
++                        observed.set(*value);
++                        if !panic_in_sample {
++                            panic!("native observation failed after mutation");
++                        }
++                    }).unwrap();
++                    let _ = context.sample::<u32>("alpha", || {
++                        panic!("native sampling failed");
++                    });
++                }));
++                assert!(panic.is_err());
++                assert_eq!(observed.get(), 3);
++                assert!(matches!(context.mode(), Err(TranscriptError::InspectionUnavailable)));
++
++                let sampled = Cell::new(false);
++                assert!(matches!(
++                    context.sample("later", || { sampled.set(true); 11u32 }),
++                    Err(TranscriptError::InspectionUnavailable)
++                ));
++                assert!(!sampled.get());
++                assert!(matches!(
++                    context.constant(7u32),
++                    Err(TranscriptError::InspectionUnavailable)
++                ));
++            }
++        }
+     }
+ 
+     #[cfg(feature = "test-utils")]
+diff --git a/fri/src/two_adic_pcs.rs b/fri/src/two_adic_pcs.rs
+index 25f353bad0d340270b0e53c335dbfe00baf764d3..0d199a688dfd3142039d27ba19457bc3d8e3ce03 100644
+--- a/fri/src/two_adic_pcs.rs
++++ b/fri/src/two_adic_pcs.rs
+@@ -40,7 +40,7 @@ use p3_util::{log2_strict_usize, reverse_bits_len, reverse_slice_index_bits};
+ use tracing::{debug_span, instrument};
+ 
+ #[cfg(feature = "fs-inspection")]
+-use fs_vuln_detection::{TaggedValue, TranscriptError};
++use fs_vuln_detection::{InspectionMode, TaggedValue, TranscriptError};
+ #[cfg(feature = "fs-inspection")]
+ use p3_challenger::fs::inspection::InspectionContext;
+ 
+@@ -292,6 +292,23 @@ impl<F: TwoAdicField, InputProof: Sync, InputError: Debug + Sync, EF: ExtensionF
+         let g_inv = F::two_adic_generator(log2_strict_usize(initial_height) + 1).inverse();
+         let mut factors = g_inv.shifted_powers(F::ONE.halve()).collect_n(initial_height);
+         reverse_slice_index_bits(&mut factors);
++        if inspection.mode()? == InspectionMode::Disabled {
++            // keep coefficients native and tag only the operand used by this pair
++            // retain the same operators so foreign full operands keep their errors and history
++            let mut current_beta = beta.clone();
++            for round in 0..log_arity {
++                values = values.chunks_exact(2).zip(&factors)
++                    .map(|(pair, factor)| {
++                        let factor = inspection.constant(*factor)?;
++                        fold_pair_with_inspection(&pair[0], &pair[1], &current_beta, &factor)
++                    })
++                    .collect::<Result<_, _>>()?;
++                if round + 1 < log_arity {
++                    current_beta = current_beta.map(|value| value.square())?;
++                }
++            }
++            return Ok(values);
++        }
+         let factors: Vec<_> = factors.into_iter()
+             .map(|factor| inspection.constant(factor))
+             .collect::<Result<_, _>>()?;
+diff --git a/fri/tests/disabled_inspection.rs b/fri/tests/disabled_inspection.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..476b329d37c53f77026184cdd4af9160d1b471c6
+--- /dev/null
++++ b/fri/tests/disabled_inspection.rs
+@@ -0,0 +1,155 @@
++#![cfg(feature = "fs-inspection")]
++
++use std::marker::PhantomData;
++use std::panic::{AssertUnwindSafe, catch_unwind};
++
++use fs_vuln_detection::{InspectionMode, TaggedValue, TranscriptError};
++use p3_baby_bear::BabyBear;
++use p3_challenger::fs::inspection::InspectionContext;
++use p3_field::extension::BinomialExtensionField;
++use p3_field::{ExtensionField, PrimeCharacteristicRing, TwoAdicField};
++use p3_fri::{FriFoldingStrategy, TwoAdicFriFolding};
++use p3_goldilocks::Goldilocks;
++use p3_matrix::dense::RowMajorMatrixView;
++
++type Challenge = BinomialExtensionField<BabyBear, 4>;
++
++fn fold(
++    context: &mut InspectionContext,
++    beta: &TaggedValue<Challenge>,
++    log_arity: usize,
++    values: Vec<TaggedValue<Challenge>>
++) -> Result<Vec<TaggedValue<Challenge>>, TranscriptError> {
++    FriFoldingStrategy::<BabyBear, Challenge>::fold_matrix_with_inspection(
++        &TwoAdicFriFolding::<(), ()>(PhantomData), beta, log_arity, values, context
++    )
++}
++
++fn invalidate(context: &mut InspectionContext) {
++    let panic = catch_unwind(AssertUnwindSafe(|| {
++        let _ = context.observe_message("panic", 0u32, |_| panic!("native observation failed"));
++    }));
++    assert!(panic.is_err());
++    assert!(matches!(context.mode(), Err(TranscriptError::InspectionUnavailable)));
++}
++
++#[test]
++fn disabled_folding_matches_native() {
++    fn check<F: TwoAdicField, EF: ExtensionField<F>>() {
++        let folding = TwoAdicFriFolding::<(), ()>(PhantomData);
++        for log_arity in 1..=4 {
++            for height in [1, 64] {
++                for beta_value in [0, 17] {
++                    let raw: Vec<_> = (0..height << log_arity)
++                        .map(|index| EF::from_usize(index * 17 + 3)).collect();
++                    let mut context = InspectionContext::new(InspectionMode::Disabled);
++                    let beta = context.constant(EF::from_u32(beta_value)).unwrap();
++                    let tagged = raw.iter().map(|&value| context.track_local_value(value).unwrap())
++                        .collect();
++                    let expected = FriFoldingStrategy::<F, EF>::fold_matrix(
++                        &folding, *beta.value(), log_arity,
++                        RowMajorMatrixView::new(&raw, 1 << log_arity)
++                    );
++                    let actual = FriFoldingStrategy::<F, EF>::fold_matrix_with_inspection(
++                        &folding, &beta, log_arity, tagged, &mut context
++                    ).unwrap();
++                    assert_eq!(actual.iter().map(|value| *value.value()).collect::<Vec<_>>(), expected);
++                    assert_eq!(context.mode().unwrap(), InspectionMode::Disabled);
++                }
++            }
++        }
++    }
++
++    check::<BabyBear, Challenge>();
++    check::<Goldilocks, BinomialExtensionField<Goldilocks, 2>>();
++}
++
++#[test]
++fn disabled_folding_preserves_foreign_operand_errors() {
++    for log_arity in 1..=4 {
++        for full_mask in 1..8 {
++            let mut full = InspectionContext::new(InspectionMode::Full);
++            full.expect_input("public");
++            full.observe_message("public", 7u32, |_| {}).unwrap();
++            full.expect_input("codeword");
++            full.observe_commitment("codeword", 11u32, |_| {}).unwrap();
++            let full_beta = full.sample_tagged("beta", || Challenge::from_u32(17)).unwrap();
++            let left = full.bind_committed_value("codeword", Challenge::from_u32(3)).unwrap();
++            let right = full.bind_committed_value("codeword", Challenge::from_u32(5)).unwrap();
++            let mut disabled = InspectionContext::new(InspectionMode::Disabled);
++            let beta = if full_mask & 4 != 0 {
++                full_beta
++            } else {
++                disabled.constant(Challenge::from_u32(17)).unwrap()
++            };
++            let first = if full_mask & 1 != 0 {
++                left.clone()
++            } else {
++                disabled.track_local_value(*left.value()).unwrap()
++            };
++            let second = if full_mask & 2 != 0 {
++                right
++            } else {
++                disabled.track_local_value(*right.value()).unwrap()
++            };
++            let mut values = vec![first, second];
++            values.extend((2..1 << log_arity).map(|index| {
++                disabled.track_local_value(Challenge::from_usize(index + 3)).unwrap()
++            }));
++            assert!(matches!(fold(&mut disabled, &beta, log_arity, values),
++                Err(TranscriptError::DifferentTranscripts)));
++
++            // diagnostics expose the next origin id, detecting skipped full intermediates
++            // the first five origins are public, commitment, beta and two bound values
++            let expected_intermediates = match full_mask {
++                3 => 3,
++                7 => 4,
++                _ => 0
++            };
++            let marker = left.map(|value| *value).unwrap();
++            full.observe_commitment("later", 13u32, |_| {}).unwrap();
++            let later = full.bind_committed_value("later", Challenge::from_u32(19)).unwrap();
++            match marker + later {
++                Err(TranscriptError::SuspiciousCrossRoundInteraction(first, second)) => {
++                    assert_eq!(first, format!("operation #{}", 5 + expected_intermediates));
++                    assert_eq!(second, "later");
++                }
++                result => panic!("unexpected round diagnostic: {result:?}")
++            }
++        }
++    }
++}
++
++#[test]
++fn disabled_folding_rejects_unavailable_context() {
++    let mut context = InspectionContext::new(InspectionMode::Disabled);
++    let beta = context.constant(Challenge::from_u32(17)).unwrap();
++    let values = [3, 5].into_iter()
++        .map(|value| context.track_local_value(Challenge::from_u32(value)).unwrap()).collect();
++    invalidate(&mut context);
++    assert!(matches!(fold(&mut context, &beta, 1, values),
++        Err(TranscriptError::InspectionUnavailable)));
++}
++
++#[test]
++fn disabled_folding_keeps_shape_errors() {
++    for unavailable in [false, true] {
++        for (log_arity, count) in [(0, 2), (1, 0), (2, 3), (1, 6)] {
++            let mut context = InspectionContext::new(InspectionMode::Disabled);
++            let beta = context.constant(Challenge::from_u32(17)).unwrap();
++            let values = (0..count).map(|index| {
++                context.track_local_value(Challenge::from_usize(index + 3)).unwrap()
++            }).collect();
++            if unavailable {
++                invalidate(&mut context);
++            }
++            let panic = catch_unwind(AssertUnwindSafe(|| {
++                let _ = fold(&mut context, &beta, log_arity, values);
++            }));
++            assert!(panic.is_err());
++            if !unavailable {
++                assert_eq!(context.mode().unwrap(), InspectionMode::Disabled);
++            }
++        }
++    }
++}

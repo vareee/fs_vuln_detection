@@ -1,0 +1,74 @@
+--- a/transcript.rs
++++ b/transcript.rs
+@@ -499,6 +499,7 @@
+ where T: Clone + std::ops::Add<U>, U: Clone {
+     type Output = <T as std::ops::Add<U>>::Output;
+ 
++    #[inline(always)]
+     fn checked_add(&self, rhs: &U) -> Result<Self::Output, TranscriptError> {
+         Ok(self.clone() + rhs.clone())
+     }
+@@ -508,6 +509,7 @@
+ where T: Clone + std::ops::Sub<U>, U: Clone {
+     type Output = <T as std::ops::Sub<U>>::Output;
+ 
++    #[inline(always)]
+     fn checked_sub(&self, rhs: &U) -> Result<Self::Output, TranscriptError> {
+         Ok(self.clone() - rhs.clone())
+     }
+@@ -517,6 +519,7 @@
+ where T: Clone + std::ops::Mul<U>, U: Clone {
+     type Output = <T as std::ops::Mul<U>>::Output;
+ 
++    #[inline(always)]
+     fn checked_mul(&self, rhs: &U) -> Result<Self::Output, TranscriptError> {
+         Ok(self.clone() * rhs.clone())
+     }
+@@ -564,6 +567,7 @@
+         impl<Rhs: Borrow<TaggedValue>> std::ops::$operator<Rhs> for TaggedValue {
+             type Output = Result<TaggedValue, TranscriptError>;
+ 
++            #[inline(always)]
+             fn $method(self, other: Rhs) -> Self::Output {
+                 self.$checked_method(other.borrow())
+             }
+@@ -572,6 +576,7 @@
+         impl<Rhs: Borrow<TaggedValue>> std::ops::$operator<Rhs> for &TaggedValue {
+             type Output = Result<TaggedValue, TranscriptError>;
+ 
++            #[inline(always)]
+             fn $method(self, other: Rhs) -> Self::Output {
+                 self.$checked_method(other.borrow())
+             }
+@@ -581,6 +586,7 @@
+         where T: Clone + std::ops::$operator<U>, U: Clone {
+             type Output = Result<TaggedValue<<T as std::ops::$operator<U>>::Output>, TranscriptError>;
+ 
++            #[inline(always)]
+             fn $method(self, other: TaggedValue<U>) -> Self::Output {
+                 self.$checked_method(&other)
+             }
+@@ -590,6 +596,7 @@
+         where T: Clone + std::ops::$operator<U>, U: Clone {
+             type Output = Result<TaggedValue<<T as std::ops::$operator<U>>::Output>, TranscriptError>;
+ 
++            #[inline(always)]
+             fn $method(self, other: &TaggedValue<U>) -> Self::Output {
+                 self.$checked_method(other)
+             }
+@@ -599,6 +606,7 @@
+         where T: Clone + std::ops::$operator<U>, U: Clone {
+             type Output = Result<TaggedValue<<T as std::ops::$operator<U>>::Output>, TranscriptError>;
+ 
++            #[inline(always)]
+             fn $method(self, other: TaggedValue<U>) -> Self::Output {
+                 self.$checked_method(&other)
+             }
+@@ -608,6 +616,7 @@
+         where T: Clone + std::ops::$operator<U>, U: Clone {
+             type Output = Result<TaggedValue<<T as std::ops::$operator<U>>::Output>, TranscriptError>;
+ 
++            #[inline(always)]
+             fn $method(self, other: &TaggedValue<U>) -> Self::Output {
+                 self.$checked_method(other)
+             }

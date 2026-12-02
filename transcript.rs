@@ -235,6 +235,8 @@ impl<T> TaggedValue<T> {
         } else { Ok(()) }
     }
 
+    // keep journal bookkeeping out of the disabled arithmetic path
+    #[inline(never)]
     fn record_origin<U>(
         &self,
         operation: OriginOperation,
@@ -260,6 +262,7 @@ impl<T> TaggedValue<T> {
         })
     }
 
+    #[inline(always)]
     fn record_binary<U, V>(
         &self,
         other: &TaggedValue<U>,
@@ -278,6 +281,7 @@ impl<T> TaggedValue<T> {
         self.record_origin(operation(left, right), compute)
     }
 
+    #[inline(always)]
     fn record_ternary<U, V, W>(
         &self,
         second: &TaggedValue<U>,
@@ -301,6 +305,7 @@ impl<T> TaggedValue<T> {
         self.record_origin(operation(first_id, second_id, third_id), compute)
     }
 
+    #[inline(always)]
     fn record_unary<U>(
         &self,
         operation: impl FnOnce(usize) -> OriginOperation,
@@ -1032,12 +1037,10 @@ impl<B> TranscriptInspector<B> {
     {
         self.validate_element(name, category)?;
         let value = B::into_value(value);
-        let inspection = Arc::clone(&self.inspection);
-        let mut origins = if self.inspections_enabled() {
-            Some(inspection.lock().map_err(|_| TranscriptError::InspectionStatePoisoned)?)
-        } else {
-            None
-        };
+        let inspection = self.inspections_enabled().then(|| Arc::clone(&self.inspection));
+        let mut origins = inspection.as_ref().map(|inspection| {
+            inspection.lock().map_err(|_| TranscriptError::InspectionStatePoisoned)
+        }).transpose()?;
         if category != ObjectCategory::Constant {
             self.backend.observe(name, &value);
         }
@@ -1312,8 +1315,8 @@ impl<B> TranscriptInspector<B> {
         generate: impl FnOnce(&mut B) -> Vec<T>
     ) -> Result<Vec<TaggedValue<T>>, TranscriptError> {
         let used_set = self.validate_challenge_batch(challenge_names, used_names)?;
-        let inspection = Arc::clone(&self.inspection);
-        if self.inspections_enabled() {
+        let inspection = self.inspections_enabled().then(|| Arc::clone(&self.inspection));
+        if let Some(inspection) = &inspection {
             // reject an unavailable journal before changing the native transcript
             drop(inspection.lock().map_err(|_| TranscriptError::InspectionStatePoisoned)?);
         }
@@ -1321,11 +1324,9 @@ impl<B> TranscriptInspector<B> {
         // callbacks run without the journal lock, as the original hash implementation did
         let values = generate(&mut self.backend);
         debug_assert_eq!(values.len(), challenge_names.len());
-        let mut origins = if self.inspections_enabled() {
-            Some(inspection.lock().map_err(|_| TranscriptError::InspectionStatePoisoned)?)
-        } else {
-            None
-        };
+        let mut origins = inspection.as_ref().map(|inspection| {
+            inspection.lock().map_err(|_| TranscriptError::InspectionStatePoisoned)
+        }).transpose()?;
         let mut tagged_challenges = Vec::with_capacity(challenge_names.len());
         for (challenge_name, value) in challenge_names.iter().zip(values) {
             let tagged = self.register_with_origin(
@@ -1397,14 +1398,25 @@ impl<B> TranscriptInspector<B> {
         self.track_input(value, OriginOperation::LocalInput)
     }
 
+    #[inline(always)]
     fn track_input<T>(
         &self,
         value: T,
         operation: OriginOperation
     ) -> Result<TaggedValue<T>, TranscriptError> {
         if !self.inspections_enabled() {
-            return Ok(TaggedValue::new(value, self.transcript_id));
+            // disabled inspectors always use the nil transcript identity
+            return Ok(TaggedValue::new(value, Uuid::nil()));
         }
+        self.record_input(value, operation)
+    }
+
+    #[inline(never)]
+    fn record_input<T>(
+        &self,
+        value: T,
+        operation: OriginOperation
+    ) -> Result<TaggedValue<T>, TranscriptError> {
         let mut origins = self.inspection.lock()
             .map_err(|_| TranscriptError::InspectionStatePoisoned)?;
         let origin = ValueOrigin::from_operation(operation, &origins)?;
@@ -1440,15 +1452,15 @@ impl<B> TranscriptInspector<B> {
     pub fn bind_committed_response<T>(
         &self,
         commitment_label: &str,
-        response: TaggedValue<T>
+        mut response: TaggedValue<T>
     ) -> Result<TaggedValue<T>, TranscriptError> {
         let source = if self.inspections_enabled() {
             if response.transcript_id != self.transcript_id
-                || !Weak::ptr_eq(&response.inspection, &Arc::downgrade(&self.inspection))
+                || !std::ptr::eq(response.inspection.as_ptr(), Arc::as_ptr(&self.inspection))
             {
                 return Err(TranscriptError::DifferentTranscripts);
             }
-            Some(response.origin_id.ok_or(TranscriptError::InspectionUnavailable)?)
+            Some((response.origin_id.ok_or(TranscriptError::InspectionUnavailable)?, &mut response.inspection))
         } else {
             None
         };
@@ -1459,7 +1471,7 @@ impl<B> TranscriptInspector<B> {
         &self,
         commitment_label: &str,
         value: T,
-        source: Option<usize>
+        source: Option<(usize, &mut Weak<Mutex<OriginJournal>>)>
     ) -> Result<TaggedValue<T>, TranscriptError> {
         let (label, commitment) = self.elements.get_key_value(commitment_label)
             .ok_or_else(|| TranscriptError::UnknownElement(commitment_label.to_string()))?;
@@ -1474,10 +1486,11 @@ impl<B> TranscriptInspector<B> {
         let commitment_id = commitment.origin_id.ok_or(TranscriptError::InspectionUnavailable)?;
         let mut origins = self.inspection.lock()
             .map_err(|_| TranscriptError::InspectionStatePoisoned)?;
-        if source.is_some_and(|id| id >= origins.len()) {
+        let source_id = source.as_ref().map(|(id, _)| *id);
+        if source_id.is_some_and(|id| id >= origins.len()) {
             return Err(TranscriptError::InspectionUnavailable);
         }
-        if source.is_some_and(|id| id >= commitment_id) {
+        if source_id.is_some_and(|id| id >= commitment_id) {
             return Err(TranscriptError::TypeError(
                 "A computed value must precede the commitment that binds it".to_string()
             ));
@@ -1485,18 +1498,23 @@ impl<B> TranscriptInspector<B> {
         let commitment_origin = origins.get(commitment_id)
             .ok_or(TranscriptError::InspectionUnavailable)?;
         let origin = ValueOrigin {
-            operation: OriginOperation::CommittedValue { commitment: commitment_id, source },
+            operation: OriginOperation::CommittedValue { commitment: commitment_id, source: source_id },
             submitted_rounds: commitment_origin.submitted_rounds.clone(),
             latest_challenge: commitment_origin.latest_challenge,
             required_challenge_round: commitment_origin.required_challenge_round,
             label: Some(Arc::clone(label))
         };
         let origin_id = origins.push(origin);
+        // reuse the consumed response link only after all checks and the journal append succeed
+        let inspection = match source {
+            Some((_, link)) => std::mem::take(link),
+            None => Arc::downgrade(&self.inspection)
+        };
         Ok(TaggedValue {
             value,
             transcript_id: self.transcript_id,
             origin_id: Some(origin_id),
-            inspection: Arc::downgrade(&self.inspection)
+            inspection
         })
     }
 
@@ -1528,7 +1546,7 @@ impl<B> TranscriptInspector<B> {
             );
         }
         let source = response.origin_id.ok_or(TranscriptError::InspectionUnavailable)?;
-        if !Weak::ptr_eq(&response.inspection, &Arc::downgrade(&self.inspection)) {
+        if !std::ptr::eq(response.inspection.as_ptr(), Arc::as_ptr(&self.inspection)) {
             return Err(TranscriptError::DifferentTranscripts);
         }
         let inspection = Arc::clone(&self.inspection);
@@ -1637,6 +1655,10 @@ impl<D: Digest> FSHash for D {
 #[cfg(test)]
 #[path = "tests/support/journal_storage.rs"]
 mod journal_storage_tests;
+#[cfg(test)]
+#[path = "tests/support/origin_identity.rs"]
+mod origin_identity_tests;
+
 
 #[cfg(test)]
 mod tests {

@@ -155,11 +155,37 @@ fn run_rounds(mode: InspectionMode, rounds: usize) -> TranscriptInspector {
     transcript
 }
 
+fn run_unions(mode: InspectionMode, operations: usize) -> TranscriptInspector {
+    let mut transcript = TranscriptInspector::with_mode(b"memory/unions/v1", mode);
+    transcript.add_generator("g", BigInt::from(2)).unwrap();
+    let mut names = vec!["g".to_string()];
+    let mut messages = Vec::new();
+    let mut challenge = None;
+    for round in 0..3 {
+        let name = format!("m_{round}");
+        messages.push(transcript.add_message(&name, BigInt::from(round + 3)).unwrap());
+        names.push(name);
+        let used: Vec<_> = names.iter().map(String::as_str).collect();
+        challenge = Some(transcript.record_challenge::<Sha3_256>(
+            &format!("e_{round}"), &used, &BigInt::from(97)
+        ).unwrap());
+    }
+    let challenge = challenge.unwrap();
+    let covered: Vec<_> = messages.iter().map(|message| (&challenge * message).unwrap()).collect();
+    let left = (&covered[0] + &covered[1]).unwrap();
+    let right = (&covered[1] + &covered[2]).unwrap();
+    // each result creates a fresh union of overlapping multi-round inputs
+    for _ in 0..operations {
+        std::hint::black_box((&left + &right).unwrap());
+    }
+    transcript
+}
+
 fn main() {
     let arguments: Vec<String> = std::env::args().collect();
     assert!(
         (4..=5).contains(&arguments.len()),
-        "usage: memory_usage <full|disabled> <count> <challenges-per-round> [legacy|chain|rounds]"
+        "usage: memory_usage <full|disabled> <count> <challenges-per-round> [legacy|chain|rounds|unions]"
     );
     let mode = parse_mode(&arguments[1]);
     let count = arguments[2].parse::<usize>().expect("count must be an integer");
@@ -170,12 +196,12 @@ fn main() {
     assert!(count > 0, "count must be greater than zero");
     assert!(challenges > 0, "challenges-per-round must be greater than zero");
     assert!(
-        matches!(scenario, "legacy" | "chain" | "rounds"),
-        "scenario must be 'legacy', 'chain' or 'rounds'"
+        matches!(scenario, "legacy" | "chain" | "rounds" | "unions"),
+        "scenario must be 'legacy', 'chain', 'rounds' or 'unions'"
     );
     assert!(
         scenario == "legacy" || challenges == 1,
-        "chain and rounds scenarios use exactly one challenge per round"
+        "chain, rounds and unions scenarios use exactly one challenge per round"
     );
 
     CURRENT.store(0, Ordering::Relaxed);
@@ -184,6 +210,7 @@ fn main() {
     let transcript = match scenario {
         "chain" => run_chain(mode, count),
         "rounds" => run_rounds(mode, count),
+        "unions" => run_unions(mode, count),
         _ => run_protocol(mode, count, challenges)
     };
     ENABLED.store(false, Ordering::Relaxed);

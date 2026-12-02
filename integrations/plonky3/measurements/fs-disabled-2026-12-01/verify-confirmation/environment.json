@@ -1,0 +1,21 @@
+{
+  "started_utc": "2026-12-01T20:23:35Z",
+  "arguments": {
+    "before": "/tmp/fs-disabled-work/before/inspection_time",
+    "after": "/tmp/fs-disabled-work/candidate/inspection_time",
+    "workdir": "/home/vare/projets/plonky3-fs-inspection",
+    "output": "/tmp/fs-disabled-work/verify-candidate",
+    "cpu": 0
+  },
+  "sha256": {
+    "before": "daf8a56f86390ea70ecbed73e045a7a02943471959850e0ca35388cf65e33762",
+    "after": "efbc452b5093e5724c76dbda5d13466786d538c3eba685dd92e9c988c8759c42"
+  },
+  "seed": 20261201,
+  "batches": 4,
+  "samples_per_process": 25,
+  "warmup": 5,
+  "method": "serial CPU-pinned verify timings; each case has two before-first and two after-first process pairs; order assigned before running; no sample filtering",
+  "finished_utc": "2026-12-01T20:23:45Z",
+  "sample_rows": 3600
+}

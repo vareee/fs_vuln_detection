@@ -442,6 +442,12 @@ wrapper. Measurements are in
 [integrations/plonky3/JOURNAL.md](integrations/plonky3/JOURNAL.md), with the
 subsequent append/access optimization in
 [integrations/plonky3/JOURNAL_SPEED.md](integrations/plonky3/JOURNAL_SPEED.md).
+Disabled fast paths and FRI coefficient storage are optimized separately;
+see [integrations/plonky3/DISABLED.md](integrations/plonky3/DISABLED.md)
+for unchanged API behavior, regression checks and measured remaining overhead.
+Full response binding also avoids temporary weak references and reuses the
+consumed response link after successful validation; measurements are in
+[integrations/plonky3/FULL.md](integrations/plonky3/FULL.md).
 
 This is not a bounded-memory trace: many distinct growing submitted sets can still require memory
 proportional to the number of records times their round counts. See

@@ -20,7 +20,7 @@ measurement harness and recorded results.
 
 ## Package contents
 
-- `patches/`: six ordered source patches
+- `patches/`: seven ordered source patches
 - `prepare.py`: applies the series to an existing clean checkout at the pinned revision
 - `Cargo.lock.snapshot`: the saved workspace lockfile used with the integration
 - [PERFORMANCE.md](PERFORMANCE.md): measurement scope, method, results and reproduction commands
@@ -28,6 +28,8 @@ measurement harness and recorded results.
 - [OPTIMIZATION.md](OPTIMIZATION.md): arithmetic constant/label optimization and before/after results
 - [JOURNAL.md](JOURNAL.md): chunked journal storage with preserved history and before/after measurements
 - [JOURNAL_SPEED.md](JOURNAL_SPEED.md): journal append/access optimization with speed and memory comparisons
+- [DISABLED.md](DISABLED.md): Disabled arithmetic/FRI optimization and before/after results
+- [FULL.md](FULL.md): Full response-binding optimization, memory checks and timing confirmation
 - `measurements/`: raw samples, summary CSV, environment and source fingerprints
 
 The patches are separated by functionality:
@@ -38,6 +40,7 @@ The patches are separated by functionality:
 4. separate timing/allocation probes and the serial measurement runner
 5. allocation stack profiling and isolated native/scalar/Full/Disabled folding measurements
 6. direct arithmetic-constant registration optimization and interleaved before/after comparison
+7. Disabled coefficient-buffer optimization, mode accessor and arithmetic/error regressions
 
 The saved lockfile records the dependencies used with the integration, including
 the mechanism and integration test dependencies.

@@ -1,0 +1,21 @@
+{
+  "started_utc": "2026-12-01T20:44:19Z",
+  "arguments": {
+    "before": "/tmp/fs-full-work/before/inspection_time",
+    "after": "/tmp/fs-full-work/after/inspection_time",
+    "workdir": "/home/vare/projets/plonky3-fs-inspection",
+    "output": "/tmp/fs-full-work/confirmation",
+    "cpu": 0
+  },
+  "sha256": {
+    "before": "efbc452b5093e5724c76dbda5d13466786d538c3eba685dd92e9c988c8759c42",
+    "after": "a2d807a4da0fc863b328c7cff584416fe3e617600a45352948cbb27e9f60085a"
+  },
+  "seed": 20261201,
+  "batches": 4,
+  "samples_per_process": 25,
+  "warmup": 5,
+  "method": "serial CPU-pinned prove timings; each case has two before-first and two after-first process pairs; order assigned before running; no sample filtering",
+  "finished_utc": "2026-12-01T20:45:54Z",
+  "sample_rows": 2400
+}

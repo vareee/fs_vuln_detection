@@ -1,0 +1,454 @@
+--- a/transcript.rs
++++ b/transcript.rs
+@@ -640,11 +640,55 @@
+     TestInput,
+ }
+ 
++// common singleton sets stay inline, while larger immutable sets share their storage
++#[derive(Debug, Clone)]
++enum SubmittedRounds {
++    Empty,
++    Single(usize),
++    Multiple(Arc<Vec<usize>>),
++}
++
++impl SubmittedRounds {
++    fn from_sorted(rounds: Vec<usize>) -> Self {
++        debug_assert!(rounds.windows(2).all(|pair| pair[0] < pair[1]));
++        match rounds.len() {
++            0 => Self::Empty,
++            1 => Self::Single(rounds[0]),
++            _ => Self::Multiple(Arc::new(rounds))
++        }
++    }
++
++    fn as_slice(&self) -> &[usize] {
++        match self {
++            Self::Empty => &[],
++            Self::Single(round) => std::slice::from_ref(round),
++            Self::Multiple(rounds) => rounds.as_slice()
++        }
++    }
++
++    fn is_empty(&self) -> bool {
++        matches!(self, Self::Empty)
++    }
++}
++
++impl PartialEq for SubmittedRounds {
++    fn eq(&self, other: &Self) -> bool {
++        match (self, other) {
++            (Self::Empty, Self::Empty) => true,
++            (Self::Single(left), Self::Single(right)) => left == right,
++            (Self::Multiple(left), Self::Multiple(right)) => Arc::ptr_eq(left, right) || left == right,
++            _ => false
++        }
++    }
++}
++
++impl Eq for SubmittedRounds {}
++
+ #[derive(Debug, Clone, PartialEq, Eq)]
+ struct ValueOrigin {
+     operation: OriginOperation,
+-    // none or a nonempty sorted unique set, shared when an operation does not change it
+-    submitted_rounds: Option<Arc<[usize]>>,
++    // canonical sorted unique set, shared when a multi-round operation does not change it
++    submitted_rounds: SubmittedRounds,
+     // only the latest challenge round is needed by the heuristic
+     latest_challenge: Option<usize>,
+     // required challenge boundary for submitted inputs, zero for neutral origins
+@@ -745,10 +789,10 @@
+         right_id: usize,
+         latest_challenge: Option<usize>
+     ) -> Result<(), TranscriptError> {
+-        let (Some(left_rounds), Some(right_rounds)) = (&left.submitted_rounds, &right.submitted_rounds) else {
++        if left.submitted_rounds.is_empty() || right.submitted_rounds.is_empty() {
+             return Ok(());
+-        };
+-        if Arc::ptr_eq(left_rounds, right_rounds) || left_rounds == right_rounds {
++        }
++        if left.submitted_rounds == right.submitted_rounds {
+             return Ok(());
+         }
+         let required_round = left.required_challenge_round.max(right.required_challenge_round);
+@@ -765,50 +809,58 @@
+     }
+ 
+     fn merge_submitted_rounds(
+-        left: &Option<Arc<[usize]>>,
+-        right: &Option<Arc<[usize]>>
+-    ) -> Option<Arc<[usize]>> {
+-        let (Some(left), Some(right)) = (left, right) else {
+-            return left.as_ref().or(right.as_ref()).cloned();
++        left: &SubmittedRounds,
++        right: &SubmittedRounds
++    ) -> SubmittedRounds {
++        if left.is_empty() {
++            return right.clone();
++        }
++        if right.is_empty() || left == right {
++            return left.clone();
++        }
++        let left_values = left.as_slice();
++        let right_values = right.as_slice();
++        let (smaller, larger) = if left_values.len() < right_values.len() {
++            (left, right)
++        } else {
++            (right, left)
+         };
+-        if Arc::ptr_eq(left, right) || left == right {
+-            return Some(Arc::clone(left));
+-        }
+-        let (smaller, larger) = if left.len() < right.len() { (left, right) } else { (right, left) };
+-        if smaller.len() < larger.len() {
++        let smaller_values = smaller.as_slice();
++        let larger_values = larger.as_slice();
++        if smaller_values.len() < larger_values.len() {
+             let mut index = 0;
+-            for round in larger.iter() {
+-                if smaller.get(index) == Some(round) {
++            for round in larger_values {
++                if smaller_values.get(index) == Some(round) {
+                     index += 1;
+-                    if index == smaller.len() {
+-                        return Some(Arc::clone(larger));
++                    if index == smaller_values.len() {
++                        return larger.clone();
+                     }
+                 }
+             }
+         }
+ 
+-        let mut merged = Vec::with_capacity(left.len() + right.len());
++        let mut merged = Vec::with_capacity(left_values.len() + right_values.len());
+         let (mut left_index, mut right_index) = (0, 0);
+-        while left_index < left.len() && right_index < right.len() {
+-            match left[left_index].cmp(&right[right_index]) {
++        while left_index < left_values.len() && right_index < right_values.len() {
++            match left_values[left_index].cmp(&right_values[right_index]) {
+                 std::cmp::Ordering::Less => {
+-                    merged.push(left[left_index]);
++                    merged.push(left_values[left_index]);
+                     left_index += 1;
+                 }
+                 std::cmp::Ordering::Greater => {
+-                    merged.push(right[right_index]);
++                    merged.push(right_values[right_index]);
+                     right_index += 1;
+                 }
+                 std::cmp::Ordering::Equal => {
+-                    merged.push(left[left_index]);
++                    merged.push(left_values[left_index]);
+                     left_index += 1;
+                     right_index += 1;
+                 }
+             }
+         }
+-        merged.extend_from_slice(&left[left_index..]);
+-        merged.extend_from_slice(&right[right_index..]);
+-        Some(merged.into())
++        merged.extend_from_slice(&left_values[left_index..]);
++        merged.extend_from_slice(&right_values[right_index..]);
++        SubmittedRounds::from_sorted(merged)
+     }
+ 
+     fn from_operation(
+@@ -864,9 +916,9 @@
+             OriginOperation::Registered { .. } | OriginOperation::CommittedValue { .. } => {
+                 return Err(TranscriptError::InspectionUnavailable);
+             }
+-            OriginOperation::LocalInput | OriginOperation::Constant => (None, None, 0),
++            OriginOperation::LocalInput | OriginOperation::Constant => (SubmittedRounds::Empty, None, 0),
+             #[cfg(test)]
+-            OriginOperation::TestInput => (None, None, 0)
++            OriginOperation::TestInput => (SubmittedRounds::Empty, None, 0)
+         };
+         Ok(Self { operation, submitted_rounds, latest_challenge, required_challenge_round, label: None })
+     }
+@@ -1086,9 +1138,9 @@
+                     submitted_rounds: if matches!(category,
+                         ObjectCategory::Constant | ObjectCategory::Generator | ObjectCategory::Challenge
+                     ) {
+-                        None
++                        SubmittedRounds::Empty
+                     } else {
+-                        Some(Arc::from([self.round]))
++                        SubmittedRounds::Single(self.round)
+                     },
+                     latest_challenge: (category == ObjectCategory::Challenge).then_some(self.round),
+                     required_challenge_round: match category {
+@@ -1649,6 +1701,10 @@
+ #[cfg(test)]
+ #[path = "tests/support/journal_storage.rs"]
+ mod journal_storage_tests;
++#[cfg(test)]
++#[path = "tests/support/origin_identity.rs"]
++mod origin_identity_tests;
++
+ 
+ #[cfg(test)]
+ mod tests {
+@@ -1699,9 +1755,9 @@
+         assert_eq!(origin.operation, OriginOperation::CommittedValue {
+             commitment: commitment_id, source: Some(source)
+         });
+-        assert_eq!(origin.submitted_rounds.as_deref(), Some([1].as_slice()));
++        assert_eq!(origin.submitted_rounds.as_slice(), [1].as_slice());
+         assert_eq!(origin.latest_challenge, None);
+-        assert_eq!(origins[source].submitted_rounds.as_deref(), Some([0].as_slice()));
++        assert_eq!(origins[source].submitted_rounds.as_slice(), [0].as_slice());
+         assert_eq!(origins[source].latest_challenge, Some(0));
+         assert_eq!(transcript.index, index);
+         assert_eq!(transcript.round, round);
+@@ -1726,7 +1782,7 @@
+             if mode == InspectionMode::Full {
+                 let origin = &origins[value.origin_id.unwrap()];
+                 assert_eq!(origin.operation, OriginOperation::LocalInput);
+-                assert!(origin.submitted_rounds.is_none());
++                assert!(origin.submitted_rounds.is_empty());
+                 assert!(origin.latest_challenge.is_none());
+             } else {
+                 assert!(origins.is_empty());
+@@ -2029,7 +2085,7 @@
+ 
+         let origins = transcript.inspection.lock().unwrap();
+         let origin = &origins[response.origin_id.unwrap()];
+-        assert_eq!(origin.submitted_rounds.as_deref(), Some([0].as_slice()));
++        assert_eq!(origin.submitted_rounds.as_slice(), [0].as_slice());
+         assert_eq!(origin.latest_challenge, Some(0));
+     }
+ 
+@@ -2227,7 +2283,7 @@
+             .is_ok());
+         let origins = transcript.inspection.lock().unwrap();
+         let mixed = &origins[transcript.elements["mixed"].origin_id.unwrap()];
+-        assert_eq!(mixed.submitted_rounds.as_deref(), Some((0..ROUND_COUNT).collect::<Vec<_>>().as_slice()));
++        assert_eq!(mixed.submitted_rounds.as_slice(), (0..ROUND_COUNT).collect::<Vec<_>>().as_slice());
+         assert_eq!(mixed.latest_challenge, Some(ROUND_COUNT - 1));
+     }
+ 
+@@ -2798,19 +2854,19 @@
+         let origins = transcript.inspection.lock().unwrap();
+         let origin = |value: &TaggedValue| &origins[value.origin_id.unwrap()];
+         for value in [&constant, &generator] {
+-            assert!(origin(value).submitted_rounds.is_none());
++            assert!(origin(value).submitted_rounds.is_empty());
+             assert!(origin(value).latest_challenge.is_none());
+         }
+         for value in [&message, &sum] {
+-            assert_eq!(origin(value).submitted_rounds.as_deref(), Some([0].as_slice()));
++            assert_eq!(origin(value).submitted_rounds.as_slice(), [0].as_slice());
+             assert!(origin(value).latest_challenge.is_none());
+         }
+         for value in [&challenge, &challenge_alias] {
+-            assert!(origin(value).submitted_rounds.is_none());
++            assert!(origin(value).submitted_rounds.is_empty());
+             assert_eq!(origin(value).latest_challenge, Some(0));
+         }
+         for value in [&product, &alias] {
+-            assert_eq!(origin(value).submitted_rounds.as_deref(), Some([0].as_slice()));
++            assert_eq!(origin(value).submitted_rounds.as_slice(), [0].as_slice());
+             assert_eq!(origin(value).latest_challenge, Some(0));
+         }
+         assert_eq!(transcript.elements["alias"].round, 2);
+@@ -2836,7 +2892,7 @@
+         let origins = transcript.inspection.lock().unwrap();
+         for value in [&response, &alias] {
+             let origin = &origins[value.origin_id.unwrap()];
+-            assert_eq!(origin.submitted_rounds.as_deref(), Some([1].as_slice()));
++            assert_eq!(origin.submitted_rounds.as_slice(), [1].as_slice());
+             assert_eq!(origin.required_challenge_round, 0);
+             assert_eq!(origin.latest_challenge, None);
+         }
+@@ -2874,7 +2930,7 @@
+                         factor.origin_id.unwrap(), a.origin_id.unwrap(), b.origin_id.unwrap()
+                     ));
+                     let origin = &origins[before.len()];
+-                    assert_eq!(origin.submitted_rounds.as_deref(), Some([0, 1, 2].as_slice()));
++                    assert_eq!(origin.submitted_rounds.as_slice(), [0, 1, 2].as_slice());
+                     assert_eq!(origin.latest_challenge, Some(2));
+                     assert_eq!(origin.required_challenge_round, 2);
+                 }
+@@ -2930,13 +2986,9 @@
+     fn test_round_sets() {
+         let rounds = |bits: usize| (0..4).filter(|round| bits & (1 << round) != 0).collect::<HashSet<_>>();
+         let compact = |rounds: &HashSet<usize>| {
+-            if rounds.is_empty() {
+-                None
+-            } else {
+-                let mut sorted: Vec<_> = rounds.iter().copied().collect();
+-                sorted.sort_unstable();
+-                Some(Arc::<[usize]>::from(sorted))
+-            }
++            let mut sorted: Vec<_> = rounds.iter().copied().collect();
++            sorted.sort_unstable();
++            SubmittedRounds::from_sorted(sorted)
+         };
+         // exercise synthetic summaries, including equal maxima but different submitted sets
+         for left_bits in 0..16 {
+@@ -2988,7 +3040,7 @@
+         let rounds = |bits: usize| {
+             let values: Vec<_> = values.iter().enumerate()
+                 .filter_map(|(index, round)| (bits & (1 << index) != 0).then_some(*round)).collect();
+-            if values.is_empty() { None } else { Some(Arc::<[usize]>::from(values)) }
++            SubmittedRounds::from_sorted(values)
+         };
+         for left_bits in 0..16 {
+             for right_bits in 0..16 {
+@@ -2998,14 +3050,18 @@
+                 for (first, second) in [(&left, &right), (&right, &left)] {
+                     let merged = ValueOrigin::merge_submitted_rounds(first, second);
+                     assert_eq!(merged, expected);
+-                    if let Some(merged) = merged {
+-                        let reusable = [first, second].into_iter().flatten()
+-                            .filter(|source| source.as_ref() == merged.as_ref()).collect::<Vec<_>>();
++                    if let SubmittedRounds::Multiple(merged_values) = &merged {
++                        let reusable: Vec<_> = [first, second].into_iter().filter_map(|source| {
++                            match source {
++                                SubmittedRounds::Multiple(values) if values == merged_values => Some(values),
++                                _ => None
++                            }
++                        }).collect();
+                         if !reusable.is_empty() {
+-                            assert!(reusable.iter().any(|source| Arc::ptr_eq(source, &merged)));
++                            assert!(reusable.iter().any(|source| Arc::ptr_eq(source, merged_values)));
+                         }
+-                        assert!(merged.windows(2).all(|pair| pair[0] < pair[1]));
+                     }
++                    assert!(merged.as_slice().windows(2).all(|pair| pair[0] < pair[1]));
+                 }
+                 assert_eq!(left, rounds(left_bits));
+                 assert_eq!(right, rounds(right_bits));
+@@ -3017,14 +3073,14 @@
+     fn test_sparse_round_interaction() {
+         let left = ValueOrigin {
+             operation: OriginOperation::TestInput,
+-            submitted_rounds: Some(Arc::from([0, usize::MAX])),
++            submitted_rounds: SubmittedRounds::from_sorted(vec![0, usize::MAX]),
+             latest_challenge: Some(usize::MAX - 1),
+             required_challenge_round: usize::MAX,
+             label: None
+         };
+         let mut right = ValueOrigin {
+             operation: OriginOperation::TestInput,
+-            submitted_rounds: Some(Arc::from([2, usize::MAX])),
++            submitted_rounds: SubmittedRounds::from_sorted(vec![2, usize::MAX]),
+             latest_challenge: None,
+             required_challenge_round: usize::MAX,
+             label: None
+@@ -3052,16 +3108,78 @@
+         let alias = transcript.add_response("response", product.clone()).unwrap();
+         let neutral = (&generator + &modulus).unwrap();
+         let origins = transcript.inspection.lock().unwrap();
+-        let input_rounds = origins[list.origin_id.unwrap()].submitted_rounds.as_ref().unwrap();
++        assert!(matches!(origins[list.origin_id.unwrap()].submitted_rounds, SubmittedRounds::Single(0)));
+         for value in [&item, &product, &reduced, &power, &alias] {
+             let origin = &origins[value.origin_id.unwrap()];
+-            assert!(Arc::ptr_eq(input_rounds, origin.submitted_rounds.as_ref().unwrap()));
++            assert!(matches!(origin.submitted_rounds, SubmittedRounds::Single(0)));
+         }
+         for value in [&generator, &modulus, &challenge, &neutral] {
+-            assert!(origins[value.origin_id.unwrap()].submitted_rounds.is_none());
++            assert!(origins[value.origin_id.unwrap()].submitted_rounds.is_empty());
+         }
+         assert_eq!(origins[alias.origin_id.unwrap()].latest_challenge, Some(0));
+         assert_eq!(origins[list.origin_id.unwrap()].latest_challenge, None);
++    }
++
++    #[test]
++    fn test_submitted_rounds_storage() {
++        assert!(matches!(SubmittedRounds::from_sorted(Vec::new()), SubmittedRounds::Empty));
++        for round in [0, usize::MAX] {
++            let single = SubmittedRounds::from_sorted(vec![round]);
++            let clone = single.clone();
++            // inline variants retain neither a heap allocation nor a reference count
++            for value in [single, clone,
++                ValueOrigin::merge_submitted_rounds(&SubmittedRounds::Empty, &SubmittedRounds::Single(round)),
++                ValueOrigin::merge_submitted_rounds(&SubmittedRounds::Single(round), &SubmittedRounds::Single(round))]
++            {
++                assert!(matches!(value, SubmittedRounds::Single(value) if value == round));
++                assert_eq!(value.as_slice(), &[round]);
++            }
++        }
++        let merged = ValueOrigin::merge_submitted_rounds(
++            &SubmittedRounds::Single(usize::MAX), &SubmittedRounds::Single(0)
++        );
++        assert_eq!(merged.as_slice(), &[0, usize::MAX]);
++        assert!(matches!(merged, SubmittedRounds::Multiple(_)));
++        assert_eq!(std::mem::size_of::<SubmittedRounds>(),
++            std::mem::size_of::<Option<Arc<[usize]>>>());
++        #[cfg(target_pointer_width = "64")]
++        assert_eq!(std::mem::size_of::<ValueOrigin>(), 88);
++    }
++
++    #[test]
++    fn test_shared_multi_round_storage() {
++        use sha3::Sha3_256;
++
++        let mut transcript = test_transcript(b"shared-multi-round-storage");
++        transcript.add_generator("g", Value::int(2)).unwrap();
++        let first = transcript.add_message("m0", Value::int(3)).unwrap();
++        transcript.record_challenge::<Sha3_256>("e0", &["g", "m0"], &BigInt::from(97)).unwrap();
++        let second = transcript.add_message("m1", Value::int(5)).unwrap();
++        let challenge = transcript.record_challenge::<Sha3_256>(
++            "e1", &["g", "m0", "m1"], &BigInt::from(97)
++        ).unwrap();
++        let mixed = ((&challenge * &first).unwrap() + &second).unwrap();
++        let list = mixed.map(|value| Value::List(vec![value.clone()])).unwrap();
++        let item = list.get(0).unwrap();
++        let repeated = (&mixed + &first).unwrap();
++        let compound = mixed.mul_sum(&first, &second).unwrap();
++        let alias = transcript.add_response("response", mixed.clone()).unwrap();
++        let origins = transcript.inspection.lock().unwrap();
++        let SubmittedRounds::Multiple(input_rounds) = &origins[mixed.origin_id.unwrap()].submitted_rounds else {
++            panic!("expected a shared multi-round set");
++        };
++        assert_eq!(input_rounds.as_slice(), &[0, 1]);
++        for value in [&list, &item, &repeated, &compound, &alias] {
++            let origin = &origins[value.origin_id.unwrap()];
++            let SubmittedRounds::Multiple(rounds) = &origin.submitted_rounds else {
++                panic!("expected preserved multi-round storage");
++            };
++            assert!(Arc::ptr_eq(input_rounds, rounds));
++            assert_eq!(origin.latest_challenge, Some(1));
++            assert_eq!(origin.required_challenge_round, 1);
++        }
++        assert!(matches!(origins[first.origin_id.unwrap()].submitted_rounds, SubmittedRounds::Single(0)));
++        assert!(matches!(origins[second.origin_id.unwrap()].submitted_rounds, SubmittedRounds::Single(1)));
+     }
+ 
+     #[test]
+@@ -3179,7 +3297,7 @@
+         assert_eq!(origins.len(), before.len() + 2);
+         for (value, label) in values.iter().zip(["e1", "e2"]) {
+             assert_eq!(transcript.elements[label].round, 0);
+-            assert!(origins[value.origin_id.unwrap()].submitted_rounds.is_none());
++            assert!(origins[value.origin_id.unwrap()].submitted_rounds.is_empty());
+             assert_eq!(origins[value.origin_id.unwrap()].latest_challenge, Some(0));
+             assert_eq!(origins[value.origin_id.unwrap()].operation, OriginOperation::Registered {
+                 element_index: transcript.elements[label].index,
+--- a/tests/support/journal_storage.rs
++++ b/tests/support/journal_storage.rs
+@@ -27,7 +27,7 @@
+     };
+     ValueOrigin {
+         operation,
+-        submitted_rounds: Some(Arc::from([id, usize::MAX])),
++        submitted_rounds: SubmittedRounds::from_sorted(vec![id, usize::MAX]),
+         latest_challenge: Some(usize::MAX - id),
+         required_challenge_round: id,
+         label: Some(Arc::from(format!("origin #{id}")))
+@@ -143,10 +143,10 @@
+         assert_eq!(origins[id].operation, operation);
+     }
+     assert_eq!(origins[computed_id], source_before);
+-    assert_eq!(source_before.submitted_rounds.as_deref(), Some([0].as_slice()));
++    assert_eq!(source_before.submitted_rounds.as_slice(), [0].as_slice());
+     assert_eq!(source_before.latest_challenge, Some(0));
+     for id in [bound_id, response.origin_id.unwrap()] {
+-        assert_eq!(origins[id].submitted_rounds.as_deref(), Some([1].as_slice()));
++        assert_eq!(origins[id].submitted_rounds.as_slice(), [1].as_slice());
+         assert_eq!(origins[id].latest_challenge, None);
+         assert_eq!(origins[id].required_challenge_round, 1);
+     }

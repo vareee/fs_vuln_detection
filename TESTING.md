@@ -68,7 +68,7 @@ The forged Bulletproof scenario is expected to stop at the first detected
 transcript violation. Code after that violation is intentionally unreachable in
 the negative test, which explains the lower coverage of that example.
 
-The current suite contains 77 unit tests, 112 integration tests, 3
+The current suite contains 80 unit tests, 112 integration tests, 3
 compile-fail documentation tests and 6 Python/Rust scenario comparisons.
 Coverage percentages are the file-level figures reported by `cargo-llvm-cov`,
 including executed inline unit tests; they are not a proof of protocol security.
@@ -478,11 +478,54 @@ path: native types/backend mapping, unchanged bytes and required inputs,
 arithmetic checks including `mul_sum`, transcript/lifetime checks, creation-order
 checks at commitments and preservation of explicit label validation in both modes.
 Existing poisoned-journal/native-callback tests now exercise constants as well.
-The current core run passes 187 tests including three compile-fail doctests.
-The complete uni-STARK/FRI run passes 306 tests with seven existing ignored
-cases/examples, and the shared context suite passes seven tests.
+That arithmetic-constant change was validated with 187 core tests, including three compile-fail doctests.
+That validation also passed 306 uni-STARK/FRI tests with seven existing ignored
+cases/examples, and seven shared-context tests.
 
 [The optimization comparison](integrations/plonky3/OPTIMIZATION.md) retains all
 2,160 timings and 216 heap samples, including noisy verifier samples. Proof bytes
 are checked against each executable's native reference; the external comparison
 runner checks sizes across versions, not a separate cross-version byte export.
+
+
+## Disabled arithmetic optimization
+
+The Disabled optimization was validated with 192 core tests, 310 affected
+uni-STARK/FRI tests with seven existing ignored tests/examples, and eight
+shared-context tests. Core and affected Plonky3 Clippy checks passed with the
+same existing Plonky3 lint exception described above.
+
+The four `fri/tests/disabled_inspection.rs` regressions check native arithmetic
+for arities 2–16, malformed shapes and invalidated contexts, and every nonempty
+combination of foreign Full operands in a Disabled fold. They retain both the
+error and the number of preceding successful Full operation records.
+Context tests cover the mode accessor across observation/sampling and panic
+invalidation in both modes. Existing full-cycle proof-byte, cross-verification,
+omission and arithmetic-fault regressions remain active.
+
+[The Disabled report](integrations/plonky3/DISABLED.md) contains complete
+before/after prove/verify and heap measurements, isolated folding results and
+an additional verification timing run to assess noisy controls.
+
+
+## Full response binding
+
+The Full response-binding optimization was validated with 195 core tests
+(80 unit, 112 integration and three compile-fail doctests), 310 uni-STARK/FRI
+tests with seven preexisting ignored cases/examples, and eight context tests.
+Core and affected Plonky3 Clippy checks passed with the same existing Plonky3
+lint exception described above.
+
+The three private tests in `tests/support/origin_identity.rs` check foreign
+journal links even with a synthetic UUID/origin-ID collision, expired and empty
+links, matching journal links with a different UUID, error atomicity and source
+edges after successful binding. They retain Disabled behavior and reject later
+arithmetic after the owner expires, before running native callbacks.
+A non-clonable native drop probe checks weak-link destruction order on errors
+before and after locking, verifies that no journal lock is held during its
+release, and records an operation reentrantly through a peer value.
+
+[The Full report](integrations/plonky3/FULL.md) retains complete before/after
+prove/verify measurements, balanced timing confirmation and storage probes.
+The `memory_usage` example adds `unions` for repeated overlapping dependency
+sets; all accepted-version heap measurements match the baseline exactly.

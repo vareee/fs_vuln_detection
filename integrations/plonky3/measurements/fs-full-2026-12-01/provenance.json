@@ -1,0 +1,25 @@
+{
+  "baseline": {
+    "/home/vare/projets/nir": {
+      "head": "efd1a97296d072af43416fb96bc904e1c972315d",
+      "status": " M README.md\n M TESTING.md\n M integrations/plonky3/README.md\n M integrations/plonky3/prepare.py\n M integrations/plonky3/series\n M transcript.rs\n?? integrations/plonky3/DISABLED.md\n?? integrations/plonky3/measurements/fs-disabled-2026-12-01/\n?? integrations/plonky3/patches/0007-disabled-overhead.patch\n"
+    },
+    "/home/vare/projets/plonky3-fs-inspection": {
+      "head": "7607d4717ec00d72958a17b8e48ac6482dc5103c",
+      "status": " M challenger/src/fs/inspection.rs\n M fri/src/two_adic_pcs.rs\n M uni-stark/Cargo.toml\n?? fri/tests/disabled_inspection.rs\n?? uni-stark/DISABLED.md\n?? uni-stark/JOURNAL.md\n?? uni-stark/JOURNAL_SPEED.md\n?? uni-stark/OPTIMIZATION.md\n?? uni-stark/PROFILING.md\n?? uni-stark/benches/inspection/check_profile.rs\n?? uni-stark/benches/inspection/profile.rs\n?? uni-stark/benches/inspection_fold.rs\n?? uni-stark/benches/inspection_profile.rs\n?? uni-stark/measurements/fs-constants-2026-11-29/\n?? uni-stark/measurements/fs-disabled-2026-12-01/\n?? uni-stark/measurements/fs-journal-2026-11-29/\n?? uni-stark/measurements/fs-journal-speed-2026-11-29/\n?? uni-stark/measurements/fs-overhead-2026-11-29/\n?? uni-stark/scripts/compare_inspection.py\n?? uni-stark/scripts/profile_inspection.py\n?? uni-stark/scripts/summarize_profile.py\n"
+    }
+  },
+  "baseline_description": "mechanism HEAD efd1a97 plus preceding uncommitted Disabled optimization (before-mechanism.patch); Plonky3 pinned base plus seven integration patches; frozen binaries reused after checking runtime-source hashes against Disabled dataset",
+  "accepted_change": "compare journal pointers without temporary Weak; move consumed response Weak into successful commitment result; retain all journal data, locks, checks and public signatures",
+  "build_command": "RUSTFLAGS='-C target-cpu=native' CARGO_TARGET_DIR=/tmp/fs-disabled-work/target cargo bench --offline --locked -p p3-uni-stark --features fs-inspection --bench inspection_time --bench inspection_memory --no-run --message-format=json",
+  "core_memory_build_command": "CARGO_TARGET_DIR=/tmp/fs-disabled-work/core-target cargo build --offline --locked --release --example memory_usage",
+  "core_memory_baseline": "pointer-only mechanism with the current additive unions probe; rejected singleton representation compared against that baseline; accepted version has identical heap values in all cases",
+  "core_memory_sha256": {
+    "before": "2c413e0e03b45b92b7d1c453c46340d19b6aee10a22ff50f31912975ace5f48f",
+    "singleton": "e6072177ab3ad2c22b428ffc9ba3616945ebaca7fbf797e541b2c346718a5a8e",
+    "after": "39a0b0fb219f439d0ab17c3b946f95be6a17ea63ab106904669bbf947e13fc78"
+  },
+  "source_fingerprints": "main after_source_sha256 captured when timing started; only tests/support/origin_identity.rs changed afterwards, before final tests; runtime Rust sources unchanged; validation source hashes stored separately",
+  "proof_validation": "each executable byte-compares every proof to its own native reference and verifies; runner checks proof sizes across executables, not cross-binary byte exports",
+  "rejected_experiment": "singleton storage passed core tests but raised overlapping-union peak heap by21.55\u201323.91%; not retained; patch applies over pointer-only core and current new test support file"
+}

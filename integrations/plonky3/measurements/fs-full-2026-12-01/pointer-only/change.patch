@@ -1,0 +1,20 @@
+--- a/transcript.rs
++++ b/transcript.rs
+@@ -1456,7 +1456,7 @@
+     ) -> Result<TaggedValue<T>, TranscriptError> {
+         let source = if self.inspections_enabled() {
+             if response.transcript_id != self.transcript_id
+-                || !Weak::ptr_eq(&response.inspection, &Arc::downgrade(&self.inspection))
++                || !std::ptr::eq(response.inspection.as_ptr(), Arc::as_ptr(&self.inspection))
+             {
+                 return Err(TranscriptError::DifferentTranscripts);
+             }
+@@ -1540,7 +1540,7 @@
+             );
+         }
+         let source = response.origin_id.ok_or(TranscriptError::InspectionUnavailable)?;
+-        if !Weak::ptr_eq(&response.inspection, &Arc::downgrade(&self.inspection)) {
++        if !std::ptr::eq(response.inspection.as_ptr(), Arc::as_ptr(&self.inspection)) {
+             return Err(TranscriptError::DifferentTranscripts);
+         }
+         let inspection = Arc::clone(&self.inspection);

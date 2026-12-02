@@ -1,0 +1,14 @@
+{
+  "cpu": 0,
+  "seed": 20261201,
+  "batches": 3,
+  "samples_per_mode_per_process": 30,
+  "warmup": 5,
+  "log_input_size": 14,
+  "sample_rows": 2160,
+  "executables_sha256": {
+    "before": "40ac00ead1e754ec9525587bf370e95cf1f659cf9be5fa997a7c72ca5facad6f",
+    "after": "32e558b4356699c9dc33df26ea8f36e40fe88115666ef497e788be82845c43b8"
+  },
+  "method": "serial pinned processes; shuffled field/version order; modes rotated by executable; all raw samples retained"
+}

@@ -1,0 +1,329 @@
+diff --git a/uni-stark/tests/preprocessed_next_row.rs b/uni-stark/tests/preprocessed_next_row.rs
+new file mode 100644
+--- /dev/null
++++ b/uni-stark/tests/preprocessed_next_row.rs
+@@ -0,0 +1,324 @@
++use p3_air::{Air, AirBuilder, BaseAir, WindowAccess, check_all_constraints};
++use p3_challenger::DuplexChallenger;
++use p3_commit::ExtensionMmcs;
++use p3_dft::Radix2DitParallel;
++use p3_field::extension::BinomialExtensionField;
++use p3_field::{Field, PrimeField64};
++use p3_fri::{FriParameters, TwoAdicFriPcs};
++use p3_matrix::dense::RowMajorMatrix;
++use p3_merkle_tree::MerkleTreeMmcs;
++use p3_symmetric::{PaddingFreeSponge, TruncatedPermutation};
++use p3_uni_stark::{StarkConfig, prove_with_preprocessed, setup_preprocessed, verify_with_preprocessed};
++use rand::SeedableRng;
++use rand::rngs::SmallRng;
++
++#[cfg(feature = "fs-inspection")]
++use fs_vuln_detection::InspectionMode;
++
++const PREPROCESSED_WIDTH: usize = 3;
++const NEXT_COLUMNS: [&[usize]; 2] = [&[0, 1, 2], &[0, 2]];
++
++struct NextAir {
++    num_rows: usize,
++    next_columns: &'static [usize],
++}
++
++impl NextAir {
++    const fn main_width(&self) -> usize {
++        PREPROCESSED_WIDTH + self.next_columns.len()
++    }
++
++    fn trace<F: PrimeField64>(&self) -> RowMajorMatrix<F> {
++        let values = (0..self.num_rows).flat_map(|row| {
++            let current = (0..PREPROCESSED_WIDTH).map(move |column| prep_value(row, column));
++            // the next row wraps to row zero, as it does in the polynomial domain
++            let next_row = (row + 1) % self.num_rows;
++            let next = self.next_columns.iter().map(move |&column| prep_value(next_row, column));
++            current.chain(next)
++        }).collect();
++        RowMajorMatrix::new(values, self.main_width())
++    }
++}
++
++fn prep_value<F: PrimeField64>(row: usize, column: usize) -> F {
++    F::from_usize((row + 1).pow(column as u32 + 1) + 1_000 * (column + 1))
++}
++
++impl<F: PrimeField64> BaseAir<F> for NextAir {
++    fn width(&self) -> usize {
++        self.main_width()
++    }
++
++    fn preprocessed_width(&self) -> usize {
++        PREPROCESSED_WIDTH
++    }
++
++    fn preprocessed_trace(&self) -> Option<RowMajorMatrix<F>> {
++        let values = (0..self.num_rows).flat_map(|row| {
++            (0..PREPROCESSED_WIDTH).map(move |column| prep_value(row, column))
++        }).collect();
++        Some(RowMajorMatrix::new(values, PREPROCESSED_WIDTH))
++    }
++
++    fn main_next_row_columns(&self) -> Vec<usize> {
++        vec![]
++    }
++
++    fn preprocessed_next_row_columns(&self) -> Vec<usize> {
++        self.next_columns.to_vec()
++    }
++}
++
++impl<AB: AirBuilder> Air<AB> for NextAir
++where
++    AB::F: PrimeField64,
++{
++    fn eval(&self, builder: &mut AB) {
++        let main = builder.main();
++        let preprocessed = builder.preprocessed().clone();
++        for column in 0..PREPROCESSED_WIDTH {
++            builder.assert_eq(main.current(column).unwrap(), preprocessed.current(column).unwrap());
++        }
++        for (slot, &column) in self.next_columns.iter().enumerate() {
++            builder.assert_eq(
++                main.current(PREPROCESSED_WIDTH + slot).unwrap(),
++                preprocessed.next(column).unwrap()
++            );
++        }
++    }
++}
++
++fn check_fixture<F: PrimeField64>(air: &NextAir) {
++    let trace = air.trace::<F>();
++    let report = check_all_constraints(air, &trace, &[], None);
++    assert!(report.is_ok(), "unexpected failures: {:?}", report.failures);
++    assert_eq!(report.total_rows, air.num_rows);
++    assert_eq!(report.total_constraints_per_row, air.main_width());
++
++    for row in [0, air.num_rows - 1] {
++        let next_row = (row + 1) % air.num_rows;
++        for column in 0..PREPROCESSED_WIDTH {
++            assert_ne!(prep_value::<F>(row, column), prep_value(next_row, column));
++            for other in (column + 1)..PREPROCESSED_WIDTH {
++                assert_ne!(prep_value::<F>(row, column), prep_value(row, other));
++            }
++        }
++        // changing each current or selected next cell must fail its own constraint only
++        for column in 0..air.main_width() {
++            let mut changed = trace.clone();
++            changed.values[row * air.main_width() + column] += F::ONE;
++            let failures = check_all_constraints(air, &changed, &[], None).failures;
++            assert_eq!(failures.len(), 1, "row={row}, column={column}: {failures:?}");
++            assert_eq!(failures[0].row, row);
++            assert_eq!(failures[0].constraint, column);
++        }
++        for (slot, &column) in air.next_columns.iter().enumerate() {
++            let index = row * air.main_width() + PREPROCESSED_WIDTH + slot;
++            assert_eq!(trace.values[index], prep_value::<F>(next_row, column));
++            // using the current row in place of the next row must also fail at the wraparound
++            let mut changed = trace.clone();
++            changed.values[index] = prep_value(row, column);
++            let failures = check_all_constraints(air, &changed, &[], None).failures;
++            assert_eq!(failures.len(), 1);
++            assert_eq!(failures[0].row, row);
++            assert_eq!(failures[0].constraint, PREPROCESSED_WIDTH + slot);
++            if column != slot {
++                // sparse next columns retain their original indices instead of becoming a prefix
++                changed.values[index] = prep_value(next_row, slot);
++                let failures = check_all_constraints(air, &changed, &[], None).failures;
++                assert_eq!(failures.len(), 1);
++                assert_eq!(failures[0].row, row);
++                assert_eq!(failures[0].constraint, PREPROCESSED_WIDTH + slot);
++            }
++        }
++    }
++}
++
++macro_rules! field_next_row_tests {
++    ($module:ident, $val:ty, $perm:ty, $degree:literal, $width:literal, $rate:literal, $digest:literal) => {
++        mod $module {
++            use super::*;
++
++            type Val = $val;
++            type Perm = $perm;
++            type MyHash = PaddingFreeSponge<Perm, $width, $rate, $digest>;
++            type MyCompress = TruncatedPermutation<Perm, 2, $digest, $width>;
++            type ValMmcs = MerkleTreeMmcs<
++                <Val as Field>::Packing,
++                <Val as Field>::Packing,
++                MyHash,
++                MyCompress,
++                2,
++                $digest
++            >;
++            type Challenge = BinomialExtensionField<Val, $degree>;
++            type ChallengeMmcs = ExtensionMmcs<Val, Challenge, ValMmcs>;
++            type Challenger = DuplexChallenger<Val, Perm, $width, $rate>;
++            type Pcs = TwoAdicFriPcs<Val, Radix2DitParallel<Val>, ValMmcs, ChallengeMmcs>;
++            type MyConfig = StarkConfig<Pcs, Challenge, Challenger>;
++
++            fn make_config(max_log_arity: usize) -> MyConfig {
++                let mut rng = SmallRng::seed_from_u64(1);
++                let perm = Perm::new_from_rng_128(&mut rng);
++                let hash = MyHash::new(perm.clone());
++                let compress = MyCompress::new(perm.clone());
++                let val_mmcs = ValMmcs::new(hash, compress, 0);
++                let challenge_mmcs = ChallengeMmcs::new(val_mmcs.clone());
++                let fri_params = FriParameters {
++                    log_blowup: 2,
++                    log_final_poly_len: 0,
++                    max_log_arity,
++                    num_queries: 2,
++                    batch_proof_of_work_bits: 0,
++                    commit_proof_of_work_bits: 0,
++                    query_proof_of_work_bits: 0,
++                    mmcs: challenge_mmcs,
++                };
++                let pcs = Pcs::new(Radix2DitParallel::default(), val_mmcs, fri_params);
++                MyConfig::new(pcs, Challenger::new(perm))
++            }
++
++            fn check_openings(
++                proof: &p3_uni_stark::Proof<MyConfig>,
++                air: &NextAir,
++                context: &str
++            ) {
++                let main = &proof.opened_values.trace_local;
++                assert_eq!(main.len(), air.main_width(), "{context}");
++                assert!(proof.opened_values.trace_next.is_none(), "{context}");
++                let openings = proof.opened_values.preprocessed.as_ref()
++                    .unwrap_or_else(|| panic!("{context}: missing preprocessing openings"));
++                let next = openings.next.as_ref()
++                    .unwrap_or_else(|| panic!("{context}: missing preprocessing next row"));
++                assert_eq!(openings.local.len(), PREPROCESSED_WIDTH, "{context}");
++                // plonky3 opens the full next row even for a sparse nonempty column selection
++                assert_eq!(next.len(), PREPROCESSED_WIDTH, "{context}");
++                assert_eq!(&main[..PREPROCESSED_WIDTH], &openings.local, "{context}");
++                for (slot, &column) in air.next_columns.iter().enumerate() {
++                    assert_eq!(main[PREPROCESSED_WIDTH + slot], next[column], "{context}");
++                    assert_ne!(next[column], openings.local[column], "{context}");
++                    for other in (column + 1)..PREPROCESSED_WIDTH {
++                        assert_ne!(next[column], next[other], "{context}");
++                    }
++                }
++            }
++
++            #[test]
++            fn preprocessed_next_row_constraints() {
++                for num_rows in [8, 32, 128] {
++                    for next_columns in NEXT_COLUMNS {
++                        check_fixture::<Val>(&NextAir { num_rows, next_columns });
++                    }
++                }
++            }
++
++            #[test]
++            fn native_preprocessed_next_row() {
++                for next_columns in NEXT_COLUMNS {
++                    let config = make_config(1);
++                    let air = NextAir { num_rows: 8, next_columns };
++                    let (data, vk) = setup_preprocessed::<MyConfig, _>(&config, &air, 3)
++                        .unwrap().unwrap();
++                    let proof = prove_with_preprocessed(&config, &air, air.trace(), &[], Some(&data))
++                        .unwrap();
++                    check_openings(&proof, &air, stringify!($module));
++                    verify_with_preprocessed(&config, &air, &proof, &[], Some(&vk)).unwrap();
++                }
++            }
++
++            #[cfg(feature = "fs-inspection")]
++            #[test]
++            fn inspection_preserves_preprocessed_next_row() {
++                for degree_bits in [3, 5, 7] {
++                    let num_rows = 1 << degree_bits;
++                    for next_columns in NEXT_COLUMNS {
++                        let air = NextAir { num_rows, next_columns };
++                        for max_log_arity in [1, 2, 3] {
++                            let arity = 1 << max_log_arity;
++                            let context = format!(
++                                "{}: height={num_rows}, arity={arity}, next={next_columns:?}",
++                                stringify!($module)
++                            );
++                            let configs = [
++                                make_config(max_log_arity),
++                                make_config(max_log_arity)
++                                    .with_transcript_inspection(InspectionMode::Full),
++                                make_config(max_log_arity)
++                                    .with_transcript_inspection(InspectionMode::Disabled)
++                            ];
++                            // each mode prepares its own preprocessing commitment and verifier key
++                            let setups: Vec<_> = configs.iter().enumerate().map(|(mode, config)| {
++                                setup_preprocessed::<MyConfig, _>(config, &air, degree_bits)
++                                    .unwrap_or_else(|error| panic!("{context}, setup_mode={mode}: {error:?}"))
++                                    .unwrap_or_else(|| panic!("{context}, setup_mode={mode}: missing preprocessing"))
++                            }).collect();
++                            let commitment = postcard::to_allocvec(&setups[0].1.commitment).unwrap();
++                            for (mode, (data, vk)) in setups.iter().enumerate() {
++                                assert_eq!(data.width, PREPROCESSED_WIDTH, "{context}, setup_mode={mode}");
++                                assert_eq!(vk.width, PREPROCESSED_WIDTH, "{context}, setup_mode={mode}");
++                                assert_eq!(data.degree_bits, degree_bits, "{context}, setup_mode={mode}");
++                                assert_eq!(vk.degree_bits, degree_bits, "{context}, setup_mode={mode}");
++                                assert_eq!(
++                                    postcard::to_allocvec(&data.commitment).unwrap(), commitment,
++                                    "{context}, setup_mode={mode}"
++                                );
++                                assert_eq!(
++                                    postcard::to_allocvec(&vk.commitment).unwrap(), commitment,
++                                    "{context}, setup_mode={mode}"
++                                );
++                            }
++                            let proofs: Vec<_> = configs.iter().zip(&setups).enumerate().map(|(producer, (config, (data, _)))| {
++                                prove_with_preprocessed(config, &air, air.trace(), &[], Some(data))
++                                    .unwrap_or_else(|error| panic!("{context}, producer={producer}: {error:?}"))
++                            }).collect();
++                            let bytes = postcard::to_allocvec(&proofs[0]).unwrap();
++                            for (producer, proof) in proofs.iter().enumerate() {
++                                assert_eq!(proof.degree_bits, degree_bits, "{context}, producer={producer}");
++                                assert_eq!(
++                                    postcard::to_allocvec(proof).unwrap(), bytes,
++                                    "{context}, producer={producer}"
++                                );
++                                check_openings(proof, &air, &format!("{context}, producer={producer}"));
++                                // each producer is checked by every mode using that verifier's own key
++                                for (verifier, (config, (_, vk))) in configs.iter().zip(&setups).enumerate() {
++                                    verify_with_preprocessed(config, &air, proof, &[], Some(vk))
++                                        .unwrap_or_else(|error| panic!(
++                                            "{context}, producer={producer}, verifier={verifier}: {error:?}"
++                                        ));
++                                }
++                            }
++                        }
++                    }
++                }
++            }
++        }
++    };
++}
++
++field_next_row_tests!(
++    baby_bear,
++    p3_baby_bear::BabyBear,
++    p3_baby_bear::Poseidon2BabyBear<16>,
++    4,
++    16,
++    8,
++    8
++);
++field_next_row_tests!(
++    goldilocks,
++    p3_goldilocks::Goldilocks,
++    p3_goldilocks::Poseidon2Goldilocks<8>,
++    2,
++    8,
++    4,
++    4
++);
++field_next_row_tests!(
++    koala_bear,
++    p3_koala_bear::KoalaBear,
++    p3_koala_bear::Poseidon2KoalaBear<16>,
++    4,
++    16,
++    8,
++    8
++);

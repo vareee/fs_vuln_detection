@@ -171,3 +171,32 @@ preexisting lint exception. Ordinary FRI library checks pass both with and
 without `fs-inspection`, without `test-utils`. All twelve patches reproduce
 1,290 files from a fresh local checkout of the pinned base; only the three
 intended Cargo dependency paths differ by checkout location.
+
+## Multi-column next-row preprocessing
+
+Patch `0013-preprocessed-next-row-tests.patch` exercises the existing PCS source
+mapping with a three-column preprocessed matrix opened at both `zeta` and
+`zeta_next`. Its AIR actually reads those values in constraints; the main trace
+uses only its current row. Native code and the mechanism are unchanged.
+
+The fixture checks all-column `[0, 1, 2]` and subset `[0, 2]` next-row accesses.
+Both generate full-width three-column openings at the next point in this native
+uni-STARK version. This tests different AIR access declarations, not selective
+per-column PCS openings. A nonconstant table and cyclically shifted witness values
+make current and next values distinguishable, including the last-to-first row.
+Independent native constraint checks confirm that changing each used witness value
+violates its expected constraint.
+
+Across three fields, three trace heights, three FRI arities and two layouts, all
+54 configurations run independent Native/Full/Disabled preprocessing setups and
+provers, compare commitments and proof bytes, and accept all nine producer/verifier
+combinations. This gives 162 proofs and 486 cross-mode checks, in addition to the
+native fixture controls. Opening shapes and actual values are asserted explicitly.
+See [TESTING.md](../../TESTING.md#multi-column-next-row-preprocessing) for commands,
+counts and the exact boundary. Parallel execution, fresh coverage and post-PCS
+performance measurements remain separate tasks.
+
+The inspected three-target run passes 54 tests (two existing generators ignored),
+and the new target without inspection passes six. Clippy passes for the new target
+in both builds with the existing lint exception. The 13-patch package reproduces
+1,291 files from a clean pinned checkout, with only three dependency path rebases.

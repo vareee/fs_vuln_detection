@@ -20,7 +20,7 @@ measurement harness and recorded results.
 
 ## Package contents
 
-- `patches/`: twelve ordered source patches
+- `patches/`: thirteen ordered source patches
 - `prepare.py`: applies the series to an existing clean checkout at the pinned revision
 - `Cargo.lock.snapshot`: the saved workspace lockfile used with the integration
 - [PERFORMANCE.md](PERFORMANCE.md): measurement scope, method, results and reproduction commands
@@ -48,6 +48,7 @@ The patches are separated by functionality:
 10. mixed-height verifier operand fault and unit-test scope regressions
 11. PCS input/challenge provenance, native reduction kernels and transfer into FRI
 12. full-cycle PCS foreign-operand fault and scoped test-hook regression
+13. multi-column preprocessing with actual next-row constraints and cross-mode full cycles
 
 The saved lockfile records the dependencies used with the integration, including
 the mechanism and integration test dependencies.
@@ -96,14 +97,16 @@ Plonky3 checkout are not needed by this package.
 From the prepared Plonky3 checkout, run:
 
 ```sh
-cargo test --locked -p p3-uni-stark --features fs-inspection --test fib_air --test preprocessed_no_next_row
+cargo test --locked -p p3-uni-stark --features fs-inspection \
+  --test fib_air --test preprocessed_no_next_row --test preprocessed_next_row
 cargo test --locked -p p3-challenger --features fs-inspection,test-utils --lib fs::inspection
 ```
 
-The first command currently passes 45 tests, with two fixture generators ignored.
+The first command currently passes 54 tests, with two fixture generators ignored.
 It executes real prove/verify calls using BabyBear/quartic, Goldilocks/quadratic
-and KoalaBear/quartic, including current-row preprocessing. Tests compare native,
-`Full` and `Disabled` proof bytes and cross-verify modes, and inject real omissions
+and KoalaBear/quartic, including current-row and multi-column next-row preprocessing.
+Tests compare Native, `Full` and `Disabled` proof bytes and cross-verify modes,
+and inject real omissions
 or arithmetic faults without editing recorded journals. Add `--offline` if all
 locked dependencies are already cached.
 
@@ -137,6 +140,17 @@ Unlike patch 0010's unit-only hook, this helper is enabled by
 `fs-inspection + test-utils` so an integration test can call it; it is absent from
 ordinary libraries without `test-utils`. See [PCS.md](PCS.md) for the controls
 and the exact scope of the result.
+
+The multi-column next-row preprocessing tests can be run separately:
+
+```sh
+cargo test --locked -p p3-uni-stark --features fs-inspection --test preprocessed_next_row
+cargo test --locked -p p3-uni-stark --test preprocessed_next_row
+```
+
+The first command runs nine tests, including three full Native/Full/Disabled
+matrices. The second runs six native fixture and proof regressions without
+`fs-inspection`.
 
 The wider affected suites can be run with:
 
@@ -187,7 +201,12 @@ source mapping and the added tests. The verifier tracks
 its own operations and authenticates opened rows through native MMCS checks;
 it does not reconstruct the prover's computation history.
 
-Preprocessing regressions currently use one column accessed at the current row.
+Preprocessing regressions include the original one-column current-row fixture and
+three-column next-row constraints. The latter tests accesses to all columns or a
+noncontiguous subset `[0, 2]`, with no main next-row access. Native uni-STARK still
+opens all three preprocessed columns at the next point in both cases; this is not
+selective per-column PCS opening. See [PCS.md](PCS.md#multi-column-next-row-preprocessing)
+for the exact matrix and independent fixture checks.
 The tests and measurements do not establish coverage of every AIR, preprocessing
 layout, parameter choice or possible Fiat–Shamir vulnerability. See the root
 [TESTING.md](../../TESTING.md) for the complete mapping of tested behavior and

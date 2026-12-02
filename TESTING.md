@@ -435,8 +435,8 @@ inspected PCS route yet and return `InspectionUnsupported` when inspection is
 requested, including `Disabled`. With inspection unset, their native path remains
 available. Full Fibonacci and current-row preprocessing cycles cover
 BabyBear/quartic, Goldilocks/quadratic and KoalaBear/quartic through non-hiding
-TwoAdicFriPcs. Other preprocessed opening layouts are not covered by this
-preprocessing fixture.
+TwoAdicFriPcs. That original fixture does not exercise other preprocessed opening
+layouts; the multi-column next-row regression below adds those cases separately.
 
 Prepare a checkout using the [package instructions](integrations/plonky3/README.md),
 then run the affected suites from that Plonky3 workspace:
@@ -767,3 +767,50 @@ Clippy passes for the affected libraries/tests with the existing
 `-A clippy::nonminimal_bool` exception. FRI library checks pass with inspection
 enabled and disabled, without `test-utils`. The twelve-patch package reproduces
 the local integration in 1,290 files, allowing only three dependency path rebases.
+
+## Multi-column next-row preprocessing
+
+Patch `0013-preprocessed-next-row-tests.patch` adds the integration target
+`uni-stark/tests/preprocessed_next_row.rs`. It changes only test code in Plonky3;
+the core mechanism, native prover/verifier and PCS/FRI arithmetic remain unchanged.
+
+```sh
+cargo test --locked --offline -p p3-uni-stark --features fs-inspection \
+  --test fib_air --test preprocessed_no_next_row --test preprocessed_next_row
+cargo test --locked --offline -p p3-uni-stark --test preprocessed_next_row
+```
+
+The AIR uses three distinct, nonconstant preprocessed columns. Its main trace
+contains their current values and cyclically shifted values for each selected
+next-row column. Actual equality constraints read every current column and the
+selected next columns, including the last-to-first row. The main trace itself has
+no next-row access. Both `[0, 1, 2]` and the noncontiguous subset `[0, 2]` are tested.
+The current native uni-STARK treats a nonempty selection as a full-row opening:
+local and next preprocessed openings both have width three in either case.
+
+For BabyBear/quartic, Goldilocks/quadratic and KoalaBear/quartic, each layout runs
+all combinations of heights 8/32/128 and maximum FRI arities 2/4/8. This is
+**54 configurations, 162 proofs and 486 cross-mode verifications**. Native, Full
+and Disabled each prepare their own preprocessing data/key and proof. Tests compare
+widths, degrees, serialized commitments and complete proof bytes, then verify every
+producer's proof with every mode's own key. They also check the actual current/next
+opening values against the corresponding main openings and require differing
+current/next rows. The configuration has blowup four, two queries, final polynomial
+length one and zero PoW; it is a regression fixture, not a security-level claim.
+
+Independent native fixture tests use `check_all_constraints` to detect targeted
+changes in the main trace for each current/next constraint, including the cyclic
+boundary. These are native AIR controls, not findings by the mechanism. Additional
+native prove/verify tests run even when `fs-inspection` is not enabled.
+
+Validation: the new target passes **nine tests with `fs-inspection` and six without**.
+Together with Fibonacci and the existing current-row preprocessing target, the
+inspected run passes **54 tests**, with two existing fixture generators ignored.
+These are targeted regression runs; full-suite totals, LLVM coverage, parallel
+execution and performance measurements are not refreshed by this addition.
+
+Clippy passes for the new target with and without `fs-inspection`, using
+`-D warnings` and the existing `-A clippy::nonminimal_bool` exception. Applying all
+13 patches to a fresh checkout of the pinned base reproduces 1,291 files, allowing
+only the three intended Cargo dependency path rebases. Both repository HEADs and
+all preexisting Plonky3 source files remain unchanged.

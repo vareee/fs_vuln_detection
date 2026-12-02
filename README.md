@@ -54,13 +54,15 @@ operations through one inspector. The integration explicitly sets
 missing-input detection. PCS interpolation/reduction and FRI folding, roll-in and final Horner arithmetic
 use `TaggedValue`, preserving sources across the PCS/FRI boundary. Quotient/AIR
 arithmetic remains opaque, and PoW remains native-only. See
-[PCS provenance](integrations/plonky3/PCS.md) for the tracked native kernels. Complete preprocessing runs on the existing `CopyAir` now preserve
-commitments and proof bytes across the original/Full/Disabled paths, and scoped
-omission tests detect a missing preprocessing commitment on both sides. Complete
-Fibonacci and current-row preprocessing runs cover BabyBear/quartic,
-Goldilocks/quadratic and KoalaBear/quartic, including proof-byte equality,
-cross-mode verification and negative tests on both sides. See `TESTING.md` for
-the exact tested boundary and unsupported PCS types. Release time and heap
+[PCS provenance](integrations/plonky3/PCS.md) for the tracked native kernels.
+Preprocessing runs preserve commitments and proof bytes across Native/Full/Disabled,
+and scoped omission tests detect a missing preprocessing commitment on both sides.
+Complete Fibonacci, current-row preprocessing and multi-column next-row preprocessing
+runs cover BabyBear/quartic, Goldilocks/quadratic and KoalaBear/quartic. The next-row
+fixture uses three committed columns and tests both all-column and subset accesses;
+the native PCS still opens the full row. See `TESTING.md` for proof-byte equality,
+cross-mode verification, existing negative tests on both sides, tested boundaries
+and unsupported PCS types. Release time and heap
 measurements are included in the [integration report](integrations/plonky3/PERFORMANCE.md);
 the saved measurements predate the expanded PCS arithmetic path.
 

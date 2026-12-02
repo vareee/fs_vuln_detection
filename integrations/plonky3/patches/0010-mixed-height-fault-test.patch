@@ -1,0 +1,238 @@
+diff --git a/fri/src/verifier.rs b/fri/src/verifier.rs
+--- a/fri/src/verifier.rs
++++ b/fri/src/verifier.rs
+@@ -25,6 +25,83 @@
+     FriParameters, FriProof, FriShape, PcsTranscriptFailure, TranscriptFailure, VerifierTranscript,
+     fold_schedule,
+ };
++
++// fault injection exists only in unit-test builds, including when test-utils is enabled
++#[cfg(all(test, feature = "fs-inspection"))]
++pub(crate) mod roll_in_fault {
++    extern crate std;
++    use core::cell::Cell;
++    use fs_vuln_detection::TaggedValue;
++
++    std::thread_local! {
++        static PENDING: Cell<bool> = const { Cell::new(false) };
++    }
++
++    struct Restore(bool);
++
++    impl Drop for Restore {
++        fn drop(&mut self) {
++            PENDING.with(|slot| slot.set(self.0));
++        }
++    }
++
++    pub(crate) fn with_unweighted_openings<R>(run: impl FnOnce() -> R) -> R {
++        let _restore = Restore(PENDING.with(|slot| slot.replace(true)));
++        let result = run();
++        assert!(!PENDING.with(Cell::get), "the mixed-height merge was not reached");
++        result
++    }
++
++    fn take() -> bool {
++        PENDING.with(|slot| slot.replace(false))
++    }
++
++    pub(super) fn retain<T: Clone>(
++        row: &[TaggedValue<T>],
++        values: &mut [Option<TaggedValue<T>>; 2]
++    ) {
++        if PENDING.with(Cell::get) {
++            values[0] = values[1].take();
++            values[1] = Some(row[0].clone());
++        }
++    }
++
++    pub(super) fn substitute<T>(
++        previous: TaggedValue<T>,
++        incoming: TaggedValue<T>,
++        values: &mut [Option<TaggedValue<T>>; 2]
++    ) -> (TaggedValue<T>, TaggedValue<T>) {
++        if !take() {
++            return (previous, incoming);
++        }
++        // use actual already-bound operands, with their original identities and provenance
++        let earlier = values[0].take().expect("the test needs a preceding FRI row");
++        let current = values[1].take().expect("the test needs the current FRI row");
++        (earlier, current)
++    }
++
++    #[cfg(panic = "unwind")]
++    #[test]
++    fn test_roll_in_fault_scope() {
++        use std::panic::catch_unwind;
++
++        assert!(!take());
++        with_unweighted_openings(|| {
++            assert!(!std::thread::spawn(take).join().unwrap());
++            with_unweighted_openings(|| assert!(take()));
++            assert!(PENDING.with(Cell::get));
++            let panic = catch_unwind(|| {
++                with_unweighted_openings(|| panic!("unwind before the merge"));
++            });
++            assert!(panic.is_err());
++            assert!(take());
++            assert!(!take());
++        });
++        assert!(!take());
++        assert!(catch_unwind(|| with_unweighted_openings(|| ())).is_err());
++        assert!(!take());
++    }
++}
+ 
+ #[derive(Debug, Error)]
+ pub enum FriError<CommitMmcsErr, InputError>
+@@ -1127,6 +1204,8 @@
+         .map(|(context, _, _)| context.track_local_value(folded_eval)).transpose()?;
+     #[cfg(all(feature = "fs-inspection", feature = "test-utils"))]
+     let mut previous_committed_value = None;
++    #[cfg(all(test, feature = "fs-inspection"))]
++    let mut roll_in_values = [None, None];
+ 
+     // Track the current log_height as we fold down
+     let mut log_current_height = log_global_max_height;
+@@ -1171,6 +1250,8 @@
+             let tagged_row = evals.iter().map(|&value| {
+                 context.bind_committed_value(&commitment_label, value)
+             }).collect::<Result<Vec<_>, _>>()?;
++            #[cfg(test)]
++            roll_in_fault::retain(&tagged_row, &mut roll_in_values);
+             #[cfg(feature = "test-utils")]
+             let tagged_row = {
+                 let mut row = tagged_row;
+@@ -1223,7 +1304,16 @@
+                 let incoming = context.track_local_value(ro)?;
+                 let previous = tagged_folded.take()
+                     .ok_or(TranscriptError::InspectionUnavailable)?;
++                #[cfg(not(test))]
+                 let folded = (previous + (beta_pow * incoming)?)?;
++                #[cfg(test)]
++                let folded = {
++                    let incoming = (beta_pow * incoming)?;
++                    let (previous, incoming) = roll_in_fault::substitute(
++                        previous, incoming, &mut roll_in_values
++                    );
++                    (previous + incoming)?
++                };
+                 folded_eval = *folded.value();
+                 tagged_folded = Some(folded);
+             } else {
+diff --git a/fri/src/two_adic_pcs.rs b/fri/src/two_adic_pcs.rs
+--- a/fri/src/two_adic_pcs.rs
++++ b/fri/src/two_adic_pcs.rs
+@@ -2093,4 +2093,112 @@
+         }
+     }
+ 
++
++    #[cfg(feature = "fs-inspection")]
++    #[test]
++    fn test_inspection_mixed_heights_fault() {
++        let mut rng = SmallRng::seed_from_u64(0xF21);
++        let perm = Perm::new_from_rng_128(&mut rng);
++        let val_mmcs = ValMmcs::new(
++            MyHash::new(perm.clone()), MyCompress::new(perm.clone()), 0
++        );
++        let params = FriParameters {
++            log_blowup: 1,
++            log_final_poly_len: 0,
++            max_log_arity: 1,
++            num_queries: 2,
++            batch_proof_of_work_bits: 0,
++            commit_proof_of_work_bits: 0,
++            query_proof_of_work_bits: 0,
++            mmcs: ChallengeMmcs::new(val_mmcs.clone()),
++        };
++        let pcs = MyPcs::new(Radix2Dit::default(), val_mmcs, params);
++        // the smaller input enters after the second fold, when two committed rows exist
++        let dimensions = [(16, 2), (4, 3)];
++        let heights = dimensions.map(|(height, _)| F::from_usize(height));
++        let traces = dimensions.map(|(height, width)| {
++            (
++                <MyPcs as Pcs<EF, Challenger>>::natural_domain_for_degree(&pcs, height),
++                RowMajorMatrix::<F>::rand_nonzero(&mut rng, height, width),
++            )
++        });
++        let domains = traces.each_ref().map(|(domain, _)| *domain);
++        let (commitment, data) = <MyPcs as Pcs<EF, Challenger>>::commit(&pcs, traces).unwrap();
++        let initialize = |mode: Option<InspectionMode>| {
++            let mut challenger = Challenger::new(perm.clone());
++            let mut inspection = mode.map(InspectionContext::new);
++            let zeta: EF = if let Some(context) = inspection.as_mut() {
++                context.expect_input("pcs/heights");
++                context.observe_message("pcs/heights", heights, |values| {
++                    challenger.observe_slice(values);
++                }).unwrap();
++                context.expect_input("pcs/input_commitment");
++                context.observe_commitment("pcs/input_commitment", commitment.clone(), |value| {
++                    challenger.observe(value);
++                }).unwrap();
++                context.sample("pcs/zeta", || challenger.sample_algebra_element()).unwrap()
++            } else {
++                challenger.observe_slice(&heights);
++                challenger.observe(&commitment);
++                challenger.sample_algebra_element()
++            };
++            (challenger, inspection, zeta)
++        };
++        let (mut prover, _, zeta) = initialize(None);
++        let requests = vec![(&data, vec![vec![zeta]; domains.len()]).into()];
++        let (opened, proof) = pcs.open(requests, &mut prover).unwrap();
++        assert_eq!(proof.commit_phase_commits.len(), 4);
++        let expected_state = (
++            prover.sponge_state, prover.input_buffer.clone(), prover.output_buffer.clone()
++        );
++        let expected_next: EF = prover.sample_algebra_element();
++        let verify = |mode: Option<InspectionMode>, fault: bool| {
++            let (mut challenger, mut inspection, verifier_zeta) = initialize(mode);
++            assert_eq!(zeta, verifier_zeta);
++            let claims = vec![(
++                commitment.clone(),
++                domains.iter().zip(&opened[0]).map(|(domain, values)| {
++                    (*domain, vec![(verifier_zeta, values[0].clone())])
++                }).collect::<Vec<_>>(),
++            ).into()];
++            let run = || match inspection.as_mut() {
++                Some(context) => pcs.verify_with_inspection(
++                    claims, &proof, &mut challenger, None, context
++                ),
++                None => pcs.verify(claims, &proof, &mut challenger)
++                    .map_err(p3_commit::InspectedPcsError::Native),
++            };
++            let result = if fault {
++                crate::verifier::roll_in_fault::with_unweighted_openings(run)
++            } else {
++                run()
++            };
++            // only arithmetic operands change, after the unchanged native transcript replay
++            assert_eq!((
++                challenger.sponge_state, challenger.input_buffer.clone(), challenger.output_buffer.clone()
++            ), expected_state);
++            let next: EF = challenger.sample_algebra_element();
++            assert_eq!(next, expected_next);
++            result
++        };
++        for mode in [None, Some(InspectionMode::Full), Some(InspectionMode::Disabled)] {
++            verify(mode, false).unwrap();
++        }
++        // the wrong terms are actual unmixed values from two different FRI commitments
++        let error = verify(Some(InspectionMode::Full), true).unwrap_err();
++        assert!(matches!(&error,
++            p3_commit::InspectedPcsError::Native(FriError::Inspection(
++                TranscriptError::SuspiciousCrossRoundInteraction(left, right)
++            )) if left == "fri/commitment/0" && right == "fri/commitment/1"
++        ), "unexpected inspection result: {error:?}");
++        let error = verify(Some(InspectionMode::Disabled), true).unwrap_err();
++        assert!(matches!(error,
++            p3_commit::InspectedPcsError::Native(FriError::FinalPolyMismatch)
++        ), "unexpected native result: {error:?}");
++        // the scoped substitution leaves the immutable proof and subsequent verifications intact
++        for mode in [None, Some(InspectionMode::Full), Some(InspectionMode::Disabled)] {
++            verify(mode, false).unwrap();
++        }
++    }
++
+ }

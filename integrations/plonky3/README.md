@@ -20,7 +20,7 @@ measurement harness and recorded results.
 
 ## Package contents
 
-- `patches/`: nine ordered source patches
+- `patches/`: ten ordered source patches
 - `prepare.py`: applies the series to an existing clean checkout at the pinned revision
 - `Cargo.lock.snapshot`: the saved workspace lockfile used with the integration
 - [PERFORMANCE.md](PERFORMANCE.md): measurement scope, method, results and reproduction commands
@@ -44,6 +44,7 @@ The patches are separated by functionality:
 7. Disabled coefficient-buffer optimization, mode accessor and arithmetic/error regressions
 8. configurable FRI measurement parameters and validated multi-parameter measurement matrices
 9. inspected PCS open/verify regression with mixed input heights
+10. mixed-height verifier operand fault and unit-test scope regressions
 
 The saved lockfile records the dependencies used with the integration, including
 the mechanism and integration test dependencies.
@@ -102,6 +103,20 @@ and KoalaBear/quartic, including current-row preprocessing. Tests compare native
 `Full` and `Disabled` proof bytes and cross-verify modes, and inject real omissions
 or arithmetic faults without editing recorded journals. Add `--offline` if all
 locked dependencies are already cached.
+
+The mixed-height PCS regressions can be run directly with:
+
+```sh
+cargo test --locked -p p3-fri --features fs-inspection --lib test_inspection_mixed_heights
+```
+
+The negative case replaces the two computed merge terms with actual tracked row
+values from two different FRI commitments. Full must return
+`SuspiciousCrossRoundInteraction` for those commitments; Disabled reaches the
+native `FinalPolyMismatch`. The original proof, transcript replay and next sample
+remain unchanged. The one-shot fault hook exists only in unit-test builds, not
+in normal libraries, integration-test dependencies or benchmark executables,
+even when `test-utils` is enabled. No journal contents are edited.
 
 The wider affected suites can be run with:
 

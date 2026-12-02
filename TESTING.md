@@ -589,8 +589,9 @@ file gains 14 covered mapped lines, from 1465/1574 (93.07%) to 1479/1574 (93.96%
 The appended inline test also contributes 114 covered mapped lines to
 `two_adic_pcs.rs`. The selected-file increase from 94.41% to 94.85% therefore
 includes test lines and is not solely a production-code coverage improvement.
-This positive regression executes dependency checks on the roll-in path; it does
-not add a dedicated injected dependency fault for that particular merge.
+This positive regression executes dependency checks on the roll-in path. The
+coverage snapshot predates the dedicated negative regression described below;
+its percentages and 530-test count are retained as measurements of that revision.
 
 Remaining gaps include inspector-error propagation in the transcript helper
 files and native invalid-proof handling. Zero-hit callbacks in shared-context
@@ -612,6 +613,50 @@ totals remain authoritative because macro/expanded-region accounting can differ
 from simply counting those listed source lines. Coverage adds evidence about
 executed paths; it does not expand the supported PCS boundary or establish the
 absence of Fiat-Shamir vulnerabilities.
+
+## Negative mixed-height FRI merge regression
+
+`two_adic_pcs::tests::test_inspection_mixed_heights_fault` uses a native BabyBear/
+quartic PCS proof for matrices of heights 16 and 4, binary folds, blowup two,
+two queries and zero PoW. The smaller input enters after the second fold, so
+values from `fri/commitment/0` and `fri/commitment/1` have both been bound normally.
+
+Immediately before the merge's outer addition, a one-shot test hook replaces
+both computed terms of `previous + beta^arity * incoming` with these actual
+unmixed row values. It retains their original `TaggedValue` identities through
+cloning; it does not change tags, create substitute registrations, invent
+challenge dependencies, or edit the inspector's journal. This models choosing
+the wrong pair of operands at the merge, not a discovered upstream vulnerability.
+
+The test asserts:
+
+- the unchanged native proof verifies in Native, Full and Disabled before the fault
+- Full returns exactly `FriError::Inspection(SuspiciousCrossRoundInteraction)`
+  with labels `fri/commitment/0` and `fri/commitment/1` at the outer addition
+- Disabled performs the faulty arithmetic and returns native `FinalPolyMismatch`
+- challenger state, buffers and the following sample match the native prover,
+  including in the two failing runs
+- the same immutable proof verifies in all three modes after the fault scope ends
+
+`verifier::roll_in_fault::test_roll_in_fault_scope` checks one-shot consumption,
+nested scopes, thread isolation, restoration on panic and rejection of a test
+scope that never reaches the merge. The hook and retained operands are gated
+by `cfg(all(test, feature = "fs-inspection"))`. Normal libraries and benchmark
+builds retain the original arithmetic expression and contain no hook state or
+extra operand clones. Merely enabling `test-utils` does not enable this hook.
+
+The complete FRI unit suite with `fs-inspection,test-utils` passes 119 tests.
+The two mixed-height tests also pass with `fs-inspection` alone. FRI library/test
+Clippy passes with the existing `nonminimal_bool` exception, and the native
+library builds without inspection. The core mechanism is unchanged. Earlier
+coverage percentages and scaling measurements were not recomputed for these
+unit-test-only additions and must not be presented as a fresh coverage run.
+
+The check remains a provenance heuristic. Replacing only a beta or omitting
+one weight is not what this regression tests: a correctly folded verifier value
+already carries the later query-index challenge, and raw PCS-reduction input
+starts at the documented opaque boundary. This test does not establish detection
+of every incorrect coefficient or dependency in the merge.
 
 ## Arithmetic constants and shared labels
 

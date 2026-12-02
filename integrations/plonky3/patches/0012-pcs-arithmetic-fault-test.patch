@@ -1,0 +1,214 @@
+diff --git a/fri/src/verifier.rs b/fri/src/verifier.rs
+--- a/fri/src/verifier.rs
++++ b/fri/src/verifier.rs
+@@ -27,6 +27,127 @@
+     FriParameters, FriProof, FriShape, PcsTranscriptFailure, TranscriptFailure, VerifierTranscript,
+     fold_schedule,
+ };
++
++// test-only operand reuse models a stale PCS cache without altering values' provenance
++#[cfg(all(feature = "fs-inspection", feature = "test-utils"))]
++pub mod pcs_fault {
++    extern crate std;
++    use alloc::boxed::Box;
++    use core::any::{Any, TypeId};
++    use core::cell::RefCell;
++    use fs_vuln_detection::TaggedValue;
++
++    struct Pending {
++        value_type: TypeId,
++        replacement: Option<Box<dyn Any>>,
++        original: Option<Box<dyn Any>>,
++    }
++
++    std::thread_local! {
++        static PENDING: RefCell<Option<Pending>> = const { RefCell::new(None) };
++    }
++
++    struct Restore(Option<Pending>);
++
++    impl Drop for Restore {
++        fn drop(&mut self) {
++            PENDING.with(|slot| *slot.borrow_mut() = self.0.take());
++        }
++    }
++
++    fn scoped<T: Clone + 'static, R>(
++        replacement: Option<TaggedValue<T>>,
++        run: impl FnOnce() -> R
++    ) -> (R, TaggedValue<T>) {
++        let pending = Pending {
++            value_type: TypeId::of::<T>(),
++            replacement: replacement.map(|value| Box::new(value) as Box<dyn Any>),
++            original: None,
++        };
++        let _restore = Restore(PENDING.with(|slot| slot.replace(Some(pending))));
++        let result = run();
++        let original = PENDING.with(|slot| {
++            let mut slot = slot.borrow_mut();
++            let state = slot.as_mut().expect("the PCS fault scope is active");
++            let original = state.original.take().expect("the scope did not reach PCS arithmetic");
++            assert!(state.replacement.is_none(), "the PCS operand was not consumed");
++            original
++        });
++        let original = original.downcast::<TaggedValue<T>>()
++            .unwrap_or_else(|_| panic!("the PCS operand type does not match the scope"));
++        (result, *original)
++    }
++
++    /// retain the first real sum_at_x operand from an otherwise unchanged verification
++    pub fn capture<T: Clone + 'static, R>(run: impl FnOnce() -> R) -> (R, TaggedValue<T>) {
++        scoped(None, run)
++    }
++
++    /// replace one real sum_at_x operand and return the displaced target value
++    /// the supplied value must come from an earlier capture, with its original tag intact
++    pub fn with_operand<T: Clone + 'static, R>(
++        replacement: TaggedValue<T>,
++        run: impl FnOnce() -> R
++    ) -> (R, TaggedValue<T>) {
++        scoped(Some(replacement), run)
++    }
++
++    pub(super) fn apply<T: Clone + 'static>(operand: TaggedValue<T>) -> TaggedValue<T> {
++        PENDING.with(|slot| {
++            let mut slot = slot.borrow_mut();
++            let Some(state) = slot.as_mut() else { return operand };
++            if state.original.is_some() {
++                return operand;
++            }
++            assert_eq!(state.value_type, TypeId::of::<T>(), "the PCS operand type does not match the scope");
++            state.original = Some(Box::new(operand.clone()));
++            state.replacement.take().map_or(operand, |value| {
++                *value.downcast::<TaggedValue<T>>()
++                    .unwrap_or_else(|_| panic!("the PCS replacement has the wrong type"))
++            })
++        })
++    }
++
++    #[cfg(test)]
++    mod tests {
++        use super::*;
++        use fs_vuln_detection::{InspectionMode, TranscriptInspector};
++        use std::panic::{AssertUnwindSafe, catch_unwind};
++
++        #[test]
++        fn test_pcs_fault_scope() {
++            let inspector = TranscriptInspector::with_backend_and_mode((), InspectionMode::Full);
++            let value = |x: u32| inspector.track_constant(x).unwrap();
++            let ((first, second), captured) = capture::<u32, _>(|| {
++                (apply(value(3)), apply(value(5)))
++            });
++            assert_eq!((*first.value(), *second.value(), *captured.value()), (3, 5, 3));
++            let ((first, second), displaced) = with_operand(captured, || {
++                (apply(value(7)), apply(value(11)))
++            });
++            assert_eq!((*first.value(), *second.value(), *displaced.value()), (3, 11, 7));
++
++            let (outer, original) = with_operand(value(13), || {
++                let (inner, displaced) = with_operand(value(17), || apply(value(19)));
++                assert_eq!((*inner.value(), *displaced.value()), (17, 19));
++                let child = value(23);
++                let child = std::thread::spawn(move || apply(child)).join().unwrap();
++                assert_eq!(*child.value(), 23);
++                assert!(catch_unwind(AssertUnwindSafe(|| {
++                    capture::<u32, _>(|| panic!("scoped PCS callback panic"))
++                })).is_err());
++                apply(value(29))
++            });
++            assert_eq!((*outer.value(), *original.value()), (13, 29));
++
++            assert!(catch_unwind(AssertUnwindSafe(|| capture::<u32, _>(|| ()))).is_err());
++            assert!(catch_unwind(AssertUnwindSafe(|| {
++                capture::<u64, _>(|| apply(value(31)))
++            })).is_err());
++            assert_eq!(*apply(value(37)).value(), 37);
++        }
++    }
++}
+ 
+ // fault injection exists only in unit-test builds, including when test-utils is enabled
+ #[cfg(all(test, feature = "fs-inspection"))]
+@@ -1936,6 +2057,8 @@
+                     let sum_at_x: TaggedValue<Challenge> = weights.zip_map(&row, |weights, row| {
+                         dot_product(weights.iter().copied(), row.iter().copied())
+                     })?;
++                    #[cfg(feature = "test-utils")]
++                    let sum_at_x = pcs_fault::apply(sum_at_x);
+                     // inspect the exact native subtraction-then-multiplication expression
+                     let contribution = sum_at_z.sub_mul(&sum_at_x, inverse)?;
+                     let accumulator = match reduced_openings.remove(&log_height) {
+diff --git a/uni-stark/tests/fib_air.rs b/uni-stark/tests/fib_air.rs
+--- a/uni-stark/tests/fib_air.rs
++++ b/uni-stark/tests/fib_air.rs
+@@ -917,6 +917,70 @@
+         verify(&full, &FibonacciAir {}, &proof, &public_values).unwrap();
+     }
+ 
++    #[test]
++    fn inspection_detects_foreign_pcs_operand() {
++        use p3_fri::verifier::pcs_fault;
++
++        let native = make_two_adic_config_with_params(0, 1, 0, 0);
++        let full = make_two_adic_config_with_params(0, 1, 0, 0)
++            .with_transcript_inspection(InspectionMode::Full);
++        let disabled = make_two_adic_config_with_params(0, 1, 0, 0)
++            .with_transcript_inspection(InspectionMode::Disabled);
++        let make_case = |a, b| {
++            let trace = generate_trace_rows::<Val>(a, b, 32);
++            let public_values = vec![Val::from_u64(a), Val::from_u64(b), *trace.values.last().unwrap()];
++            let proof = prove(&native, &FibonacciAir {}, trace, &public_values).unwrap();
++            let bytes = postcard::to_allocvec(&proof).unwrap();
++            (proof, public_values, bytes)
++        };
++        let (source_proof, source_values, source_bytes) = make_case(2, 3);
++        let (target_proof, target_values, target_bytes) = make_case(0, 1);
++        for config in [&native, &full, &disabled] {
++            verify(config, &FibonacciAir {}, &source_proof, &source_values).unwrap();
++            verify(config, &FibonacciAir {}, &target_proof, &target_values).unwrap();
++        }
++
++        for (mode, config) in [(InspectionMode::Full, &full), (InspectionMode::Disabled, &disabled)] {
++            // retain an actual PCS dot-product operand from a completed independent verification
++            let (source_result, source_operand) = pcs_fault::capture::<Challenge, _>(|| {
++                verify(config, &FibonacciAir {}, &source_proof, &source_values)
++            });
++            source_result.unwrap();
++            let (target_result, target_operand) = pcs_fault::capture::<Challenge, _>(|| {
++                verify(config, &FibonacciAir {}, &target_proof, &target_values)
++            });
++            target_result.unwrap();
++            assert_ne!(source_operand.value(), target_operand.value(),
++                "the fixture must substitute a different field value, not only a different origin");
++
++            // use the source's real wrapper unchanged, as if a PCS cache leaked between proofs
++            // disabled captures its own source so both operands have the mode's nil identity
++            let (result, replaced_operand) = pcs_fault::with_operand(source_operand, || {
++                verify(config, &FibonacciAir {}, &target_proof, &target_values)
++            });
++            assert_eq!(replaced_operand.value(), target_operand.value());
++            let error = result.expect_err("the substituted PCS operand must be rejected");
++            match mode {
++                InspectionMode::Full => assert!(matches!(error,
++                    VerificationError::InvalidOpeningArgument(
++                        p3_fri::verifier::FriError::Inspection(TranscriptError::DifferentTranscripts)
++                    )
++                ), "expected the mechanism's cross-transcript error, got {error:?}"),
++                InspectionMode::Disabled => assert!(matches!(error,
++                    VerificationError::InvalidOpeningArgument(p3_fri::verifier::FriError::FinalPolyMismatch)
++                ), "expected native rejection of the changed arithmetic, got {error:?}"),
++            }
++        }
++
++        // scopes restore the original path and neither proof nor its claims have been edited
++        for config in [&native, &full, &disabled] {
++            verify(config, &FibonacciAir {}, &source_proof, &source_values).unwrap();
++            verify(config, &FibonacciAir {}, &target_proof, &target_values).unwrap();
++        }
++        assert_eq!(postcard::to_allocvec(&source_proof).unwrap(), source_bytes);
++        assert_eq!(postcard::to_allocvec(&target_proof).unwrap(), target_bytes);
++    }
++
+     macro_rules! field_inspection_tests {
+         ($module:ident, $val:ty, $perm:ty, $degree:literal, $width:literal, $rate:literal, $digest:literal) => {
+             mod $module {

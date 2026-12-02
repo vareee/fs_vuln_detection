@@ -727,7 +727,7 @@ FRI. It adds `sub_mul` and componentwise `map_batch` to the existing TaggedValue
 without another wrapper or graph. The supported native kernels still compute
 the actual values; expected transcript inputs remain independent of observations.
 
-The complete inspected challenger/FRI/uni-STARK run passes **536 runtime tests**,
+The patch-0011 inspected challenger/FRI/uni-STARK run passed **536 runtime tests**,
 with five preexisting ignored tests. The core suite passes **201 runtime tests
 and three doctests**. These are fresh test runs, not refreshed LLVM coverage.
 The coverage percentages and scaling measurements above predate this change.
@@ -736,3 +736,34 @@ The coverage percentages and scaling measurements above predate this change.
 case, native SIMD/batch-inversion handling, complete-protocol regressions and
 remaining heuristic limitations. Prover and verifier retain their own computation
 histories; the verifier still authenticates received rows with native MMCS.
+
+## Full-cycle PCS arithmetic fault
+
+`fs_inspection_tests::inspection_detects_foreign_pcs_operand` generates two real
+uni-STARK Fibonacci proofs and reuses an actual PCS verifier operand from the
+first while checking the second. The one-shot substitution occurs after native
+input MMCS authentication and the dot product, immediately before `sub_mul`.
+The donor's existing TaggedValue is moved unchanged; neither proof nor journal
+is edited, and the test asserts that a different field value was substituted.
+
+Full requires exactly `DifferentTranscripts` from the mechanism. Disabled uses a
+donor captured in Disabled and reaches the native `FinalPolyMismatch` instead.
+Both proofs pass Native/Full/Disabled verification before and after the fault;
+serialized proof bytes stay unchanged. This tests mixing independent transcripts
+through a stale PCS cache, not arbitrary missing weights or inter-round misuse.
+
+`verifier::pcs_fault::tests::test_pcs_fault_scope` verifies single consumption,
+nesting, thread isolation and cleanup on panic/missing call site/type mismatch.
+The hook requires `fs-inspection + test-utils`; it is not unit-build-only, since
+the full-cycle integration test calls the FRI library dependency.
+
+The affected runs pass **122 FRI unit tests** and **45 Fibonacci/preprocessing
+tests**, with two existing fixture generators ignored. The core is unchanged;
+the earlier full-suite totals, coverage and performance snapshots are not claimed
+as freshly measured by these targeted runs. See
+[PCS.md](integrations/plonky3/PCS.md#full-cycle-foreign-operand-regression).
+
+Clippy passes for the affected libraries/tests with the existing
+`-A clippy::nonminimal_bool` exception. FRI library checks pass with inspection
+enabled and disabled, without `test-utils`. The twelve-patch package reproduces
+the local integration in 1,290 files, allowing only three dependency path rebases.

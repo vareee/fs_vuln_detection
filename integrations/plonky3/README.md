@@ -20,7 +20,7 @@ measurement harness and recorded results.
 
 ## Package contents
 
-- `patches/`: eleven ordered source patches
+- `patches/`: twelve ordered source patches
 - `prepare.py`: applies the series to an existing clean checkout at the pinned revision
 - `Cargo.lock.snapshot`: the saved workspace lockfile used with the integration
 - [PERFORMANCE.md](PERFORMANCE.md): measurement scope, method, results and reproduction commands
@@ -47,6 +47,7 @@ The patches are separated by functionality:
 9. inspected PCS open/verify regression with mixed input heights
 10. mixed-height verifier operand fault and unit-test scope regressions
 11. PCS input/challenge provenance, native reduction kernels and transfer into FRI
+12. full-cycle PCS foreign-operand fault and scoped test-hook regression
 
 The saved lockfile records the dependencies used with the integration, including
 the mechanism and integration test dependencies.
@@ -99,7 +100,7 @@ cargo test --locked -p p3-uni-stark --features fs-inspection --test fib_air --te
 cargo test --locked -p p3-challenger --features fs-inspection,test-utils --lib fs::inspection
 ```
 
-The first command currently passes 44 tests, with two fixture generators ignored.
+The first command currently passes 45 tests, with two fixture generators ignored.
 It executes real prove/verify calls using BabyBear/quartic, Goldilocks/quadratic
 and KoalaBear/quartic, including current-row preprocessing. Tests compare native,
 `Full` and `Disabled` proof bytes and cross-verify modes, and inject real omissions
@@ -119,6 +120,23 @@ native `FinalPolyMismatch`. The original proof, transcript replay and next sampl
 remain unchanged. The one-shot fault hook exists only in unit-test builds, not
 in normal libraries, integration-test dependencies or benchmark executables,
 even when `test-utils` is enabled. No journal contents are edited.
+
+The full-cycle PCS arithmetic fault can be run separately:
+
+```sh
+cargo test --locked -p p3-uni-stark --features fs-inspection --test fib_air \
+  fs_inspection_tests::inspection_detects_foreign_pcs_operand -- --exact
+```
+
+This test generates two native Fibonacci proofs, captures a real PCS dot-product
+operand during successful verification of the first, and substitutes it once
+during verification of the second. Full must return `DifferentTranscripts`;
+Disabled uses its own Disabled-captured donor and reaches native `FinalPolyMismatch`.
+Both original proofs verify in all modes before and after the scoped fault.
+Unlike patch 0010's unit-only hook, this helper is enabled by
+`fs-inspection + test-utils` so an integration test can call it; it is absent from
+ordinary libraries without `test-utils`. See [PCS.md](PCS.md) for the controls
+and the exact scope of the result.
 
 The wider affected suites can be run with:
 

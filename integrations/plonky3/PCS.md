@@ -120,3 +120,54 @@ changes. They have not been recomputed and must not be used as measurements of
 the expanded PCS path. Quotient/AIR arithmetic, hiding/Circle/STIR backends and
 internal SIMD/FFT/hash/MMCS computations remain outside the added arithmetic
 tracking boundary. This change contains no newly discovered upstream vulnerability.
+
+## Full-cycle foreign-operand regression
+
+Patch `0012-pcs-arithmetic-fault-test.patch` adds
+`fs_inspection_tests::inspection_detects_foreign_pcs_operand` to the actual
+uni-STARK Fibonacci integration target. It uses BabyBear/quartic, 32 trace rows,
+binary FRI and zero grinding difficulty. Two complete native prove calls use
+Fibonacci initial values `(2, 3)` and `(0, 1)` with the same configuration seed.
+Both immutable proofs initially verify in Native, Full and Disabled.
+
+The source operand is captured during a successful full verification of the first
+proof. It is the real `sum_at_x` produced by the native dot product of an
+MMCS-authenticated input row and PCS weights. In a separate verification of the
+second proof, the hook substitutes that unchanged `TaggedValue` immediately
+before `(sum_at_z - sum_at_x) * inverse`. The test checks that the donor's numeric
+value differs from the original target operand and that the displaced value
+matches a separate successful target capture.
+
+Full returns precisely
+`InvalidOpeningArgument(FriError::Inspection(DifferentTranscripts))` from the
+existing arithmetic check. Disabled captures its donor in Disabled too, so both
+operands have the mode's nil identity; it executes the changed arithmetic and
+returns native `InvalidOpeningArgument(FinalPolyMismatch)`. A native error or
+panic cannot satisfy the Full assertion. After the scopes end, both proofs verify
+in all three modes again and their serialized bytes remain unchanged.
+
+This models a stale PCS cache reused between independent proofs. The earlier
+inspector may already have been dropped; the retained wrapper still has its
+original transcript identity, which the existing check compares before accessing
+the old context. No journal entry, source identity, registration or challenge is
+fabricated or edited by the hook. This is a cross-transcript arithmetic fault,
+not an inter-round violation, an omitted-alpha test or a discovered upstream
+vulnerability.
+
+The helper is gated by `fs-inspection + test-utils`, rather than `cfg(test)`,
+because uni-STARK integration tests call a separately built FRI library. Builds
+that enable `test-utils`, including benchmark dependencies that enable it, contain
+the inactive hook check; ordinary FRI libraries without that feature do not.
+A separate unit regression checks capture, one-shot replacement, nested scopes,
+thread isolation, restoration on panic, missed call sites and type mismatch.
+
+Validation after this addition: **122 FRI unit tests** and **45 Fibonacci/current-row
+preprocessing tests** pass (two fixture generators remain ignored). The earlier
+536-test combined run belongs to patch 0011; the full combined command, LLVM
+coverage and performance measurements were not repeated for this test-only change.
+
+Clippy passes for the affected FRI/uni-STARK libraries and tests with the same
+preexisting lint exception. Ordinary FRI library checks pass both with and
+without `fs-inspection`, without `test-utils`. All twelve patches reproduce
+1,290 files from a fresh local checkout of the pinned base; only the three
+intended Cargo dependency paths differ by checkout location.

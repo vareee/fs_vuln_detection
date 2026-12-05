@@ -6,7 +6,7 @@ Main mechanism is being realised on Rust.
 
 MVP on Python is stored on python_proto dir.
 
-The complete test matrix and current coverage measurements are documented in
+The complete test matrix and saved coverage measurements are documented in
 [`TESTING.md`](TESTING.md).
 
 Trace-size and FRI-parameter scaling, including raw timings, heap measurements
@@ -218,6 +218,16 @@ types and a different output type. Operands must implement `Clone`; native
 borrowed operands. The inspector checks provenance before numerical execution.
 Metadata in registered elements stores an origin ID, without keeping another
 copy of each native value.
+
+Owned arithmetic reuses a consumed operand's service `Weak` connection instead
+of cloning and then dropping that connection. Native `TaggedValue<T>` operators
+support this with either operand owned; default `TaggedValue<Value>` operators
+reuse the left connection when the left operand is owned. The default
+borrowed-left interface accepts arbitrary `Rhs: Borrow<TaggedValue>` and keeps
+its borrowed path, since `Borrow` cannot transfer the right operand's ownership.
+Native value clones, checks, ordered origin edges and inspector lifetime rules
+remain unchanged. See [owned arithmetic measurements](integrations/plonky3/OWNED_ARITHMETIC.md)
+for regression checks and the observed Full proving improvement.
 
 `value.map(|x| ...)` preserves a unary conversion's origin; `left.zip_map(&right,
 |x, y| ...)` checks and records a binary native operation. These closures must

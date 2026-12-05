@@ -241,7 +241,7 @@ impl<T> TaggedValue<T> {
         &self,
         operation: OriginOperation,
         compute: impl FnOnce() -> Result<U, TranscriptError>
-    ) -> Result<TaggedValue<U>, TranscriptError> {
+    ) -> Result<(U, usize), TranscriptError> {
         let inspection = self.inspection.upgrade()
             .ok_or(TranscriptError::InspectionUnavailable)?;
         let origin = {
@@ -254,12 +254,37 @@ impl<T> TaggedValue<T> {
         let mut origins = inspection.lock()
             .map_err(|_| TranscriptError::InspectionStatePoisoned)?;
         let origin_id = origins.push(origin);
-        Ok(TaggedValue {
+        Ok((value, origin_id))
+    }
+
+    #[inline(always)]
+    fn tag_result<U>(&self, value: U, origin_id: Option<usize>) -> TaggedValue<U> {
+        TaggedValue {
             value,
             transcript_id: self.transcript_id,
-            origin_id: Some(origin_id),
-            inspection: self.inspection.clone()
-        })
+            origin_id,
+            inspection: if origin_id.is_some() { self.inspection.clone() } else { Weak::new() }
+        }
+    }
+
+    #[inline(always)]
+    fn binary_result<U, V>(
+        &self,
+        other: &TaggedValue<U>,
+        operation: fn(usize, usize) -> OriginOperation,
+        compute: impl FnOnce() -> Result<V, TranscriptError>
+    ) -> Result<(V, Option<usize>), TranscriptError> {
+        self.ensure_same_transcript_id(other)?;
+        if self.transcript_id.is_nil() {
+            return Ok((compute()?, None));
+        }
+        let left = self.origin_id.ok_or(TranscriptError::InspectionUnavailable)?;
+        let right = other.origin_id.ok_or(TranscriptError::InspectionUnavailable)?;
+        if !Weak::ptr_eq(&self.inspection, &other.inspection) {
+            return Err(TranscriptError::DifferentTranscripts);
+        }
+        let (value, origin_id) = self.record_origin(operation(left, right), compute)?;
+        Ok((value, Some(origin_id)))
     }
 
     #[inline(always)]
@@ -269,16 +294,8 @@ impl<T> TaggedValue<T> {
         operation: fn(usize, usize) -> OriginOperation,
         compute: impl FnOnce() -> Result<V, TranscriptError>
     ) -> Result<TaggedValue<V>, TranscriptError> {
-        self.ensure_same_transcript_id(other)?;
-        if self.transcript_id.is_nil() {
-            return Ok(TaggedValue::new(compute()?, self.transcript_id));
-        }
-        let left = self.origin_id.ok_or(TranscriptError::InspectionUnavailable)?;
-        let right = other.origin_id.ok_or(TranscriptError::InspectionUnavailable)?;
-        if !Weak::ptr_eq(&self.inspection, &other.inspection) {
-            return Err(TranscriptError::DifferentTranscripts);
-        }
-        self.record_origin(operation(left, right), compute)
+        let (value, origin_id) = self.binary_result(other, operation, compute)?;
+        Ok(self.tag_result(value, origin_id))
     }
 
     #[inline(always)]
@@ -302,7 +319,8 @@ impl<T> TaggedValue<T> {
         {
             return Err(TranscriptError::DifferentTranscripts);
         }
-        self.record_origin(operation(first_id, second_id, third_id), compute)
+        let (value, origin_id) = self.record_origin(operation(first_id, second_id, third_id), compute)?;
+        Ok(self.tag_result(value, Some(origin_id)))
     }
 
     #[inline(always)]
@@ -315,7 +333,8 @@ impl<T> TaggedValue<T> {
             return Ok(TaggedValue::new(compute()?, self.transcript_id));
         }
         let operand = self.origin_id.ok_or(TranscriptError::InspectionUnavailable)?;
-        self.record_origin(operation(operand), compute)
+        let (value, origin_id) = self.record_origin(operation(operand), compute)?;
+        Ok(self.tag_result(value, Some(origin_id)))
     }
 
     fn checked_add<U>(
@@ -652,7 +671,18 @@ macro_rules! impl_tagged_binary_operator {
             type Output = Result<TaggedValue, TranscriptError>;
 
             fn $method(self, other: Rhs) -> Self::Output {
-                self.$checked_method(other.borrow())
+                let (value, origin_id) = {
+                    let other = other.borrow();
+                    self.binary_result(other, OriginOperation::$operator, || {
+                        self.value.$checked_method(&other.value)
+                    })?
+                };
+                Ok(TaggedValue {
+                    value,
+                    transcript_id: self.transcript_id,
+                    origin_id,
+                    inspection: if origin_id.is_some() { self.inspection } else { Weak::new() }
+                })
             }
         }
 
@@ -669,7 +699,16 @@ macro_rules! impl_tagged_binary_operator {
             type Output = Result<TaggedValue<<T as std::ops::$operator<U>>::Output>, TranscriptError>;
 
             fn $method(self, other: TaggedValue<U>) -> Self::Output {
-                self.$checked_method(&other)
+                let (value, origin_id) = self.binary_result(&other, OriginOperation::$operator, || {
+                    self.value.$checked_method(&other.value)
+                })?;
+                // move only the service link, keeping native operand drops in this scope
+                Ok(TaggedValue {
+                    value,
+                    transcript_id: self.transcript_id,
+                    origin_id,
+                    inspection: if origin_id.is_some() { self.inspection } else { Weak::new() }
+                })
             }
         }
 
@@ -678,7 +717,15 @@ macro_rules! impl_tagged_binary_operator {
             type Output = Result<TaggedValue<<T as std::ops::$operator<U>>::Output>, TranscriptError>;
 
             fn $method(self, other: &TaggedValue<U>) -> Self::Output {
-                self.$checked_method(other)
+                let (value, origin_id) = self.binary_result(other, OriginOperation::$operator, || {
+                    self.value.$checked_method(&other.value)
+                })?;
+                Ok(TaggedValue {
+                    value,
+                    transcript_id: self.transcript_id,
+                    origin_id,
+                    inspection: if origin_id.is_some() { self.inspection } else { Weak::new() }
+                })
             }
         }
 
@@ -687,7 +734,15 @@ macro_rules! impl_tagged_binary_operator {
             type Output = Result<TaggedValue<<T as std::ops::$operator<U>>::Output>, TranscriptError>;
 
             fn $method(self, other: TaggedValue<U>) -> Self::Output {
-                self.$checked_method(&other)
+                let (value, origin_id) = self.binary_result(&other, OriginOperation::$operator, || {
+                    self.value.$checked_method(&other.value)
+                })?;
+                Ok(TaggedValue {
+                    value,
+                    transcript_id: self.transcript_id,
+                    origin_id,
+                    inspection: if origin_id.is_some() { other.inspection } else { Weak::new() }
+                })
             }
         }
 
@@ -1749,6 +1804,9 @@ mod origin_identity_tests;
 #[cfg(test)]
 #[path = "tests/support/pcs_arithmetic.rs"]
 mod pcs_arithmetic_tests;
+#[cfg(test)]
+#[path = "tests/support/owned_operations.rs"]
+mod owned_operations_tests;
 
 
 #[cfg(test)]

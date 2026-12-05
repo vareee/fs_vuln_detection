@@ -1,0 +1,33 @@
+   Compiling p3-maybe-rayon v0.8.0 (/home/vare/projets/plonky3-fs-inspection/maybe-rayon)
+   Compiling fs_vuln_detection v0.1.0 (/home/vare/projets/nir)
+   Compiling p3-util v0.8.0 (/home/vare/projets/plonky3-fs-inspection/util)
+   Compiling p3-field v0.8.0 (/home/vare/projets/plonky3-fs-inspection/field)
+   Compiling p3-matrix v0.8.0 (/home/vare/projets/plonky3-fs-inspection/matrix)
+   Compiling p3-symmetric v0.8.0 (/home/vare/projets/plonky3-fs-inspection/symmetric)
+   Compiling p3-keccak v0.8.0 (/home/vare/projets/plonky3-fs-inspection/keccak)
+   Compiling p3-challenger v0.8.0 (/home/vare/projets/plonky3-fs-inspection/challenger)
+   Compiling p3-dft v0.8.0 (/home/vare/projets/plonky3-fs-inspection/dft)
+   Compiling p3-air v0.8.0 (/home/vare/projets/plonky3-fs-inspection/air)
+   Compiling p3-mds v0.8.0 (/home/vare/projets/plonky3-fs-inspection/mds)
+   Compiling p3-commit v0.8.0 (/home/vare/projets/plonky3-fs-inspection/commit)
+   Compiling p3-poseidon1 v0.8.0 (/home/vare/projets/plonky3-fs-inspection/poseidon1)
+   Compiling p3-poseidon2 v0.8.0 (/home/vare/projets/plonky3-fs-inspection/poseidon2)
+   Compiling p3-monty-31 v0.8.0 (/home/vare/projets/plonky3-fs-inspection/monty-31)
+   Compiling p3-security v0.8.0 (/home/vare/projets/plonky3-fs-inspection/security)
+   Compiling p3-merkle-tree v0.8.0 (/home/vare/projets/plonky3-fs-inspection/merkle-tree)
+   Compiling p3-mersenne-31 v0.8.0 (/home/vare/projets/plonky3-fs-inspection/mersenne-31)
+   Compiling p3-fri v0.8.0 (/home/vare/projets/plonky3-fs-inspection/fri)
+   Compiling p3-baby-bear v0.8.0 (/home/vare/projets/plonky3-fs-inspection/baby-bear)
+   Compiling p3-goldilocks v0.8.0 (/home/vare/projets/plonky3-fs-inspection/goldilocks)
+   Compiling p3-koala-bear v0.8.0 (/home/vare/projets/plonky3-fs-inspection/koala-bear)
+   Compiling p3-stir v0.8.0 (/home/vare/projets/plonky3-fs-inspection/stir)
+   Compiling p3-circle v0.8.0 (/home/vare/projets/plonky3-fs-inspection/circle)
+   Compiling p3-uni-stark v0.8.0 (/home/vare/projets/plonky3-fs-inspection/uni-stark)
+rustc-LLVM ERROR: IO failure on output stream: No space left on device
+error: could not compile `p3-uni-stark` (test "periodic_air")
+
+Caused by:
+  No space left on device (os error 28)
+
+Caused by:
+  failed to parse process output: `/home/vare/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name periodic_air --edition=2024 uni-stark/tests/periodic_air.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C embed-bitcode=no -C debuginfo=2 --deny=rust_2018_idioms '--warn=clippy::nursery' '--warn=clippy::all' '--allow=clippy::unused_peekable' --deny=unused_must_use '--allow=clippy::tuple_array_conversions' '--allow=clippy::transmute_undefined_repr' '--allow=clippy::too_long_first_doc_paragraph' '--warn=clippy::semicolon_if_nothing_returned' --warn=rust_2024_incompatible_pat '--allow=clippy::redundant_pub_crate' '--warn=clippy::needless_pass_by_value' '--warn=clippy::match_bool' '--allow=clippy::cognitive_complexity' '--warn=rustdoc::all' --test --cfg 'feature="fs-inspection"' --cfg 'feature="parallel"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("fs-inspection", "parallel"))' -C metadata=52a10b0301749039 -C extra-filename=-62ba6cb835422156 --out-dir /tmp/fs-owned-link-2026-12-06/p3-tests/debug/deps -C incremental=/tmp/fs-owned-link-2026-12-06/p3-tests/debug/incremental -L dependency=/tmp/fs-owned-link-2026-12-06/p3-tests/debug/deps --extern fs_vuln_detection=/tmp/fs-owned-link-2026-12-06/p3-tests/debug/deps/libfs_vuln_detection-2adfe5c2fc40eb78.rlib --extern itertools=/tmp/fs-owned-link-2026-12-06/p3-tests/debug/deps/libitertools-99ea8721d9cbc47a.rlib --extern p3_air=/tmp/fs-owned-link-2026-12-06/p3-tests/debug/deps/libp3_air-7b447d46c8773c4d.rlib --extern p3_baby_bear=/tmp/fs-owned-link-2026-12-06/p3-tests/debug/deps/libp3_baby_bear-3d83ea6cb084e2b5.rlib --extern p3_challenger=/tmp/fs-owned-link-2026-12-06/p3-tests/debug/deps/libp3_challenger-d7392c5da8b893d8.rlib --extern p3_circle=/tmp/fs-owned-link-2026-12-06/p3-tests/debug/deps/li

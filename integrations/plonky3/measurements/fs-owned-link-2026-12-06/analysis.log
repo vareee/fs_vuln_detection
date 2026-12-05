@@ -1,0 +1,36 @@
+{
+  "cases": 16,
+  "versions": 2,
+  "timing_samples": 1920,
+  "heap_samples": 96,
+  "process_count": 288,
+  "matrix_complete": true,
+  "balanced_timing_order": true,
+  "unique_iterations": true,
+  "cross_version_mode_probe_proof_sizes_match": true,
+  "heap_repeats_exact": true,
+  "all_six_heap_metrics_identical_before_after": true,
+  "heap_mismatches": [],
+  "no_timing_samples_removed": true,
+  "source_files_sha256": {
+    "samples.jsonl": "3637a01bd55d611fad1630ed713914f8b99fa809f293f37c21fa112991f83fe8",
+    "environment.json": "341b7737c935bf5926fabd0d49d2482062826b57a6215a08332799c40edd5ead"
+  },
+  "analyzer_sha256": "39d4ed89be81ab1d34404faca0d2faa6e6a8f2306f7007fcd50c57575af2e4c0"
+}
+baby-bear / fibonacci / disabled / 12 20.517 -> 19.355 ms ratio 0.9433, paired 0.9461 (0.924–1.018)
+baby-bear / fibonacci / disabled / 14 84.085 -> 79.948 ms ratio 0.9508, paired 0.9516 (0.945–0.974)
+baby-bear / fibonacci / full / 12 46.465 -> 45.461 ms ratio 0.9784, paired 0.9754 (0.949–1.008)
+baby-bear / fibonacci / full / 14 182.636 -> 176.966 ms ratio 0.9690, paired 0.9724 (0.968–0.973)
+baby-bear / fibonacci / native / 12 15.604 -> 15.639 ms ratio 1.0023, paired 1.0091 (0.972–1.022)
+baby-bear / fibonacci / native / 14 64.556 -> 64.655 ms ratio 1.0015, paired 1.0046 (0.997–1.007)
+baby-bear / preprocessing / full / 12 45.527 -> 44.328 ms ratio 0.9737, paired 0.9757 (0.959–0.993)
+baby-bear / preprocessing / full / 14 177.441 -> 173.330 ms ratio 0.9768, paired 0.9782 (0.947–0.988)
+goldilocks / fibonacci / full / 12 65.158 -> 63.814 ms ratio 0.9794, paired 0.9798 (0.974–0.984)
+goldilocks / fibonacci / full / 14 259.363 -> 255.553 ms ratio 0.9853, paired 0.9856 (0.971–0.990)
+goldilocks / preprocessing / full / 12 63.826 -> 62.566 ms ratio 0.9803, paired 0.9806 (0.972–0.992)
+goldilocks / preprocessing / full / 14 254.659 -> 252.040 ms ratio 0.9897, paired 0.9896 (0.984–1.003)
+koala-bear / fibonacci / full / 12 44.389 -> 42.933 ms ratio 0.9672, paired 0.9618 (0.939–0.984)
+koala-bear / fibonacci / full / 14 175.642 -> 167.624 ms ratio 0.9544, paired 0.9527 (0.950–0.969)
+koala-bear / preprocessing / full / 12 43.498 -> 42.317 ms ratio 0.9729, paired 0.9691 (0.964–0.984)
+koala-bear / preprocessing / full / 14 170.745 -> 165.017 ms ratio 0.9665, paired 0.9682 (0.953–1.010)

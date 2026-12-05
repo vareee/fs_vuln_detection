@@ -1,0 +1,30 @@
+   Compiling fs_vuln_detection v0.1.0 (/tmp/fs-owned-link-2026-12-06/test-baseline)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.47s
+     Running unittests lib.rs (/tmp/fs-owned-link-2026-12-06/test-target/debug/deps/fs_vuln_detection-e31018780b5b5d15)
+
+running 10 tests
+test transcript::owned_operations_tests::test_owned_native_reentrancy ... ok
+test transcript::owned_operations_tests::test_owned_link_transfer ... FAILED
+test transcript::owned_operations_tests::test_owned_native_evaluation ... ok
+test transcript::owned_operations_tests::test_owned_native_rejection ... ok
+test transcript::owned_operations_tests::test_owned_native_panic ... ok
+test transcript::owned_operations_tests::test_owned_operation_lifetime ... ok
+test transcript::owned_operations_tests::test_owned_native_releases_inspector ... ok
+test transcript::owned_operations_tests::test_owned_operation_history ... ok
+test transcript::owned_operations_tests::test_owned_operation_poisoning ... ok
+test transcript::owned_operations_tests::test_owned_operation_errors ... ok
+
+failures:
+
+---- transcript::owned_operations_tests::test_owned_link_transfer stdout ----
+
+thread 'transcript::owned_operations_tests::test_owned_link_transfer' (212) panicked at tests/support/owned_operations.rs:336:13:
+ownership 1: [3, 2]
+
+
+failures:
+    transcript::owned_operations_tests::test_owned_link_transfer
+
+test result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 87 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--lib`

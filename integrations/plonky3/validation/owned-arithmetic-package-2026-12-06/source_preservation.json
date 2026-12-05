@@ -1,0 +1,67 @@
+{
+  "core": {
+    "all_preexisting_files_checked": 651,
+    "changed_existing_files": {
+      "README.md": {
+        "before_sha256": "341dd914d17f4c1f176b76c37e99506c6853bc79b67606872ae5cd01cd0379dc",
+        "current_sha256": "d707e62a2f9a3c0ca6824f063e87c4dee836d624c5441f6be17c98cf5f11d747",
+        "kind": "documentation_or_package_preparation"
+      },
+      "TESTING.md": {
+        "before_sha256": "9e93c8e6ef4a3d76c6c70c0b2e4d51c07ab0c594960e394df208ab71006e18ff",
+        "current_sha256": "d7030db0055db796f3fff61318b3fd887c8ce706fb6fffb778d748db6ad18f5d",
+        "kind": "documentation_or_package_preparation"
+      },
+      "integrations/plonky3/PCS_PROFILING.md": {
+        "before_sha256": "6d58a3d2b531af1ee10b9afb57750940124101ee89db7537013f7be1b8acac51",
+        "current_sha256": "9865e93c4c23859fb2f733d1818f66aa9de2eb17be936aea8395479f5c275910",
+        "kind": "documentation_or_package_preparation"
+      },
+      "integrations/plonky3/README.md": {
+        "before_sha256": "cecea5fb1f2cb8dfba8b29cf691cc84844958d4d5026b3c85ff1efd522997eeb",
+        "current_sha256": "e38934da540dc0efa26246a8805a16dcab32fa1297d70a92db7cd01fadbe5111",
+        "kind": "documentation_or_package_preparation"
+      },
+      "integrations/plonky3/prepare.py": {
+        "before_sha256": "b5c9df59275dbc6abe69b762893a2b3b045b7d8171a7bf0ab39f2bf7e5c99c19",
+        "current_sha256": "f99c015eec0f5b001eba466c5a6cfa35249db441bbc8c9f3632cdaa3be1de5a7",
+        "kind": "documentation_or_package_preparation"
+      },
+      "transcript.rs": {
+        "before_sha256": "666df259cf738a8215688acc10c12e60af555b65562e01771d1ecb6f4f27744e",
+        "current_sha256": "f9c604096d43646c1b7f2aaf647e3fef5b5adb703993e62d231f531df0953389",
+        "kind": "runtime"
+      }
+    },
+    "head": "20920af83d45a5e8720e0e05f97479d9a4e67cf3",
+    "new_archived_rust_snapshots": [
+      "integrations/plonky3/measurements/fs-owned-link-2026-12-06/owned_operations.rs",
+      "integrations/plonky3/measurements/fs-owned-link-2026-12-06/transcript.after.rs",
+      "integrations/plonky3/measurements/fs-owned-link-2026-12-06/transcript.before.rs"
+    ],
+    "new_runtime_or_test_rust_files": [
+      "tests/support/owned_operations.rs"
+    ],
+    "preexisting_files_unchanged": 645,
+    "preexisting_runtime_rust_files_unchanged": 20
+  },
+  "plonky3": {
+    "all_preexisting_files_checked": 1466,
+    "changed_existing_files": {
+      "uni-stark/PCS_PROFILING.md": {
+        "before_sha256": "6d58a3d2b531af1ee10b9afb57750940124101ee89db7537013f7be1b8acac51",
+        "current_sha256": "9865e93c4c23859fb2f733d1818f66aa9de2eb17be936aea8395479f5c275910",
+        "kind": "documentation_or_package_preparation"
+      }
+    },
+    "head": "7607d4717ec00d72958a17b8e48ac6482dc5103c",
+    "new_archived_rust_snapshots": [
+      "uni-stark/measurements/fs-owned-link-2026-12-06/owned_operations.rs",
+      "uni-stark/measurements/fs-owned-link-2026-12-06/transcript.after.rs",
+      "uni-stark/measurements/fs-owned-link-2026-12-06/transcript.before.rs"
+    ],
+    "new_runtime_or_test_rust_files": [],
+    "preexisting_files_unchanged": 1465,
+    "preexisting_runtime_rust_files_unchanged": 979
+  }
+}

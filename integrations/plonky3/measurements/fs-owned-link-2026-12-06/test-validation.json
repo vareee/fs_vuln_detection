@@ -1,0 +1,108 @@
+{
+  "core-tests-initial.log": {
+    "passed": 204,
+    "failed": 0,
+    "ignored": 0,
+    "suites": 13
+  },
+  "core-tests.log": {
+    "passed": 214,
+    "failed": 0,
+    "ignored": 0,
+    "suites": 13
+  },
+  "p3-serial-tests.log": {
+    "passed": 330,
+    "failed": 0,
+    "ignored": 7,
+    "suites": 23
+  },
+  "p3-parallel-tests.log": {
+    "passed": 330,
+    "failed": 0,
+    "ignored": 7,
+    "suites": 23
+  },
+  "core_clippy": {
+    "passed": true,
+    "warnings_denied": true
+  },
+  "commands": {
+    "core-tests": [
+      "cargo",
+      "test",
+      "--offline",
+      "--locked"
+    ],
+    "core-clippy": [
+      "cargo",
+      "clippy",
+      "--all-targets",
+      "--offline",
+      "--locked",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "p3-serial-tests": [
+      "cargo",
+      "test",
+      "--offline",
+      "--locked",
+      "-p",
+      "p3-uni-stark",
+      "-p",
+      "p3-fri",
+      "--features",
+      "fs-inspection",
+      "--",
+      "--test-threads=1"
+    ],
+    "p3-parallel-tests": [
+      "cargo",
+      "test",
+      "--offline",
+      "--locked",
+      "-p",
+      "p3-uni-stark",
+      "-p",
+      "p3-fri",
+      "--features",
+      "fs-inspection,parallel",
+      "--",
+      "--test-threads=1"
+    ]
+  },
+  "environment": {
+    "core": {
+      "CARGO_TARGET_DIR": "/tmp/fs-owned-link-2026-12-06/core-target",
+      "CARGO_BUILD_JOBS": "4"
+    },
+    "p3_serial": {
+      "CARGO_TARGET_DIR": "/tmp/fs-owned-link-2026-12-06/p3-tests",
+      "CARGO_BUILD_JOBS": "4",
+      "RAYON_NUM_THREADS": "1",
+      "FS_INSPECTION_EXPECT_PARALLEL": "0"
+    },
+    "p3_parallel_success": {
+      "CARGO_TARGET_DIR": "/tmp/fs-owned-link-2026-12-06/p3-tests",
+      "CARGO_BUILD_JOBS": "4",
+      "RAYON_NUM_THREADS": "4",
+      "FS_INSPECTION_EXPECT_PARALLEL": "1",
+      "CARGO_PROFILE_DEV_DEBUG": "0",
+      "CARGO_PROFILE_TEST_DEBUG": "0",
+      "CARGO_INCREMENTAL": "0"
+    }
+  },
+  "temporary_disk_recovery": {
+    "failure_log": "p3-parallel-tests-enospc.log",
+    "reason": "tmpfs exhausted by debug/incremental artifacts",
+    "removed_caches": [
+      "core-target",
+      "test-target",
+      "p3-tests"
+    ],
+    "preserved": "all sources, logs and frozen measurement binaries",
+    "retry_changes": "test debug information disabled and incremental compilation disabled; assertions and feature selection unchanged"
+  }
+}

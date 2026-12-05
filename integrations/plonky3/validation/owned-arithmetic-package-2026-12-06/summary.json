@@ -1,0 +1,899 @@
+{
+  "all_patch_sha256": {
+    "0001-transcript-inspection.patch": "9e0b052b077119a1c4aad475fa50fb4ddf25af9ad4b40c7518a6cb94ce6e4899",
+    "0002-preprocessing-tests.patch": "a7084513c112f1194b6f4f7606eee5a828f36d8bd38123d120b397b5daf1545d",
+    "0003-field-tests.patch": "d9ff5f219c948792c137eb673be7491ae1ad53dffa0de99ec70fcd4ee2462380",
+    "0004-benchmarks.patch": "7a4abc605bf90754b87374dd4bd622ee465165ffdd867a2328f5bd1a5d1f5415",
+    "0005-profiling.patch": "f9eedd4809ca9f7a829aeeacb86faf91fa220d0bca6d9817e38bde5db92b5d98",
+    "0006-arithmetic-constants.patch": "d399a2db537cbbae5c52c0720fd15957ee32b121df66acdaa0453bacdeb64361",
+    "0007-disabled-overhead.patch": "3492dbc774f61db7e0bff3f23898004b53fd6191479a2ad98106396c3445b137",
+    "0008-scaling-measurements.patch": "d0dfd14e6dc8ea954b3d39fa6305e7ea509d1b1edb0ef1bfa422d4c076ede9e1",
+    "0009-mixed-height-inspection-test.patch": "6e020bbf55961af842faafb1846518d17e5a0d788c0207541e5a14a3eadb4412",
+    "0010-mixed-height-fault-test.patch": "73d7b2acf3c60b382a1cf5698304fbe842812bd83e5d2225200a2e69439bc066",
+    "0011-pcs-provenance.patch": "92fd3bbf18fd137f89cc0f0f6f7983ce189076152fb9933b5cd1906cf1111758",
+    "0012-pcs-arithmetic-fault-test.patch": "a44e0df10bc783b263f1a9f60a99bffaffb2f6fa4192bfaa06ad812055bf8155",
+    "0013-preprocessed-next-row-tests.patch": "74a613e4cda071ba227c42f7941ccfd0e715feb4612a3aec9270c8e55ee962a5",
+    "0014-parallel-validation.patch": "9b377c9660093b9be82e1bb2b2ce754e5449e3f500d1ef10e420e032b0c98c20",
+    "0015-parallel-transcript-tests.patch": "eeb3c4719d6b07902d63e8a0577f641352c930cd1a30b19e3a520ac062cac22a",
+    "0016-mixed-height-integration-test.patch": "07738180f4228d5e3527f94dcfb166ef6e3c68f0b716428ce4f02d37789164e4",
+    "0017-pcs-metadata-tests.patch": "ed1f37f19137bcc27554f9d432b326d2115f4a3f6917b03bf0021d9143c930aa",
+    "0018-pcs-profiling.patch": "c21852aedde98a168aeb79c2982afb540c2e2ef9a378290207a78c2b2c5ca61c"
+  },
+  "allowed_dependency_rebases": [
+    "challenger/Cargo.toml",
+    "fri/Cargo.toml",
+    "uni-stark/Cargo.toml"
+  ],
+  "base": "a21e3ed42905040ad49c519e402f018381c12d0c",
+  "baseline_checks": {
+    "core": {
+      "all_preexisting_files_checked": 651,
+      "changed_existing_files": {
+        "README.md": {
+          "before_sha256": "341dd914d17f4c1f176b76c37e99506c6853bc79b67606872ae5cd01cd0379dc",
+          "current_sha256": "d707e62a2f9a3c0ca6824f063e87c4dee836d624c5441f6be17c98cf5f11d747",
+          "kind": "documentation_or_package_preparation"
+        },
+        "TESTING.md": {
+          "before_sha256": "9e93c8e6ef4a3d76c6c70c0b2e4d51c07ab0c594960e394df208ab71006e18ff",
+          "current_sha256": "d7030db0055db796f3fff61318b3fd887c8ce706fb6fffb778d748db6ad18f5d",
+          "kind": "documentation_or_package_preparation"
+        },
+        "integrations/plonky3/PCS_PROFILING.md": {
+          "before_sha256": "6d58a3d2b531af1ee10b9afb57750940124101ee89db7537013f7be1b8acac51",
+          "current_sha256": "9865e93c4c23859fb2f733d1818f66aa9de2eb17be936aea8395479f5c275910",
+          "kind": "documentation_or_package_preparation"
+        },
+        "integrations/plonky3/README.md": {
+          "before_sha256": "cecea5fb1f2cb8dfba8b29cf691cc84844958d4d5026b3c85ff1efd522997eeb",
+          "current_sha256": "e38934da540dc0efa26246a8805a16dcab32fa1297d70a92db7cd01fadbe5111",
+          "kind": "documentation_or_package_preparation"
+        },
+        "integrations/plonky3/prepare.py": {
+          "before_sha256": "b5c9df59275dbc6abe69b762893a2b3b045b7d8171a7bf0ab39f2bf7e5c99c19",
+          "current_sha256": "f99c015eec0f5b001eba466c5a6cfa35249db441bbc8c9f3632cdaa3be1de5a7",
+          "kind": "documentation_or_package_preparation"
+        },
+        "transcript.rs": {
+          "before_sha256": "666df259cf738a8215688acc10c12e60af555b65562e01771d1ecb6f4f27744e",
+          "current_sha256": "f9c604096d43646c1b7f2aaf647e3fef5b5adb703993e62d231f531df0953389",
+          "kind": "runtime"
+        }
+      },
+      "head": "20920af83d45a5e8720e0e05f97479d9a4e67cf3",
+      "new_archived_rust_snapshots": [
+        "integrations/plonky3/measurements/fs-owned-link-2026-12-06/owned_operations.rs",
+        "integrations/plonky3/measurements/fs-owned-link-2026-12-06/transcript.after.rs",
+        "integrations/plonky3/measurements/fs-owned-link-2026-12-06/transcript.before.rs"
+      ],
+      "new_runtime_or_test_rust_files": [
+        "tests/support/owned_operations.rs"
+      ],
+      "preexisting_files_unchanged": 645,
+      "preexisting_runtime_rust_files_unchanged": 20
+    },
+    "plonky3": {
+      "all_preexisting_files_checked": 1466,
+      "changed_existing_files": {
+        "uni-stark/PCS_PROFILING.md": {
+          "before_sha256": "6d58a3d2b531af1ee10b9afb57750940124101ee89db7537013f7be1b8acac51",
+          "current_sha256": "9865e93c4c23859fb2f733d1818f66aa9de2eb17be936aea8395479f5c275910",
+          "kind": "documentation_or_package_preparation"
+        }
+      },
+      "head": "7607d4717ec00d72958a17b8e48ac6482dc5103c",
+      "new_archived_rust_snapshots": [
+        "uni-stark/measurements/fs-owned-link-2026-12-06/owned_operations.rs",
+        "uni-stark/measurements/fs-owned-link-2026-12-06/transcript.after.rs",
+        "uni-stark/measurements/fs-owned-link-2026-12-06/transcript.before.rs"
+      ],
+      "new_runtime_or_test_rust_files": [],
+      "preexisting_files_unchanged": 1465,
+      "preexisting_runtime_rust_files_unchanged": 979
+    }
+  },
+  "canonical_assets_checked": 440,
+  "cargo_lock_reproduced": true,
+  "exact_files_checked": 1580,
+  "expected_files_checked": 1583,
+  "measurement_assets_checked": 428,
+  "mechanism_change_sha256": "f9c604096d43646c1b7f2aaf647e3fef5b5adb703993e62d231f531df0953389",
+  "network_protocols_disabled": true,
+  "no_builds_or_commits": true,
+  "old_patches_unchanged": 18,
+  "original_heads_unchanged": {
+    "core": "20920af83d45a5e8720e0e05f97479d9a4e67cf3",
+    "plonky3": "7607d4717ec00d72958a17b8e48ac6482dc5103c"
+  },
+  "original_worktrees_unchanged_during_validation": true,
+  "owned_operation_tests_sha256": "7e42d257cd7fcfab3052061aabf1d66c579a59e1d2a8e97337dd050887066a77",
+  "patches": 18,
+  "preexisting_asset_differences": [
+    {
+      "baseline_absence_confirmed": false,
+      "kind": "different_report_content",
+      "package_before_sha256": "19a85a63b6c1ebe6c9c99b36db87ccb8e44012999f73953639e40a84c4aa58fb",
+      "package_current_sha256": "19a85a63b6c1ebe6c9c99b36db87ccb8e44012999f73953639e40a84c4aa58fb",
+      "package_path": "integrations/plonky3/PERFORMANCE.md",
+      "path": "uni-stark/PERFORMANCE.md",
+      "plonky3_before_sha256": "3baf4a58d68f6206b1757fb2aa3499fccaf06424713742aff6b55be9a071a3ce",
+      "plonky3_current_sha256": "3baf4a58d68f6206b1757fb2aa3499fccaf06424713742aff6b55be9a071a3ce",
+      "reproduced_from_canonical_package": true
+    },
+    {
+      "baseline_absence_confirmed": false,
+      "kind": "different_report_content",
+      "package_before_sha256": "0c51469ac16a1c96cb018465fe9de2f4fa8dd43c1051ca1485821ce0af87b7c1",
+      "package_current_sha256": "0c51469ac16a1c96cb018465fe9de2f4fa8dd43c1051ca1485821ce0af87b7c1",
+      "package_path": "integrations/plonky3/SCALING.md",
+      "path": "uni-stark/SCALING.md",
+      "plonky3_before_sha256": "6fd948e6ba9cc3d47a9146896f1e9091dad7bced1908776394c2d8eed738ca5a",
+      "plonky3_current_sha256": "6fd948e6ba9cc3d47a9146896f1e9091dad7bced1908776394c2d8eed738ca5a",
+      "reproduced_from_canonical_package": true
+    },
+    {
+      "baseline_absence_confirmed": true,
+      "kind": "absent_from_working_plonky3",
+      "package_before_sha256": "8e11f7124adf7586b650d926e92986075a6994c7293e900365e85cbba0e9fa88",
+      "package_current_sha256": "8e11f7124adf7586b650d926e92986075a6994c7293e900365e85cbba0e9fa88",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/SHA256SUMS",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/SHA256SUMS",
+      "plonky3_before_sha256": null,
+      "plonky3_current_sha256": null,
+      "reproduced_from_canonical_package": true
+    },
+    {
+      "baseline_absence_confirmed": true,
+      "kind": "absent_from_working_plonky3",
+      "package_before_sha256": "e3c7770347ff47459d9922f2078fff4a0540df4c385be9bc53f1d6d5df7be49e",
+      "package_current_sha256": "e3c7770347ff47459d9922f2078fff4a0540df4c385be9bc53f1d6d5df7be49e",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/allocator-check.log",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/allocator-check.log",
+      "plonky3_before_sha256": null,
+      "plonky3_current_sha256": null,
+      "reproduced_from_canonical_package": true
+    },
+    {
+      "baseline_absence_confirmed": true,
+      "kind": "absent_from_working_plonky3",
+      "package_before_sha256": "6865fc0b3de0f36145eb3635c1f39eead8247a6be6729332fb6f0d7aa6645a12",
+      "package_current_sha256": "6865fc0b3de0f36145eb3635c1f39eead8247a6be6729332fb6f0d7aa6645a12",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/analysis.log",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/analysis.log",
+      "plonky3_before_sha256": null,
+      "plonky3_current_sha256": null,
+      "reproduced_from_canonical_package": true
+    },
+    {
+      "baseline_absence_confirmed": true,
+      "kind": "absent_from_working_plonky3",
+      "package_before_sha256": "b167a50f233b5b0f05efb7f7a7f05d894cf77648ce410714462560fb49414124",
+      "package_current_sha256": "b167a50f233b5b0f05efb7f7a7f05d894cf77648ce410714462560fb49414124",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/analysis/analyze_scaling.sha256",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/analysis/analyze_scaling.sha256",
+      "plonky3_before_sha256": null,
+      "plonky3_current_sha256": null,
+      "reproduced_from_canonical_package": true
+    },
+    {
+      "baseline_absence_confirmed": true,
+      "kind": "absent_from_working_plonky3",
+      "package_before_sha256": "67e3bd0ab629f94a91c114ef6361ecbdb48f20a66a840e6d9dfd2a509ac8281b",
+      "package_current_sha256": "67e3bd0ab629f94a91c114ef6361ecbdb48f20a66a840e6d9dfd2a509ac8281b",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/analysis/combined_summary.csv",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/analysis/combined_summary.csv",
+      "plonky3_before_sha256": null,
+      "plonky3_current_sha256": null,
+      "reproduced_from_canonical_package": true
+    },
+    {
+      "baseline_absence_confirmed": true,
+      "kind": "absent_from_working_plonky3",
+      "package_before_sha256": "f6c9553aadcecbf2a8f3d5c515fb3d5827792abdb49dc07939220cef25d79c25",
+      "package_current_sha256": "f6c9553aadcecbf2a8f3d5c515fb3d5827792abdb49dc07939220cef25d79c25",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/analysis/plots/fibonacci_prove_heap_scaling.pdf",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/analysis/plots/fibonacci_prove_heap_scaling.pdf",
+      "plonky3_before_sha256": null,
+      "plonky3_current_sha256": null,
+      "reproduced_from_canonical_package": true
+    },
+    {
+      "baseline_absence_confirmed": true,
+      "kind": "absent_from_working_plonky3",
+      "package_before_sha256": "2c5272c9054ec2e54bcc4281e9ff139373bba3a039085263ccff6b0ea2c9775a",
+      "package_current_sha256": "2c5272c9054ec2e54bcc4281e9ff139373bba3a039085263ccff6b0ea2c9775a",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/analysis/plots/fibonacci_prove_heap_scaling.png",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/analysis/plots/fibonacci_prove_heap_scaling.png",
+      "plonky3_before_sha256": null,
+      "plonky3_current_sha256": null,
+      "reproduced_from_canonical_package": true
+    },
+    {
+      "baseline_absence_confirmed": true,
+      "kind": "absent_from_working_plonky3",
+      "package_before_sha256": "848e5a1c0f176b6860fa51936b978630210b0556d5c0ad325ddd13da1c050a7a",
+      "package_current_sha256": "848e5a1c0f176b6860fa51936b978630210b0556d5c0ad325ddd13da1c050a7a",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/analysis/plots/fibonacci_prove_time_scaling.pdf",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/analysis/plots/fibonacci_prove_time_scaling.pdf",
+      "plonky3_before_sha256": null,
+      "plonky3_current_sha256": null,
+      "reproduced_from_canonical_package": true
+    },
+    {
+      "baseline_absence_confirmed": true,
+      "kind": "absent_from_working_plonky3",
+      "package_before_sha256": "a0bc00e9d042c5532d7960944ea1df7f5c61671c4e57838a1306e0adc63ff759",
+      "package_current_sha256": "a0bc00e9d042c5532d7960944ea1df7f5c61671c4e57838a1306e0adc63ff759",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/analysis/plots/fibonacci_prove_time_scaling.png",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/analysis/plots/fibonacci_prove_time_scaling.png",
+      "plonky3_before_sha256": null,
+      "plonky3_current_sha256": null,
+      "reproduced_from_canonical_package": true
+    },
+    {
+      "baseline_absence_confirmed": true,
+      "kind": "absent_from_working_plonky3",
+      "package_before_sha256": "a41a531be8bbe7c2118d6ad499014eb026408a85635dd5d9015cacf250e82cdf",
+      "package_current_sha256": "a41a531be8bbe7c2118d6ad499014eb026408a85635dd5d9015cacf250e82cdf",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/analysis/plots/fibonacci_verify_heap_scaling.pdf",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/analysis/plots/fibonacci_verify_heap_scaling.pdf",
+      "plonky3_before_sha256": null,
+      "plonky3_current_sha256": null,
+      "reproduced_from_canonical_package": true
+    },
+    {
+      "baseline_absence_confirmed": true,
+      "kind": "absent_from_working_plonky3",
+      "package_before_sha256": "f9959deaa4f15036635843e5a6200394cc7247e5903d0f320a5f2c36a6072dd1",
+      "package_current_sha256": "f9959deaa4f15036635843e5a6200394cc7247e5903d0f320a5f2c36a6072dd1",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/analysis/plots/fibonacci_verify_heap_scaling.png",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/analysis/plots/fibonacci_verify_heap_scaling.png",
+      "plonky3_before_sha256": null,
+      "plonky3_current_sha256": null,
+      "reproduced_from_canonical_package": true
+    },
+    {
+      "baseline_absence_confirmed": true,
+      "kind": "absent_from_working_plonky3",
+      "package_before_sha256": "3a3826a8ae4238b7af3c8467a18cd905149442b640440627efc7e44f549a92d8",
+      "package_current_sha256": "3a3826a8ae4238b7af3c8467a18cd905149442b640440627efc7e44f549a92d8",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/analysis/plots/fibonacci_verify_time_scaling.pdf",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/analysis/plots/fibonacci_verify_time_scaling.pdf",
+      "plonky3_before_sha256": null,
+      "plonky3_current_sha256": null,
+      "reproduced_from_canonical_package": true
+    },
+    {
+      "baseline_absence_confirmed": true,
+      "kind": "absent_from_working_plonky3",
+      "package_before_sha256": "e50cc141d5c031635a1349c92db273728674b27d7af188a3401207115a134b5e",
+      "package_current_sha256": "e50cc141d5c031635a1349c92db273728674b27d7af188a3401207115a134b5e",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/analysis/plots/fibonacci_verify_time_scaling.png",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/analysis/plots/fibonacci_verify_time_scaling.png",
+      "plonky3_before_sha256": null,
+      "plonky3_current_sha256": null,
+      "reproduced_from_canonical_package": true
+    },
+    {
+      "baseline_absence_confirmed": true,
+      "kind": "absent_from_working_plonky3",
+      "package_before_sha256": "3d1a8f46386d1a8608044b225b1342727c6c3f15540bff6e70ce6b1a8b8c2e5d",
+      "package_current_sha256": "3d1a8f46386d1a8608044b225b1342727c6c3f15540bff6e70ce6b1a8b8c2e5d",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/analysis/plots/preprocessing_prove_heap_scaling.pdf",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/analysis/plots/preprocessing_prove_heap_scaling.pdf",
+      "plonky3_before_sha256": null,
+      "plonky3_current_sha256": null,
+      "reproduced_from_canonical_package": true
+    },
+    {
+      "baseline_absence_confirmed": true,
+      "kind": "absent_from_working_plonky3",
+      "package_before_sha256": "1ed2c77327d647f7ce5aa6a57a0facf7e276426d9f2c0a0ae08ad513ed7e8166",
+      "package_current_sha256": "1ed2c77327d647f7ce5aa6a57a0facf7e276426d9f2c0a0ae08ad513ed7e8166",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/analysis/plots/preprocessing_prove_heap_scaling.png",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/analysis/plots/preprocessing_prove_heap_scaling.png",
+      "plonky3_before_sha256": null,
+      "plonky3_current_sha256": null,
+      "reproduced_from_canonical_package": true
+    },
+    {
+      "baseline_absence_confirmed": true,
+      "kind": "absent_from_working_plonky3",
+      "package_before_sha256": "913e63b4b7ce11c9bb4b0f6ee08773bb318baa561a9c2d63b457bf6acba20169",
+      "package_current_sha256": "913e63b4b7ce11c9bb4b0f6ee08773bb318baa561a9c2d63b457bf6acba20169",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/analysis/plots/preprocessing_prove_time_scaling.pdf",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/analysis/plots/preprocessing_prove_time_scaling.pdf",
+      "plonky3_before_sha256": null,
+      "plonky3_current_sha256": null,
+      "reproduced_from_canonical_package": true
+    },
+    {
+      "baseline_absence_confirmed": true,
+      "kind": "absent_from_working_plonky3",
+      "package_before_sha256": "282ddbc0c9ae5676b907be0d485f1b29be3950a7458abaf3beafdb31ea100be7",
+      "package_current_sha256": "282ddbc0c9ae5676b907be0d485f1b29be3950a7458abaf3beafdb31ea100be7",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/analysis/plots/preprocessing_prove_time_scaling.png",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/analysis/plots/preprocessing_prove_time_scaling.png",
+      "plonky3_before_sha256": null,
+      "plonky3_current_sha256": null,
+      "reproduced_from_canonical_package": true
+    },
+    {
+      "baseline_absence_confirmed": true,
+      "kind": "absent_from_working_plonky3",
+      "package_before_sha256": "e8bf2e79dc8a15d2f54d13db2cebdd95477bf7c034581bd7e924caded4c470cf",
+      "package_current_sha256": "e8bf2e79dc8a15d2f54d13db2cebdd95477bf7c034581bd7e924caded4c470cf",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/analysis/plots/preprocessing_verify_heap_scaling.pdf",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/analysis/plots/preprocessing_verify_heap_scaling.pdf",
+      "plonky3_before_sha256": null,
+      "plonky3_current_sha256": null,
+      "reproduced_from_canonical_package": true
+    },
+    {
+      "baseline_absence_confirmed": true,
+      "kind": "absent_from_working_plonky3",
+      "package_before_sha256": "068d5e95b24a01ea54f4e40acfecfa1fb7e9a177c485d16b818b1ddf3203ef8c",
+      "package_current_sha256": "068d5e95b24a01ea54f4e40acfecfa1fb7e9a177c485d16b818b1ddf3203ef8c",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/analysis/plots/preprocessing_verify_heap_scaling.png",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/analysis/plots/preprocessing_verify_heap_scaling.png",
+      "plonky3_before_sha256": null,
+      "plonky3_current_sha256": null,
+      "reproduced_from_canonical_package": true
+    },
+    {
+      "baseline_absence_confirmed": true,
+      "kind": "absent_from_working_plonky3",
+      "package_before_sha256": "16026a171acbcff036f83f53e44cfad1acc8b3755f0c60ded50d504fdb6c6b78",
+      "package_current_sha256": "16026a171acbcff036f83f53e44cfad1acc8b3755f0c60ded50d504fdb6c6b78",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/analysis/plots/preprocessing_verify_time_scaling.pdf",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/analysis/plots/preprocessing_verify_time_scaling.pdf",
+      "plonky3_before_sha256": null,
+      "plonky3_current_sha256": null,
+      "reproduced_from_canonical_package": true
+    },
+    {
+      "baseline_absence_confirmed": true,
+      "kind": "absent_from_working_plonky3",
+      "package_before_sha256": "2d5bf89f3e6ec4f392580a200ce31b3586cd425890b15274bf1b3140553d6a68",
+      "package_current_sha256": "2d5bf89f3e6ec4f392580a200ce31b3586cd425890b15274bf1b3140553d6a68",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/analysis/plots/preprocessing_verify_time_scaling.png",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/analysis/plots/preprocessing_verify_time_scaling.png",
+      "plonky3_before_sha256": null,
+      "plonky3_current_sha256": null,
+      "reproduced_from_canonical_package": true
+    },
+    {
+      "baseline_absence_confirmed": true,
+      "kind": "absent_from_working_plonky3",
+      "package_before_sha256": "85754347effe8e1a430ec6a973d0c14963c7e85fa3388be50d92912ac13be5d7",
+      "package_current_sha256": "85754347effe8e1a430ec6a973d0c14963c7e85fa3388be50d92912ac13be5d7",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/analysis/summary.json",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/analysis/summary.json",
+      "plonky3_before_sha256": null,
+      "plonky3_current_sha256": null,
+      "reproduced_from_canonical_package": true
+    },
+    {
+      "baseline_absence_confirmed": true,
+      "kind": "absent_from_working_plonky3",
+      "package_before_sha256": "26d251d3ba6f1cd38fc6694e174f09e1ec02ab58f462bff3490603332c80d088",
+      "package_current_sha256": "26d251d3ba6f1cd38fc6694e174f09e1ec02ab58f462bff3490603332c80d088",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/analyze.py",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/analyze.py",
+      "plonky3_before_sha256": null,
+      "plonky3_current_sha256": null,
+      "reproduced_from_canonical_package": true
+    },
+    {
+      "baseline_absence_confirmed": true,
+      "kind": "absent_from_working_plonky3",
+      "package_before_sha256": "d90b5bd1d6c10b33561fe81a32b369b7c6f4d82ec2250bc5c9e3bda05512c5e9",
+      "package_current_sha256": "d90b5bd1d6c10b33561fe81a32b369b7c6f4d82ec2250bc5c9e3bda05512c5e9",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/analyze_scaling.py",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/analyze_scaling.py",
+      "plonky3_before_sha256": null,
+      "plonky3_current_sha256": null,
+      "reproduced_from_canonical_package": true
+    },
+    {
+      "baseline_absence_confirmed": true,
+      "kind": "absent_from_working_plonky3",
+      "package_before_sha256": "86bab8d90758ab608bef56df2c51848b5e1dad7dd447f968c33d18ce091218ba",
+      "package_current_sha256": "86bab8d90758ab608bef56df2c51848b5e1dad7dd447f968c33d18ce091218ba",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/blowup.log",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/blowup.log",
+      "plonky3_before_sha256": null,
+      "plonky3_current_sha256": null,
+      "reproduced_from_canonical_package": true
+    },
+    {
+      "baseline_absence_confirmed": true,
+      "kind": "absent_from_working_plonky3",
+      "package_before_sha256": "038e49cac36c1d0d7bb9a8417221e34558d0f7c1654dbe6114b8e2549444b2b4",
+      "package_current_sha256": "038e49cac36c1d0d7bb9a8417221e34558d0f7c1654dbe6114b8e2549444b2b4",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/blowup/case_manifest.json",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/blowup/case_manifest.json",
+      "plonky3_before_sha256": null,
+      "plonky3_current_sha256": null,
+      "reproduced_from_canonical_package": true
+    },
+    {
+      "baseline_absence_confirmed": true,
+      "kind": "absent_from_working_plonky3",
+      "package_before_sha256": "3e1472901baf5f5febb26a03dc437d80f6b1ca3a4a28f671ee30ee3e2461870a",
+      "package_current_sha256": "3e1472901baf5f5febb26a03dc437d80f6b1ca3a4a28f671ee30ee3e2461870a",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/blowup/environment.json",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/blowup/environment.json",
+      "plonky3_before_sha256": null,
+      "plonky3_current_sha256": null,
+      "reproduced_from_canonical_package": true
+    },
+    {
+      "baseline_absence_confirmed": true,
+      "kind": "absent_from_working_plonky3",
+      "package_before_sha256": "08d6a1475d12a210847e2b63c951f1dc73f5da4c85519e110d4ab8de038f5a2b",
+      "package_current_sha256": "08d6a1475d12a210847e2b63c951f1dc73f5da4c85519e110d4ab8de038f5a2b",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/blowup/samples.jsonl",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/blowup/samples.jsonl",
+      "plonky3_before_sha256": null,
+      "plonky3_current_sha256": null,
+      "reproduced_from_canonical_package": true
+    },
+    {
+      "baseline_absence_confirmed": true,
+      "kind": "absent_from_working_plonky3",
+      "package_before_sha256": "796a1d720a5aa34d18f6528e81e282296c4918fac243a91fc398da8a40a57962",
+      "package_current_sha256": "796a1d720a5aa34d18f6528e81e282296c4918fac243a91fc398da8a40a57962",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/blowup/source_sha256.json",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/blowup/source_sha256.json",
+      "plonky3_before_sha256": null,
+      "plonky3_current_sha256": null,
+      "reproduced_from_canonical_package": true
+    },
+    {
+      "baseline_absence_confirmed": true,
+      "kind": "absent_from_working_plonky3",
+      "package_before_sha256": "32b5427b58b7e82baf5c683e38b37491bfa741db34ab081b71724156cf4824b9",
+      "package_current_sha256": "32b5427b58b7e82baf5c683e38b37491bfa741db34ab081b71724156cf4824b9",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/blowup/stderr.log",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/blowup/stderr.log",
+      "plonky3_before_sha256": null,
+      "plonky3_current_sha256": null,
+      "reproduced_from_canonical_package": true
+    },
+    {
+      "baseline_absence_confirmed": true,
+      "kind": "absent_from_working_plonky3",
+      "package_before_sha256": "b5fc6548d87737876caacb38d1b22d2708697a64c22e41bd7af3540fba7e13fb",
+      "package_current_sha256": "b5fc6548d87737876caacb38d1b22d2708697a64c22e41bd7af3540fba7e13fb",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/blowup/summary.csv",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/blowup/summary.csv",
+      "plonky3_before_sha256": null,
+      "plonky3_current_sha256": null,
+      "reproduced_from_canonical_package": true
+    },
+    {
+      "baseline_absence_confirmed": true,
+      "kind": "absent_from_working_plonky3",
+      "package_before_sha256": "48b9c46ed528aa9373f274414cbbcd3643f8f9389350737edcfb3f33bb96f393",
+      "package_current_sha256": "48b9c46ed528aa9373f274414cbbcd3643f8f9389350737edcfb3f33bb96f393",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/build-provenance.json",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/build-provenance.json",
+      "plonky3_before_sha256": null,
+      "plonky3_current_sha256": null,
+      "reproduced_from_canonical_package": true
+    },
+    {
+      "baseline_absence_confirmed": true,
+      "kind": "absent_from_working_plonky3",
+      "package_before_sha256": "42be924a479b2a9f703e00efac9e1d298cf7cd288779ee8b7c69f28d6218664a",
+      "package_current_sha256": "42be924a479b2a9f703e00efac9e1d298cf7cd288779ee8b7c69f28d6218664a",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/build.jsonl",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/build.jsonl",
+      "plonky3_before_sha256": null,
+      "plonky3_current_sha256": null,
+      "reproduced_from_canonical_package": true
+    },
+    {
+      "baseline_absence_confirmed": true,
+      "kind": "absent_from_working_plonky3",
+      "package_before_sha256": "e07ed1c4059cd1677bb47f50be13ef43bcc6f946691783614fe02d5968c802b5",
+      "package_current_sha256": "e07ed1c4059cd1677bb47f50be13ef43bcc6f946691783614fe02d5968c802b5",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/build.log",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/build.log",
+      "plonky3_before_sha256": null,
+      "plonky3_current_sha256": null,
+      "reproduced_from_canonical_package": true
+    },
+    {
+      "baseline_absence_confirmed": true,
+      "kind": "absent_from_working_plonky3",
+      "package_before_sha256": "7dd66ba772ff412592816751af352e8ba30a9face655cf53a64297cc24154266",
+      "package_current_sha256": "7dd66ba772ff412592816751af352e8ba30a9face655cf53a64297cc24154266",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/build.py",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/build.py",
+      "plonky3_before_sha256": null,
+      "plonky3_current_sha256": null,
+      "reproduced_from_canonical_package": true
+    },
+    {
+      "baseline_absence_confirmed": true,
+      "kind": "absent_from_working_plonky3",
+      "package_before_sha256": "ca06b53a005812fa13006dadb7b07a61e6d8dd5bebfa18e9750edcbd1cecaae6",
+      "package_current_sha256": "ca06b53a005812fa13006dadb7b07a61e6d8dd5bebfa18e9750edcbd1cecaae6",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/clippy.log",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/clippy.log",
+      "plonky3_before_sha256": null,
+      "plonky3_current_sha256": null,
+      "reproduced_from_canonical_package": true
+    },
+    {
+      "baseline_absence_confirmed": true,
+      "kind": "absent_from_working_plonky3",
+      "package_before_sha256": "7032c53a274b5511eb291ba48d841057dbdf4236110bd59b8dddc64a0bc04f97",
+      "package_current_sha256": "7032c53a274b5511eb291ba48d841057dbdf4236110bd59b8dddc64a0bc04f97",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/confirm.py",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/confirm.py",
+      "plonky3_before_sha256": null,
+      "plonky3_current_sha256": null,
+      "reproduced_from_canonical_package": true
+    },
+    {
+      "baseline_absence_confirmed": true,
+      "kind": "absent_from_working_plonky3",
+      "package_before_sha256": "a4067f808ed6550a692e917e0d52959cc7d0554c05f5d6a52d7b884a3d3b2ac8",
+      "package_current_sha256": "a4067f808ed6550a692e917e0d52959cc7d0554c05f5d6a52d7b884a3d3b2ac8",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/confirmation.log",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/confirmation.log",
+      "plonky3_before_sha256": null,
+      "plonky3_current_sha256": null,
+      "reproduced_from_canonical_package": true
+    },
+    {
+      "baseline_absence_confirmed": true,
+      "kind": "absent_from_working_plonky3",
+      "package_before_sha256": "f8b8d1097c89fa2f400a7a734e4af53641ba98923d6f70433e25b90e5e8fcc6a",
+      "package_current_sha256": "f8b8d1097c89fa2f400a7a734e4af53641ba98923d6f70433e25b90e5e8fcc6a",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/confirmation/samples.jsonl",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/confirmation/samples.jsonl",
+      "plonky3_before_sha256": null,
+      "plonky3_current_sha256": null,
+      "reproduced_from_canonical_package": true
+    },
+    {
+      "baseline_absence_confirmed": true,
+      "kind": "absent_from_working_plonky3",
+      "package_before_sha256": "b351dba767865c57c535fda6bc85c03e1d0da4ce6505c7248eaaef42d2d010a2",
+      "package_current_sha256": "b351dba767865c57c535fda6bc85c03e1d0da4ce6505c7248eaaef42d2d010a2",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/confirmation/stderr.log",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/confirmation/stderr.log",
+      "plonky3_before_sha256": null,
+      "plonky3_current_sha256": null,
+      "reproduced_from_canonical_package": true
+    },
+    {
+      "baseline_absence_confirmed": true,
+      "kind": "absent_from_working_plonky3",
+      "package_before_sha256": "82728bdc1686196de3f6e6002510cf6811267a8891bca85ef9889457bb0d1a08",
+      "package_current_sha256": "82728bdc1686196de3f6e6002510cf6811267a8891bca85ef9889457bb0d1a08",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/confirmation/summary.json",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/confirmation/summary.json",
+      "plonky3_before_sha256": null,
+      "plonky3_current_sha256": null,
+      "reproduced_from_canonical_package": true
+    },
+    {
+      "baseline_absence_confirmed": true,
+      "kind": "absent_from_working_plonky3",
+      "package_before_sha256": "57108879986b3e5a8d780a1af26f8f86b9b4c2614b50140198b7fc4eb40ef6ce",
+      "package_current_sha256": "57108879986b3e5a8d780a1af26f8f86b9b4c2614b50140198b7fc4eb40ef6ce",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/final_poly.log",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/final_poly.log",
+      "plonky3_before_sha256": null,
+      "plonky3_current_sha256": null,
+      "reproduced_from_canonical_package": true
+    },
+    {
+      "baseline_absence_confirmed": true,
+      "kind": "absent_from_working_plonky3",
+      "package_before_sha256": "3bd2f0c54203abb7f7c06ea593a1306eea2c7789f3a57b55eb7f016c3819a16a",
+      "package_current_sha256": "3bd2f0c54203abb7f7c06ea593a1306eea2c7789f3a57b55eb7f016c3819a16a",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/final_poly/case_manifest.json",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/final_poly/case_manifest.json",
+      "plonky3_before_sha256": null,
+      "plonky3_current_sha256": null,
+      "reproduced_from_canonical_package": true
+    },
+    {
+      "baseline_absence_confirmed": true,
+      "kind": "absent_from_working_plonky3",
+      "package_before_sha256": "3d7b9494e8f967471474eca73afb431c4ef833f9fff6c780d97446b50dfffd7b",
+      "package_current_sha256": "3d7b9494e8f967471474eca73afb431c4ef833f9fff6c780d97446b50dfffd7b",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/final_poly/environment.json",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/final_poly/environment.json",
+      "plonky3_before_sha256": null,
+      "plonky3_current_sha256": null,
+      "reproduced_from_canonical_package": true
+    },
+    {
+      "baseline_absence_confirmed": true,
+      "kind": "absent_from_working_plonky3",
+      "package_before_sha256": "9981bca0441251bbc2d5adf4364d040fb3dd5f80231d125faaecab590766e441",
+      "package_current_sha256": "9981bca0441251bbc2d5adf4364d040fb3dd5f80231d125faaecab590766e441",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/final_poly/samples.jsonl",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/final_poly/samples.jsonl",
+      "plonky3_before_sha256": null,
+      "plonky3_current_sha256": null,
+      "reproduced_from_canonical_package": true
+    },
+    {
+      "baseline_absence_confirmed": true,
+      "kind": "absent_from_working_plonky3",
+      "package_before_sha256": "796a1d720a5aa34d18f6528e81e282296c4918fac243a91fc398da8a40a57962",
+      "package_current_sha256": "796a1d720a5aa34d18f6528e81e282296c4918fac243a91fc398da8a40a57962",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/final_poly/source_sha256.json",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/final_poly/source_sha256.json",
+      "plonky3_before_sha256": null,
+      "plonky3_current_sha256": null,
+      "reproduced_from_canonical_package": true
+    },
+    {
+      "baseline_absence_confirmed": true,
+      "kind": "absent_from_working_plonky3",
+      "package_before_sha256": "3564ce78d0be63c7fcefffb128c5bf9ef973c184c840ab5523d54496f39cd3b4",
+      "package_current_sha256": "3564ce78d0be63c7fcefffb128c5bf9ef973c184c840ab5523d54496f39cd3b4",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/final_poly/stderr.log",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/final_poly/stderr.log",
+      "plonky3_before_sha256": null,
+      "plonky3_current_sha256": null,
+      "reproduced_from_canonical_package": true
+    },
+    {
+      "baseline_absence_confirmed": true,
+      "kind": "absent_from_working_plonky3",
+      "package_before_sha256": "365040f805e16a36aceb0f403b038c7b618725fe699c81de2a829f27bc9410aa",
+      "package_current_sha256": "365040f805e16a36aceb0f403b038c7b618725fe699c81de2a829f27bc9410aa",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/final_poly/summary.csv",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/final_poly/summary.csv",
+      "plonky3_before_sha256": null,
+      "plonky3_current_sha256": null,
+      "reproduced_from_canonical_package": true
+    },
+    {
+      "baseline_absence_confirmed": true,
+      "kind": "absent_from_working_plonky3",
+      "package_before_sha256": "7863451614bc3e03379486328668d4099acd04d0ca13802b8000757dd32c1f10",
+      "package_current_sha256": "7863451614bc3e03379486328668d4099acd04d0ca13802b8000757dd32c1f10",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/provenance.json",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/provenance.json",
+      "plonky3_before_sha256": null,
+      "plonky3_current_sha256": null,
+      "reproduced_from_canonical_package": true
+    },
+    {
+      "baseline_absence_confirmed": true,
+      "kind": "absent_from_working_plonky3",
+      "package_before_sha256": "9695be05f653f135f736a9ed1d20cfd510e414c6373a2a473407fab70e36f019",
+      "package_current_sha256": "9695be05f653f135f736a9ed1d20cfd510e414c6373a2a473407fab70e36f019",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/queries.log",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/queries.log",
+      "plonky3_before_sha256": null,
+      "plonky3_current_sha256": null,
+      "reproduced_from_canonical_package": true
+    },
+    {
+      "baseline_absence_confirmed": true,
+      "kind": "absent_from_working_plonky3",
+      "package_before_sha256": "e09d42f6bd3fd638a3ffdd71c0ec29969c33aaed6d7c83fe535c54bb50430538",
+      "package_current_sha256": "e09d42f6bd3fd638a3ffdd71c0ec29969c33aaed6d7c83fe535c54bb50430538",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/queries/case_manifest.json",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/queries/case_manifest.json",
+      "plonky3_before_sha256": null,
+      "plonky3_current_sha256": null,
+      "reproduced_from_canonical_package": true
+    },
+    {
+      "baseline_absence_confirmed": true,
+      "kind": "absent_from_working_plonky3",
+      "package_before_sha256": "f282b06b34f8627850da1d5dc9fd9ebc39628c4f4228a40bd3f1c038976660d0",
+      "package_current_sha256": "f282b06b34f8627850da1d5dc9fd9ebc39628c4f4228a40bd3f1c038976660d0",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/queries/environment.json",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/queries/environment.json",
+      "plonky3_before_sha256": null,
+      "plonky3_current_sha256": null,
+      "reproduced_from_canonical_package": true
+    },
+    {
+      "baseline_absence_confirmed": true,
+      "kind": "absent_from_working_plonky3",
+      "package_before_sha256": "7b012440e19e0f194f11db3a0b56cb333ad45dea46f643f6a636515748f2d1ce",
+      "package_current_sha256": "7b012440e19e0f194f11db3a0b56cb333ad45dea46f643f6a636515748f2d1ce",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/queries/samples.jsonl",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/queries/samples.jsonl",
+      "plonky3_before_sha256": null,
+      "plonky3_current_sha256": null,
+      "reproduced_from_canonical_package": true
+    },
+    {
+      "baseline_absence_confirmed": true,
+      "kind": "absent_from_working_plonky3",
+      "package_before_sha256": "796a1d720a5aa34d18f6528e81e282296c4918fac243a91fc398da8a40a57962",
+      "package_current_sha256": "796a1d720a5aa34d18f6528e81e282296c4918fac243a91fc398da8a40a57962",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/queries/source_sha256.json",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/queries/source_sha256.json",
+      "plonky3_before_sha256": null,
+      "plonky3_current_sha256": null,
+      "reproduced_from_canonical_package": true
+    },
+    {
+      "baseline_absence_confirmed": true,
+      "kind": "absent_from_working_plonky3",
+      "package_before_sha256": "737a002ebaa132688299c7b21084479ae686cdbb3659f13fdb715497c480850e",
+      "package_current_sha256": "737a002ebaa132688299c7b21084479ae686cdbb3659f13fdb715497c480850e",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/queries/stderr.log",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/queries/stderr.log",
+      "plonky3_before_sha256": null,
+      "plonky3_current_sha256": null,
+      "reproduced_from_canonical_package": true
+    },
+    {
+      "baseline_absence_confirmed": true,
+      "kind": "absent_from_working_plonky3",
+      "package_before_sha256": "07bf989019150234eae0ac8b617812dfdd93ec56554458e3c4a98ae5e054c36f",
+      "package_current_sha256": "07bf989019150234eae0ac8b617812dfdd93ec56554458e3c4a98ae5e054c36f",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/queries/summary.csv",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/queries/summary.csv",
+      "plonky3_before_sha256": null,
+      "plonky3_current_sha256": null,
+      "reproduced_from_canonical_package": true
+    },
+    {
+      "baseline_absence_confirmed": true,
+      "kind": "absent_from_working_plonky3",
+      "package_before_sha256": "a5270837b154b904a7a5f38cc95bb8c9bff3e4fbbee4c74c52a44b37d3872c60",
+      "package_current_sha256": "a5270837b154b904a7a5f38cc95bb8c9bff3e4fbbee4c74c52a44b37d3872c60",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/report.py",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/report.py",
+      "plonky3_before_sha256": null,
+      "plonky3_current_sha256": null,
+      "reproduced_from_canonical_package": true
+    },
+    {
+      "baseline_absence_confirmed": true,
+      "kind": "absent_from_working_plonky3",
+      "package_before_sha256": "9a7277ed040c1cda4a3d1d56b7dab9cb52907a146f8762d76e49782e9f133e24",
+      "package_current_sha256": "9a7277ed040c1cda4a3d1d56b7dab9cb52907a146f8762d76e49782e9f133e24",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/run-provenance.json",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/run-provenance.json",
+      "plonky3_before_sha256": null,
+      "plonky3_current_sha256": null,
+      "reproduced_from_canonical_package": true
+    },
+    {
+      "baseline_absence_confirmed": true,
+      "kind": "absent_from_working_plonky3",
+      "package_before_sha256": "fcf68ce477e4ca065c456e1db7e4b89cb04f8dd2edd4cd4251065c5f4e22feb1",
+      "package_current_sha256": "fcf68ce477e4ca065c456e1db7e4b89cb04f8dd2edd4cd4251065c5f4e22feb1",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/run.py",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/run.py",
+      "plonky3_before_sha256": null,
+      "plonky3_current_sha256": null,
+      "reproduced_from_canonical_package": true
+    },
+    {
+      "baseline_absence_confirmed": true,
+      "kind": "absent_from_working_plonky3",
+      "package_before_sha256": "f3db81b3e5e246a91f83fe40f18c63c7267d113c6b435ae3f70585b72193ecb0",
+      "package_current_sha256": "f3db81b3e5e246a91f83fe40f18c63c7267d113c6b435ae3f70585b72193ecb0",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/size_arity.log",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/size_arity.log",
+      "plonky3_before_sha256": null,
+      "plonky3_current_sha256": null,
+      "reproduced_from_canonical_package": true
+    },
+    {
+      "baseline_absence_confirmed": true,
+      "kind": "absent_from_working_plonky3",
+      "package_before_sha256": "9b43d102bc68d90e341807f5cc12a557f0fd3f618b6d36a3894f3f172e723831",
+      "package_current_sha256": "9b43d102bc68d90e341807f5cc12a557f0fd3f618b6d36a3894f3f172e723831",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/size_arity/case_manifest.json",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/size_arity/case_manifest.json",
+      "plonky3_before_sha256": null,
+      "plonky3_current_sha256": null,
+      "reproduced_from_canonical_package": true
+    },
+    {
+      "baseline_absence_confirmed": true,
+      "kind": "absent_from_working_plonky3",
+      "package_before_sha256": "4bfbe9c33291e24df03763a3517664ca885088a5c2a7c55688b66896b1c6f921",
+      "package_current_sha256": "4bfbe9c33291e24df03763a3517664ca885088a5c2a7c55688b66896b1c6f921",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/size_arity/environment.json",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/size_arity/environment.json",
+      "plonky3_before_sha256": null,
+      "plonky3_current_sha256": null,
+      "reproduced_from_canonical_package": true
+    },
+    {
+      "baseline_absence_confirmed": true,
+      "kind": "absent_from_working_plonky3",
+      "package_before_sha256": "1b2deb3d302e77e09c7bb813e866f6c5e397898a87892750ae410741d2a6fd06",
+      "package_current_sha256": "1b2deb3d302e77e09c7bb813e866f6c5e397898a87892750ae410741d2a6fd06",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/size_arity/samples.jsonl",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/size_arity/samples.jsonl",
+      "plonky3_before_sha256": null,
+      "plonky3_current_sha256": null,
+      "reproduced_from_canonical_package": true
+    },
+    {
+      "baseline_absence_confirmed": true,
+      "kind": "absent_from_working_plonky3",
+      "package_before_sha256": "796a1d720a5aa34d18f6528e81e282296c4918fac243a91fc398da8a40a57962",
+      "package_current_sha256": "796a1d720a5aa34d18f6528e81e282296c4918fac243a91fc398da8a40a57962",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/size_arity/source_sha256.json",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/size_arity/source_sha256.json",
+      "plonky3_before_sha256": null,
+      "plonky3_current_sha256": null,
+      "reproduced_from_canonical_package": true
+    },
+    {
+      "baseline_absence_confirmed": true,
+      "kind": "absent_from_working_plonky3",
+      "package_before_sha256": "63abce6fab08092a6dd99cd8f3ba97609901e7de41161eaa80d34d9f8da8abb9",
+      "package_current_sha256": "63abce6fab08092a6dd99cd8f3ba97609901e7de41161eaa80d34d9f8da8abb9",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/size_arity/stderr.log",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/size_arity/stderr.log",
+      "plonky3_before_sha256": null,
+      "plonky3_current_sha256": null,
+      "reproduced_from_canonical_package": true
+    },
+    {
+      "baseline_absence_confirmed": true,
+      "kind": "absent_from_working_plonky3",
+      "package_before_sha256": "35aa90216b0711f3932e18b1575e59639073ced60d767578af044ab5dafe538b",
+      "package_current_sha256": "35aa90216b0711f3932e18b1575e59639073ced60d767578af044ab5dafe538b",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/size_arity/summary.csv",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/size_arity/summary.csv",
+      "plonky3_before_sha256": null,
+      "plonky3_current_sha256": null,
+      "reproduced_from_canonical_package": true
+    },
+    {
+      "baseline_absence_confirmed": true,
+      "kind": "absent_from_working_plonky3",
+      "package_before_sha256": "e0c04f4709625e965769e46f44df8675f48e791aa9eae1f2afa4fcc2cbf47303",
+      "package_current_sha256": "e0c04f4709625e965769e46f44df8675f48e791aa9eae1f2afa4fcc2cbf47303",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/smoke.json",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/smoke.json",
+      "plonky3_before_sha256": null,
+      "plonky3_current_sha256": null,
+      "reproduced_from_canonical_package": true
+    },
+    {
+      "baseline_absence_confirmed": true,
+      "kind": "absent_from_working_plonky3",
+      "package_before_sha256": "55b1318d5101f3aab00fd778338700fee11b56304579ef748031dfef54e83812",
+      "package_current_sha256": "55b1318d5101f3aab00fd778338700fee11b56304579ef748031dfef54e83812",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/smoke.log",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/smoke.log",
+      "plonky3_before_sha256": null,
+      "plonky3_current_sha256": null,
+      "reproduced_from_canonical_package": true
+    },
+    {
+      "baseline_absence_confirmed": true,
+      "kind": "absent_from_working_plonky3",
+      "package_before_sha256": "29743ab3e691a2c00a017a4cd39954e7a061cf8bfcf8cf7ddc0f147d8618cffd",
+      "package_current_sha256": "29743ab3e691a2c00a017a4cd39954e7a061cf8bfcf8cf7ddc0f147d8618cffd",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/source-audit.json",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/source-audit.json",
+      "plonky3_before_sha256": null,
+      "plonky3_current_sha256": null,
+      "reproduced_from_canonical_package": true
+    }
+  ],
+  "prepare_sha256": "f99c015eec0f5b001eba466c5a6cfa35249db441bbc8c9f3632cdaa3be1de5a7",
+  "series_sha256": "87a5647cbea8def10868eeddf538fbc276256d4c51756d35a17a018b44be6f7f",
+  "source_repositories_read_only": true,
+  "valid": true,
+  "working_plonky3_assets_not_rewritten": true
+}

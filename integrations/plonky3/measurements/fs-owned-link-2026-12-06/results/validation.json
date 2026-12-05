@@ -1,0 +1,20 @@
+{
+  "cases": 16,
+  "versions": 2,
+  "timing_samples": 1920,
+  "heap_samples": 96,
+  "process_count": 288,
+  "matrix_complete": true,
+  "balanced_timing_order": true,
+  "unique_iterations": true,
+  "cross_version_mode_probe_proof_sizes_match": true,
+  "heap_repeats_exact": true,
+  "all_six_heap_metrics_identical_before_after": true,
+  "heap_mismatches": [],
+  "no_timing_samples_removed": true,
+  "source_files_sha256": {
+    "samples.jsonl": "3637a01bd55d611fad1630ed713914f8b99fa809f293f37c21fa112991f83fe8",
+    "environment.json": "341b7737c935bf5926fabd0d49d2482062826b57a6215a08332799c40edd5ead"
+  },
+  "analyzer_sha256": "39d4ed89be81ab1d34404faca0d2faa6e6a8f2306f7007fcd50c57575af2e4c0"
+}

@@ -38,6 +38,10 @@ component.
 
 ## Coverage targets
 
+These percentages describe a saved source snapshot. They have not been
+recomputed after the owned-arithmetic optimization below; the new test totals
+must not be presented as a fresh LLVM coverage measurement.
+
 The targets apply to line coverage because it directly shows which implementation
 paths were executed and is stable for the current Rust toolchain.
 
@@ -47,7 +51,7 @@ paths were executed and is stable for the current Rust toolchain.
 | Scalar backend in `transcript_backend.rs` | 90% | 100.00% | reached |
 | Default project report | 75% | 89.01% | reached |
 
-The current measurement was collected on 2026-12-01 with Rust 1.95.0,
+The saved measurement was collected on 2026-12-01 with Rust 1.95.0,
 LLVM 22.1.2 and `cargo-llvm-cov` 0.9.0. Its command is shown above.
 
 | File | Regions | Functions | Lines | Covered / total lines |
@@ -814,3 +818,31 @@ Clippy passes for the new target with and without `fs-inspection`, using
 13 patches to a fresh checkout of the pinned base reproduces 1,291 files, allowing
 only the three intended Cargo dependency path rebases. Both repository HEADs and
 all preexisting Plonky3 source files remain unchanged.
+
+
+## Owned arithmetic link reuse (2026-12-06)
+
+The core suite now passes **214 tests**: 211 runtime tests and three compile-fail
+doctests. Clippy passes with warnings denied. Ten internal regressions in
+`tests/support/owned_operations.rs` cover all ownership forms, native results,
+ordered dependency history and errors, native Clone/Drop order, callbacks outside
+the lock, panic recovery and inspector expiry during native arithmetic.
+
+The service-link test fails on the saved baseline because a consumed operand's
+destructor observes a third temporary Weak reference. It passes after transfer
+of the existing link. The other nine new behavior tests pass on both versions;
+no production test hook is added. Existing custom Borrow API tests also pass.
+
+In the archived eighteen-patch local Plonky3 snapshot, the full
+`p3-uni-stark`/`p3-fri` suites pass **330 tests** with seven preexisting ignored
+cases/examples in both serial and parallel builds. Those earlier integration
+changes are separate from the focused owned-arithmetic commit. These runs include
+preprocessing, actual negative PCS/FRI paths and Native/Full/Disabled comparisons.
+The parallel retry disables only debug-symbol and incremental build storage after
+a temporary-disk exhaustion; debug assertions and the selected features remain.
+Failed attempts and successful command/environment records are saved separately.
+
+[The owned-arithmetic report](integrations/plonky3/OWNED_ARITHMETIC.md) records the
+paired proving measurements and exact heap equality. Its
+[test validation](integrations/plonky3/measurements/fs-owned-link-2026-12-06/test-validation.json)
+contains commands and counts; the earlier LLVM coverage snapshots remain unchanged.

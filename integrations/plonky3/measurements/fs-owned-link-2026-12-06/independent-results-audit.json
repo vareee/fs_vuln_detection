@@ -1,0 +1,193 @@
+{
+  "valid": true,
+  "cases": 16,
+  "raw_timing_samples": 1920,
+  "raw_heap_samples": 96,
+  "processes": 288,
+  "all_six_heap_metrics_exactly_equal": true,
+  "full_improving_pairs": 69,
+  "full_total_pairs": 72,
+  "full_case_reduction_range_percent": [
+    1.0423887728006953,
+    4.727704602792526
+  ],
+  "unweighted_median_full_case_reduction_percent": 2.443139602137401,
+  "rows": [
+    {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "disabled",
+      "height": 4096,
+      "ratio": 0.9461418275044476,
+      "reduction_percent": 5.385817249555236,
+      "pair_min": 0.9238352240412837,
+      "pair_max": 1.0182314831992811,
+      "improving_pairs": 5
+    },
+    {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "disabled",
+      "height": 16384,
+      "ratio": 0.9516199770012591,
+      "reduction_percent": 4.8380022998740895,
+      "pair_min": 0.9453906777265613,
+      "pair_max": 0.9737239456575628,
+      "improving_pairs": 6
+    },
+    {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "height": 4096,
+      "ratio": 0.9754477461929685,
+      "reduction_percent": 2.455225380703152,
+      "pair_min": 0.9494245085265296,
+      "pair_max": 1.0075567649859534,
+      "improving_pairs": 5
+    },
+    {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "height": 16384,
+      "ratio": 0.9723597538561723,
+      "reduction_percent": 2.764024614382765,
+      "pair_min": 0.9682906469384035,
+      "pair_max": 0.9734856943155741,
+      "improving_pairs": 6
+    },
+    {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "native",
+      "height": 4096,
+      "ratio": 1.0091094057840795,
+      "reduction_percent": -0.9109405784079483,
+      "pair_min": 0.9720340935050166,
+      "pair_max": 1.0223959793501012,
+      "improving_pairs": 2
+    },
+    {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "native",
+      "height": 16384,
+      "ratio": 1.0046084615827882,
+      "reduction_percent": -0.4608461582788159,
+      "pair_min": 0.9973627698664032,
+      "pair_max": 1.0067989520861025,
+      "improving_pairs": 1
+    },
+    {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "mode": "full",
+      "height": 4096,
+      "ratio": 0.9756894617642835,
+      "reduction_percent": 2.4310538235716495,
+      "pair_min": 0.9585651616894686,
+      "pair_max": 0.9929916537303669,
+      "improving_pairs": 6
+    },
+    {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "mode": "full",
+      "height": 16384,
+      "ratio": 0.9781567989453843,
+      "reduction_percent": 2.184320105461568,
+      "pair_min": 0.94685196737437,
+      "pair_max": 0.9884667783425671,
+      "improving_pairs": 6
+    },
+    {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "height": 4096,
+      "ratio": 0.9798148521061714,
+      "reduction_percent": 2.0185147893828637,
+      "pair_min": 0.9742925592646405,
+      "pair_max": 0.9842411658125552,
+      "improving_pairs": 6
+    },
+    {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "height": 16384,
+      "ratio": 0.9855977378429477,
+      "reduction_percent": 1.4402262157052315,
+      "pair_min": 0.9709502950115373,
+      "pair_max": 0.9903460952793642,
+      "improving_pairs": 6
+    },
+    {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "mode": "full",
+      "height": 4096,
+      "ratio": 0.9805516411116939,
+      "reduction_percent": 1.9448358888306094,
+      "pair_min": 0.9718024031441685,
+      "pair_max": 0.9915163226664333,
+      "improving_pairs": 6
+    },
+    {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "mode": "full",
+      "height": 16384,
+      "ratio": 0.989576112271993,
+      "reduction_percent": 1.0423887728006953,
+      "pair_min": 0.9844457487281991,
+      "pair_max": 1.0028362559965314,
+      "improving_pairs": 5
+    },
+    {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "height": 4096,
+      "ratio": 0.9617771943367,
+      "reduction_percent": 3.8222805663300052,
+      "pair_min": 0.938692150082859,
+      "pair_max": 0.9841442692107543,
+      "improving_pairs": 6
+    },
+    {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "height": 16384,
+      "ratio": 0.9527229539720747,
+      "reduction_percent": 4.727704602792526,
+      "pair_min": 0.9495814064123076,
+      "pair_max": 0.9691786926384548,
+      "improving_pairs": 6
+    },
+    {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "mode": "full",
+      "height": 4096,
+      "ratio": 0.9690792385871189,
+      "reduction_percent": 3.0920761412881137,
+      "pair_min": 0.963891513218234,
+      "pair_max": 0.9843207327443837,
+      "improving_pairs": 6
+    },
+    {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "mode": "full",
+      "height": 16384,
+      "ratio": 0.9681889871887706,
+      "reduction_percent": 3.1811012811229444,
+      "pair_min": 0.9526586668911302,
+      "pair_max": 1.0098809725679772,
+      "improving_pairs": 5
+    }
+  ]
+}

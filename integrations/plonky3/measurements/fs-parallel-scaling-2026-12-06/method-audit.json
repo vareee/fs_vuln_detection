@@ -1,0 +1,146 @@
+{
+  "valid": true,
+  "dynamic_validation": {
+    "allocator_selfcheck_runs": 10,
+    "pilot_processes": 148,
+    "standard_pilots": 144,
+    "rayon_one_worker_pilots": 4,
+    "pilot_proof_configurations": 6,
+    "pilot_proofs_match_across_modes_and_backends": true,
+    "not_performance_samples": true,
+    "builds": {
+      "serial": {
+        "build_json_sha256": "7df77597c971cf04d44a5e43f0f5fad29c5be46b9deb21f1f76354c4d241e0f1",
+        "binaries": {
+          "inspection_time": "b08d073300367ce643cdac8bbc4034f507c14b294644b5605bda6ac7729caba6",
+          "inspection_memory": "008cdc45b199ca5e85462e7b0596ff00324f7f7430e79633d14e71bddb128698"
+        }
+      },
+      "parallel": {
+        "build_json_sha256": "8ecbb97b7a7927b26896a2a79893d65e2c9f3afc8ffd423493fe5355e498af9a",
+        "binaries": {
+          "inspection_time": "ebb48186979dce6ca93c5536900674bd9792e6f57ad410d60c88b8727083c7b4",
+          "inspection_memory": "c51ddd0c276534a91bc6194f3538ba8a1f3c884c7d79abf8f1aeef64e43024ad"
+        }
+      }
+    },
+    "cpu_topology": {
+      "0": {
+        "topology/core_id": "0",
+        "topology/thread_siblings_list": "0",
+        "acpi_cppc/highest_perf": "87"
+      },
+      "1": {
+        "topology/core_id": "4",
+        "topology/thread_siblings_list": "1",
+        "acpi_cppc/highest_perf": "87"
+      },
+      "2": {
+        "topology/core_id": "16",
+        "topology/thread_siblings_list": "2",
+        "acpi_cppc/highest_perf": "87"
+      },
+      "3": {
+        "topology/core_id": "20",
+        "topology/thread_siblings_list": "3",
+        "acpi_cppc/highest_perf": "87"
+      }
+    },
+    "allocator_validation_sha256": "7186b324887ac02881919d66886f677c1d0241baf4d94bc06fba0d8e2a3b2cd2",
+    "pilot_runs_sha256": "bcfe7bdaa90d07729c290e6e5fbfa12c359a9ee7f70e9bb5e74f5f64b57d4550"
+  },
+  "kind": "independent source/method review and validation of preserved pilot/self-check outputs",
+  "runtime_preservation": {
+    "core": {
+      "head": "5cfccc82ba96d678aabae980b6479ec9dccae76f",
+      "original_files": 1112,
+      "source_files": 59,
+      "changed_files": [
+        "integrations/plonky3/prepare.py"
+      ],
+      "allowed_measurement_source_changes": [
+        "integrations/plonky3/prepare.py"
+      ],
+      "library_protocol_and_mechanism_sources_unchanged": true,
+      "packaging_helper_is_not_mechanism_runtime": true,
+      "historical_measurement_files_checked": 655
+    },
+    "plonky3": {
+      "head": "7607d4717ec00d72958a17b8e48ac6482dc5103c",
+      "original_files": 1587,
+      "source_files": 1046,
+      "changed_files": [
+        "uni-stark/benches/inspection/check_memory.rs",
+        "uni-stark/benches/inspection/common.rs",
+        "uni-stark/benches/inspection/memory.rs",
+        "uni-stark/scripts/measure_inspection.py"
+      ],
+      "allowed_measurement_source_changes": [
+        "uni-stark/benches/inspection/check_memory.rs",
+        "uni-stark/benches/inspection/common.rs",
+        "uni-stark/benches/inspection/memory.rs",
+        "uni-stark/scripts/measure_inspection.py"
+      ],
+      "library_protocol_and_mechanism_sources_unchanged": true,
+      "packaging_helper_is_not_mechanism_runtime": false,
+      "historical_measurement_files_checked": 431
+    }
+  },
+  "source_sha256": {
+    "uni-stark/benches/inspection/check_memory.rs": "7abc06bf23cec5b155cff33316707f09f07c74e7bfb94fce9631dc373a3fe92a",
+    "uni-stark/benches/inspection/common.rs": "26ba5a63b0d07ee86102d980a02fd2d4d89edbe9df3ce57aaec8946f110c4f64",
+    "uni-stark/benches/inspection/memory.rs": "cbbe70f96f23138b88e0b0ab103f0dd1402fc2fbae3b4bf034c7e6186ecdfb7d",
+    "uni-stark/scripts/measure_inspection.py": "ddb7c4577f3f3538572f2a895222ac55be59d6b7cfb443397c3bb277100db64d"
+  },
+  "probe_semantics": {
+    "common_rs_normalizes_exactly_to_baseline": true,
+    "allocator_implementation_identical_to_baseline": true,
+    "warmup_outside_reference_setup_and_all_phase_windows": true,
+    "serial_and_rayon_one_worker_enter_warmup_without_barrier_deadlock": true,
+    "rayon_n_workers": "balanced joins create exactly N leaves; each leaf releases the seen mutex before waiting at the N-party barrier; distinct-thread assertion confirms all N workers visited",
+    "phase_windows": "native prove/verify call and internal cleanup only, unchanged from baseline",
+    "proof_fingerprint": "Keccak-256 of serialized native reference outside phase windows; every produced proof retains full byte comparison with that reference",
+    "retained_fingerprint_memory": "the digest string is present in baseline/end live heap; it does not allocate inside the measured call",
+    "threaded_allocator_selfcheck_expected": [
+      {
+        "phase": 0,
+        "workers": 4,
+        "peak_extra_bytes": 640,
+        "allocation_calls": 4,
+        "requested_bytes": 640,
+        "end_live_equals_baseline": true
+      },
+      {
+        "phase": 1,
+        "workers": 4,
+        "peak_extra_bytes": 1280,
+        "allocation_calls": 12,
+        "requested_bytes": 2240,
+        "end_live_equals_baseline": true
+      }
+    ]
+  },
+  "required_dynamic_evidence": [
+    "serial and Rayon-four release pilots report expected actual backend and worker count",
+    "Rayon-one pilot completes worker warmup",
+    "allocator self-check passes before collecting heap samples",
+    "selected modes and serial/parallel executables agree on native proof fingerprints"
+  ],
+  "collection_requirements": [
+    "one measurement process at a time; no concurrent build/profile work",
+    "time probe uses System allocator; heap uses separate counting allocator executable",
+    "serial CPU0 and Rayon-four CPU0-3, same performance class and separate physical cores",
+    "three phase warmups, three independent ten-iteration timing processes and three independent heap processes per case",
+    "freeze source/executable hashes; remove ambient profiling, loader and Plonky3 task-budget overrides",
+    "pair Full/Disabled with Native within the same backend/affinity/parameters",
+    "report serial-to-parallel speedup separately from instrumentation overhead",
+    "retain all repeats, time quantiles and heap ranges; parallel heap peaks need not be identical"
+  ],
+  "limitations": [
+    "requested live Rust heap, not RSS, stack, allocator arenas or reserved memory",
+    "allocation counters require quiescent boundaries and synchronously joined workload tasks",
+    "parallel scheduling and thermal/background conditions can change timings and live heap overlap",
+    "proof fingerprint agreement is a cryptographic digest comparison, while within-process proof checking compares full bytes",
+    "matrix uses Fibonacci and one-column current-row preprocessing, not every AIR or preprocessing shape"
+  ]
+}

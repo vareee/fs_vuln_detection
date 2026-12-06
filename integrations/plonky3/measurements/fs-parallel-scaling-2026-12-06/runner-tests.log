@@ -1,0 +1,17 @@
+test_active_attempt_blocks_resume (__main__.CollectorTests.test_active_attempt_blocks_resume) ... ok
+test_backend_and_proof_identity_validation (__main__.CollectorTests.test_backend_and_proof_identity_validation) ... ok
+test_environment_is_clean_and_explicit (__main__.CollectorTests.test_environment_is_clean_and_explicit) ... ok
+test_failed_attempt_is_not_a_completed_sample (__main__.CollectorTests.test_failed_attempt_is_not_a_completed_sample) ... ok
+test_native_ratios_do_not_mix_backends (__main__.CollectorTests.test_native_ratios_do_not_mix_backends) ... ok
+test_parallel_records_threads_and_affinity (__main__.CollectorTests.test_parallel_records_threads_and_affinity) ... ok
+test_parallel_rejects_single_cpu (__main__.CollectorTests.test_parallel_rejects_single_cpu) ... ok
+test_resume_preserves_completed_processes (__main__.CollectorTests.test_resume_preserves_completed_processes) ... ok
+test_resume_rejects_changed_executable (__main__.CollectorTests.test_resume_rejects_changed_executable) ... ok
+test_resume_rejects_changed_sources (__main__.CollectorTests.test_resume_rejects_changed_sources) ... ok
+test_resume_rejects_modified_stdout (__main__.CollectorTests.test_resume_rejects_modified_stdout) ... ok
+test_source_change_invalidates_completed_packets (__main__.CollectorTests.test_source_change_invalidates_completed_packets) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 1.534s
+
+OK

@@ -208,5 +208,5 @@ binaries. Frozen executables and build caches are not committed as data.
 - [x] Prototype a bounded one-slot identity cache and validate full-prove cost, poor-reuse regressions and failure atomicity ([results](UNION_CACHE.md))
 - [x] Reject and remove the cache; preserve accepted owned-link and label-table optimizations
 - [x] Refresh core and serial/parallel Plonky3 coverage on the accepted uncached runtime ([report](../../coverage/2026-12-06/README.md))
-- [ ] Refresh the broader performance matrix, including parallel timings
+- [x] Refresh the broader performance matrix, including parallel timings and heap ([report](PARALLEL_PERFORMANCE.md))
 - [ ] Perform the separately planned ProveKit assessment

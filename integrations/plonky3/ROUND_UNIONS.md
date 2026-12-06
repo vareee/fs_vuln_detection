@@ -179,7 +179,7 @@ remote operation is part of this assessment.
 - [x] Measure complete Full proves and poor-reuse regressions before accepting the optimization
 - [x] Reject and remove the one-entry candidate after measuring its full-prove and unique-input tradeoff
 - [x] Refresh core and serial/parallel Plonky3 coverage on the accepted uncached runtime ([report](../../coverage/2026-12-06/README.md))
-- [ ] Refresh the broader performance matrix, including parallel timings
+- [x] Refresh the broader performance matrix, including parallel timings and heap ([report](PARALLEL_PERFORMANCE.md))
 - [ ] Perform the separately planned ProveKit assessment
 
 The [completed integration experiment](UNION_CACHE.md) saves heap but does not

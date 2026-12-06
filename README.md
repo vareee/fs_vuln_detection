@@ -10,10 +10,11 @@ The complete test matrix and saved coverage measurements are documented in
 [`TESTING.md`](TESTING.md), including the refreshed
 [core and serial/parallel Plonky3 report](coverage/2026-12-06/README.md).
 
-Trace-size and FRI-parameter scaling, including raw timings, heap measurements
-and figures, is recorded in the
-[post-PCS report](integrations/plonky3/PCS_PERFORMANCE.md). The earlier
-[scaling report](integrations/plonky3/SCALING.md) retains its pre-PCS results.
+Trace-size and FRI-parameter scaling for Native, Full and Disabled, including
+serial and four-worker parallel time/heap measurements and figures, is recorded in
+[the refreshed performance report](integrations/plonky3/PARALLEL_PERFORMANCE.md).
+The earlier [post-PCS](integrations/plonky3/PCS_PERFORMANCE.md) and
+[scaling](integrations/plonky3/SCALING.md) reports retain their historical results.
 
 The boundary between compile-time guarantees and dynamic protocol checks is
 documented in [`COMPILE_TIME_CHECKS.md`](COMPILE_TIME_CHECKS.md).
@@ -65,8 +66,8 @@ fixture uses three committed columns and tests both all-column and subset access
 the native PCS still opens the full row. See `TESTING.md` for proof-byte equality,
 cross-mode verification, existing negative tests on both sides, tested boundaries
 and unsupported PCS types. Release time and heap measurements of the expanded
-PCS arithmetic path are included in the
-[post-PCS report](integrations/plonky3/PCS_PERFORMANCE.md). The original
+PCS arithmetic path, including serial and parallel execution, are included in the
+[refreshed report](integrations/plonky3/PARALLEL_PERFORMANCE.md). The original
 [integration report](integrations/plonky3/PERFORMANCE.md) remains historical.
 Full cycles also pass with the native Rayon backend and 1/2/4-worker pools,
 including next-row preprocessing; see [parallel validation](integrations/plonky3/PARALLEL.md).
@@ -640,7 +641,7 @@ The direct Plonky3 integration and its tests are supplied separately in
 Challenge batches are prepared before committing origin records, keeping failed
 metadata access from partially modifying the cryptographic transcript. This
 uses a temporary copy of the transcript. The
-[post-PCS measurements](integrations/plonky3/PCS_PERFORMANCE.md) cover the current
+[serial/parallel measurements](integrations/plonky3/PARALLEL_PERFORMANCE.md) cover the current
 direct Plonky3 path, including its provenance and round-policy implementation.
 Earlier standalone core benchmark results remain historical and are not
 refreshed by those integration measurements.

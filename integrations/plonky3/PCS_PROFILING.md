@@ -253,7 +253,7 @@ classifying stack sites.
 - [x] Test a bounded one-slot identity candidate in complete proves ([results](UNION_CACHE.md))
 - [x] Reject and remove the cache after its measured unique-input regression
 - [x] Refresh core and serial/parallel Plonky3 coverage on the accepted uncached runtime ([report](../../coverage/2026-12-06/README.md))
-- [ ] Refresh the broader performance matrix, including parallel timings
+- [x] Refresh the broader performance matrix, including parallel timings and heap ([report](PARALLEL_PERFORMANCE.md))
 - [ ] Perform the separately planned ProveKit assessment
 
 The later [label-table experiment](JOURNAL_LABELS.md) implements the record

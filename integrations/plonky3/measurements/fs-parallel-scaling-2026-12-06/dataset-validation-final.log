@@ -1,0 +1,21 @@
+{
+  "valid": true,
+  "independent_of_runner_and_analysis_implementation": true,
+  "cases": 1296,
+  "processes": 7776,
+  "time_samples": 38880,
+  "heap_samples": 3888,
+  "distinct_proof_configurations": 108,
+  "proof_sizes_and_keccak256_equal_across_backends_modes_phases_probes_repeats": true,
+  "source_manifests_identical_across_all_scopes": true,
+  "all_raw_samples_reconstructed_from_validated_process_stdout": true,
+  "summary_quantiles_heap_ranges_and_matched_native_ratios_recomputed": true,
+  "recorded_process_windows_do_not_overlap": true,
+  "timestamp_note": "process windows use monotonic nanoseconds on the same host; UTC metadata is retained separately",
+  "limitations": [
+    "requested live Rust heap, not RSS",
+    "parallel allocation overlap can vary between repeats",
+    "hash equality compares proof fingerprints; produced proofs are additionally compared byte-for-byte with the native reference inside each process",
+    "these measurements do not prove protocol security or every-AIR coverage"
+  ]
+}

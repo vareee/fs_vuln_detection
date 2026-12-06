@@ -263,5 +263,5 @@ environment and source hashes rather than reusing earlier provenance.
 - [x] Implement and measure owned-link reuse and the label table while preserving checks, history and native values
 - [x] Evaluate and remove the one-entry union cache ([rejected experiment](UNION_CACHE.md))
 - [x] Refresh core and serial/parallel Plonky3 coverage on the accepted uncached runtime ([report](../../coverage/2026-12-06/README.md))
-- [ ] Refresh the broader performance matrix after accepted optimizations, including parallel timings
+- [x] Refresh the broader performance matrix after accepted optimizations, including parallel timings and heap ([report](PARALLEL_PERFORMANCE.md))
 - [ ] Perform the separately planned ProveKit assessment

@@ -1,0 +1,256 @@
+#!/usr/bin/env python3
+"""measure the existing direct integration in serial, independent release processes"""
+
+import argparse
+import csv
+import hashlib
+import itertools
+import json
+import os
+from pathlib import Path
+import random
+import statistics
+import subprocess
+import time
+import tomllib
+
+
+PARAMETER_KEYS = ('log_height', 'max_log_arity', 'log_blowup', 'log_final_poly_len', 'num_queries')
+CASE_KEYS = ('field', 'scenario', 'phase') + PARAMETER_KEYS
+MEMORY_METRICS = (
+    'baseline_live_bytes', 'peak_live_bytes', 'peak_extra_bytes', 'end_live_bytes',
+    'phase_allocation_calls', 'phase_requested_bytes',
+)
+FIELDS = ('baby-bear', 'goldilocks', 'koala-bear')
+SCENARIOS = ('fibonacci', 'preprocessing')
+PHASES = ('prove', 'verify')
+MODES = ('native', 'full', 'disabled')
+
+
+def command_output(command, root):
+    return subprocess.check_output(command, cwd=root, text=True).strip()
+
+
+def percentile(values, fraction):
+    ordered = sorted(values)
+    position = (len(ordered) - 1) * fraction
+    low = int(position)
+    high = min(low + 1, len(ordered) - 1)
+    return ordered[low] + (ordered[high] - ordered[low]) * (position - low)
+
+
+def summarize(rows, destination):
+    groups = {}
+    keys = ('field', 'scenario', 'mode', 'phase') + PARAMETER_KEYS
+    for row in rows:
+        key = tuple(row[name] for name in keys)
+        groups.setdefault(key, []).append(row)
+    summary = []
+    for key, samples in sorted(groups.items()):
+        result = dict(zip(keys, key))
+        timed = [row['elapsed_ns'] for row in samples if 'elapsed_ns' in row]
+        measured = [row for row in samples if 'peak_extra_bytes' in row]
+        result.update(time_samples=len(timed), memory_samples=len(measured))
+        if timed:
+            result.update(
+                median_ms=statistics.median(timed) / 1e6,
+                p25_ms=percentile(timed, 0.25) / 1e6,
+                p75_ms=percentile(timed, 0.75) / 1e6,
+                p90_ms=percentile(timed, 0.9) / 1e6,
+            )
+        for name in MEMORY_METRICS:
+            if measured:
+                values = [row[name] for row in measured]
+                result[name] = statistics.median(values)
+                result[f'{name}_min'] = min(values)
+                result[f'{name}_max'] = max(values)
+        if measured:
+            # preserve the original summary columns for existing consumers
+            result['peak_extra_min_bytes'] = result['peak_extra_bytes_min']
+            result['peak_extra_max_bytes'] = result['peak_extra_bytes_max']
+        summary.append(result)
+    baseline = {
+        tuple(row[name] for name in CASE_KEYS): row
+        for row in summary if row['mode'] == 'native'
+    }
+    for row in summary:
+        ref = baseline[tuple(row[name] for name in CASE_KEYS)]
+        row['time_ratio_to_native'] = row['median_ms'] / ref['median_ms']
+        for name in ('peak_extra_bytes', 'phase_allocation_calls', 'phase_requested_bytes'):
+            ratio = row[name] / ref[name] if ref[name] else None
+            column = 'peak_extra_ratio_to_native' if name == 'peak_extra_bytes' else f'{name}_ratio_to_native'
+            row[column] = ratio
+    with destination.open('w', newline='') as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(summary[0]), lineterminator='\n')
+        writer.writeheader()
+        writer.writerows(summary)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--time-bin', type=Path, required=True)
+    parser.add_argument('--memory-bin', type=Path, required=True)
+    parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--cpu', type=int, default=min(os.sched_getaffinity(0)))
+    parser.add_argument('--log-heights', type=int, nargs='+', default=[8, 10, 12])
+    parser.add_argument('--max-log-arities', type=int, nargs='+', default=[1])
+    parser.add_argument('--log-blowups', type=int, nargs='+', default=[2])
+    parser.add_argument('--log-final-poly-lens', type=int, nargs='+', default=[0])
+    parser.add_argument('--query-counts', type=int, nargs='+', default=[16])
+    parser.add_argument('--samples', type=int, default=10)
+    parser.add_argument('--batches', type=int, default=3)
+    parser.add_argument('--memory-repeats', type=int, default=3)
+    parser.add_argument('--warmup', type=int, default=3)
+    args = parser.parse_args()
+    if min(args.samples, args.batches, args.memory_repeats, args.warmup) < 1:
+        parser.error('samples, batches, memory repeats and warmup must be positive')
+    if args.cpu not in os.sched_getaffinity(0):
+        parser.error('CPU is outside the current affinity mask')
+    dimensions = {
+        'log_height': args.log_heights,
+        'max_log_arity': args.max_log_arities,
+        'log_blowup': args.log_blowups,
+        'log_final_poly_len': args.log_final_poly_lens,
+        'num_queries': args.query_counts,
+    }
+    for name, values in dimensions.items():
+        if len(values) != len(set(values)):
+            parser.error(f'duplicate values in {name}')
+    if any(not 3 <= value <= 20 for value in args.log_heights):
+        parser.error('log heights must be between 3 and 20')
+    if any(not 1 <= value <= 4 for value in args.max_log_arities):
+        parser.error('max log arities must be between 1 and 4')
+    if min(args.log_blowups) < 1 or min(args.query_counts) < 1:
+        parser.error('log blowups and query counts must be positive')
+    if min(args.log_final_poly_lens) < 0:
+        parser.error('final polynomial log lengths must be nonnegative')
+    if max(args.log_final_poly_lens) >= min(args.log_heights):
+        parser.error('every final polynomial log length must be smaller than every trace log height')
+    # all selected combinations must fit the least two-adic field in this matrix
+    if max(args.log_heights) + max(args.log_blowups) > 24:
+        parser.error('trace log height plus log blowup must not exceed KoalaBear two-adicity 24')
+    cases = [dict(zip(CASE_KEYS, values)) for values in itertools.product(
+        FIELDS, SCENARIOS, PHASES, *(dimensions[name] for name in PARAMETER_KEYS)
+    )]
+    expected_cases = [dict(case, mode=mode) for case in cases for mode in MODES]
+    total = len(expected_cases) * (args.batches + args.memory_repeats)
+    root = Path(__file__).resolve().parents[2]
+    output = args.output.resolve()
+    output.mkdir(parents=True, exist_ok=True)
+    raw_file = output / 'samples.jsonl'
+    if raw_file.exists():
+        parser.error('output already contains samples.jsonl; choose a new directory')
+    for binary in (args.time_bin, args.memory_bin):
+        if not binary.is_file():
+            parser.error(f'no executable at {binary}')
+    case_manifest = {
+        'case_count': len(expected_cases),
+        'process_count': total,
+        'time_samples_per_case': args.samples * args.batches,
+        'memory_samples_per_case': args.memory_repeats,
+        'warmup': args.warmup,
+        'pow_bits': 0,
+        'seed': 1,
+        'cases': expected_cases,
+    }
+    (output / 'case_manifest.json').write_text(json.dumps(case_manifest, indent=2) + '\n')
+    metadata = {
+        'started_utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
+        'parameters': {key: str(value) if isinstance(value, Path) else value for key, value in vars(args).items()},
+        'matrix': dict(dimensions, fields=FIELDS, scenarios=SCENARIOS, phases=PHASES, modes=MODES),
+        'case_count': len(expected_cases),
+        'process_count': total,
+        'expected_sample_rows': len(expected_cases) * (args.samples * args.batches + args.memory_repeats),
+        'rustc': command_output(['rustc', '-Vv'], root),
+        'cargo': command_output(['cargo', '-V'], root),
+        'kernel': command_output(['uname', '-srmo'], root),
+        'lscpu': command_output(['lscpu'], root),
+        'git_head': command_output(['git', 'rev-parse', 'HEAD'], root),
+        'git_status': command_output(['git', 'status', '--short'], root),
+        'environment': {name: os.environ.get(name) for name in ('RUSTFLAGS', 'CARGO_ENCODED_RUSTFLAGS', 'CARGO_TARGET_DIR', 'RAYON_NUM_THREADS')},
+        'executables_sha256': {str(path.resolve()): hashlib.sha256(path.read_bytes()).hexdigest() for path in (args.time_bin, args.memory_bin)},
+        'method': 'serial processes pinned to one CPU; three-mode order shuffled per matched case; warmed phase; separate timing and allocation binaries',
+    }
+    (output / 'environment.json').write_text(json.dumps(metadata, indent=2) + '\n')
+    manifest = root / 'uni-stark/Cargo.toml'
+    dependency = tomllib.loads(manifest.read_text())['dependencies']['fs_vuln_detection']['path']
+    mechanism = (manifest.parent / dependency).resolve()
+    hashes = {}
+    for label, source_root in [('plonky3', root), ('mechanism', mechanism)]:
+        names = set(subprocess.check_output(
+            ['git', 'ls-files', '-z', '--cached', '--others', '--exclude-standard'],
+            cwd=source_root).decode().split('\0'))
+        names.add('Cargo.lock')
+        for name in sorted(names):
+            path = source_root / name
+            if path.is_file() and (path.suffix in ('.rs', '.py') or path.name in ('Cargo.toml', 'Cargo.lock')):
+                hashes[f'{label}/{name}'] = hashlib.sha256(path.read_bytes()).hexdigest()
+    (output / 'source_sha256.json').write_text(json.dumps(hashes, indent=2) + '\n')
+    rows = []
+    proof_sizes = {}
+    rng = random.Random(20261129)
+    completed = 0
+    with raw_file.open('w') as raw, (output / 'stderr.log').open('w') as errors:
+        for kind, repeats, binary in (
+            ('time', args.batches, args.time_bin.resolve()),
+            ('memory', args.memory_repeats, args.memory_bin.resolve())
+        ):
+            for batch in range(repeats):
+                shuffled = cases.copy()
+                rng.shuffle(shuffled)
+                for case in shuffled:
+                    modes = list(MODES)
+                    rng.shuffle(modes)
+                    for mode in modes:
+                        count = args.samples if kind == 'time' else 1
+                        command = [
+                            'taskset', '-c', str(args.cpu), str(binary),
+                            '--field', case['field'], '--scenario', case['scenario'], '--mode', mode,
+                            '--phase', case['phase'], '--log-height', str(case['log_height']),
+                            '--max-log-arity', str(case['max_log_arity']),
+                            '--log-blowup', str(case['log_blowup']),
+                            '--log-final-poly-len', str(case['log_final_poly_len']),
+                            '--num-queries', str(case['num_queries']),
+                            '--iterations', str(count), '--warmup', str(args.warmup),
+                        ]
+                        errors.write(json.dumps(command) + '\n')
+                        errors.flush()
+                        result = subprocess.run(command, cwd=root, text=True, stdout=subprocess.PIPE, stderr=errors, check=True)
+                        samples = [json.loads(line) for line in result.stdout.splitlines() if line.strip()]
+                        if len(samples) != count:
+                            raise RuntimeError(f'expected {count} samples, received {len(samples)}: {command}')
+                        for iteration, row in enumerate(samples):
+                            expected = dict(case, mode=mode, metric='time' if kind == 'time' else 'heap',
+                                            warmup=args.warmup, iterations=count, iteration=iteration,
+                                            height=1 << case['log_height'], max_arity=1 << case['max_log_arity'],
+                                            pow_bits=0, seed=1)
+                            for name, value in expected.items():
+                                if row.get(name) != value:
+                                    raise RuntimeError(f'unexpected {name}: {row.get(name)!r} instead of {value!r}')
+                            if row['debug_assertions'] or row['parallel']:
+                                raise RuntimeError('measurement requires release, serial execution')
+                            metrics = ('elapsed_ns',) if kind == 'time' else MEMORY_METRICS
+                            for name in ('proof_bytes',) + metrics:
+                                if type(row.get(name)) is not int or row[name] < 0:
+                                    raise RuntimeError(f'expected a nonnegative integer for {name}')
+                            if row['proof_bytes'] == 0 or (kind == 'time' and row['elapsed_ns'] == 0):
+                                raise RuntimeError('proof size and elapsed time must be positive')
+                            proof_key = tuple(case[name] for name in ('field', 'scenario') + PARAMETER_KEYS)
+                            size = proof_sizes.setdefault(proof_key, row['proof_bytes'])
+                            if size != row['proof_bytes']:
+                                raise RuntimeError(f'proof size changed across modes or phases: {proof_key}')
+                            row.update(measurement=kind, batch=batch)
+                            rows.append(row)
+                            raw.write(json.dumps(row, separators=(',', ':')) + '\n')
+                        raw.flush()
+                        completed += 1
+                        if completed % 18 == 0 or completed == total:
+                            print(f'{completed}/{total} processes: {kind}, {case}, mode={mode}', flush=True)
+    summarize(rows, output / 'summary.csv')
+    metadata.update(finished_utc=time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), sample_rows=len(rows))
+    (output / 'environment.json').write_text(json.dumps(metadata, indent=2) + '\n')
+    print(f'wrote {len(rows)} raw samples and summary.csv to {output}', flush=True)
+
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,984 @@
+diff --git a/uni-stark/benches/inspection/common.rs b/uni-stark/benches/inspection/common.rs
+--- a/uni-stark/benches/inspection/common.rs
++++ b/uni-stark/benches/inspection/common.rs
+@@ -10,7 +10,7 @@
+ use p3_fri::{FriParameters, TwoAdicFriPcs};
+ use p3_matrix::dense::RowMajorMatrix;
+ use p3_merkle_tree::MerkleTreeMmcs;
+-use p3_symmetric::{PaddingFreeSponge, TruncatedPermutation};
++use p3_symmetric::{CryptographicHasher, PaddingFreeSponge, TruncatedPermutation};
+ use p3_uni_stark::{
+     QuotientAir, StarkConfig, VerifierConstraintFolder, prove_with_preprocessed,
+     setup_preprocessed, verify_with_preprocessed
+@@ -115,7 +115,7 @@
+         options
+     }
+ 
+-    fn emit<P: Probe>(&self, iteration: usize, proof_bytes: usize, packing_width: usize, metrics: Value) {
++    fn emit<P: Probe>(&self, iteration: usize, proof_bytes: usize, proof_digest: &str, packing_width: usize, metrics: Value) {
+         let mut row = json!({
+             "metric": P::KIND, "field": self.field, "scenario": self.scenario,
+             "mode": self.mode.name(), "phase": self.phase.name(),
+@@ -124,10 +124,12 @@
+             "log_blowup": self.log_blowup, "log_final_poly_len": self.log_final_poly_len, "num_queries": self.num_queries,
+             "pow_bits": 0, "seed": 1, "warmup": self.warmup,
+             "iterations": self.iterations, "iteration": iteration,
+-            "proof_bytes": proof_bytes, "packing_width": packing_width,
++            "proof_bytes": proof_bytes, "proof_keccak256": proof_digest, "packing_width": packing_width,
+             "avx2": cfg!(target_feature = "avx2"),
+             "avx512f": cfg!(target_feature = "avx512f"),
+-            "parallel": cfg!(feature = "parallel"),
++            "parallel": p3_maybe_rayon::PARALLEL_ENABLED,
++            "compiled_parallel": cfg!(feature = "parallel"),
++            "rayon_threads": p3_maybe_rayon::prelude::current_num_threads(),
+             "debug_assertions": cfg!(debug_assertions)
+         });
+         let Value::Object(metrics) = metrics else { panic!("expected measurement fields"); };
+@@ -205,6 +207,9 @@
+                 verify_with_preprocessed(&native, air, &reference, public, native_setup.as_ref().map(|(_, vk)| vk)).unwrap();
+                 let reference_bytes = postcard::to_allocvec(&reference).unwrap();
+                 let proof_size = reference_bytes.len();
++                // fingerprinting is outside measurement windows and does not enter the protocol
++                let digest: [u8; 32] = p3_keccak::Keccak256Hash.hash_iter(reference_bytes.iter().copied());
++                let proof_digest: String = digest.iter().map(|byte| format!("{byte:02x}")).collect();
+                 let config = make_config(options, options.mode);
+                 let setup = setup_preprocessed::<Config, _>(&config, air, options.log_height).unwrap();
+                 match (&native_setup, &setup) {
+@@ -240,7 +245,7 @@
+                             assert_eq!(postcard::to_allocvec(&proof).unwrap(), reference_bytes);
+                             verify_with_preprocessed(&config, air, &proof, public, vk.as_ref()).unwrap();
+                             if let Some(metrics) = metrics {
+-                                options.emit::<P>(index - options.warmup, proof_size, packing_width, metrics);
++                                options.emit::<P>(index - options.warmup, proof_size, &proof_digest, packing_width, metrics);
+                             }
+                             // output destruction is excluded; internal temporary cleanup belongs to prove
+                             drop(proof);
+@@ -257,7 +262,7 @@
+                             let metrics = state.map(P::stop);
+                             result.unwrap();
+                             if let Some(metrics) = metrics {
+-                                options.emit::<P>(index - options.warmup, proof_size, packing_width, metrics);
++                                options.emit::<P>(index - options.warmup, proof_size, &proof_digest, packing_width, metrics);
+                             }
+                         }
+                     }
+@@ -271,7 +276,39 @@
+ field_runner!(goldilocks, p3_goldilocks::Goldilocks, p3_goldilocks::Poseidon2Goldilocks<8>, 2, 8, 4, 4);
+ field_runner!(koala_bear, p3_koala_bear::KoalaBear, p3_koala_bear::Poseidon2KoalaBear<16>, 4, 16, 8, 8);
+ 
++fn warm_workers() {
++    use std::sync::{Barrier, Mutex};
++    use std::thread::ThreadId;
++    use p3_maybe_rayon::prelude::{current_num_threads, join};
++
++    fn visit(count: usize, ready: &Barrier, seen: &Mutex<Vec<ThreadId>>) {
++        if count == 1 {
++            // force startup and a small allocation on every worker before any measurement
++            let buffer = vec![0_u8; 64];
++            black_box(&buffer);
++            drop(buffer);
++            seen.lock().unwrap().push(std::thread::current().id());
++            ready.wait();
++        } else {
++            let left = count / 2;
++            join(|| visit(left, ready, seen), || visit(count - left, ready, seen));
++        }
++    }
++
++    let count = current_num_threads();
++    assert!(count > 0);
++    let ready = Barrier::new(count);
++    let seen = Mutex::new(Vec::with_capacity(count));
++    join(|| visit(count, &ready, &seen), || ());
++    let seen = seen.into_inner().unwrap();
++    assert_eq!(seen.len(), count);
++    for (index, id) in seen.iter().enumerate() {
++        assert!(!seen[..index].contains(id), "worker warmup must visit distinct threads");
++    }
++}
++
+ pub fn run<P: Probe>(options: &Options) {
++    warm_workers();
+     match options.field.as_str() {
+         "baby-bear" => baby_bear::run::<P>(options),
+         "goldilocks" => goldilocks::run::<P>(options),
+diff --git a/uni-stark/benches/inspection/memory.rs b/uni-stark/benches/inspection/memory.rs
+--- a/uni-stark/benches/inspection/memory.rs
++++ b/uni-stark/benches/inspection/memory.rs
+@@ -75,7 +75,8 @@
+     }
+ }
+ 
+-// measurement boundaries require a single-threaded workload with no background allocations
++// measurement boundaries require quiescent workers and no unrelated background allocations
++// parallel jobs must finish before finish; worker startup and phase warmups precede begin
+ // live bytes are never reset, so freeing inputs allocated before begin remains correct
+ pub fn begin() -> usize {
+     assert!(!ACTIVE.load(Ordering::Relaxed), "nested heap measurement");
+diff --git a/uni-stark/benches/inspection/check_memory.rs b/uni-stark/benches/inspection/check_memory.rs
+--- a/uni-stark/benches/inspection/check_memory.rs
++++ b/uni-stark/benches/inspection/check_memory.rs
+@@ -84,5 +84,64 @@
+     assert_eq!(result.end_live_bytes, baseline);
+     assert_eq!(result.phase_allocation_calls, 1);
+     assert_eq!(result.phase_requested_bytes, 8);
+-    println!("allocator checks passed: allocate/zero/realloc/free, preexisting free, failures, reset");
++    check_workers();
++    println!("allocator checks passed: allocate/zero/realloc/free, preexisting free, failures, reset, concurrent workers");
+ }
++
++fn check_workers() {
++    use std::sync::{Arc, Barrier};
++
++    let workers = 4;
++    let barrier = Arc::new(Barrier::new(workers + 1));
++    let mut handles = Vec::with_capacity(workers);
++    for index in 0..workers {
++        let barrier = barrier.clone();
++        handles.push(std::thread::spawn(move || {
++            // hold persistent workers across both measurements and exclude their startup and exit
++            let warmup = unsafe { ALLOCATOR.alloc(layout(32)) };
++            assert!(!warmup.is_null());
++            unsafe { ALLOCATOR.dealloc(warmup, layout(32)) }
++            barrier.wait();
++            for phase in 0..2 {
++                barrier.wait();
++                let size = 64 * (index + 1);
++                let mut pointer = unsafe { ALLOCATOR.alloc(layout(size)) };
++                assert!(!pointer.is_null());
++                if phase == 1 {
++                    pointer = unsafe { ALLOCATOR.realloc(pointer, layout(size), 2 * size) };
++                    assert!(!pointer.is_null());
++                }
++                // all live blocks coexist before any worker is allowed to free or shrink them
++                barrier.wait();
++                barrier.wait();
++                if phase == 1 {
++                    pointer = unsafe { ALLOCATOR.realloc(pointer, layout(2 * size), size / 2) };
++                    assert!(!pointer.is_null());
++                }
++                unsafe { ALLOCATOR.dealloc(pointer, layout(if phase == 0 { size } else { size / 2 })) }
++                barrier.wait();
++                barrier.wait();
++            }
++        }));
++    }
++    barrier.wait();
++    for phase in 0..2 {
++        let baseline = memory::begin();
++        barrier.wait();
++        barrier.wait();
++        barrier.wait();
++        barrier.wait();
++        let result = memory::finish(baseline);
++        let expected_peak = if phase == 0 { 640 } else { 1280 };
++        assert_eq!(result.baseline_live_bytes, baseline);
++        assert_eq!(result.peak_live_bytes, baseline + expected_peak);
++        assert_eq!(result.peak_extra_bytes, expected_peak);
++        assert_eq!(result.end_live_bytes, baseline);
++        assert_eq!(result.phase_allocation_calls, if phase == 0 { 4 } else { 12 });
++        assert_eq!(result.phase_requested_bytes, if phase == 0 { 640 } else { 2240 });
++        barrier.wait();
++    }
++    for handle in handles {
++        handle.join().unwrap();
++    }
++}
+diff --git a/uni-stark/scripts/measure_inspection.py b/uni-stark/scripts/measure_inspection.py
+--- a/uni-stark/scripts/measure_inspection.py
++++ b/uni-stark/scripts/measure_inspection.py
+@@ -1,15 +1,19 @@
+ #!/usr/bin/env python3
+-"""measure the existing direct integration in serial, independent release processes"""
++"""measure the direct integration in serial or parallel independent release processes"""
+ 
+ import argparse
+ import csv
++import fcntl
+ import hashlib
+ import itertools
+ import json
+ import os
+ from pathlib import Path
+ import random
++import re
+ import statistics
++import signal
++import sys
+ import subprocess
+ import time
+ import tomllib
+@@ -41,7 +45,10 @@
+ 
+ def summarize(rows, destination):
+     groups = {}
+-    keys = ('field', 'scenario', 'mode', 'phase') + PARAMETER_KEYS
++    backend_keys = ('backend', 'rayon_threads') if rows and 'backend' in rows[0] else ()
++    if any(('backend' in row) != bool(backend_keys) for row in rows):
++        raise ValueError('legacy and backend-labelled rows cannot be combined')
++    keys = backend_keys + ('field', 'scenario', 'mode', 'phase') + PARAMETER_KEYS
+     for row in rows:
+         key = tuple(row[name] for name in keys)
+         groups.setdefault(key, []).append(row)
+@@ -70,11 +77,11 @@
+             result['peak_extra_max_bytes'] = result['peak_extra_bytes_max']
+         summary.append(result)
+     baseline = {
+-        tuple(row[name] for name in CASE_KEYS): row
++        tuple(row[name] for name in backend_keys + CASE_KEYS): row
+         for row in summary if row['mode'] == 'native'
+     }
+     for row in summary:
+-        ref = baseline[tuple(row[name] for name in CASE_KEYS)]
++        ref = baseline[tuple(row[name] for name in backend_keys + CASE_KEYS)]
+         row['time_ratio_to_native'] = row['median_ms'] / ref['median_ms']
+         for name in ('peak_extra_bytes', 'phase_allocation_calls', 'phase_requested_bytes'):
+             ratio = row[name] / ref[name] if ref[name] else None
+@@ -86,92 +93,25 @@
+         writer.writerows(summary)
+ 
+ 
+-def main():
+-    parser = argparse.ArgumentParser(description=__doc__)
+-    parser.add_argument('--time-bin', type=Path, required=True)
+-    parser.add_argument('--memory-bin', type=Path, required=True)
+-    parser.add_argument('--output', type=Path, required=True)
+-    parser.add_argument('--cpu', type=int, default=min(os.sched_getaffinity(0)))
+-    parser.add_argument('--log-heights', type=int, nargs='+', default=[8, 10, 12])
+-    parser.add_argument('--max-log-arities', type=int, nargs='+', default=[1])
+-    parser.add_argument('--log-blowups', type=int, nargs='+', default=[2])
+-    parser.add_argument('--log-final-poly-lens', type=int, nargs='+', default=[0])
+-    parser.add_argument('--query-counts', type=int, nargs='+', default=[16])
+-    parser.add_argument('--samples', type=int, default=10)
+-    parser.add_argument('--batches', type=int, default=3)
+-    parser.add_argument('--memory-repeats', type=int, default=3)
+-    parser.add_argument('--warmup', type=int, default=3)
+-    args = parser.parse_args()
+-    if min(args.samples, args.batches, args.memory_repeats, args.warmup) < 1:
+-        parser.error('samples, batches, memory repeats and warmup must be positive')
+-    if args.cpu not in os.sched_getaffinity(0):
+-        parser.error('CPU is outside the current affinity mask')
+-    dimensions = {
+-        'log_height': args.log_heights,
+-        'max_log_arity': args.max_log_arities,
+-        'log_blowup': args.log_blowups,
+-        'log_final_poly_len': args.log_final_poly_lens,
+-        'num_queries': args.query_counts,
+-    }
+-    for name, values in dimensions.items():
+-        if len(values) != len(set(values)):
+-            parser.error(f'duplicate values in {name}')
+-    if any(not 3 <= value <= 20 for value in args.log_heights):
+-        parser.error('log heights must be between 3 and 20')
+-    if any(not 1 <= value <= 4 for value in args.max_log_arities):
+-        parser.error('max log arities must be between 1 and 4')
+-    if min(args.log_blowups) < 1 or min(args.query_counts) < 1:
+-        parser.error('log blowups and query counts must be positive')
+-    if min(args.log_final_poly_lens) < 0:
+-        parser.error('final polynomial log lengths must be nonnegative')
+-    if max(args.log_final_poly_lens) >= min(args.log_heights):
+-        parser.error('every final polynomial log length must be smaller than every trace log height')
+-    # all selected combinations must fit the least two-adic field in this matrix
+-    if max(args.log_heights) + max(args.log_blowups) > 24:
+-        parser.error('trace log height plus log blowup must not exceed KoalaBear two-adicity 24')
+-    cases = [dict(zip(CASE_KEYS, values)) for values in itertools.product(
+-        FIELDS, SCENARIOS, PHASES, *(dimensions[name] for name in PARAMETER_KEYS)
+-    )]
+-    expected_cases = [dict(case, mode=mode) for case in cases for mode in MODES]
+-    total = len(expected_cases) * (args.batches + args.memory_repeats)
+-    root = Path(__file__).resolve().parents[2]
+-    output = args.output.resolve()
+-    output.mkdir(parents=True, exist_ok=True)
+-    raw_file = output / 'samples.jsonl'
+-    if raw_file.exists():
+-        parser.error('output already contains samples.jsonl; choose a new directory')
+-    for binary in (args.time_bin, args.memory_bin):
+-        if not binary.is_file():
+-            parser.error(f'no executable at {binary}')
+-    case_manifest = {
+-        'case_count': len(expected_cases),
+-        'process_count': total,
+-        'time_samples_per_case': args.samples * args.batches,
+-        'memory_samples_per_case': args.memory_repeats,
+-        'warmup': args.warmup,
+-        'pow_bits': 0,
+-        'seed': 1,
+-        'cases': expected_cases,
+-    }
+-    (output / 'case_manifest.json').write_text(json.dumps(case_manifest, indent=2) + '\n')
+-    metadata = {
+-        'started_utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
+-        'parameters': {key: str(value) if isinstance(value, Path) else value for key, value in vars(args).items()},
+-        'matrix': dict(dimensions, fields=FIELDS, scenarios=SCENARIOS, phases=PHASES, modes=MODES),
+-        'case_count': len(expected_cases),
+-        'process_count': total,
+-        'expected_sample_rows': len(expected_cases) * (args.samples * args.batches + args.memory_repeats),
+-        'rustc': command_output(['rustc', '-Vv'], root),
+-        'cargo': command_output(['cargo', '-V'], root),
+-        'kernel': command_output(['uname', '-srmo'], root),
+-        'lscpu': command_output(['lscpu'], root),
+-        'git_head': command_output(['git', 'rev-parse', 'HEAD'], root),
+-        'git_status': command_output(['git', 'status', '--short'], root),
+-        'environment': {name: os.environ.get(name) for name in ('RUSTFLAGS', 'CARGO_ENCODED_RUSTFLAGS', 'CARGO_TARGET_DIR', 'RAYON_NUM_THREADS')},
+-        'executables_sha256': {str(path.resolve()): hashlib.sha256(path.read_bytes()).hexdigest() for path in (args.time_bin, args.memory_bin)},
+-        'method': 'serial processes pinned to one CPU; three-mode order shuffled per matched case; warmed phase; separate timing and allocation binaries',
+-    }
+-    (output / 'environment.json').write_text(json.dumps(metadata, indent=2) + '\n')
++def sha256(path):
++    return hashlib.sha256(path.read_bytes()).hexdigest()
++
++
++def timestamp():
++    return time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
++
++
++def write_json(path, value):
++    temporary = path.with_name(path.name + '.tmp')
++    with temporary.open('w') as handle:
++        json.dump(value, handle, indent=2)
++        handle.write('\n')
++        handle.flush()
++        os.fsync(handle.fileno())
++    temporary.replace(path)
++
++
++def source_hashes(root):
+     manifest = root / 'uni-stark/Cargo.toml'
+     dependency = tomllib.loads(manifest.read_text())['dependencies']['fs_vuln_detection']['path']
+     mechanism = (manifest.parent / dependency).resolve()
+@@ -183,73 +123,356 @@
+         names.add('Cargo.lock')
+         for name in sorted(names):
+             path = source_root / name
+-            if path.is_file() and (path.suffix in ('.rs', '.py') or path.name in ('Cargo.toml', 'Cargo.lock')):
+-                hashes[f'{label}/{name}'] = hashlib.sha256(path.read_bytes()).hexdigest()
+-    (output / 'source_sha256.json').write_text(json.dumps(hashes, indent=2) + '\n')
+-    rows = []
+-    proof_sizes = {}
++            archived = any(part in ('measurements', 'coverage', 'validation') for part in Path(name).parts)
++            if not archived and path.is_file() and (path.suffix in ('.rs', '.py') or path.name in ('Cargo.toml', 'Cargo.lock')):
++                hashes[f'{label}/{name}'] = sha256(path)
++    return hashes
++
++
++def make_schedule(cases, batches, memory_repeats):
++    schedule = []
+     rng = random.Random(20261129)
+-    completed = 0
+-    with raw_file.open('w') as raw, (output / 'stderr.log').open('w') as errors:
+-        for kind, repeats, binary in (
+-            ('time', args.batches, args.time_bin.resolve()),
+-            ('memory', args.memory_repeats, args.memory_bin.resolve())
+-        ):
+-            for batch in range(repeats):
+-                shuffled = cases.copy()
+-                rng.shuffle(shuffled)
+-                for case in shuffled:
+-                    modes = list(MODES)
+-                    rng.shuffle(modes)
+-                    for mode in modes:
+-                        count = args.samples if kind == 'time' else 1
+-                        command = [
+-                            'taskset', '-c', str(args.cpu), str(binary),
+-                            '--field', case['field'], '--scenario', case['scenario'], '--mode', mode,
+-                            '--phase', case['phase'], '--log-height', str(case['log_height']),
+-                            '--max-log-arity', str(case['max_log_arity']),
+-                            '--log-blowup', str(case['log_blowup']),
+-                            '--log-final-poly-len', str(case['log_final_poly_len']),
+-                            '--num-queries', str(case['num_queries']),
+-                            '--iterations', str(count), '--warmup', str(args.warmup),
+-                        ]
+-                        errors.write(json.dumps(command) + '\n')
+-                        errors.flush()
+-                        result = subprocess.run(command, cwd=root, text=True, stdout=subprocess.PIPE, stderr=errors, check=True)
+-                        samples = [json.loads(line) for line in result.stdout.splitlines() if line.strip()]
+-                        if len(samples) != count:
+-                            raise RuntimeError(f'expected {count} samples, received {len(samples)}: {command}')
+-                        for iteration, row in enumerate(samples):
+-                            expected = dict(case, mode=mode, metric='time' if kind == 'time' else 'heap',
+-                                            warmup=args.warmup, iterations=count, iteration=iteration,
+-                                            height=1 << case['log_height'], max_arity=1 << case['max_log_arity'],
+-                                            pow_bits=0, seed=1)
+-                            for name, value in expected.items():
+-                                if row.get(name) != value:
+-                                    raise RuntimeError(f'unexpected {name}: {row.get(name)!r} instead of {value!r}')
+-                            if row['debug_assertions'] or row['parallel']:
+-                                raise RuntimeError('measurement requires release, serial execution')
+-                            metrics = ('elapsed_ns',) if kind == 'time' else MEMORY_METRICS
+-                            for name in ('proof_bytes',) + metrics:
+-                                if type(row.get(name)) is not int or row[name] < 0:
+-                                    raise RuntimeError(f'expected a nonnegative integer for {name}')
+-                            if row['proof_bytes'] == 0 or (kind == 'time' and row['elapsed_ns'] == 0):
+-                                raise RuntimeError('proof size and elapsed time must be positive')
+-                            proof_key = tuple(case[name] for name in ('field', 'scenario') + PARAMETER_KEYS)
+-                            size = proof_sizes.setdefault(proof_key, row['proof_bytes'])
+-                            if size != row['proof_bytes']:
+-                                raise RuntimeError(f'proof size changed across modes or phases: {proof_key}')
+-                            row.update(measurement=kind, batch=batch)
+-                            rows.append(row)
+-                            raw.write(json.dumps(row, separators=(',', ':')) + '\n')
+-                        raw.flush()
+-                        completed += 1
+-                        if completed % 18 == 0 or completed == total:
+-                            print(f'{completed}/{total} processes: {kind}, {case}, mode={mode}', flush=True)
+-    summarize(rows, output / 'summary.csv')
+-    metadata.update(finished_utc=time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), sample_rows=len(rows))
+-    (output / 'environment.json').write_text(json.dumps(metadata, indent=2) + '\n')
+-    print(f'wrote {len(rows)} raw samples and summary.csv to {output}', flush=True)
++    for kind, repeats in [('time', batches), ('memory', memory_repeats)]:
++        for batch in range(repeats):
++            shuffled = cases.copy()
++            rng.shuffle(shuffled)
++            for case in shuffled:
++                modes = list(MODES)
++                rng.shuffle(modes)
++                for mode in modes:
++                    schedule.append(dict(process_id=len(schedule), measurement=kind,
++                                         batch=batch, case=case, mode=mode))
++    return schedule
++
++
++def validate_rows(rows, entry, config, proof_sizes):
++    case = entry['case']
++    kind = entry['measurement']
++    count = config['samples'] if kind == 'time' else 1
++    if len(rows) != count:
++        raise RuntimeError(f'expected {count} samples, received {len(rows)}')
++    for iteration, row in enumerate(rows):
++        expected = dict(case, mode=entry['mode'], metric='time' if kind == 'time' else 'heap',
++                        warmup=config['warmup'], iterations=count, iteration=iteration,
++                        height=1 << case['log_height'], max_arity=1 << case['max_log_arity'],
++                        pow_bits=0, seed=1, parallel=config['parallel'], rayon_threads=config['threads'])
++        for name, value in expected.items():
++            if row.get(name) != value or type(row.get(name)) is not type(value):
++                raise RuntimeError(f'unexpected {name}: {row.get(name)!r} instead of {value!r}')
++        if row.get('debug_assertions') is not False:
++            raise RuntimeError('measurement requires a release build')
++        if type(row.get('compiled_parallel')) is not bool:
++            raise RuntimeError('compiled_parallel must report the executable feature flag')
++        if not isinstance(row.get('proof_keccak256'), str) or re.fullmatch('[0-9a-f]{64}', row['proof_keccak256']) is None:
++            raise RuntimeError('proof_keccak256 must be a lowercase 256-bit digest')
++        metrics = ('elapsed_ns',) if kind == 'time' else MEMORY_METRICS
++        for name in ('proof_bytes',) + metrics:
++            if type(row.get(name)) is not int or row[name] < 0:
++                raise RuntimeError(f'expected a nonnegative integer for {name}')
++        if row['proof_bytes'] == 0 or (kind == 'time' and row['elapsed_ns'] == 0):
++            raise RuntimeError('proof size and elapsed time must be positive')
++        if kind == 'memory':
++            if row['peak_live_bytes'] < max(row['baseline_live_bytes'], row['end_live_bytes']):
++                raise RuntimeError('peak heap is below baseline or end live heap')
++            if row['peak_extra_bytes'] != row['peak_live_bytes'] - row['baseline_live_bytes']:
++                raise RuntimeError('additional peak heap does not match the baseline')
++        proof_key = tuple(case[name] for name in ('field', 'scenario') + PARAMETER_KEYS)
++        proof = (row['proof_bytes'], row['proof_keccak256'])
++        previous = proof_sizes.setdefault(proof_key, proof)
++        if previous != proof:
++            raise RuntimeError(f'proof size or digest changed across modes or phases: {proof_key}')
++        row.update(measurement=kind, batch=entry['batch'], process_id=entry['process_id'],
++                   backend='parallel' if config['parallel'] else 'serial',
++                   cpu_affinity=config['cpus'])
++
++
++def process_command(entry, config):
++    case = entry['case']
++    kind = entry['measurement']
++    count = config['samples'] if kind == 'time' else 1
++    return [
++        'taskset', '-c', ','.join(map(str, config['cpus'])), config[f'{kind}_bin'],
++        '--field', case['field'], '--scenario', case['scenario'], '--mode', entry['mode'],
++        '--phase', case['phase'], '--log-height', str(case['log_height']),
++        '--max-log-arity', str(case['max_log_arity']),
++        '--log-blowup', str(case['log_blowup']),
++        '--log-final-poly-len', str(case['log_final_poly_len']),
++        '--num-queries', str(case['num_queries']),
++        '--iterations', str(count), '--warmup', str(config['warmup']),
++    ]
++
++
++def benchmark_environment(threads):
++    environment = os.environ.copy()
++    for name in list(environment):
++        if name.startswith(('LLVM_', 'LD_', 'FS_INSPECTION_', 'FS_CPU_')):
++            environment.pop(name)
++    for name in ('P3_MIN_PARALLEL_NS', 'P3_MAX_TASK_NS'):
++        environment.pop(name, None)
++    environment['RAYON_NUM_THREADS'] = str(threads)
++    return environment
++
++
++def effective_tunables(environment):
++    names = ('RAYON_NUM_THREADS', 'RAYON_RS_NUM_CPUS', 'RUST_MIN_STACK',
++             'GLIBC_TUNABLES', 'MALLOC_ARENA_MAX', 'MALLOC_MMAP_THRESHOLD_',
++             'MALLOC_TRIM_THRESHOLD_', 'MALLOC_TOP_PAD_', 'MALLOC_PERTURB_')
++    return {name: environment.get(name) for name in names}
++
++
++def process_identity(pid):
++    try:
++        text = Path(f'/proc/{pid}/stat').read_text()
++        return text[text.rfind(')') + 2:].split()[19]
++    except FileNotFoundError:
++        return None
++
++
++def ensure_no_active_attempt(directory):
++    for path in directory.glob('*.started.json'):
++        if path.with_name(path.name.replace('.started.json', '.finished.json')).exists():
++            continue
++        status = json.loads(path.read_text())
++        pid = status['pid']
++        if status['start_ticks'] is not None and process_identity(pid) == status['start_ticks']:
++            raise RuntimeError(f'previous benchmark process {pid} is still alive; do not overlap measurements')
++
++
++def run_process(entry, config, root, output, environment, proof_sizes):
++    attempts = output / 'attempts'
++    number = entry['process_id']
++    attempt = 0
++    while (attempts / f'{number:06d}.{attempt:03d}.stdout.log').exists():
++        attempt += 1
++    prefix = attempts / f'{number:06d}.{attempt:03d}'
++    stdout = prefix.with_suffix(prefix.suffix + '.stdout.log')
++    stderr = prefix.with_suffix(prefix.suffix + '.stderr.log')
++    started = prefix.with_suffix(prefix.suffix + '.started.json')
++    finished = prefix.with_suffix(prefix.suffix + '.finished.json')
++    command = process_command(entry, config)
++    record = dict(process_id=number, attempt=attempt, command=command, started_utc=timestamp(),
++                  started_monotonic_ns=time.monotonic_ns(), started_unix_ns=time.time_ns(),
++                  environment={'RAYON_NUM_THREADS': environment['RAYON_NUM_THREADS']},
++                  stdout=str(stdout.relative_to(output)), stderr=str(stderr.relative_to(output)))
++    process = None
++    try:
++        with stdout.open('x') as out, stderr.open('x') as err:
++            process = subprocess.Popen(command, cwd=root, env=environment,
++                                       stdout=out, stderr=err, start_new_session=True)
++            record.update(pid=process.pid, start_ticks=process_identity(process.pid))
++            write_json(started, record)
++            code = process.wait()
++        record.update(exit_code=code, finished_utc=timestamp(),
++                      finished_monotonic_ns=time.monotonic_ns(), finished_unix_ns=time.time_ns(),
++                      stdout_sha256=sha256(stdout), stderr_sha256=sha256(stderr))
++        if code:
++            raise RuntimeError(f'benchmark exited with status {code}: {command}')
++        rows = [json.loads(line) for line in stdout.read_text().splitlines() if line.strip()]
++        validate_rows(rows, entry, config, proof_sizes)
++        record.update(validated=True, sample_count=len(rows),
++                      rows_sha256=hashlib.sha256(json.dumps(rows, sort_keys=True, separators=(',', ':')).encode()).hexdigest())
++        write_json(finished, record)
++        write_json(output / 'processes' / f'{number:06d}.json', record)
++        return rows
++    except BaseException as error:
++        if process is not None and process.poll() is None:
++            os.killpg(process.pid, signal.SIGTERM)
++            try:
++                process.wait(timeout=10)
++            except subprocess.TimeoutExpired:
++                os.killpg(process.pid, signal.SIGKILL)
++                process.wait()
++        record.update(validated=False, finished_utc=timestamp(), error=repr(error),
++                      finished_monotonic_ns=time.monotonic_ns(), finished_unix_ns=time.time_ns(),
++                      exit_code=None if process is None else process.returncode)
++        if stdout.exists():
++            record['stdout_sha256'] = sha256(stdout)
++        if stderr.exists():
++            record['stderr_sha256'] = sha256(stderr)
++        write_json(finished, record)
++        raise
++
++
++def collect(args, parser):
++    root = Path(__file__).resolve().parents[2]
++    output = args.output.resolve()
++    dimensions = dict(zip(PARAMETER_KEYS, [args.log_heights, args.max_log_arities,
++                                         args.log_blowups, args.log_final_poly_lens, args.query_counts]))
++    cases = [dict(zip(CASE_KEYS, values)) for values in itertools.product(
++        FIELDS, SCENARIOS, PHASES, *(dimensions[name] for name in PARAMETER_KEYS))]
++    expected_cases = [dict(case, mode=mode) for case in cases for mode in MODES]
++    schedule = make_schedule(cases, args.batches, args.memory_repeats)
++    config = dict(dimensions, cpus=args.cpus, parallel=args.parallel, threads=args.threads,
++                  samples=args.samples, batches=args.batches, memory_repeats=args.memory_repeats,
++                  warmup=args.warmup, time_bin=str(args.time_bin.resolve()), memory_bin=str(args.memory_bin.resolve()))
++    binaries = {config[f'{kind}_bin']: sha256(Path(config[f'{kind}_bin'])) for kind in ('time', 'memory')}
++    hashes = source_hashes(root)
++    environment = benchmark_environment(args.threads)
++    output.mkdir(parents=True, exist_ok=True)
++    with (output / '.collection.lock').open('w') as lock:
++        try:
++            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
++        except BlockingIOError:
++            parser.error('another collector is using this output directory')
++        metadata_path = output / 'environment.json'
++        if args.resume:
++            metadata = json.loads(metadata_path.read_text())
++            if metadata.get('invalidated'):
++                parser.error('this dataset was invalidated by a source or executable change')
++            for name, expected in [('configuration', config), ('executables_sha256', binaries),
++                                   ('effective_tunables', effective_tunables(environment))]:
++                if metadata[name] != expected:
++                    parser.error(f'{name} changed since the first invocation')
++            if json.loads((output / 'source_sha256.json').read_text()) != hashes:
++                parser.error('active sources changed since the first invocation')
++            if json.loads((output / 'schedule.json').read_text()) != schedule:
++                parser.error('saved schedule differs from the deterministic schedule')
++        else:
++            if any(path.name != '.collection.lock' for path in output.iterdir()):
++                parser.error('output is not empty; use --resume with identical inputs or choose a new directory')
++            metadata = {
++                'started_utc': timestamp(), 'configuration': config,
++                'parameters': {key: str(value) if isinstance(value, Path) else value for key, value in vars(args).items()},
++                'matrix': dict(dimensions, fields=FIELDS, scenarios=SCENARIOS, phases=PHASES, modes=MODES),
++                'case_count': len(expected_cases), 'process_count': len(schedule),
++                'expected_sample_rows': len(expected_cases) * (args.samples * args.batches + args.memory_repeats),
++                'rustc': command_output(['rustc', '-Vv'], root),
++                'cargo': command_output(['cargo', '-V'], root),
++                'kernel': command_output(['uname', '-srmo'], root),
++                'lscpu': command_output(['lscpu'], root),
++                'git_head': command_output(['git', 'rev-parse', 'HEAD'], root),
++                'git_status': command_output(['git', 'status', '--short'], root),
++                'environment': {name: os.environ.get(name) for name in ('RUSTFLAGS', 'CARGO_ENCODED_RUSTFLAGS', 'CARGO_TARGET_DIR', 'RAYON_NUM_THREADS')},
++                'benchmark_environment': {'RAYON_NUM_THREADS': str(args.threads), 'removed_prefixes': ['LLVM_', 'LD_', 'FS_INSPECTION_', 'FS_CPU_'], 'removed_names': ['P3_MIN_PARALLEL_NS', 'P3_MAX_TASK_NS']},
++                'effective_tunables': effective_tunables(environment),
++                'executables_sha256': binaries,
++                'method': 'one benchmark process at a time; explicit CPU mask and observed backend/thread count; shuffled matched-case mode order; warmed phase; separate timing and allocation binaries',
++                'source_hashes_note': 'active Rust/Python sources and Cargo manifests/locks; archived measurements, coverage and validation directories excluded',
++                'invocations': [],
++            }
++            write_json(metadata_path, metadata)
++            write_json(output / 'source_sha256.json', hashes)
++            write_json(output / 'schedule.json', schedule)
++            write_json(output / 'case_manifest.json', dict(
++                case_count=len(expected_cases), process_count=len(schedule),
++                time_samples_per_case=args.samples * args.batches, memory_samples_per_case=args.memory_repeats,
++                warmup=args.warmup, pow_bits=0, seed=1, cases=expected_cases,
++                parallel=args.parallel, rayon_threads=args.threads, cpu_affinity=args.cpus))
++            (output / 'processes').mkdir()
++            (output / 'attempts').mkdir()
++        ensure_no_active_attempt(output / 'attempts')
++        proof_sizes = {}
++        rows = []
++        packets = sorted((output / 'processes').glob('*.json'))
++        if [path.stem for path in packets] != [f'{index:06d}' for index in range(len(packets))]:
++            raise RuntimeError('completed process records must be a contiguous prefix of the schedule')
++        for number, path in enumerate(packets):
++            record = json.loads(path.read_text())
++            if not record.get('validated') or record['exit_code'] or record['process_id'] != number:
++                raise RuntimeError(f'invalid completed process record {path}')
++            if record['command'] != process_command(schedule[number], config):
++                raise RuntimeError('saved process command differs from its schedule')
++            for name in ('stdout', 'stderr'):
++                if sha256(output / record[name]) != record[name + '_sha256']:
++                    raise RuntimeError(f'saved {name} has changed')
++            parsed = [json.loads(line) for line in (output / record['stdout']).read_text().splitlines() if line.strip()]
++            validate_rows(parsed, schedule[number], config, proof_sizes)
++            if len(parsed) != record['sample_count'] or hashlib.sha256(json.dumps(parsed, sort_keys=True, separators=(',', ':')).encode()).hexdigest() != record['rows_sha256']:
++                raise RuntimeError('completed process rows differ from their preserved stdout')
++            rows.extend(parsed)
++        start = len(packets)
++        stop = min(len(schedule), start + args.max_processes) if args.max_processes else len(schedule)
++        invocation = dict(started_utc=timestamp(), command=[sys.executable] + sys.argv,
++                          start_process=start, stop_process=stop, available_cpu_affinity=sorted(os.sched_getaffinity(0)))
++        metadata['invocations'].append(invocation)
++        write_json(metadata_path, metadata)
++        try:
++            for entry in schedule[start:stop]:
++                rows.extend(run_process(entry, config, root, output, environment, proof_sizes))
++                completed = entry['process_id'] + 1
++                if completed % 18 == 0 or completed == stop:
++                    print(f'{completed}/{len(schedule)} processes: {entry["measurement"]}, {entry["case"]}, mode={entry["mode"]}', flush=True)
++            if source_hashes(root) != hashes:
++                metadata['invalidated'] = True
++                raise RuntimeError('active sources changed during this invocation')
++            if {path: sha256(Path(path)) for path in binaries} != binaries:
++                metadata['invalidated'] = True
++                raise RuntimeError('measurement executable changed during this invocation')
++            temporary = output / 'samples.jsonl.tmp'
++            with temporary.open('w') as stream:
++                for row in rows:
++                    stream.write(json.dumps(row, separators=(',', ':')) + '\n')
++            temporary.replace(output / 'samples.jsonl')
++            complete = stop == len(schedule)
++            if complete:
++                summarize(rows, output / 'summary.csv')
++                metadata['finished_utc'] = timestamp()
++            metadata.update(complete=complete, completed_processes=stop, sample_rows=len(rows))
++            invocation.update(finished_utc=timestamp(), success=True)
++            print(f'wrote {len(rows)} raw samples; complete={complete}; completed processes={stop}', flush=True)
++        except BaseException as error:
++            invocation.update(finished_utc=timestamp(), success=False, error=repr(error))
++            raise
++        finally:
++            write_json(metadata_path, metadata)
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('--time-bin', type=Path, required=True)
++    parser.add_argument('--memory-bin', type=Path, required=True)
++    parser.add_argument('--output', type=Path, required=True)
++    cpu = parser.add_mutually_exclusive_group()
++    cpu.add_argument('--cpu', type=int)
++    cpu.add_argument('--cpus', type=int, nargs='+')
++    parser.add_argument('--parallel', action='store_true')
++    parser.add_argument('--threads', type=int)
++    parser.add_argument('--resume', action='store_true')
++    parser.add_argument('--max-processes', type=int)
++    parser.add_argument('--log-heights', type=int, nargs='+', default=[8, 10, 12])
++    parser.add_argument('--max-log-arities', type=int, nargs='+', default=[1])
++    parser.add_argument('--log-blowups', type=int, nargs='+', default=[2])
++    parser.add_argument('--log-final-poly-lens', type=int, nargs='+', default=[0])
++    parser.add_argument('--query-counts', type=int, nargs='+', default=[16])
++    parser.add_argument('--samples', type=int, default=10)
++    parser.add_argument('--batches', type=int, default=3)
++    parser.add_argument('--memory-repeats', type=int, default=3)
++    parser.add_argument('--warmup', type=int, default=3)
++    args = parser.parse_args()
++    available = os.sched_getaffinity(0)
++    if args.cpus is None:
++        if args.parallel:
++            parser.error('parallel measurement requires an explicit --cpus list')
++        args.cpus = [min(available) if args.cpu is None else args.cpu]
++    if len(args.cpus) != len(set(args.cpus)) or not set(args.cpus) <= available:
++        parser.error('CPU list must be unique and inside the current affinity mask')
++    args.threads = args.threads if args.threads is not None else (len(args.cpus) if args.parallel else 1)
++    if args.parallel:
++        if args.threads < 2 or len(args.cpus) < args.threads:
++            parser.error('parallel measurement requires at least two workers and at least one allowed CPU per worker')
++    elif args.threads != 1 or len(args.cpus) != 1:
++        parser.error('serial measurement requires one CPU and one observed thread')
++    if min(args.samples, args.batches, args.memory_repeats, args.warmup) < 1:
++        parser.error('samples, batches, memory repeats and warmup must be positive')
++    if args.max_processes is not None and args.max_processes < 1:
++        parser.error('max processes must be positive')
++    dimensions = [args.log_heights, args.max_log_arities, args.log_blowups, args.log_final_poly_lens, args.query_counts]
++    if any(len(values) != len(set(values)) for values in dimensions):
++        parser.error('matrix parameter values must not repeat')
++    if any(not 3 <= value <= 20 for value in args.log_heights):
++        parser.error('log heights must be between 3 and 20')
++    if any(not 1 <= value <= 4 for value in args.max_log_arities):
++        parser.error('max log arities must be between 1 and 4')
++    if min(args.log_blowups) < 1 or min(args.query_counts) < 1 or min(args.log_final_poly_lens) < 0:
++        parser.error('blowup/query values must be positive and final polynomial log lengths nonnegative')
++    if max(args.log_final_poly_lens) >= min(args.log_heights):
++        parser.error('every final polynomial log length must be smaller than every trace log height')
++    if max(args.log_heights) + max(args.log_blowups) > 24:
++        parser.error('trace log height plus log blowup must not exceed KoalaBear two-adicity 24')
++    if any(not path.is_file() for path in (args.time_bin, args.memory_bin)):
++        parser.error('a measurement executable does not exist')
++    signal.signal(signal.SIGTERM, lambda number, frame: sys.exit(128 + number))
++    collect(args, parser)
+ 
+ 
+ if __name__ == '__main__':
+diff --git a/uni-stark/scripts/test_measure_inspection.py b/uni-stark/scripts/test_measure_inspection.py
+new file mode 100644
+--- /dev/null
++++ b/uni-stark/scripts/test_measure_inspection.py
+@@ -0,0 +1,208 @@
++#!/usr/bin/env python3
++"""check collector integrity with synthetic processes, not protocol measurements"""
++
++import contextlib
++import csv
++import io
++import json
++import os
++from pathlib import Path
++import tempfile
++import unittest
++from unittest import mock
++
++import measure_inspection as collector
++
++
++FAKE_PROBE = '''#!/usr/bin/env python3
++import argparse,json,os,sys
++p=argparse.ArgumentParser()
++for name in ['field','scenario','mode','phase']:
++    p.add_argument('--'+name)
++for name in ['log-height','max-log-arity','log-blowup','log-final-poly-len','num-queries','iterations','warmup']:
++    p.add_argument('--'+name,type=int)
++a=p.parse_args()
++threads=int(os.environ['RAYON_NUM_THREADS'])
++memory='memory' in os.path.basename(sys.argv[0])
++for iteration in range(a.iterations):
++    row=vars(a).copy()
++    row.update(iteration=iteration,height=1<<a.log_height,max_arity=1<<a.max_log_arity,
++        pow_bits=0,seed=1,parallel=threads>1,rayon_threads=threads,compiled_parallel=threads>1,
++        debug_assertions=False,proof_bytes=123,proof_keccak256='a'*64,metric='heap' if memory else 'time')
++    if memory:
++        row.update(baseline_live_bytes=100,peak_live_bytes=150,peak_extra_bytes=50,end_live_bytes=110,
++            phase_allocation_calls=2,phase_requested_bytes=60)
++    else:
++        row['elapsed_ns']=1000
++    print(json.dumps(row))
++'''
++
++
++class CollectorTests(unittest.TestCase):
++    def setUp(self):
++        self.temporary = tempfile.TemporaryDirectory(prefix='inspection-collector-test-')
++        self.root = Path(self.temporary.name)
++        self.script = self.root / 'uni-stark/scripts/measure_inspection.py'
++        self.script.parent.mkdir(parents=True)
++        self.script.write_text('# synthetic fixture\n')
++        self.time = self.root / 'fake-time'
++        self.memory = self.root / 'fake-memory'
++        for path in [self.time, self.memory]:
++            path.write_text(FAKE_PROBE)
++            path.chmod(0o755)
++        self.output = self.root / 'results'
++        self.cpu = min(os.sched_getaffinity(0))
++        self.patches = [
++            mock.patch.object(collector, '__file__', str(self.script)),
++            mock.patch.object(collector, 'command_output', return_value='synthetic fixture'),
++            mock.patch.object(collector, 'source_hashes', return_value={'fixture.rs': 'unchanged'}),
++        ]
++        for patch in self.patches:
++            patch.start()
++        self.addCleanup(self.temporary.cleanup)
++        for patch in self.patches:
++            self.addCleanup(patch.stop)
++
++    def run_collector(self, *arguments):
++        argv = ['measure_inspection.py', '--time-bin', str(self.time), '--memory-bin', str(self.memory),
++                '--output', str(self.output), '--log-heights', '3',
++                '--samples', '1', '--batches', '1', '--memory-repeats', '1', '--warmup', '1',
++                *arguments]
++        if '--cpus' not in arguments:
++            argv += ['--cpu', str(self.cpu)]
++        with mock.patch.object(collector.sys, 'argv', argv), contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
++            collector.main()
++
++    def test_resume_preserves_completed_processes(self):
++        self.run_collector('--max-processes', '5')
++        original = {p.name: p.read_bytes() for p in (self.output / 'processes').glob('*.json')}
++        self.assertEqual(len(original), 5)
++        self.run_collector('--resume', '--max-processes', '67')
++        for name, value in original.items():
++            self.assertEqual((self.output / 'processes' / name).read_bytes(), value)
++        metadata = json.loads((self.output / 'environment.json').read_text())
++        self.assertTrue(metadata['complete'])
++        self.assertEqual(metadata['completed_processes'], 72)
++        self.assertEqual(metadata['sample_rows'], 72)
++        rows = [json.loads(line) for line in (self.output / 'samples.jsonl').read_text().splitlines()]
++        self.assertEqual([row['process_id'] for row in rows], list(range(72)))
++        self.assertEqual(len(list((self.output / 'attempts').glob('*.stdout.log'))), 72)
++        self.run_collector('--resume', '--max-processes', '1')
++        self.assertEqual(len(list((self.output / 'attempts').glob('*.stdout.log'))), 72)
++        with (self.output / 'summary.csv').open() as handle:
++            summary = list(csv.DictReader(handle))
++        self.assertEqual(len(summary), 36)
++        self.assertTrue(all(row['backend'] == 'serial' and row['rayon_threads'] == '1' for row in summary))
++
++    def test_resume_rejects_changed_executable(self):
++        self.run_collector('--max-processes', '1')
++        self.time.write_text(self.time.read_text() + '\n# changed executable\n')
++        with self.assertRaises(SystemExit):
++            self.run_collector('--resume', '--max-processes', '1')
++        self.assertEqual(len(list((self.output / 'processes').glob('*.json'))), 1)
++
++    def test_resume_rejects_changed_sources(self):
++        self.run_collector('--max-processes', '1')
++        with mock.patch.object(collector, 'source_hashes', return_value={'fixture.rs': 'changed'}), self.assertRaises(SystemExit):
++            self.run_collector('--resume', '--max-processes', '1')
++
++    def test_resume_rejects_modified_stdout(self):
++        self.run_collector('--max-processes', '1')
++        path = next((self.output / 'attempts').glob('*.stdout.log'))
++        path.write_text(path.read_text().replace('123', '124'))
++        with self.assertRaisesRegex(RuntimeError, 'stdout has changed'):
++            self.run_collector('--resume', '--max-processes', '1')
++
++    def test_failed_attempt_is_not_a_completed_sample(self):
++        self.time.write_text(FAKE_PROBE.replace("row['elapsed_ns']=1000", "row['elapsed_ns']=0"))
++        with self.assertRaisesRegex(RuntimeError, 'must be positive'):
++            self.run_collector('--max-processes', '1')
++        self.assertFalse(list((self.output / 'processes').glob('*.json')))
++        self.assertFalse((self.output / 'samples.jsonl').exists())
++        attempt = json.loads(next((self.output / 'attempts').glob('*.finished.json')).read_text())
++        self.assertFalse(attempt['validated'])
++        self.assertEqual(attempt['exit_code'], 0)
++        self.assertIn('must be positive', attempt['error'])
++        self.assertTrue(list((self.output / 'attempts').glob('*.stdout.log')))
++
++    def test_parallel_rejects_single_cpu(self):
++        with self.assertRaises(SystemExit):
++            self.run_collector('--parallel', '--threads', '4', '--max-processes', '1')
++        self.assertFalse(self.output.exists())
++
++    def test_parallel_records_threads_and_affinity(self):
++        cpus = sorted(os.sched_getaffinity(0))[:2]
++        if len(cpus) < 2:
++            self.skipTest('the fixture needs two allowed CPUs')
++        self.run_collector('--parallel', '--threads', '2', '--cpus', *map(str, cpus), '--max-processes', '3')
++        rows = [json.loads(line) for line in (self.output / 'samples.jsonl').read_text().splitlines()]
++        self.assertEqual(len(rows), 3)
++        self.assertTrue(all(row['backend'] == 'parallel' and row['parallel'] is True and
++                            row['rayon_threads'] == 2 and row['cpu_affinity'] == cpus for row in rows))
++
++    def test_source_change_invalidates_completed_packets(self):
++        with mock.patch.object(collector, 'source_hashes', side_effect=[{'fixture.rs': 'unchanged'}, {'fixture.rs': 'changed'}]):
++            with self.assertRaisesRegex(RuntimeError, 'sources changed during'):
++                self.run_collector('--max-processes', '1')
++        self.assertTrue(json.loads((self.output / 'environment.json').read_text())['invalidated'])
++        with self.assertRaises(SystemExit):
++            self.run_collector('--resume', '--max-processes', '1')
++
++    def test_active_attempt_blocks_resume(self):
++        self.run_collector('--max-processes', '1')
++        path = self.output / 'attempts/live.started.json'
++        path.write_text(json.dumps({'pid': os.getpid(), 'start_ticks': collector.process_identity(os.getpid())}))
++        with self.assertRaisesRegex(RuntimeError, 'still alive'):
++            self.run_collector('--resume', '--max-processes', '1')
++
++    def test_backend_and_proof_identity_validation(self):
++        self.run_collector('--max-processes', '1')
++        entry = json.loads((self.output / 'schedule.json').read_text())[0]
++        config = json.loads((self.output / 'environment.json').read_text())['configuration']
++        row = json.loads(next((self.output / 'attempts').glob('*.stdout.log')).read_text())
++        proofs = {}
++        collector.validate_rows([dict(row)], entry, config, proofs)
++        for name, value in [('parallel', True), ('rayon_threads', 4), ('proof_keccak256', 'z' * 64), ('debug_assertions', True)]:
++            with self.subTest(name=name), self.assertRaises(RuntimeError):
++                collector.validate_rows([dict(row, **{name: value})], entry, config, proofs)
++        with self.assertRaisesRegex(RuntimeError, 'digest changed'):
++            collector.validate_rows([dict(row, proof_keccak256='b' * 64)], entry, config, proofs)
++
++    def test_environment_is_clean_and_explicit(self):
++        changed = {'LLVM_PROFILE_FILE': 'bad', 'LD_PRELOAD': 'bad', 'FS_CPU_SAMPLER': 'bad',
++                   'FS_INSPECTION_MODE': 'bad', 'P3_MIN_PARALLEL_NS': '1', 'P3_MAX_TASK_NS': '1',
++                   'RAYON_NUM_THREADS': '99'}
++        with mock.patch.dict(os.environ, changed):
++            environment = collector.benchmark_environment(4)
++        for name in changed:
++            if name != 'RAYON_NUM_THREADS':
++                self.assertNotIn(name, environment)
++        self.assertEqual(environment['RAYON_NUM_THREADS'], '4')
++
++    def test_native_ratios_do_not_mix_backends(self):
++        rows = []
++        for backend, threads, times in [('serial', 1, [100, 200, 150]), ('parallel', 4, [20, 80, 30])]:
++            for mode, elapsed in zip(collector.MODES, times):
++                base = dict(field='baby-bear', scenario='fibonacci', mode=mode, phase='prove',
++                            log_height=3, max_log_arity=1, log_blowup=2, log_final_poly_len=0,
++                            num_queries=16, backend=backend, rayon_threads=threads)
++                rows.append(dict(base, elapsed_ns=elapsed))
++                rows.append(dict(base, baseline_live_bytes=100, peak_live_bytes=150, peak_extra_bytes=50,
++                                 end_live_bytes=110, phase_allocation_calls=2, phase_requested_bytes=60))
++        path = self.root / 'summary.csv'
++        collector.summarize(rows, path)
++        with path.open() as handle:
++            summary = {(row['backend'], row['mode']): row for row in csv.DictReader(handle)}
++        self.assertEqual(float(summary['serial', 'full']['time_ratio_to_native']), 2)
++        self.assertEqual(float(summary['parallel', 'full']['time_ratio_to_native']), 4)
++        legacy = [{key: value for key, value in row.items() if key not in ('backend', 'rayon_threads')}
++                  for row in rows if row['backend'] == 'serial']
++        collector.summarize(legacy, path)
++        with path.open() as handle:
++            summary = list(csv.DictReader(handle))
++        self.assertEqual(len(summary), 3)
++        self.assertNotIn('backend', summary[0])
++
++
++if __name__ == '__main__':
++    unittest.main()

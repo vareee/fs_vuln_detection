@@ -10,8 +10,9 @@ The removed candidate saved memory but did not demonstrate a consistent
 Full-prove speedup and caused a 36–41% median API slowdown on unique inputs.
 Improving or reintroducing this cache is no longer an active plan item.
 [Fresh coverage](../../coverage/2026-12-06/README.md) of the accepted implementation
-is complete. Updated broad performance measurements, including parallel, and
-the separately planned ProveKit assessment remain next.
+is complete. Updated [broad performance measurements](PARALLEL_PERFORMANCE.md),
+including parallel, are also complete. The separately planned ProveKit assessment
+remains open.
 
 The implementation descriptions and measurements below refer to the removed
 candidate, not the current runtime.
@@ -207,5 +208,5 @@ of unrelated files. No commit or remote operation is part of this step.
 - [x] Save unfiltered measurements and independent verification
 - [x] Reject and remove the candidate after measuring its tradeoff; preserve the experiment archive
 - [x] Refresh core and serial/parallel Plonky3 coverage on the accepted uncached runtime ([report](../../coverage/2026-12-06/README.md))
-- [ ] Refresh the broader performance matrix, including parallel timings
+- [x] Refresh the broader performance matrix, including parallel timings and heap ([report](PARALLEL_PERFORMANCE.md))
 - [ ] Perform the separately planned ProveKit assessment

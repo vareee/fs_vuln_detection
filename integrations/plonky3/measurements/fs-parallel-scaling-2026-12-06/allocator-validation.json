@@ -1,0 +1,115 @@
+{
+  "binary_sha256": "419c9bdbcbdf7e9e7d6fdf29a2ae3e47e2a2126f2383248c7f0dd3154be41027",
+  "runs": [
+    {
+      "command": [
+        "taskset",
+        "-c",
+        "0-3",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/parallel-scaling-2026-12-06/check_memory"
+      ],
+      "exit_code": 0,
+      "stdout": "allocator checks passed: allocate/zero/realloc/free, preexisting free, failures, reset, concurrent workers\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "taskset",
+        "-c",
+        "0-3",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/parallel-scaling-2026-12-06/check_memory"
+      ],
+      "exit_code": 0,
+      "stdout": "allocator checks passed: allocate/zero/realloc/free, preexisting free, failures, reset, concurrent workers\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "taskset",
+        "-c",
+        "0-3",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/parallel-scaling-2026-12-06/check_memory"
+      ],
+      "exit_code": 0,
+      "stdout": "allocator checks passed: allocate/zero/realloc/free, preexisting free, failures, reset, concurrent workers\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "taskset",
+        "-c",
+        "0-3",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/parallel-scaling-2026-12-06/check_memory"
+      ],
+      "exit_code": 0,
+      "stdout": "allocator checks passed: allocate/zero/realloc/free, preexisting free, failures, reset, concurrent workers\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "taskset",
+        "-c",
+        "0-3",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/parallel-scaling-2026-12-06/check_memory"
+      ],
+      "exit_code": 0,
+      "stdout": "allocator checks passed: allocate/zero/realloc/free, preexisting free, failures, reset, concurrent workers\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "taskset",
+        "-c",
+        "0-3",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/parallel-scaling-2026-12-06/check_memory"
+      ],
+      "exit_code": 0,
+      "stdout": "allocator checks passed: allocate/zero/realloc/free, preexisting free, failures, reset, concurrent workers\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "taskset",
+        "-c",
+        "0-3",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/parallel-scaling-2026-12-06/check_memory"
+      ],
+      "exit_code": 0,
+      "stdout": "allocator checks passed: allocate/zero/realloc/free, preexisting free, failures, reset, concurrent workers\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "taskset",
+        "-c",
+        "0-3",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/parallel-scaling-2026-12-06/check_memory"
+      ],
+      "exit_code": 0,
+      "stdout": "allocator checks passed: allocate/zero/realloc/free, preexisting free, failures, reset, concurrent workers\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "taskset",
+        "-c",
+        "0-3",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/parallel-scaling-2026-12-06/check_memory"
+      ],
+      "exit_code": 0,
+      "stdout": "allocator checks passed: allocate/zero/realloc/free, preexisting free, failures, reset, concurrent workers\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "taskset",
+        "-c",
+        "0-3",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/parallel-scaling-2026-12-06/check_memory"
+      ],
+      "exit_code": 0,
+      "stdout": "allocator checks passed: allocate/zero/realloc/free, preexisting free, failures, reset, concurrent workers\n",
+      "stderr": ""
+    }
+  ]
+}

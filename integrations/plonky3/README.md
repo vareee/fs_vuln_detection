@@ -20,11 +20,12 @@ measurement harness and recorded results.
 
 ## Package contents
 
-- `patches/`: eighteen ordered source patches
+- `patches/`: nineteen ordered source patches
 - `prepare.py`: applies the series to an existing clean checkout at the pinned revision
 - `Cargo.lock.snapshot`: the saved workspace lockfile used with the integration
 - [PERFORMANCE.md](PERFORMANCE.md): measurement scope, method, results and reproduction commands
-- [PCS_PERFORMANCE.md](PCS_PERFORMANCE.md): refreshed time/heap/scaling measurements with PCS arithmetic tracking
+- [PARALLEL_PERFORMANCE.md](PARALLEL_PERFORMANCE.md): current Native/Full/Disabled time and heap scaling in serial and four-worker parallel builds
+- [PCS_PERFORMANCE.md](PCS_PERFORMANCE.md): historical serial measurements after adding PCS arithmetic tracking
 - [PCS_PROFILING.md](PCS_PROFILING.md): current Full proving CPU samples, allocation attribution and next optimization proposals
 - [OWNED_ARITHMETIC.md](OWNED_ARITHMETIC.md): consumed-operand Weak transfer, regression checks and balanced Full prove comparison
 - [JOURNAL_LABELS.md](JOURNAL_LABELS.md): registration label table, exact diagnostics and measured journal memory/prove-time effects
@@ -65,6 +66,7 @@ The patches are separated by functionality:
 16. mixed-height PCS opening/verification through the ordinary library in all modes
 17. public PCS metadata-shape rejection and recovery regressions in Full and Disabled
 18. phase-controlled serial CPU sampling, sampler self-check and analysis tools (diagnostics only)
+19. warmed parallel time/heap probes, proof fingerprints, allocator self-checks and validated resumable collection (diagnostics only)
 
 The [metadata validation](validation/pcs-metadata-2026-12-05/summary.json)
 records the earlier 17-patch reproduction of 1,296 files, including `Cargo.lock`,
@@ -83,6 +85,9 @@ fingerprints and evidence for the earlier 15-patch snapshot. The current
 [post-cache package check](validation/post-cache-2026-12-06/summary.json)
 reproduces all eighteen unchanged patches and verifies that the accepted core,
 working Plonky3 sources and historical measurement assets are preserved.
+The subsequent [nineteen-patch reproduction](validation/parallel-performance-2026-12-06/summary.json)
+includes measurement-only patch 0019 and the refreshed serial/parallel dataset;
+it also confirms that all library sources and previous measurements are unchanged.
 
 The saved lockfile records the dependencies used with the integration, including
 the mechanism and integration test dependencies.
@@ -269,42 +274,38 @@ path in the same feature-enabled build.
 
 ## Repeat the measurements
 
-The refreshed [post-PCS performance report](PCS_PERFORMANCE.md) measures the
-expanded PCS arithmetic path using the existing release probes and the same
-648-case serial matrix as the earlier scaling experiment. It retains new raw
-samples, source/executable hashes and environment metadata in
-`measurements/fs-pcs-scaling-2026-12-05/`. Earlier performance snapshots predate
-patch 0011 and remain historical. The separate
-[2026-12-06 coverage report](../../coverage/2026-12-06/README.md) records the full
-serial and parallel suites after the accepted Weak-transfer and label-table
-optimizations and removal of the rejected cache. It includes the existing
-ordinary-library mixed-height and PCS metadata regressions. Performance runs
-do not refresh coverage counts or percentages.
+The current [performance report](PARALLEL_PERFORMANCE.md) covers 1,296 matched
+serial/parallel cases after the accepted Weak-transfer and label-table
+optimizations and removal of the rejected cache. It retains 38,880 timings and
+3,888 heap samples for BabyBear, Goldilocks and KoalaBear, Fibonacci/current-row
+preprocessing, prove/verify and Native/Full/Disabled. The four sweeps vary trace
+size, maximum FRI arity, blowup, final polynomial length and query count.
 
-The helper restores the reports, including `uni-stark/PERFORMANCE.md` and
-`uni-stark/SCALING.md` and `uni-stark/PCS_PERFORMANCE.md`, and the recorded data
-under `uni-stark/measurements/` in the prepared workspace. Follow the report's
-commands from that workspace to build and run `inspection_time` and
-`inspection_memory`. [PCS_PERFORMANCE.md](PCS_PERFORMANCE.md) describes the
-current run; [SCALING.md](SCALING.md) retains the earlier four-sweep results.
-These probes measure the actual prove/verify calls separately from setup, and
-the memory metric is additional peak requested heap rather than RSS. The
-performance fixtures use Fibonacci and one-column current-row preprocessing;
-the multicolumn next-row fixture is covered by correctness tests, not by this
-measurement matrix. Performance execution is serial; Rayon correctness is
-documented separately in [PARALLEL.md](PARALLEL.md).
+The helper restores `uni-stark/PARALLEL_PERFORMANCE.md` and the archived dataset
+under `uni-stark/measurements/fs-parallel-scaling-2026-12-06/`, together with the
+unchanged historical reports/data. Follow the report's commands to build the
+separate serial and parallel `inspection_time`/`inspection_memory` executables.
+The collector validates the compiled backend and actual worker count; this run
+uses CPU 0 in serial and four Rayon workers on CPUs 0–3. Every worker is warmed
+before the measured phase. The metric is additional peak requested Rust heap,
+not RSS. Multicolumn next-row preprocessing remains a correctness fixture rather
+than part of this performance matrix.
 
-The original environment, absolute paths, executable hashes and source fingerprints
-are retained as provenance of the recorded run. A different local directory or a
-rebased Cargo dependency path can differ from that original source fingerprint.
-New measurements should use a new output directory and retain their own environment.
+The [dataset README](measurements/fs-parallel-scaling-2026-12-06/README.md)
+explains how to restore all raw rows and process evidence from the compressed
+archives and recompute the statistics without running the protocol. Original
+commands, absolute paths and source/executable hashes remain as provenance.
+Rebuilds at different paths may have different source hashes; use new output
+directories and retain their environment metadata. Earlier
+[post-PCS](PCS_PERFORMANCE.md) and [scaling](SCALING.md) results remain historical.
+Performance runs do not refresh the full-suite counts or LLVM percentages in the
+[2026-12-06 coverage report](../../coverage/2026-12-06/README.md).
 
-Cost attribution, owned-Weak transfer and the label-table optimization are
-complete. The one-entry cache was measured and removed because it lacked a
-consistent Full-prove speedup and slowed unique-input workloads. The next step
-is to refresh the broader time/heap/scaling matrix, including a validated
-parallel runner; the existing serial collector cannot produce Rayon results.
-The separate ProveKit assessment remains a later plan item.
+Cost attribution, owned-Weak transfer, label-table optimization, cache rejection,
+coverage refresh and the broader serial/parallel measurement matrix are complete.
+Further optimization requires a separate measured before/after experiment with
+unchanged checks and native values. The separately planned ProveKit assessment
+remains open.
 
 ## Supported boundary
 

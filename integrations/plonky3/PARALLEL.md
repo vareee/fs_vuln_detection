@@ -131,10 +131,11 @@ reductions and tagged FRI folds still use sequential loops; this change does not
 parallelize them. Journal allocation order is not required to match across runs.
 
 The artifact matrix itself provides no LLVM coverage or performance measurement.
-The earlier full-suite LLVM evidence is recorded separately in the
-[2026-12-04 coverage report](../../coverage/2026-12-04/README.md). Post-PCS serial
-time and memory measurements are available in [PCS_PERFORMANCE.md](PCS_PERFORMANCE.md).
-Parallel performance and a broad update after the accepted optimizations remain
-outstanding; the existing serial collector cannot measure parallel execution. Neither validation claims production
-security parameters, support for HidingFriPcs/Circle/STIR inspection or detection
-of every possible Fiat-Shamir vulnerability.
+The refreshed full-suite LLVM evidence is recorded separately in the
+[2026-12-06 coverage report](../../coverage/2026-12-06/README.md). Subsequent
+[time and heap measurements](PARALLEL_PERFORMANCE.md) cover serial and four-worker
+parallel execution after the accepted optimizations. Measurement-only patch 0019
+adds worker warmup, allocator controls and backend-validated collection. The
+[post-PCS serial report](PCS_PERFORMANCE.md) remains historical. These checks do
+not claim production security parameters, support for HidingFriPcs/Circle/STIR
+inspection or detection of every possible Fiat-Shamir vulnerability.

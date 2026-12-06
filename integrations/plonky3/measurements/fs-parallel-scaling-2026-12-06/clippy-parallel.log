@@ -1,0 +1,108 @@
+    Checking cfg-if v1.0.5
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling crossbeam-utils v0.8.23
+   Compiling crossbeam-epoch v0.9.21
+   Compiling autocfg v1.5.1
+   Compiling serde_core v1.0.229
+   Compiling crossbeam-deque v0.8.8
+   Compiling rayon-core v1.13.0
+   Compiling num-traits v0.2.19
+   Compiling syn v3.0.9
+    Checking zeroize v1.9.1
+    Checking either v1.19.0
+   Compiling serde v1.0.229
+    Checking num-integer v0.1.47
+   Compiling version_check v0.9.5
+   Compiling libc v0.2.191
+   Compiling generic-array v0.14.7
+    Checking rayon v1.12.0
+   Compiling syn v2.0.119
+    Checking cpufeatures v0.3.1
+   Compiling paste v1.0.15
+    Checking rand_core v0.10.1
+    Checking chacha20 v0.10.2
+    Checking tracing-core v0.1.36
+    Checking p3-maybe-rayon v0.8.0 (/home/vare/projets/plonky3-fs-inspection/maybe-rayon)
+   Compiling thiserror v2.0.21
+    Checking pin-project-lite v0.2.17
+   Compiling serde_derive v1.0.229
+    Checking typenum v1.20.1
+   Compiling thiserror-impl v2.0.21
+    Checking rand v0.10.3
+    Checking num-bigint v0.5.1
+    Checking itertools v0.15.0
+    Checking subtle v2.6.1
+    Checking const-oid v0.9.6
+    Checking getrandom v0.2.17
+    Checking rand_core v0.6.4
+    Checking crypto-common v0.1.7
+    Checking block-buffer v0.10.4
+    Checking scopeguard v1.2.0
+    Checking lock_api v0.4.14
+    Checking digest v0.10.7
+    Checking der v0.7.10
+    Checking spin v0.12.3
+   Compiling zerocopy v0.8.63
+   Compiling tracing-attributes v0.1.31
+    Checking p3-util v0.8.0 (/home/vare/projets/plonky3-fs-inspection/util)
+    Checking spki v0.7.3
+    Checking ff v0.13.1
+    Checking base16ct v0.2.0
+    Checking group v0.13.0
+    Checking sec1 v0.7.3
+    Checking pkcs8 v0.10.2
+    Checking hmac v0.12.1
+    Checking crypto-bigint v0.5.5
+   Compiling getrandom v0.4.3
+   Compiling crunchy v0.2.4
+    Checking rfc6979 v0.4.0
+    Checking signature v2.2.0
+    Checking cpufeatures v0.2.17
+   Compiling tiny-keccak v2.0.2
+    Checking sha2 v0.10.9
+    Checking elliptic-curve v0.13.8
+    Checking once_cell v1.21.4
+    Checking tracing v0.1.44
+    Checking ecdsa v0.16.9
+    Checking keccak v0.1.6
+    Checking p3-field v0.8.0 (/home/vare/projets/plonky3-fs-inspection/field)
+    Checking sha3 v0.10.9
+    Checking k256 v0.13.4
+    Checking uuid v1.29.0
+    Checking hex v0.4.3
+   Compiling libm v0.2.16
+   Compiling zmij v1.0.23
+    Checking ppv-lite86 v0.2.21
+   Compiling serde_json v1.0.154
+    Checking rand_chacha v0.3.1
+    Checking rand v0.8.8
+    Checking cobs v0.3.0
+    Checking memchr v2.8.3
+    Checking itoa v1.0.18
+    Checking postcard v1.1.3
+    Checking p3-symmetric v0.8.0 (/home/vare/projets/plonky3-fs-inspection/symmetric)
+    Checking p3-matrix v0.8.0 (/home/vare/projets/plonky3-fs-inspection/matrix)
+    Checking num-bigint v0.4.8
+    Checking p3-keccak v0.8.0 (/home/vare/projets/plonky3-fs-inspection/keccak)
+    Checking p3-dft v0.8.0 (/home/vare/projets/plonky3-fs-inspection/dft)
+    Checking p3-air v0.8.0 (/home/vare/projets/plonky3-fs-inspection/air)
+    Checking fs_vuln_detection v0.1.0 (/home/vare/projets/nir)
+    Checking p3-challenger v0.8.0 (/home/vare/projets/plonky3-fs-inspection/challenger)
+    Checking p3-mds v0.8.0 (/home/vare/projets/plonky3-fs-inspection/mds)
+    Checking p3-poseidon1 v0.8.0 (/home/vare/projets/plonky3-fs-inspection/poseidon1)
+    Checking p3-poseidon2 v0.8.0 (/home/vare/projets/plonky3-fs-inspection/poseidon2)
+    Checking p3-monty-31 v0.8.0 (/home/vare/projets/plonky3-fs-inspection/monty-31)
+    Checking p3-mersenne-31 v0.8.0 (/home/vare/projets/plonky3-fs-inspection/mersenne-31)
+    Checking p3-goldilocks v0.8.0 (/home/vare/projets/plonky3-fs-inspection/goldilocks)
+    Checking p3-commit v0.8.0 (/home/vare/projets/plonky3-fs-inspection/commit)
+    Checking p3-security v0.8.0 (/home/vare/projets/plonky3-fs-inspection/security)
+    Checking p3-merkle-tree v0.8.0 (/home/vare/projets/plonky3-fs-inspection/merkle-tree)
+    Checking p3-koala-bear v0.8.0 (/home/vare/projets/plonky3-fs-inspection/koala-bear)
+    Checking p3-baby-bear v0.8.0 (/home/vare/projets/plonky3-fs-inspection/baby-bear)
+    Checking p3-fri v0.8.0 (/home/vare/projets/plonky3-fs-inspection/fri)
+    Checking p3-stir v0.8.0 (/home/vare/projets/plonky3-fs-inspection/stir)
+    Checking p3-uni-stark v0.8.0 (/home/vare/projets/plonky3-fs-inspection/uni-stark)
+    Checking p3-circle v0.8.0 (/home/vare/projets/plonky3-fs-inspection/circle)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 12.52s

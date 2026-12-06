@@ -1,0 +1,269 @@
+{
+  "output": "/home/vare/Documents/ChatGPT/Fiat-Shamir/parallel-scaling-2026-12-06/analysis-reviewed",
+  "validation": {
+    "complete": true,
+    "backends": 2,
+    "case_count": 1296,
+    "cases_per_backend": 648,
+    "process_count": 7776,
+    "time_samples": 38880,
+    "memory_samples": 3888,
+    "total_raw_samples": 42768,
+    "time_samples_per_case": 30,
+    "memory_samples_per_case": 3,
+    "sweep_cases_per_backend": {
+      "size_arity": 432,
+      "blowup": 72,
+      "final_poly": 72,
+      "queries": 72
+    },
+    "completed_packets_and_stdout_match_raw": true,
+    "producer_summaries_match_raw": true,
+    "workload_proof_identities": 108,
+    "proof_sizes_and_keccak256_match_across_backends_modes_phases_metrics": true,
+    "source_hashes_equal_across_sweeps_and_backends": true,
+    "excluded_attempts": 1
+  },
+  "matched_overhead": [
+    {
+      "backend": "parallel",
+      "mode": "disabled",
+      "phase": "prove",
+      "case_count": 108,
+      "time_ratio_to_native": {
+        "count": 108,
+        "min": 1.0146819338422393,
+        "median": 1.6244186632815025,
+        "max": 1.9728471258174585
+      },
+      "peak_extra_ratio_to_native": {
+        "count": 108,
+        "min": 1.0294934762117378,
+        "median": 1.133440647930998,
+        "max": 1.3850688329391059
+      },
+      "phase_allocation_calls_ratio_to_native": {
+        "count": 108,
+        "min": 0.9575737847222222,
+        "median": 1.0128787119919007,
+        "max": 1.153160453808752
+      },
+      "phase_requested_bytes_ratio_to_native": {
+        "count": 108,
+        "min": 1.3828408969371515,
+        "median": 1.5950381085230478,
+        "max": 1.8302591570060367
+      }
+    },
+    {
+      "backend": "parallel",
+      "mode": "disabled",
+      "phase": "verify",
+      "case_count": 108,
+      "time_ratio_to_native": {
+        "count": 108,
+        "min": 0.6302476945240142,
+        "median": 1.0623532254904164,
+        "max": 2.1204102228508432
+      },
+      "peak_extra_ratio_to_native": {
+        "count": 108,
+        "min": 1.1619363072809044,
+        "median": 1.2275674387763948,
+        "max": 1.4476302460202606
+      },
+      "phase_allocation_calls_ratio_to_native": {
+        "count": 108,
+        "min": 1.2763157894736843,
+        "median": 1.395374049894345,
+        "max": 1.4932221063607924
+      },
+      "phase_requested_bytes_ratio_to_native": {
+        "count": 108,
+        "min": 1.3957724473853506,
+        "median": 1.5239529811904746,
+        "max": 2.433456669912366
+      }
+    },
+    {
+      "backend": "parallel",
+      "mode": "full",
+      "phase": "prove",
+      "case_count": 108,
+      "time_ratio_to_native": {
+        "count": 108,
+        "min": 2.4431453571283894,
+        "median": 5.347093591760961,
+        "max": 7.30966414782368
+      },
+      "peak_extra_ratio_to_native": {
+        "count": 108,
+        "min": 6.188634124547495,
+        "median": 7.016249425979552,
+        "max": 8.513146174236113
+      },
+      "phase_allocation_calls_ratio_to_native": {
+        "count": 108,
+        "min": 1.9629150495903407,
+        "median": 4.2040210679222145,
+        "max": 7.6124159389742045
+      },
+      "phase_requested_bytes_ratio_to_native": {
+        "count": 108,
+        "min": 4.924767186689542,
+        "median": 6.09593472538743,
+        "max": 7.358944778572994
+      }
+    },
+    {
+      "backend": "parallel",
+      "mode": "full",
+      "phase": "verify",
+      "case_count": 108,
+      "time_ratio_to_native": {
+        "count": 108,
+        "min": 0.8777771633950788,
+        "median": 1.2723667990220853,
+        "max": 2.2741737106588413
+      },
+      "peak_extra_ratio_to_native": {
+        "count": 108,
+        "min": 7.020961899651194,
+        "median": 11.476819968060498,
+        "max": 28.089092548076923
+      },
+      "phase_allocation_calls_ratio_to_native": {
+        "count": 108,
+        "min": 1.563157894736842,
+        "median": 1.946718154913519,
+        "max": 2.13251155624037
+      },
+      "phase_requested_bytes_ratio_to_native": {
+        "count": 108,
+        "min": 4.221475317370174,
+        "median": 5.681184485415775,
+        "max": 12.004249519782803
+      }
+    },
+    {
+      "backend": "serial",
+      "mode": "disabled",
+      "phase": "prove",
+      "case_count": 108,
+      "time_ratio_to_native": {
+        "count": 108,
+        "min": 1.0564228583917494,
+        "median": 1.2344178932557899,
+        "max": 1.4020661438669553
+      },
+      "peak_extra_ratio_to_native": {
+        "count": 108,
+        "min": 1.0294934762117378,
+        "median": 1.133440647930998,
+        "max": 1.3850688329391059
+      },
+      "phase_allocation_calls_ratio_to_native": {
+        "count": 108,
+        "min": 1.0109507072936939,
+        "median": 1.0381241565452093,
+        "max": 1.1665071770334927
+      },
+      "phase_requested_bytes_ratio_to_native": {
+        "count": 108,
+        "min": 1.458847410264133,
+        "median": 1.621130056612404,
+        "max": 1.84833542371783
+      }
+    },
+    {
+      "backend": "serial",
+      "mode": "disabled",
+      "phase": "verify",
+      "case_count": 108,
+      "time_ratio_to_native": {
+        "count": 108,
+        "min": 0.9805645424049267,
+        "median": 1.0620881889065994,
+        "max": 1.4620293168660528
+      },
+      "peak_extra_ratio_to_native": {
+        "count": 108,
+        "min": 1.1619363072809044,
+        "median": 1.2275674387763948,
+        "max": 1.4476302460202606
+      },
+      "phase_allocation_calls_ratio_to_native": {
+        "count": 108,
+        "min": 1.2763157894736843,
+        "median": 1.395374049894345,
+        "max": 1.4932221063607924
+      },
+      "phase_requested_bytes_ratio_to_native": {
+        "count": 108,
+        "min": 1.3957724473853506,
+        "median": 1.5239529811904746,
+        "max": 2.433456669912366
+      }
+    },
+    {
+      "backend": "serial",
+      "mode": "full",
+      "phase": "prove",
+      "case_count": 108,
+      "time_ratio_to_native": {
+        "count": 108,
+        "min": 1.6538646147405078,
+        "median": 2.716966785476247,
+        "max": 3.665924314547882
+      },
+      "peak_extra_ratio_to_native": {
+        "count": 108,
+        "min": 6.188634124547495,
+        "median": 7.016249425979552,
+        "max": 8.513146174236113
+      },
+      "phase_allocation_calls_ratio_to_native": {
+        "count": 108,
+        "min": 2.450274557657108,
+        "median": 5.1710993984614495,
+        "max": 8.063357632933105
+      },
+      "phase_requested_bytes_ratio_to_native": {
+        "count": 108,
+        "min": 5.4154074269450865,
+        "median": 6.293329741864539,
+        "max": 7.456649225752818
+      }
+    },
+    {
+      "backend": "serial",
+      "mode": "full",
+      "phase": "verify",
+      "case_count": 108,
+      "time_ratio_to_native": {
+        "count": 108,
+        "min": 1.1629044948452454,
+        "median": 1.324397175682401,
+        "max": 2.3458456039581237
+      },
+      "peak_extra_ratio_to_native": {
+        "count": 108,
+        "min": 7.020961899651194,
+        "median": 11.476819968060498,
+        "max": 28.089092548076923
+      },
+      "phase_allocation_calls_ratio_to_native": {
+        "count": 108,
+        "min": 1.563157894736842,
+        "median": 1.946718154913519,
+        "max": 2.13251155624037
+      },
+      "phase_requested_bytes_ratio_to_native": {
+        "count": 108,
+        "min": 4.221475317370174,
+        "median": 5.681184485415775,
+        "max": 12.004249519782803
+      }
+    }
+  ]
+}

@@ -1133,3 +1133,43 @@ See [validation and measurements](integrations/plonky3/UNION_CACHE.md) and
 The cache's unique-input CPU regression is recorded separately from these passing
 correctness checks; a successful test suite does not establish a performance win.
 Coverage was not remeasured by this experiment.
+
+
+## Refreshed serial and parallel measurement validation
+
+The 2026-12-06 [performance report](integrations/plonky3/PARALLEL_PERFORMANCE.md)
+records the accepted uncached mechanism in serial and four-worker Rayon builds.
+Measurement-only patch `0019-parallel-measurements.patch` updates worker warmup,
+backend/worker reporting, native proof fingerprints, concurrent allocator checks
+and the resumable collector. Core checks, protocol values and library sources are
+unchanged. Previous test counts and LLVM percentages remain unchanged.
+
+The collector passes **12 Python integrity tests**. The allocator self-check
+passes **10 runs**, including concurrent alloc/realloc/free, and **148 preliminary
+prove/verify processes** validate both backends and one-worker Rayon startup.
+Clippy passes for both measurement builds with warnings denied and the existing
+`nonminimal_bool` exception. These controls are not additional core Rust tests.
+
+The completed matrix contains **1,296 cases**, **38,880 timings** and **3,888 heap
+samples** from **7,776 completed processes**. Every produced proof is byte-compared
+with its executable's Native reference and verified outside the measured region.
+Across builds, modes, phases and probes, all **108 workload-specific reference
+proof sizes and Keccak-256 fingerprints match**. No proof artifacts are exported.
+Independent validation reconstructs raw samples from stdout, recomputes every
+summary and checks non-overlapping process windows. Decompression verifies every
+archived file hash and reproduces the same statistics. One empty interrupted
+attempt is preserved separately; no accepted samples were removed or repeated.
+
+- [Collector tests](integrations/plonky3/measurements/fs-parallel-scaling-2026-12-06/runner-tests.log)
+- [Method and source audit](integrations/plonky3/measurements/fs-parallel-scaling-2026-12-06/method-audit.json)
+- [Independent data validation](integrations/plonky3/measurements/fs-parallel-scaling-2026-12-06/dataset-validation.json)
+- [Nineteen-patch reproduction](integrations/plonky3/validation/parallel-performance-2026-12-06/summary.json)
+- [Raw archive and reproduction instructions](integrations/plonky3/measurements/fs-parallel-scaling-2026-12-06/README.md)
+
+Heap means requested live Rust allocations, not RSS. Serial uses CPU 0; parallel
+uses four workers on CPUs 0–3, initialized before measurement. Timing uses the
+ordinary allocator and heap uses a separate counting executable. Fibonacci and
+one-column current-row preprocessing are the performance fixtures; next-row
+multicolumn coverage remains in the existing correctness suite. All samples and
+variability are retained; these results neither establish absence of
+vulnerabilities nor refresh correctness/coverage outside the measured paths.

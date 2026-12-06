@@ -483,6 +483,13 @@ wrapper. Measurements are in
 [integrations/plonky3/JOURNAL.md](integrations/plonky3/JOURNAL.md), with the
 subsequent append/access optimization in
 [integrations/plonky3/JOURNAL_SPEED.md](integrations/plonky3/JOURNAL_SPEED.md).
+Registration labels now live in a separate table inside the same journal, indexed
+by the existing registration index. The table shares the element-name strings;
+arithmetic records have no label slot. Bound values resolve the commitment name
+through their existing edge, while unregistered arithmetic retains `operation #id`
+diagnostics. Checks, graph edges and registration aliases are unchanged. See
+[the label-storage report](integrations/plonky3/JOURNAL_LABELS.md) for measured
+layout, full-prove heap/time comparisons and exact-message regressions.
 Disabled fast paths and FRI coefficient storage are optimized separately;
 see [integrations/plonky3/DISABLED.md](integrations/plonky3/DISABLED.md)
 for unchanged API behavior, regression checks and measured remaining overhead.

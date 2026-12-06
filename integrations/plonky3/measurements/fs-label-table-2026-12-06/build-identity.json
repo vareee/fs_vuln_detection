@@ -1,0 +1,20 @@
+{
+  "config_equal": true,
+  "mechanism_recompiled_before_and_after": true,
+  "uni_stark_recompiled_before_and_after": true,
+  "serial_backend_both_builds": true,
+  "binaries_distinct": true,
+  "source_delta": {
+    "changed": [
+      "mechanism/tests/support/journal_storage.rs",
+      "mechanism/transcript.rs"
+    ],
+    "added": [
+      "mechanism/tests/support/origin_labels.rs"
+    ]
+  },
+  "build_manifests": {
+    "before": "32a5e1e89ed45f96e3f41ff1b32e28542573eccc79063efa00541bd18340dcf8",
+    "after": "da602444151bdbd713b717e82977d4058b3bc89ad920287e171d9df8378058b9"
+  }
+}

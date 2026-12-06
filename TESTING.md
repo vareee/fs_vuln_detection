@@ -846,3 +846,30 @@ Failed attempts and successful command/environment records are saved separately.
 paired proving measurements and exact heap equality. Its
 [test validation](integrations/plonky3/measurements/fs-owned-link-2026-12-06/test-validation.json)
 contains commands and counts; the earlier LLVM coverage snapshots remain unchanged.
+
+
+## Journal label storage (2026-12-06)
+
+The accepted core suite passes **224 tests**: 221 runtime tests and three
+compile-fail doctests. Clippy all-targets passes with warnings denied. Ten new
+regressions in `tests/support/origin_labels.rs` cover exact errors and Display
+messages, aliases, committed-value names, arithmetic fallback names, compound
+operations, failed/poisoned registration, backend parking, thread transfer,
+expiry, snapshots, challenge-batch indices and Disabled behavior. Seven behavior
+tests also pass against the saved pre-change source. The storage tests confirm
+that anonymous inputs, arithmetic and bindings do not grow the label table and
+that its strings share the existing element-name allocation.
+
+The complete local eighteen-patch uni-STARK/FRI suites pass **330 tests** with
+seven preexisting ignored cases/examples in each serial/parallel build. These
+counts exclude the separately tested challenger package from earlier reports.
+The diagnostic layout probe runs only in temporary test copies and does not add
+to the core totals. It records ValueOrigin 88 -> 72 bytes, OriginJournal header
+48 -> 72 bytes, and unchanged default TaggedValue size, on the measured target.
+
+An initial shared-target harness selected a stale test executable; its results
+are excluded. Accepted core, baseline/layout and Plonky3 runs use separate target
+directories. Exact commands, source hashes and logs are preserved in
+[the label-storage dataset](integrations/plonky3/measurements/fs-label-table-2026-12-06/test-validation.json).
+[The report](integrations/plonky3/JOURNAL_LABELS.md) contains the paired prove
+and complete heap comparison. LLVM coverage has not been recomputed here.

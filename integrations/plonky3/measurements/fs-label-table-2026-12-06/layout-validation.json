@@ -1,0 +1,26 @@
+{
+  "note": "test-only layout probes are separate from accepted core test totals; these exact source variants were built sequentially in the isolated baseline-target directory",
+  "rustc": "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.95.0\nLLVM version: 22.1.2\n",
+  "variants": {
+    "before": {
+      "files": {
+        "transcript.rs": "5ba333bd3ef97c398652ef6946fa091d0f6cda87ba24739f8f92f102f9d4e8d6",
+        "tests/support/origin_labels.rs": "b699bdeb968983ed2768212caca91edb1beb6c3b00fbb5c64070f73a65998c39",
+        "tests/support/journal_storage.rs": "ebcbd0b55de3173591567096d211128f46a482e297d1014fa48545a0936a1f7a"
+      },
+      "output": [
+        "LAYOUT ValueOrigin=88 OriginJournal=48 TaggedValue=184 pointer=8"
+      ]
+    },
+    "after": {
+      "files": {
+        "transcript.rs": "4314251b5f02cb6a6a77330fbb77efe62d3c68d07a8648caeb1530e8310f132a",
+        "tests/support/origin_labels.rs": "cc00da0d82c8667fee20162fb42d4d3b3431bfca76962bee01e9b4de4dd84ea2",
+        "tests/support/journal_storage.rs": "5e0a12e3395499fe2e50f09a1d68b4db3a57f76a6fde8e859e996e0774e525c7"
+      },
+      "output": [
+        "LAYOUT ValueOrigin=72 OriginJournal=72 TaggedValue=184 pointer=8"
+      ]
+    }
+  }
+}

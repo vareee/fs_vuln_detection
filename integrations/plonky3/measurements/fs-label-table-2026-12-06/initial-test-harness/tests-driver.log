@@ -1,0 +1,18 @@
+starting labels-baseline
+labels-baseline {'exit_code': 0, 'passed': 7, 'failed': 0, 'ignored': 0, 'suites': 1}
+starting layout-before
+layout-before {'exit_code': 0, 'passed': 1, 'failed': 0, 'ignored': 0, 'suites': 1}
+starting core-tests
+core-tests {'exit_code': 0, 'passed': 222, 'failed': 0, 'ignored': 0, 'suites': 13}
+starting core-clippy
+core-clippy {'exit_code': 0, 'passed': 0, 'failed': 0, 'ignored': 0, 'suites': 0}
+starting layout-after
+layout-after {'exit_code': 0, 'passed': 1, 'failed': 0, 'ignored': 0, 'suites': 1}
+Traceback (most recent call last):
+  File "/tmp/fs-label-table-2026-12-06/run_tests.py", line 41, in <module>
+    run(name,['cargo','test','--offline','--locked','-p','p3-uni-stark','-p','p3-fri','--features','fs-inspection'+(',parallel' if parallel=='1' else ''),'--','--test-threads=1'],p3,{'CARGO_TARGET_DIR':str(w/'p3-tests'),'FS_INSPECTION_EXPECT_PARALLEL':parallel,'RAYON_NUM_THREADS':workers})
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/fs-label-table-2026-12-06/run_tests.py", line 11, in run
+    env.update(CARGO_TARGET_DIR=str(w/'test-target'),CARGO_BUILD_JOBS='4',CARGO_PROFILE_DEV_DEBUG='0',CARGO_PROFILE_TEST_DEBUG='0',CARGO_INCREMENTAL='0',**extra)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: dict.update() got multiple values for keyword argument 'CARGO_TARGET_DIR'

@@ -1,0 +1,11 @@
+{
+  "full_time_reduction_percent_min": 1.4774670614198016,
+  "full_time_reduction_percent_max": 5.873105871272788,
+  "full_time_reduction_percent_unweighted_median": 4.2597541241098655,
+  "full_pairs_faster": 69,
+  "full_pairs": 72,
+  "full_extra_heap_reduction_percent_min": 15.602703120051586,
+  "full_extra_heap_reduction_percent_max": 15.740706863693433,
+  "full_extra_heap_saved_mib_min": 5.561500549316406,
+  "full_extra_heap_saved_mib_max": 23.061500549316406
+}

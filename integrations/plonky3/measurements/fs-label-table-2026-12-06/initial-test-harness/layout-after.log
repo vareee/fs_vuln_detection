@@ -1,0 +1,10 @@
+   Compiling fs_vuln_detection v0.1.0 (/tmp/fs-label-table-2026-12-06/test-baseline)
+    Finished `test` profile [unoptimized] target(s) in 1.95s
+     Running unittests lib.rs (/tmp/fs-label-table-2026-12-06/test-target/debug/deps/fs_vuln_detection-a7bbe5e0f7d800c6)
+
+running 1 test
+LAYOUT ValueOrigin=72 OriginJournal=72 TaggedValue=184 pointer=8
+test transcript::origin_labels_tests::report_layout ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 107 filtered out; finished in 0.00s
+

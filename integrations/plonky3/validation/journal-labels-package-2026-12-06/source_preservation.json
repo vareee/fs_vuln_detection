@@ -1,0 +1,88 @@
+{
+  "core": {
+    "all_preexisting_files_checked": 709,
+    "changed_existing_files": {
+      "README.md": {
+        "before_sha256": "d707e62a2f9a3c0ca6824f063e87c4dee836d624c5441f6be17c98cf5f11d747",
+        "current_sha256": "25b3b3bf5a1b9263dbdfebdf1ef49ab969a151064241cac5e85076a716f6a7ff",
+        "kind": "documentation_or_package_preparation"
+      },
+      "TESTING.md": {
+        "before_sha256": "0f04877b70e42328ec81f5c3ced8feab8e7d1533c0bb69dc1fcb9b32bc8a9792",
+        "current_sha256": "989134e866ebf072a1d066c7164d7db0daffa6af977b3e7567be38c6da02c2e1",
+        "kind": "documentation_or_package_preparation"
+      },
+      "integrations/plonky3/PCS_PROFILING.md": {
+        "before_sha256": "9865e93c4c23859fb2f733d1818f66aa9de2eb17be936aea8395479f5c275910",
+        "current_sha256": "f6a2c49ff4507e154fce629d2c81ba0d10da43c59272d90ffabaecb7dd3c868d",
+        "kind": "documentation_or_package_preparation"
+      },
+      "integrations/plonky3/README.md": {
+        "before_sha256": "e38934da540dc0efa26246a8805a16dcab32fa1297d70a92db7cd01fadbe5111",
+        "current_sha256": "e3230b14ace85d2abeb01f56b2c3d0f042851ce03dee777b971f7f0268acef0d",
+        "kind": "documentation_or_package_preparation"
+      },
+      "integrations/plonky3/prepare.py": {
+        "before_sha256": "f99c015eec0f5b001eba466c5a6cfa35249db441bbc8c9f3632cdaa3be1de5a7",
+        "current_sha256": "ff587ea500046551737b0669750161add1caa24d1ffb12475a47b6b6c8037681",
+        "kind": "documentation_or_package_preparation"
+      },
+      "tests/support/journal_storage.rs": {
+        "before_sha256": "ebcbd0b55de3173591567096d211128f46a482e297d1014fa48545a0936a1f7a",
+        "current_sha256": "5e0a12e3395499fe2e50f09a1d68b4db3a57f76a6fde8e859e996e0774e525c7",
+        "kind": "runtime"
+      },
+      "transcript.rs": {
+        "before_sha256": "f9c604096d43646c1b7f2aaf647e3fef5b5adb703993e62d231f531df0953389",
+        "current_sha256": "4314251b5f02cb6a6a77330fbb77efe62d3c68d07a8648caeb1530e8310f132a",
+        "kind": "runtime"
+      }
+    },
+    "head": "d2be78551e0dc8c0495fca9dc1efa90011a4c6a7",
+    "new_archived_rust_snapshots": [
+      "integrations/plonky3/measurements/fs-label-table-2026-12-06/journal_storage.after.rs",
+      "integrations/plonky3/measurements/fs-label-table-2026-12-06/journal_storage.before.rs",
+      "integrations/plonky3/measurements/fs-label-table-2026-12-06/layout-probes/after/tests/support/journal_storage.rs",
+      "integrations/plonky3/measurements/fs-label-table-2026-12-06/layout-probes/after/tests/support/origin_labels.rs",
+      "integrations/plonky3/measurements/fs-label-table-2026-12-06/layout-probes/after/transcript.rs",
+      "integrations/plonky3/measurements/fs-label-table-2026-12-06/layout-probes/before/tests/support/journal_storage.rs",
+      "integrations/plonky3/measurements/fs-label-table-2026-12-06/layout-probes/before/tests/support/origin_labels.rs",
+      "integrations/plonky3/measurements/fs-label-table-2026-12-06/layout-probes/before/transcript.rs",
+      "integrations/plonky3/measurements/fs-label-table-2026-12-06/origin_labels.rs",
+      "integrations/plonky3/measurements/fs-label-table-2026-12-06/transcript.after.rs",
+      "integrations/plonky3/measurements/fs-label-table-2026-12-06/transcript.before.rs"
+    ],
+    "new_runtime_or_test_rust_files": [
+      "tests/support/origin_labels.rs"
+    ],
+    "preexisting_files_unchanged": 702,
+    "preexisting_runtime_rust_files_unchanged": 20
+  },
+  "plonky3": {
+    "all_preexisting_files_checked": 1513,
+    "changed_existing_files": {
+      "uni-stark/PCS_PROFILING.md": {
+        "before_sha256": "9865e93c4c23859fb2f733d1818f66aa9de2eb17be936aea8395479f5c275910",
+        "current_sha256": "f6a2c49ff4507e154fce629d2c81ba0d10da43c59272d90ffabaecb7dd3c868d",
+        "kind": "documentation_or_package_preparation"
+      }
+    },
+    "head": "7607d4717ec00d72958a17b8e48ac6482dc5103c",
+    "new_archived_rust_snapshots": [
+      "uni-stark/measurements/fs-label-table-2026-12-06/journal_storage.after.rs",
+      "uni-stark/measurements/fs-label-table-2026-12-06/journal_storage.before.rs",
+      "uni-stark/measurements/fs-label-table-2026-12-06/layout-probes/after/tests/support/journal_storage.rs",
+      "uni-stark/measurements/fs-label-table-2026-12-06/layout-probes/after/tests/support/origin_labels.rs",
+      "uni-stark/measurements/fs-label-table-2026-12-06/layout-probes/after/transcript.rs",
+      "uni-stark/measurements/fs-label-table-2026-12-06/layout-probes/before/tests/support/journal_storage.rs",
+      "uni-stark/measurements/fs-label-table-2026-12-06/layout-probes/before/tests/support/origin_labels.rs",
+      "uni-stark/measurements/fs-label-table-2026-12-06/layout-probes/before/transcript.rs",
+      "uni-stark/measurements/fs-label-table-2026-12-06/origin_labels.rs",
+      "uni-stark/measurements/fs-label-table-2026-12-06/transcript.after.rs",
+      "uni-stark/measurements/fs-label-table-2026-12-06/transcript.before.rs"
+    ],
+    "new_runtime_or_test_rust_files": [],
+    "preexisting_files_unchanged": 1512,
+    "preexisting_runtime_rust_files_unchanged": 979
+  }
+}

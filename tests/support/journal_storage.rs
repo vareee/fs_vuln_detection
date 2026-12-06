@@ -30,7 +30,6 @@ fn journal_origin(id: usize) -> ValueOrigin {
         submitted_rounds: Some(Arc::from([id, usize::MAX])),
         latest_challenge: Some(usize::MAX - id),
         required_challenge_round: id,
-        label: Some(Arc::from(format!("origin #{id}")))
     }
 }
 
@@ -150,8 +149,8 @@ fn test_journal_operation_edges() {
         assert_eq!(origins[id].latest_challenge, None);
         assert_eq!(origins[id].required_challenge_round, 1);
     }
-    assert_eq!(origins[bound_id].label.as_deref(), Some("c"));
-    assert_eq!(origins[response.origin_id.unwrap()].label.as_deref(), Some("z"));
+    assert_eq!(origins.label(&origins[bound_id]), Some("c"));
+    assert_eq!(origins.label(&origins[response.origin_id.unwrap()]), Some("z"));
 }
 
 #[test]

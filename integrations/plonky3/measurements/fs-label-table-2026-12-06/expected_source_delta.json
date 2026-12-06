@@ -1,0 +1,9 @@
+{
+  "changed": [
+    "mechanism/tests/support/journal_storage.rs",
+    "mechanism/transcript.rs"
+  ],
+  "added": [
+    "mechanism/tests/support/origin_labels.rs"
+  ]
+}

@@ -792,7 +792,6 @@ struct ValueOrigin {
     latest_challenge: Option<usize>,
     // required challenge boundary for submitted inputs, zero for neutral origins
     required_challenge_round: usize,
-    label: Option<Arc<str>>,
 }
 
 // completed chunks are full, so global origin ids stay stable as the current chunk grows
@@ -803,9 +802,62 @@ const JOURNAL_CHUNK_SIZE: usize = 4096;
 struct OriginJournal {
     chunks: Vec<Vec<ValueOrigin>>,
     current: Vec<ValueOrigin>,
+    // only registered elements need labels, indexed by their registration order
+    labels: Vec<Arc<str>>,
 }
 
 impl OriginJournal {
+    fn label(&self, origin: &ValueOrigin) -> Option<&str> {
+        let element_index = match origin.operation {
+            OriginOperation::Registered { element_index, .. } => element_index,
+            OriginOperation::CommittedValue { commitment, .. } => match self.get(commitment)?.operation {
+                OriginOperation::Registered { element_index, .. } => element_index,
+                _ => return None
+            },
+            _ => return None
+        };
+        self.labels.get(element_index).map(AsRef::as_ref)
+    }
+
+    fn check_interaction(
+        &self,
+        left: &ValueOrigin,
+        right: &ValueOrigin,
+        left_id: usize,
+        right_id: usize
+    ) -> Result<(), TranscriptError> {
+        self.check_interaction_with_challenge(
+            left, right, left_id, right_id, left.latest_challenge.max(right.latest_challenge)
+        )
+    }
+
+    fn check_interaction_with_challenge(
+        &self,
+        left: &ValueOrigin,
+        right: &ValueOrigin,
+        left_id: usize,
+        right_id: usize,
+        latest_challenge: Option<usize>
+    ) -> Result<(), TranscriptError> {
+        let (Some(left_rounds), Some(right_rounds)) = (&left.submitted_rounds, &right.submitted_rounds) else {
+            return Ok(());
+        };
+        if Arc::ptr_eq(left_rounds, right_rounds) || left_rounds == right_rounds {
+            return Ok(());
+        }
+        let required_round = left.required_challenge_round.max(right.required_challenge_round);
+        // generated challenges hash the cumulative transcript through their own round
+        // this is a syntactic heuristic, not a verifier equation or a security proof
+        if latest_challenge.is_some_and(|round| round >= required_round) {
+            return Ok(());
+        }
+        let describe = |origin: &ValueOrigin, id| self.label(origin).map(str::to_owned)
+            .unwrap_or_else(|| format!("operation #{id}"));
+        Err(TranscriptError::SuspiciousCrossRoundInteraction(
+            describe(left, left_id), describe(right, right_id)
+        ))
+    }
+
     #[inline]
     fn len(&self) -> usize {
         self.chunks.len() * JOURNAL_CHUNK_SIZE + self.current.len()
@@ -870,43 +922,6 @@ impl FromIterator<ValueOrigin> for OriginJournal {
 }
 
 impl ValueOrigin {
-    fn check_interaction(
-        left: &Self,
-        right: &Self,
-        left_id: usize,
-        right_id: usize
-    ) -> Result<(), TranscriptError> {
-        Self::check_interaction_with_challenge(
-            left, right, left_id, right_id, left.latest_challenge.max(right.latest_challenge)
-        )
-    }
-
-    fn check_interaction_with_challenge(
-        left: &Self,
-        right: &Self,
-        left_id: usize,
-        right_id: usize,
-        latest_challenge: Option<usize>
-    ) -> Result<(), TranscriptError> {
-        let (Some(left_rounds), Some(right_rounds)) = (&left.submitted_rounds, &right.submitted_rounds) else {
-            return Ok(());
-        };
-        if Arc::ptr_eq(left_rounds, right_rounds) || left_rounds == right_rounds {
-            return Ok(());
-        }
-        let required_round = left.required_challenge_round.max(right.required_challenge_round);
-        // generated challenges hash the cumulative transcript through their own round
-        // this is a syntactic heuristic, not a verifier equation or a security proof
-        if latest_challenge.is_some_and(|round| round >= required_round) {
-            return Ok(());
-        }
-        let describe = |origin: &Self, id| origin.label.as_deref().map(str::to_owned)
-            .unwrap_or_else(|| format!("operation #{id}"));
-        Err(TranscriptError::SuspiciousCrossRoundInteraction(
-            describe(left, left_id), describe(right, right_id)
-        ))
-    }
-
     fn merge_submitted_rounds(
         left: &Option<Arc<[usize]>>,
         right: &Option<Arc<[usize]>>
@@ -966,7 +981,7 @@ impl ValueOrigin {
             {
                 let left_origin = get(left)?;
                 let right_origin = get(right)?;
-                Self::check_interaction(left_origin, right_origin, left, right)?;
+                origins.check_interaction(left_origin, right_origin, left, right)?;
                 (Self::merge_submitted_rounds(&left_origin.submitted_rounds, &right_origin.submitted_rounds),
                     left_origin.latest_challenge.max(right_origin.latest_challenge),
                     left_origin.required_challenge_round.max(right_origin.required_challenge_round))
@@ -984,7 +999,7 @@ impl ValueOrigin {
                     (first_origin, third_origin, first, third),
                     (second_origin, third_origin, second, third)
                 ] {
-                    Self::check_interaction_with_challenge(left, right, left_id, right_id, latest_challenge)?;
+                    origins.check_interaction_with_challenge(left, right, left_id, right_id, latest_challenge)?;
                 }
                 let submitted = Self::merge_submitted_rounds(
                     &first_origin.submitted_rounds, &second_origin.submitted_rounds
@@ -1011,7 +1026,7 @@ impl ValueOrigin {
             #[cfg(test)]
             OriginOperation::TestInput => (None, None, 0)
         };
-        Ok(Self { operation, submitted_rounds, latest_challenge, required_challenge_round, label: None })
+        Ok(Self { operation, submitted_rounds, latest_challenge, required_challenge_round })
     }
 }
 
@@ -1240,11 +1255,11 @@ impl<B> TranscriptInspector<B> {
                         ObjectCategory::Response => self.round.saturating_sub(1),
                         _ => self.round
                     },
-                    label: None
                 }
             };
             origin.operation = OriginOperation::Registered { element_index: self.index, source };
-            origin.label = Some(Arc::clone(&label));
+            debug_assert_eq!(origins.labels.len(), self.index);
+            origins.labels.push(Arc::clone(&label));
             tagged.origin_id = Some(origins.push(origin));
             tagged.inspection = Arc::downgrade(&self.inspection);
         }
@@ -1616,7 +1631,7 @@ impl<B> TranscriptInspector<B> {
         value: T,
         source: Option<(usize, &mut Weak<Mutex<OriginJournal>>)>
     ) -> Result<TaggedValue<T>, TranscriptError> {
-        let (label, commitment) = self.elements.get_key_value(commitment_label)
+        let commitment = self.elements.get(commitment_label)
             .ok_or_else(|| TranscriptError::UnknownElement(commitment_label.to_string()))?;
         if commitment.category != ObjectCategory::Commitment {
             return Err(TranscriptError::TypeError(format!(
@@ -1645,7 +1660,6 @@ impl<B> TranscriptInspector<B> {
             submitted_rounds: commitment_origin.submitted_rounds.clone(),
             latest_challenge: commitment_origin.latest_challenge,
             required_challenge_round: commitment_origin.required_challenge_round,
-            label: Some(Arc::clone(label))
         };
         let origin_id = origins.push(origin);
         // reuse the consumed response link only after all checks and the journal append succeed
@@ -1738,7 +1752,7 @@ impl<B> TranscriptInspector<B> {
         let origin2 = info2.origin_id.ok_or(TranscriptError::InspectionUnavailable)?;
         let left = origins.get(origin1).ok_or(TranscriptError::InspectionUnavailable)?;
         let right = origins.get(origin2).ok_or(TranscriptError::InspectionUnavailable)?;
-        ValueOrigin::check_interaction(left, right, origin1, origin2)
+        origins.check_interaction(left, right, origin1, origin2)
     }
 
 }
@@ -1807,6 +1821,9 @@ mod pcs_arithmetic_tests;
 #[cfg(test)]
 #[path = "tests/support/owned_operations.rs"]
 mod owned_operations_tests;
+#[cfg(test)]
+#[path = "tests/support/origin_labels.rs"]
+mod origin_labels_tests;
 
 
 #[cfg(test)]
@@ -3114,14 +3131,12 @@ mod tests {
                             submitted_rounds: compact(&submitted_left),
                             latest_challenge: rounds(challenge_bits & 0b0101).into_iter().max(),
                             required_challenge_round: submitted_left.iter().copied().max().unwrap_or(0),
-                            label: None
                         },
                         ValueOrigin {
                             operation: OriginOperation::TestInput,
                             submitted_rounds: compact(&submitted_right),
                             latest_challenge: rounds(challenge_bits & 0b1010).into_iter().max(),
                             required_challenge_round: submitted_right.iter().copied().max().unwrap_or(0),
-                            label: None
                         }
                     ]);
                     for operation in [OriginOperation::Add(0, 1), OriginOperation::Sub(0, 1),
@@ -3179,20 +3194,18 @@ mod tests {
             submitted_rounds: Some(Arc::from([0, usize::MAX])),
             latest_challenge: Some(usize::MAX - 1),
             required_challenge_round: usize::MAX,
-            label: None
         };
         let mut right = ValueOrigin {
             operation: OriginOperation::TestInput,
             submitted_rounds: Some(Arc::from([2, usize::MAX])),
             latest_challenge: None,
             required_challenge_round: usize::MAX,
-            label: None
         };
-        assert!(matches!(ValueOrigin::check_interaction(&left, &right, 0, 1),
+        assert!(matches!(OriginJournal::default().check_interaction(&left, &right, 0, 1),
             Err(TranscriptError::SuspiciousCrossRoundInteraction(_, _))));
         right.latest_challenge = Some(usize::MAX);
-        assert!(ValueOrigin::check_interaction(&left, &right, 0, 1).is_ok());
-        assert!(ValueOrigin::check_interaction(&right, &left, 1, 0).is_ok());
+        assert!(OriginJournal::default().check_interaction(&left, &right, 0, 1).is_ok());
+        assert!(OriginJournal::default().check_interaction(&right, &left, 1, 0).is_ok());
     }
 
     #[test]

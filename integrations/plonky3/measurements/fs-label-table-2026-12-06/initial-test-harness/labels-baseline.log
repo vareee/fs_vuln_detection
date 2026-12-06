@@ -1,0 +1,14 @@
+    Finished `test` profile [unoptimized] target(s) in 0.10s
+     Running unittests lib.rs (/tmp/fs-label-table-2026-12-06/test-target/debug/deps/fs_vuln_detection-a7bbe5e0f7d800c6)
+
+running 7 tests
+test transcript::origin_labels_tests::test_registered_origin_labels ... ok
+test transcript::origin_labels_tests::test_committed_origin_labels ... ok
+test transcript::origin_labels_tests::test_compound_origin_labels ... ok
+test transcript::origin_labels_tests::test_failed_origin_labels ... ok
+test transcript::origin_labels_tests::test_poisoned_origin_labels ... ok
+test transcript::origin_labels_tests::test_arithmetic_origin_labels ... ok
+test transcript::origin_labels_tests::test_parked_origin_labels ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 98 filtered out; finished in 0.00s
+

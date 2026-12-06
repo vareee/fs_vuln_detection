@@ -1,0 +1,523 @@
+{
+  "cases": 16,
+  "versions": 2,
+  "timing_samples": 1920,
+  "heap_samples": 96,
+  "process_count": 288,
+  "matrix_complete": true,
+  "balanced_timing_order": true,
+  "unique_iterations": true,
+  "cross_version_mode_probe_proof_sizes_match": true,
+  "heap_repeats_exact": true,
+  "all_six_heap_metrics_identical_before_after": false,
+  "heap_changes": [
+    {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "disabled",
+      "log_height": 12,
+      "metric": "peak_live_bytes",
+      "before": 5703250,
+      "after": 5703274
+    },
+    {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "disabled",
+      "log_height": 12,
+      "metric": "peak_extra_bytes",
+      "before": 5395436,
+      "after": 5395460
+    },
+    {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "disabled",
+      "log_height": 12,
+      "metric": "phase_requested_bytes",
+      "before": 10638361,
+      "after": 10638385
+    },
+    {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "disabled",
+      "log_height": 14,
+      "metric": "peak_live_bytes",
+      "before": 22466314,
+      "after": 22466338
+    },
+    {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "disabled",
+      "log_height": 14,
+      "metric": "peak_extra_bytes",
+      "before": 21519140,
+      "after": 21519164
+    },
+    {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "disabled",
+      "log_height": 14,
+      "metric": "phase_requested_bytes",
+      "before": 41799251,
+      "after": 41799275
+    },
+    {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "log_height": 12,
+      "metric": "peak_live_bytes",
+      "before": 39201519,
+      "after": 33107719
+    },
+    {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "log_height": 12,
+      "metric": "peak_extra_bytes",
+      "before": 38893705,
+      "after": 32799905
+    },
+    {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "log_height": 12,
+      "metric": "phase_allocation_calls",
+      "before": 41159,
+      "after": 41164
+    },
+    {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "log_height": 12,
+      "metric": "phase_requested_bytes",
+      "before": 46899224,
+      "after": 40740848
+    },
+    {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "log_height": 14,
+      "metric": "peak_live_bytes",
+      "before": 155175019,
+      "after": 130993283
+    },
+    {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "log_height": 14,
+      "metric": "peak_extra_bytes",
+      "before": 154227845,
+      "after": 130046109
+    },
+    {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "log_height": 14,
+      "metric": "phase_allocation_calls",
+      "before": 158495,
+      "after": 158500
+    },
+    {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "log_height": 14,
+      "metric": "phase_requested_bytes",
+      "before": 184642104,
+      "after": 160395792
+    },
+    {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "mode": "full",
+      "log_height": 12,
+      "metric": "peak_live_bytes",
+      "before": 38468467,
+      "after": 32636811
+    },
+    {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "mode": "full",
+      "log_height": 12,
+      "metric": "peak_extra_bytes",
+      "before": 37078741,
+      "after": 31247085
+    },
+    {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "mode": "full",
+      "log_height": 12,
+      "metric": "phase_allocation_calls",
+      "before": 41192,
+      "after": 41197
+    },
+    {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "mode": "full",
+      "log_height": 12,
+      "metric": "phase_requested_bytes",
+      "before": 45076440,
+      "after": 39180208
+    },
+    {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "mode": "full",
+      "log_height": 14,
+      "metric": "peak_live_bytes",
+      "before": 152237423,
+      "after": 129104263
+    },
+    {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "mode": "full",
+      "log_height": 14,
+      "metric": "peak_extra_bytes",
+      "before": 146963921,
+      "after": 123830761
+    },
+    {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "mode": "full",
+      "log_height": 14,
+      "metric": "phase_allocation_calls",
+      "before": 158517,
+      "after": 158522
+    },
+    {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "mode": "full",
+      "log_height": 14,
+      "metric": "phase_requested_bytes",
+      "before": 177330120,
+      "after": 154132384
+    },
+    {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "log_height": 12,
+      "metric": "peak_live_bytes",
+      "before": 39568820,
+      "after": 33475020
+    },
+    {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "log_height": 12,
+      "metric": "peak_extra_bytes",
+      "before": 39056053,
+      "after": 32962253
+    },
+    {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "log_height": 12,
+      "metric": "phase_allocation_calls",
+      "before": 43014,
+      "after": 43019
+    },
+    {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "log_height": 12,
+      "metric": "phase_requested_bytes",
+      "before": 47303564,
+      "after": 41145188
+    },
+    {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "log_height": 14,
+      "metric": "peak_live_bytes",
+      "before": 156679608,
+      "after": 132497872
+    },
+    {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "log_height": 14,
+      "metric": "peak_extra_bytes",
+      "before": 154888505,
+      "after": 130706769
+    },
+    {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "log_height": 14,
+      "metric": "phase_allocation_calls",
+      "before": 166462,
+      "after": 166467
+    },
+    {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "log_height": 14,
+      "metric": "phase_requested_bytes",
+      "before": 186289404,
+      "after": 162043092
+    },
+    {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "mode": "full",
+      "log_height": 12,
+      "metric": "peak_live_bytes",
+      "before": 38825260,
+      "after": 32993604
+    },
+    {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "mode": "full",
+      "log_height": 12,
+      "metric": "peak_extra_bytes",
+      "before": 37197825,
+      "after": 31366169
+    },
+    {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "mode": "full",
+      "log_height": 12,
+      "metric": "phase_allocation_calls",
+      "before": 43047,
+      "after": 43052
+    },
+    {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "mode": "full",
+      "log_height": 12,
+      "metric": "phase_requested_bytes",
+      "before": 45427712,
+      "after": 39531480
+    },
+    {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "mode": "full",
+      "log_height": 14,
+      "metric": "peak_live_bytes",
+      "before": 153675440,
+      "after": 130542280
+    },
+    {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "mode": "full",
+      "log_height": 14,
+      "metric": "peak_extra_bytes",
+      "before": 147426949,
+      "after": 124293789
+    },
+    {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "mode": "full",
+      "log_height": 14,
+      "metric": "phase_allocation_calls",
+      "before": 166483,
+      "after": 166488
+    },
+    {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "mode": "full",
+      "log_height": 14,
+      "metric": "phase_requested_bytes",
+      "before": 178712744,
+      "after": 155515008
+    },
+    {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "log_height": 12,
+      "metric": "peak_live_bytes",
+      "before": 39166384,
+      "after": 33072584
+    },
+    {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "log_height": 12,
+      "metric": "peak_extra_bytes",
+      "before": 38890077,
+      "after": 32796277
+    },
+    {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "log_height": 12,
+      "metric": "phase_allocation_calls",
+      "before": 41160,
+      "after": 41165
+    },
+    {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "log_height": 12,
+      "metric": "phase_requested_bytes",
+      "before": 46891180,
+      "after": 40732804
+    },
+    {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "log_height": 14,
+      "metric": "peak_live_bytes",
+      "before": 155177428,
+      "after": 130995692
+    },
+    {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "log_height": 14,
+      "metric": "peak_extra_bytes",
+      "before": 154228993,
+      "after": 130047257
+    },
+    {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "log_height": 14,
+      "metric": "phase_allocation_calls",
+      "before": 158495,
+      "after": 158500
+    },
+    {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "log_height": 14,
+      "metric": "phase_requested_bytes",
+      "before": 184644428,
+      "after": 160398116
+    },
+    {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "mode": "full",
+      "log_height": 12,
+      "metric": "peak_live_bytes",
+      "before": 38475996,
+      "after": 32644340
+    },
+    {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "mode": "full",
+      "log_height": 12,
+      "metric": "peak_extra_bytes",
+      "before": 37085009,
+      "after": 31253353
+    },
+    {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "mode": "full",
+      "log_height": 12,
+      "metric": "phase_allocation_calls",
+      "before": 41193,
+      "after": 41198
+    },
+    {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "mode": "full",
+      "log_height": 12,
+      "metric": "phase_requested_bytes",
+      "before": 45089044,
+      "after": 39192812
+    },
+    {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "mode": "full",
+      "log_height": 14,
+      "metric": "peak_live_bytes",
+      "before": 152244952,
+      "after": 129111792
+    },
+    {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "mode": "full",
+      "log_height": 14,
+      "metric": "peak_extra_bytes",
+      "before": 146970189,
+      "after": 123837029
+    },
+    {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "mode": "full",
+      "log_height": 14,
+      "metric": "phase_allocation_calls",
+      "before": 158518,
+      "after": 158523
+    },
+    {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "mode": "full",
+      "log_height": 14,
+      "metric": "phase_requested_bytes",
+      "before": 177342732,
+      "after": 154144996
+    }
+  ],
+  "no_timing_samples_removed": true,
+  "source_files_sha256": {
+    "samples.jsonl": "8dd14689ee36c8de403d1356023a9d323af4ebb672d234e4afb090196aa9ff68",
+    "environment.json": "b7fb9c4211928b30f81dff334909188425eec6e410e5972c4768e53b35188acd"
+  },
+  "analyzer_sha256": "1466dc48eb927bfc540325ba9df8c0592a5bc9cc7913e10a5d7cb134fb30a79e"
+}
+baby-bear / fibonacci / disabled / 12 19.931 -> 19.767 ms ratio 0.9918, paired 0.9936 (0.973–1.022)
+baby-bear / fibonacci / disabled / 14 81.152 -> 81.475 ms ratio 1.0040, paired 1.0015 (0.986–1.015)
+baby-bear / fibonacci / full / 12 45.825 -> 44.074 ms ratio 0.9618, paired 0.9565 (0.943–1.011)
+baby-bear / fibonacci / full / 14 180.991 -> 170.055 ms ratio 0.9396, paired 0.9472 (0.919–0.954)
+baby-bear / fibonacci / native / 12 15.749 -> 15.928 ms ratio 1.0113, paired 1.0066 (0.981–1.020)
+baby-bear / fibonacci / native / 14 65.647 -> 65.781 ms ratio 1.0021, paired 1.0019 (0.923–1.025)
+baby-bear / preprocessing / full / 12 45.170 -> 43.280 ms ratio 0.9582, paired 0.9512 (0.938–0.970)
+baby-bear / preprocessing / full / 14 175.613 -> 166.095 ms ratio 0.9458, paired 0.9442 (0.927–1.008)
+goldilocks / fibonacci / full / 12 64.848 -> 63.706 ms ratio 0.9824, paired 0.9851 (0.969–1.026)
+goldilocks / fibonacci / full / 14 259.315 -> 250.798 ms ratio 0.9672, paired 0.9616 (0.934–0.990)
+goldilocks / preprocessing / full / 12 63.296 -> 62.381 ms ratio 0.9855, paired 0.9852 (0.977–0.992)
+goldilocks / preprocessing / full / 14 253.521 -> 243.862 ms ratio 0.9619, paired 0.9642 (0.942–0.971)
+koala-bear / fibonacci / full / 12 43.940 -> 42.236 ms ratio 0.9612, paired 0.9664 (0.949–0.974)
+koala-bear / fibonacci / full / 14 172.549 -> 161.863 ms ratio 0.9381, paired 0.9413 (0.925–0.986)
+koala-bear / preprocessing / full / 12 42.987 -> 41.175 ms ratio 0.9579, paired 0.9583 (0.935–0.985)
+koala-bear / preprocessing / full / 14 168.051 -> 161.328 ms ratio 0.9600, paired 0.9468 (0.936–0.962)

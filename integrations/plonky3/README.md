@@ -25,6 +25,7 @@ measurement harness and recorded results.
 - `Cargo.lock.snapshot`: the saved workspace lockfile used with the integration
 - [PERFORMANCE.md](PERFORMANCE.md): measurement scope, method, results and reproduction commands
 - [OWNED_ARITHMETIC.md](OWNED_ARITHMETIC.md): consumed-operand Weak transfer, regression checks and balanced Full prove comparison
+- [JOURNAL_LABELS.md](JOURNAL_LABELS.md): registration label table, exact diagnostics and measured journal memory/prove-time effects
 - [PROFILING.md](PROFILING.md): allocation-site attribution and isolated FRI folding diagnosis
 - [OPTIMIZATION.md](OPTIMIZATION.md): arithmetic constant/label optimization and before/after results
 - [JOURNAL.md](JOURNAL.md): chunked journal storage with preserved history and before/after measurements

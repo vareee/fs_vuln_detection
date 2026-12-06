@@ -1,0 +1,236 @@
+{
+  "commands": {
+    "labels-baseline": {
+      "args": [
+        "cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "--lib",
+        "origin_labels_tests::test_"
+      ],
+      "cwd": "/tmp/fs-label-table-2026-12-06/test-baseline"
+    },
+    "layout-before": {
+      "args": [
+        "cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "--lib",
+        "origin_labels_tests::report_layout",
+        "--",
+        "--nocapture"
+      ],
+      "cwd": "/tmp/fs-label-table-2026-12-06/test-baseline"
+    },
+    "core-tests": {
+      "args": [
+        "cargo",
+        "test",
+        "--offline",
+        "--locked"
+      ],
+      "cwd": "/home/vare/projets/nir"
+    },
+    "core-clippy": {
+      "args": [
+        "cargo",
+        "clippy",
+        "--all-targets",
+        "--offline",
+        "--locked",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "cwd": "/home/vare/projets/nir"
+    },
+    "layout-after": {
+      "args": [
+        "cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "--lib",
+        "origin_labels_tests::report_layout",
+        "--",
+        "--nocapture"
+      ],
+      "cwd": "/tmp/fs-label-table-2026-12-06/test-baseline"
+    },
+    "p3-serial-tests": {
+      "args": [
+        "cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "-p",
+        "p3-uni-stark",
+        "-p",
+        "p3-fri",
+        "--features",
+        "fs-inspection",
+        "--",
+        "--test-threads=1"
+      ],
+      "cwd": "/home/vare/projets/plonky3-fs-inspection"
+    },
+    "p3-parallel-tests": {
+      "args": [
+        "cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "-p",
+        "p3-uni-stark",
+        "-p",
+        "p3-fri",
+        "--features",
+        "fs-inspection,parallel",
+        "--",
+        "--test-threads=1"
+      ],
+      "cwd": "/home/vare/projets/plonky3-fs-inspection"
+    }
+  },
+  "environment": {
+    "labels-baseline": {
+      "CARGO_TARGET_DIR": "/tmp/fs-label-table-2026-12-06/baseline-target",
+      "CARGO_BUILD_JOBS": "4",
+      "CARGO_PROFILE_DEV_DEBUG": "0",
+      "CARGO_PROFILE_TEST_DEBUG": "0",
+      "CARGO_INCREMENTAL": "0",
+      "RUSTFLAGS": null,
+      "CARGO_ENCODED_RUSTFLAGS": null,
+      "FS_INSPECTION_EXPECT_PARALLEL": null,
+      "RAYON_NUM_THREADS": null
+    },
+    "layout-before": {
+      "CARGO_TARGET_DIR": "/tmp/fs-label-table-2026-12-06/baseline-target",
+      "CARGO_BUILD_JOBS": "4",
+      "CARGO_PROFILE_DEV_DEBUG": "0",
+      "CARGO_PROFILE_TEST_DEBUG": "0",
+      "CARGO_INCREMENTAL": "0",
+      "RUSTFLAGS": null,
+      "CARGO_ENCODED_RUSTFLAGS": null,
+      "FS_INSPECTION_EXPECT_PARALLEL": null,
+      "RAYON_NUM_THREADS": null
+    },
+    "core-tests": {
+      "CARGO_TARGET_DIR": "/tmp/fs-label-table-2026-12-06/core-target",
+      "CARGO_BUILD_JOBS": "4",
+      "CARGO_PROFILE_DEV_DEBUG": "0",
+      "CARGO_PROFILE_TEST_DEBUG": "0",
+      "CARGO_INCREMENTAL": "0",
+      "RUSTFLAGS": null,
+      "CARGO_ENCODED_RUSTFLAGS": null,
+      "FS_INSPECTION_EXPECT_PARALLEL": null,
+      "RAYON_NUM_THREADS": null
+    },
+    "core-clippy": {
+      "CARGO_TARGET_DIR": "/tmp/fs-label-table-2026-12-06/core-target",
+      "CARGO_BUILD_JOBS": "4",
+      "CARGO_PROFILE_DEV_DEBUG": "0",
+      "CARGO_PROFILE_TEST_DEBUG": "0",
+      "CARGO_INCREMENTAL": "0",
+      "RUSTFLAGS": null,
+      "CARGO_ENCODED_RUSTFLAGS": null,
+      "FS_INSPECTION_EXPECT_PARALLEL": null,
+      "RAYON_NUM_THREADS": null
+    },
+    "layout-after": {
+      "CARGO_TARGET_DIR": "/tmp/fs-label-table-2026-12-06/baseline-target",
+      "CARGO_BUILD_JOBS": "4",
+      "CARGO_PROFILE_DEV_DEBUG": "0",
+      "CARGO_PROFILE_TEST_DEBUG": "0",
+      "CARGO_INCREMENTAL": "0",
+      "RUSTFLAGS": null,
+      "CARGO_ENCODED_RUSTFLAGS": null,
+      "FS_INSPECTION_EXPECT_PARALLEL": null,
+      "RAYON_NUM_THREADS": null
+    },
+    "p3-serial-tests": {
+      "CARGO_TARGET_DIR": "/tmp/fs-label-table-2026-12-06/p3-tests",
+      "CARGO_BUILD_JOBS": "4",
+      "CARGO_PROFILE_DEV_DEBUG": "0",
+      "CARGO_PROFILE_TEST_DEBUG": "0",
+      "CARGO_INCREMENTAL": "0",
+      "RUSTFLAGS": null,
+      "CARGO_ENCODED_RUSTFLAGS": null,
+      "FS_INSPECTION_EXPECT_PARALLEL": "0",
+      "RAYON_NUM_THREADS": "1"
+    },
+    "p3-parallel-tests": {
+      "CARGO_TARGET_DIR": "/tmp/fs-label-table-2026-12-06/p3-tests",
+      "CARGO_BUILD_JOBS": "4",
+      "CARGO_PROFILE_DEV_DEBUG": "0",
+      "CARGO_PROFILE_TEST_DEBUG": "0",
+      "CARGO_INCREMENTAL": "0",
+      "RUSTFLAGS": null,
+      "CARGO_ENCODED_RUSTFLAGS": null,
+      "FS_INSPECTION_EXPECT_PARALLEL": "1",
+      "RAYON_NUM_THREADS": "4"
+    }
+  },
+  "results": {
+    "labels-baseline": {
+      "exit_code": 0,
+      "passed": 7,
+      "failed": 0,
+      "ignored": 0,
+      "suites": 1
+    },
+    "layout-before": {
+      "exit_code": 0,
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0,
+      "suites": 1,
+      "layout": "LAYOUT ValueOrigin=88 OriginJournal=48 TaggedValue=184 pointer=8"
+    },
+    "core-tests": {
+      "exit_code": 0,
+      "passed": 224,
+      "failed": 0,
+      "ignored": 0,
+      "suites": 13
+    },
+    "core-clippy": {
+      "exit_code": 0,
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0,
+      "suites": 0
+    },
+    "layout-after": {
+      "exit_code": 0,
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0,
+      "suites": 1,
+      "layout": "LAYOUT ValueOrigin=72 OriginJournal=72 TaggedValue=184 pointer=8"
+    },
+    "p3-serial-tests": {
+      "exit_code": 0,
+      "passed": 330,
+      "failed": 0,
+      "ignored": 7,
+      "suites": 23
+    },
+    "p3-parallel-tests": {
+      "exit_code": 0,
+      "passed": 330,
+      "failed": 0,
+      "ignored": 7,
+      "suites": 23
+    }
+  },
+  "started_utc": "2026-12-06T08:35:06Z",
+  "finished_utc": "2026-12-06T08:39:03Z",
+  "source_sha256": {
+    "transcript.rs": "4314251b5f02cb6a6a77330fbb77efe62d3c68d07a8648caeb1530e8310f132a",
+    "tests/support/journal_storage.rs": "5e0a12e3395499fe2e50f09a1d68b4db3a57f76a6fde8e859e996e0774e525c7",
+    "tests/support/origin_labels.rs": "250335c5b299c01876ce4d9d1169b44f35f4cb6ffc59d1f05ae352663ca4dade"
+  }
+}

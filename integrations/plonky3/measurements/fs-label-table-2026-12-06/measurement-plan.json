@@ -1,0 +1,15 @@
+{
+  "primary_time_statistic": "median of six paired process-median(after/before) ratios",
+  "secondary_time_statistic": "pooled median of sixty individual timings per case/version",
+  "case_matrix": "3 fields x 2 scenarios x 2 sizes Full; BabyBear/Fibonacci Native+Disabled controls at both sizes",
+  "pairing": "six independent process pairs per case, three before-first and three after-first",
+  "timings_per_process": 10,
+  "warmups": 3,
+  "heap_repeats": 3,
+  "cpu": 0,
+  "sample_filter": "none",
+  "heap_metrics": ["baseline_live_bytes", "peak_live_bytes", "peak_extra_bytes", "end_live_bytes", "phase_allocation_calls", "phase_requested_bytes"],
+  "scope": "serial prove, binary FRI, blowup4, final length1,16queries,seed1,PoW0",
+  "proof_controls": "native byte equality and verification in each executable; cross-version proof-size comparison",
+  "timing_concurrency": "no tests, builds or other measurements concurrently"
+}

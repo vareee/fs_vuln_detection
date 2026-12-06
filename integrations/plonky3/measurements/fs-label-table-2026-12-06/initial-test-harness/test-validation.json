@@ -1,0 +1,158 @@
+{
+  "commands": {
+    "labels-baseline": {
+      "args": [
+        "cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "--lib",
+        "origin_labels_tests::test_"
+      ],
+      "cwd": "/tmp/fs-label-table-2026-12-06/test-baseline"
+    },
+    "layout-before": {
+      "args": [
+        "cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "--lib",
+        "origin_labels_tests::report_layout",
+        "--",
+        "--nocapture"
+      ],
+      "cwd": "/tmp/fs-label-table-2026-12-06/test-baseline"
+    },
+    "core-tests": {
+      "args": [
+        "cargo",
+        "test",
+        "--offline",
+        "--locked"
+      ],
+      "cwd": "/home/vare/projets/nir"
+    },
+    "core-clippy": {
+      "args": [
+        "cargo",
+        "clippy",
+        "--all-targets",
+        "--offline",
+        "--locked",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "cwd": "/home/vare/projets/nir"
+    },
+    "layout-after": {
+      "args": [
+        "cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "--lib",
+        "origin_labels_tests::report_layout",
+        "--",
+        "--nocapture"
+      ],
+      "cwd": "/tmp/fs-label-table-2026-12-06/test-baseline"
+    }
+  },
+  "environment": {
+    "labels-baseline": {
+      "CARGO_TARGET_DIR": "/tmp/fs-label-table-2026-12-06/test-target",
+      "CARGO_BUILD_JOBS": "4",
+      "CARGO_PROFILE_DEV_DEBUG": "0",
+      "CARGO_PROFILE_TEST_DEBUG": "0",
+      "CARGO_INCREMENTAL": "0",
+      "RUSTFLAGS": null,
+      "CARGO_ENCODED_RUSTFLAGS": null,
+      "FS_INSPECTION_EXPECT_PARALLEL": null,
+      "RAYON_NUM_THREADS": null
+    },
+    "layout-before": {
+      "CARGO_TARGET_DIR": "/tmp/fs-label-table-2026-12-06/test-target",
+      "CARGO_BUILD_JOBS": "4",
+      "CARGO_PROFILE_DEV_DEBUG": "0",
+      "CARGO_PROFILE_TEST_DEBUG": "0",
+      "CARGO_INCREMENTAL": "0",
+      "RUSTFLAGS": null,
+      "CARGO_ENCODED_RUSTFLAGS": null,
+      "FS_INSPECTION_EXPECT_PARALLEL": null,
+      "RAYON_NUM_THREADS": null
+    },
+    "core-tests": {
+      "CARGO_TARGET_DIR": "/tmp/fs-label-table-2026-12-06/test-target",
+      "CARGO_BUILD_JOBS": "4",
+      "CARGO_PROFILE_DEV_DEBUG": "0",
+      "CARGO_PROFILE_TEST_DEBUG": "0",
+      "CARGO_INCREMENTAL": "0",
+      "RUSTFLAGS": null,
+      "CARGO_ENCODED_RUSTFLAGS": null,
+      "FS_INSPECTION_EXPECT_PARALLEL": null,
+      "RAYON_NUM_THREADS": null
+    },
+    "core-clippy": {
+      "CARGO_TARGET_DIR": "/tmp/fs-label-table-2026-12-06/test-target",
+      "CARGO_BUILD_JOBS": "4",
+      "CARGO_PROFILE_DEV_DEBUG": "0",
+      "CARGO_PROFILE_TEST_DEBUG": "0",
+      "CARGO_INCREMENTAL": "0",
+      "RUSTFLAGS": null,
+      "CARGO_ENCODED_RUSTFLAGS": null,
+      "FS_INSPECTION_EXPECT_PARALLEL": null,
+      "RAYON_NUM_THREADS": null
+    },
+    "layout-after": {
+      "CARGO_TARGET_DIR": "/tmp/fs-label-table-2026-12-06/test-target",
+      "CARGO_BUILD_JOBS": "4",
+      "CARGO_PROFILE_DEV_DEBUG": "0",
+      "CARGO_PROFILE_TEST_DEBUG": "0",
+      "CARGO_INCREMENTAL": "0",
+      "RUSTFLAGS": null,
+      "CARGO_ENCODED_RUSTFLAGS": null,
+      "FS_INSPECTION_EXPECT_PARALLEL": null,
+      "RAYON_NUM_THREADS": null
+    }
+  },
+  "results": {
+    "labels-baseline": {
+      "exit_code": 0,
+      "passed": 7,
+      "failed": 0,
+      "ignored": 0,
+      "suites": 1
+    },
+    "layout-before": {
+      "exit_code": 0,
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0,
+      "suites": 1
+    },
+    "core-tests": {
+      "exit_code": 0,
+      "passed": 222,
+      "failed": 0,
+      "ignored": 0,
+      "suites": 13
+    },
+    "core-clippy": {
+      "exit_code": 0,
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0,
+      "suites": 0
+    },
+    "layout-after": {
+      "exit_code": 0,
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0,
+      "suites": 1
+    }
+  },
+  "started_utc": "2026-12-06T08:34:07Z"
+}

@@ -1,0 +1,420 @@
+{
+  "schema_version": 1,
+  "scope": "core",
+  "profile": "core",
+  "root": "/home/vare/projets/nir",
+  "measurement": "file-level LLVM source coverage, including inline tests and native implementation; not production-only or inspection-only coverage",
+  "selection_note": "selected aggregate is separate from supplemental, interface, and other report files; mapped denominators are summed before computing percentages",
+  "mapping_note": "N/A means no executable line mapping in this configured report, not 0% coverage or absence of executable source; LLVM default report exclusions may omit standalone tests, examples, and benches while their execution still contributes coverage",
+  "branch_coverage": "not collected; zero branch/MC/DC counters do not measure branch coverage",
+  "environment_file": "environment.json",
+  "environment": {
+    "started_utc": "2026-12-03T22:13:45Z",
+    "root": "/home/vare/projets/nir",
+    "target": "/home/vare/projets/nir/target/fs-coverage-2026-12-04/core",
+    "run_command": [
+      "cargo",
+      "llvm-cov",
+      "--offline",
+      "--locked",
+      "--no-report",
+      "--all-targets"
+    ],
+    "environment": {
+      "CARGO_TARGET_DIR": "/home/vare/projets/nir/target/fs-coverage-2026-12-04/core",
+      "CARGO_LLVM_COV_TARGET_DIR": "/home/vare/projets/nir/target/fs-coverage-2026-12-04/core",
+      "CARGO_BUILD_JOBS": "4",
+      "RUSTFLAGS": null,
+      "CARGO_ENCODED_RUSTFLAGS": null,
+      "FS_INSPECTION_EXPECT_PARALLEL": null,
+      "FS_INSPECTION_LARGE_CASE": null,
+      "RAYON_NUM_THREADS": null
+    },
+    "rustc": "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.95.0\nLLVM version: 22.1.2",
+    "cargo_llvm_cov": "cargo-llvm-cov 0.9.0",
+    "git_head": "20920af83d45a5e8720e0e05f97479d9a4e67cf3",
+    "git_status": "M README.md\n M TESTING.md\n M integrations/plonky3/PCS.md\n M integrations/plonky3/README.md\n M integrations/plonky3/series\n?? integrations/plonky3/PARALLEL.md\n?? integrations/plonky3/patches/0014-parallel-validation.patch\n?? integrations/plonky3/validation/",
+    "fresh_target": true,
+    "branch_coverage": "not collected",
+    "steps": [
+      {
+        "command": [
+          "cargo",
+          "llvm-cov",
+          "--offline",
+          "--locked",
+          "--no-report",
+          "--all-targets"
+        ],
+        "log": "run.log",
+        "exit_code": 0,
+        "elapsed_seconds": 13.031009457999971
+      },
+      {
+        "command": [
+          "cargo",
+          "llvm-cov",
+          "report",
+          "--offline",
+          "--locked",
+          "--json",
+          "--output-path",
+          "/tmp/fs-coverage-2026-12-04/core/coverage.json"
+        ],
+        "log": "export-json.log",
+        "exit_code": 0,
+        "elapsed_seconds": 0.2955814580000151
+      },
+      {
+        "command": [
+          "cargo",
+          "llvm-cov",
+          "report",
+          "--offline",
+          "--locked",
+          "--lcov",
+          "--output-path",
+          "/tmp/fs-coverage-2026-12-04/core/coverage.lcov"
+        ],
+        "log": "export-lcov.log",
+        "exit_code": 0,
+        "elapsed_seconds": 0.19269065099979343
+      }
+    ],
+    "finished_utc": "2026-12-03T22:13:59Z",
+    "source_files_unchanged": true
+  },
+  "source_hashes_file": "source_sha256.json",
+  "validation": {
+    "json_lcov_line_counts_match": true,
+    "lcov_da_note": "DA records can have fewer lines than JSON/LF/LH summaries; missed-lines.txt lists only zero-hit DA records and is not a reconstruction of summary totals",
+    "lcov_da_summary_differences": [
+      "transcript.rs",
+      "weak_bulletproofs.rs",
+      "weak_shnorr.rs"
+    ],
+    "validated_mapped_files": [
+      "main.rs",
+      "transcript.rs",
+      "transcript_backend.rs",
+      "weak_bulletproofs.rs",
+      "weak_shnorr.rs"
+    ],
+    "source_files_unchanged_during_run": true
+  },
+  "aggregates": {
+    "selected": {
+      "requested_files": [
+        "main.rs",
+        "transcript.rs",
+        "transcript_backend.rs",
+        "weak_bulletproofs.rs",
+        "weak_shnorr.rs"
+      ],
+      "mapped_files": [
+        "main.rs",
+        "transcript.rs",
+        "transcript_backend.rs",
+        "weak_bulletproofs.rs",
+        "weak_shnorr.rs"
+      ],
+      "not_mapped_files": [],
+      "lines": {
+        "count": 3012,
+        "covered": 2672,
+        "uncovered": 340,
+        "percent": 88.71181938911023
+      },
+      "functions": {
+        "count": 386,
+        "covered": 260,
+        "uncovered": 126,
+        "percent": 67.35751295336787
+      },
+      "instantiations": {
+        "count": 1336,
+        "covered": 967,
+        "uncovered": 369,
+        "percent": 72.38023952095809
+      },
+      "regions": {
+        "count": 7036,
+        "covered": 6027,
+        "uncovered": 1009,
+        "percent": 85.65946560545764
+      }
+    },
+    "core_mechanism": {
+      "requested_files": [
+        "transcript.rs",
+        "transcript_backend.rs"
+      ],
+      "mapped_files": [
+        "transcript.rs",
+        "transcript_backend.rs"
+      ],
+      "not_mapped_files": [],
+      "lines": {
+        "count": 2393,
+        "covered": 2335,
+        "uncovered": 58,
+        "percent": 97.57626410363561
+      },
+      "functions": {
+        "count": 228,
+        "covered": 224,
+        "uncovered": 4,
+        "percent": 98.24561403508773
+      },
+      "instantiations": {
+        "count": 1028,
+        "covered": 931,
+        "uncovered": 97,
+        "percent": 90.56420233463035
+      },
+      "regions": {
+        "count": 5177,
+        "covered": 5017,
+        "uncovered": 160,
+        "percent": 96.90940699246669
+      }
+    }
+  },
+  "files": [
+    {
+      "file": "main.rs",
+      "mapped": true,
+      "group": "selected",
+      "source_sha256": "d9243d41407a455320c364eb70ca88c3b80a1f0b659e9655025cb08b820d26da",
+      "lines_verified_against_lcov": true,
+      "lcov_da_lines": {
+        "count": 26,
+        "covered": 0,
+        "uncovered": 26,
+        "percent": 0.0
+      },
+      "lines": {
+        "count": 26,
+        "covered": 0,
+        "uncovered": 26,
+        "percent": 0.0
+      },
+      "functions": {
+        "count": 1,
+        "covered": 0,
+        "uncovered": 1,
+        "percent": 0.0
+      },
+      "instantiations": {
+        "count": 2,
+        "covered": 0,
+        "uncovered": 2,
+        "percent": 0.0
+      },
+      "regions": {
+        "count": 39,
+        "covered": 0,
+        "uncovered": 39,
+        "percent": 0.0
+      }
+    },
+    {
+      "file": "transcript.rs",
+      "mapped": true,
+      "group": "selected",
+      "source_sha256": "666df259cf738a8215688acc10c12e60af555b65562e01771d1ecb6f4f27744e",
+      "lines_verified_against_lcov": true,
+      "lcov_da_lines": {
+        "count": 2275,
+        "covered": 2236,
+        "uncovered": 39,
+        "percent": 98.28571428571429
+      },
+      "lines": {
+        "count": 2327,
+        "covered": 2269,
+        "uncovered": 58,
+        "percent": 97.50752041254835
+      },
+      "functions": {
+        "count": 221,
+        "covered": 217,
+        "uncovered": 4,
+        "percent": 98.19004524886878
+      },
+      "instantiations": {
+        "count": 984,
+        "covered": 888,
+        "uncovered": 96,
+        "percent": 90.2439024390244
+      },
+      "regions": {
+        "count": 5055,
+        "covered": 4895,
+        "uncovered": 160,
+        "percent": 96.83481701285855
+      }
+    },
+    {
+      "file": "transcript_backend.rs",
+      "mapped": true,
+      "group": "selected",
+      "source_sha256": "00873712c6a60d956b56bed46e42bb36a9ab279eb6039c460dd5340b477e21a0",
+      "lines_verified_against_lcov": true,
+      "lcov_da_lines": {
+        "count": 66,
+        "covered": 66,
+        "uncovered": 0,
+        "percent": 100.0
+      },
+      "lines": {
+        "count": 66,
+        "covered": 66,
+        "uncovered": 0,
+        "percent": 100.0
+      },
+      "functions": {
+        "count": 7,
+        "covered": 7,
+        "uncovered": 0,
+        "percent": 100.0
+      },
+      "instantiations": {
+        "count": 44,
+        "covered": 43,
+        "uncovered": 1,
+        "percent": 97.72727272727273
+      },
+      "regions": {
+        "count": 122,
+        "covered": 122,
+        "uncovered": 0,
+        "percent": 100.0
+      }
+    },
+    {
+      "file": "weak_bulletproofs.rs",
+      "mapped": true,
+      "group": "selected",
+      "source_sha256": "8817fedd4da0f9978b36d83d1686abd10435d92ede64c081114a14fbc9761d59",
+      "lines_verified_against_lcov": true,
+      "lcov_da_lines": {
+        "count": 240,
+        "covered": 135,
+        "uncovered": 105,
+        "percent": 56.25
+      },
+      "lines": {
+        "count": 290,
+        "covered": 145,
+        "uncovered": 145,
+        "percent": 50.0
+      },
+      "functions": {
+        "count": 59,
+        "covered": 21,
+        "uncovered": 38,
+        "percent": 35.59322033898305
+      },
+      "instantiations": {
+        "count": 115,
+        "covered": 21,
+        "uncovered": 94,
+        "percent": 18.26086956521739
+      },
+      "regions": {
+        "count": 1010,
+        "covered": 457,
+        "uncovered": 553,
+        "percent": 45.24752475247525
+      }
+    },
+    {
+      "file": "weak_shnorr.rs",
+      "mapped": true,
+      "group": "selected",
+      "source_sha256": "8342422d2d51b50e17407937845bb231b984b859e227fb8b016ed8178bb31340",
+      "lines_verified_against_lcov": true,
+      "lcov_da_lines": {
+        "count": 219,
+        "covered": 191,
+        "uncovered": 28,
+        "percent": 87.21461187214612
+      },
+      "lines": {
+        "count": 303,
+        "covered": 192,
+        "uncovered": 111,
+        "percent": 63.366336633663366
+      },
+      "functions": {
+        "count": 98,
+        "covered": 15,
+        "uncovered": 83,
+        "percent": 15.306122448979592
+      },
+      "instantiations": {
+        "count": 191,
+        "covered": 15,
+        "uncovered": 176,
+        "percent": 7.853403141361256
+      },
+      "regions": {
+        "count": 810,
+        "covered": 553,
+        "uncovered": 257,
+        "percent": 68.27160493827161
+      }
+    }
+  ],
+  "runtime_tests": {
+    "passed": 201,
+    "failed": 0,
+    "ignored": 0,
+    "measured": 0,
+    "filtered_out": 0,
+    "targets": 14,
+    "benchmark_smoke_cases": 40
+  },
+  "doctests": {
+    "passed": 3,
+    "failed": 0,
+    "ignored": 0,
+    "measured": 0,
+    "filtered_out": 0,
+    "targets": 1,
+    "benchmark_smoke_cases": 0
+  },
+  "test_count_note": "counts are test executions within this profile only; serial and parallel profiles must not be added as unique tests",
+  "doctest_note": "doctests are reported separately and are not attributed to this instrumented coverage run",
+  "benchmark_note": "criterion smoke cases are separate from libtest passed tests and are not performance measurements",
+  "separate_validation": {
+    "doctests": {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--doc"
+      ],
+      "passed": 3,
+      "failed": 0,
+      "log": "doctest.log"
+    },
+    "clippy": {
+      "command": [
+        "cargo",
+        "clippy",
+        "--locked",
+        "--offline",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "status": "passed",
+      "log": "clippy.log"
+    },
+    "evidence": "completed command logs, separate from runtime coverage profiles"
+  }
+}

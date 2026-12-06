@@ -7,11 +7,13 @@ Main mechanism is being realised on Rust.
 MVP on Python is stored on python_proto dir.
 
 The complete test matrix and saved coverage measurements are documented in
-[`TESTING.md`](TESTING.md).
+[`TESTING.md`](TESTING.md), including the refreshed
+[core and serial/parallel Plonky3 report](coverage/2026-12-06/README.md).
 
 Trace-size and FRI-parameter scaling, including raw timings, heap measurements
-and figures, is recorded in
-[the scaling report](integrations/plonky3/SCALING.md).
+and figures, is recorded in the
+[post-PCS report](integrations/plonky3/PCS_PERFORMANCE.md). The earlier
+[scaling report](integrations/plonky3/SCALING.md) retains its pre-PCS results.
 
 The boundary between compile-time guarantees and dynamic protocol checks is
 documented in [`COMPILE_TIME_CHECKS.md`](COMPILE_TIME_CHECKS.md).
@@ -49,8 +51,8 @@ The direct Plonky3 integration is supplied in
 pinned upstream checkout, using this mechanism as a dependency. Its uni-STARK, non-hiding
 TwoAdicFriPcs and FRI transcript phases forward actual prover and verifier
 operations through one inspector. The integration explicitly sets
-`require_generator(false)` and preserves native challenges and proof bytes in
-`Full` and `Disabled`. Full-cycle omission tests exercise the mechanism's
+`require_generator(false)` and preserves native protocol computations in
+`Full` and `Disabled`. Deterministic PoW-zero fixtures retain identical proof bytes. Full-cycle omission tests exercise the mechanism's
 missing-input detection. PCS interpolation/reduction and FRI folding, roll-in and final Horner arithmetic
 use `TaggedValue`, preserving sources across the PCS/FRI boundary. Quotient/AIR
 arithmetic remains opaque, and PoW remains native-only. See
@@ -62,9 +64,12 @@ runs cover BabyBear/quartic, Goldilocks/quadratic and KoalaBear/quartic. The nex
 fixture uses three committed columns and tests both all-column and subset accesses;
 the native PCS still opens the full row. See `TESTING.md` for proof-byte equality,
 cross-mode verification, existing negative tests on both sides, tested boundaries
-and unsupported PCS types. Release time and heap
-measurements are included in the [integration report](integrations/plonky3/PERFORMANCE.md);
-the saved measurements predate the expanded PCS arithmetic path.
+and unsupported PCS types. Release time and heap measurements of the expanded
+PCS arithmetic path are included in the
+[post-PCS report](integrations/plonky3/PCS_PERFORMANCE.md). The original
+[integration report](integrations/plonky3/PERFORMANCE.md) remains historical.
+Full cycles also pass with the native Rayon backend and 1/2/4-worker pools,
+including next-row preprocessing; see [parallel validation](integrations/plonky3/PARALLEL.md).
 
 ## Scalar value encoding
 
@@ -490,6 +495,14 @@ through their existing edge, while unregistered arithmetic retains `operation #i
 diagnostics. Checks, graph edges and registration aliases are unchanged. See
 [the label-storage report](integrations/plonky3/JOURNAL_LABELS.md) for measured
 layout, full-prove heap/time comparisons and exact-message regressions.
+The subsequent [round-union assessment](integrations/plonky3/ROUND_UNIONS.md)
+measures repeated set construction and isolated bounded-cache candidates. It
+introduced no runtime cache. The subsequent
+[one-entry experiment](integrations/plonky3/UNION_CACHE.md) was rejected and removed:
+its small heap saving did not justify the unique-input slowdown, and consistent
+Full-prove acceleration was not demonstrated. Its measurements and source snapshots
+remain historical evidence. The accepted runtime keeps owned-link reuse and the
+label table, with the original uncached round-set union path.
 Disabled fast paths and FRI coefficient storage are optimized separately;
 see [integrations/plonky3/DISABLED.md](integrations/plonky3/DISABLED.md)
 for unchanged API behavior, regression checks and measured remaining overhead.
@@ -626,8 +639,11 @@ The direct Plonky3 integration and its tests are supplied separately in
 
 Challenge batches are prepared before committing origin records, keeping failed
 metadata access from partially modifying the cryptographic transcript. This
-uses a temporary copy of the transcript; previous performance measurements need
-to be repeated after the provenance migration and the new round-provenance policy.
+uses a temporary copy of the transcript. The
+[post-PCS measurements](integrations/plonky3/PCS_PERFORMANCE.md) cover the current
+direct Plonky3 path, including its provenance and round-policy implementation.
+Earlier standalone core benchmark results remain historical and are not
+refreshed by those integration measurements.
 
 ## Python and Rust scenario comparison
 

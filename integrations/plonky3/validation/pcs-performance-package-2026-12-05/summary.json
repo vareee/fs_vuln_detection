@@ -1,0 +1,22 @@
+{
+  "base": "a21e3ed42905040ad49c519e402f018381c12d0c",
+  "patches": 17,
+  "preexisting_working_files_checked": 1296,
+  "all_runtime_sources_unchanged_and_reproduced": true,
+  "allowed_dependency_rebases": [
+    "challenger/Cargo.toml",
+    "fri/Cargo.toml",
+    "uni-stark/Cargo.toml"
+  ],
+  "updated_report_assets": [
+    "uni-stark/PERFORMANCE.md",
+    "uni-stark/SCALING.md"
+  ],
+  "new_report_asset": "uni-stark/PCS_PERFORMANCE.md",
+  "measurement_assets_checked": 219,
+  "all_measurement_assets_identical_to_package": true,
+  "series_sha256": "93fdb7eca14721f5690fb37c6d6f6be5570cf446074cc5efe52f74f36463f5c5",
+  "prepare_sha256": "b6f056a153e8295c5cf2b111f31141c395ef428b18a502f9c159a42b02091de3",
+  "dataset_sha256sums_sha256": "8e11f7124adf7586b650d926e92986075a6994c7293e900365e85cbba0e9fa88",
+  "no_commits_or_network": true
+}

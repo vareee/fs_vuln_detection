@@ -1,0 +1,162 @@
+diff --git a/transcript.rs b/transcript.rs
+index 7944493..84aa431 100644
+--- a/transcript.rs
++++ b/transcript.rs
+@@ -244,16 +244,20 @@ impl<T> TaggedValue<T> {
+     ) -> Result<(U, usize), TranscriptError> {
+         let inspection = self.inspection.upgrade()
+             .ok_or(TranscriptError::InspectionUnavailable)?;
++        let mut pending_union = None;
+         let origin = {
+             let origins = inspection.lock()
+                 .map_err(|_| TranscriptError::InspectionStatePoisoned)?;
+-            ValueOrigin::from_operation(operation, &origins)?
++            ValueOrigin::prepare_operation(operation, &origins, &mut pending_union)?
+         };
+         // evaluate native arithmetic after validation and outside the journal lock
+         let value = compute()?;
+         let mut origins = inspection.lock()
+             .map_err(|_| TranscriptError::InspectionStatePoisoned)?;
+         let origin_id = origins.push(origin);
++        if let Some(union) = pending_union {
++            origins.round_union = Some(union);
++        }
+         Ok((value, origin_id))
+     }
+ 
+@@ -797,6 +801,25 @@ struct ValueOrigin {
+ // completed chunks are full, so global origin ids stay stable as the current chunk grows
+ const JOURNAL_CHUNK_SIZE: usize = 4096;
+ 
++// bound both the number of entries and the round arrays retained by the cache
++const ROUND_UNION_MAX_INPUTS: usize = 16;
++
++#[derive(Debug)]
++#[cfg_attr(test, derive(Clone, PartialEq, Eq))]
++struct RoundUnion {
++    // owning the sources keeps pointer identity valid for temporary compound inputs
++    left: Arc<[usize]>,
++    right: Arc<[usize]>,
++    rounds: Arc<[usize]>,
++}
++
++impl RoundUnion {
++    fn matches(&self, left: &Arc<[usize]>, right: &Arc<[usize]>) -> bool {
++        (Arc::ptr_eq(&self.left, left) && Arc::ptr_eq(&self.right, right))
++            || (Arc::ptr_eq(&self.left, right) && Arc::ptr_eq(&self.right, left))
++    }
++}
++
+ #[derive(Debug, Default)]
+ #[cfg_attr(test, derive(Clone, PartialEq, Eq))]
+ struct OriginJournal {
+@@ -804,6 +827,8 @@ struct OriginJournal {
+     current: Vec<ValueOrigin>,
+     // only registered elements need labels, indexed by their registration order
+     labels: Vec<Arc<str>>,
++    // read-only hits, replaced only after a successful arithmetic operation is appended
++    round_union: Option<RoundUnion>,
+ }
+ 
+ impl OriginJournal {
+@@ -924,7 +949,9 @@ impl FromIterator<ValueOrigin> for OriginJournal {
+ impl ValueOrigin {
+     fn merge_submitted_rounds(
+         left: &Option<Arc<[usize]>>,
+-        right: &Option<Arc<[usize]>>
++        right: &Option<Arc<[usize]>>,
++        cached: &Option<RoundUnion>,
++        pending: &mut Option<RoundUnion>
+     ) -> Option<Arc<[usize]>> {
+         let (Some(left), Some(right)) = (left, right) else {
+             return left.as_ref().or(right.as_ref()).cloned();
+@@ -945,6 +972,15 @@ impl ValueOrigin {
+             }
+         }
+ 
++        let eligible = left.len() + right.len() <= ROUND_UNION_MAX_INPUTS;
++        if eligible {
++            let hit = pending.as_ref().filter(|entry| entry.matches(left, right))
++                .or_else(|| cached.as_ref().filter(|entry| entry.matches(left, right)));
++            if let Some(entry) = hit {
++                return Some(Arc::clone(&entry.rounds));
++            }
++        }
++
+         let mut merged = Vec::with_capacity(left.len() + right.len());
+         let (mut left_index, mut right_index) = (0, 0);
+         while left_index < left.len() && right_index < right.len() {
+@@ -966,12 +1002,28 @@ impl ValueOrigin {
+         }
+         merged.extend_from_slice(&left[left_index..]);
+         merged.extend_from_slice(&right[right_index..]);
+-        Some(merged.into())
++        let rounds: Arc<[usize]> = merged.into();
++        if eligible {
++            *pending = Some(RoundUnion {
++                left: Arc::clone(left),
++                right: Arc::clone(right),
++                rounds: Arc::clone(&rounds)
++            });
++        }
++        Some(rounds)
+     }
+ 
+     fn from_operation(
+         operation: OriginOperation,
+         origins: &OriginJournal
++    ) -> Result<Self, TranscriptError> {
++        Self::prepare_operation(operation, origins, &mut None)
++    }
++
++    fn prepare_operation(
++        operation: OriginOperation,
++        origins: &OriginJournal,
++        pending: &mut Option<RoundUnion>
+     ) -> Result<Self, TranscriptError> {
+         let get = |id| origins.get(id).ok_or(TranscriptError::InspectionUnavailable);
+         let (submitted_rounds, latest_challenge, required_challenge_round) = match operation {
+@@ -982,7 +1034,9 @@ impl ValueOrigin {
+                 let left_origin = get(left)?;
+                 let right_origin = get(right)?;
+                 origins.check_interaction(left_origin, right_origin, left, right)?;
+-                (Self::merge_submitted_rounds(&left_origin.submitted_rounds, &right_origin.submitted_rounds),
++                (Self::merge_submitted_rounds(
++                    &left_origin.submitted_rounds, &right_origin.submitted_rounds, &origins.round_union, pending
++                ),
+                     left_origin.latest_challenge.max(right_origin.latest_challenge),
+                     left_origin.required_challenge_round.max(right_origin.required_challenge_round))
+             }
+@@ -1002,9 +1056,11 @@ impl ValueOrigin {
+                     origins.check_interaction_with_challenge(left, right, left_id, right_id, latest_challenge)?;
+                 }
+                 let submitted = Self::merge_submitted_rounds(
+-                    &first_origin.submitted_rounds, &second_origin.submitted_rounds
++                    &first_origin.submitted_rounds, &second_origin.submitted_rounds, &origins.round_union, pending
+                 );
+-                (Self::merge_submitted_rounds(&submitted, &third_origin.submitted_rounds),
++                (Self::merge_submitted_rounds(
++                    &submitted, &third_origin.submitted_rounds, &origins.round_union, pending
++                ),
+                     latest_challenge,
+                     first_origin.required_challenge_round.max(second_origin.required_challenge_round)
+                         .max(third_origin.required_challenge_round))
+@@ -1824,6 +1880,9 @@ mod owned_operations_tests;
+ #[cfg(test)]
+ #[path = "tests/support/origin_labels.rs"]
+ mod origin_labels_tests;
++#[cfg(test)]
++#[path = "tests/support/round_union_cache.rs"]
++mod round_union_cache_tests;
+ 
+ 
+ #[cfg(test)]
+@@ -3170,7 +3229,7 @@ mod tests {
+                 let right = rounds(right_bits);
+                 let expected = rounds(left_bits | right_bits);
+                 for (first, second) in [(&left, &right), (&right, &left)] {
+-                    let merged = ValueOrigin::merge_submitted_rounds(first, second);
++                    let merged = ValueOrigin::merge_submitted_rounds(first, second, &None, &mut None);
+                     assert_eq!(merged, expected);
+                     if let Some(merged) = merged {
+                         let reusable = [first, second].into_iter().flatten()

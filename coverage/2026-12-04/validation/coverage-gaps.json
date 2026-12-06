@@ -1,0 +1,133 @@
+{
+  "note": "source-level LCOV counters for regression planning, not branch coverage or vulnerability findings",
+  "profiles": {
+    "plonky3-serial": {
+      "fri/src/verifier.rs": {
+        "source_sha256": "108e87245bca9f4570b6011ba3b130af23733d836fcfd8d04a69f4be56468d20",
+        "lines": {
+          "1490": {
+            "hits": 0,
+            "source": "let folded = (previous + (beta_pow * incoming)?)?;"
+          },
+          "1493": {
+            "hits": 22,
+            "source": "let incoming = (beta_pow * incoming)?;"
+          },
+          "1494": {
+            "hits": 22,
+            "source": "let (previous, incoming) = roll_in_fault::substitute("
+          },
+          "1497": {
+            "hits": 22,
+            "source": "(previous + incoming)?"
+          },
+          "1947": {
+            "hits": 0,
+            "source": "return Err(malformed().into());"
+          },
+          "1952": {
+            "hits": 0,
+            "source": "return Err(malformed().into());"
+          },
+          "1956": {
+            "hits": 0,
+            "source": "return Err(malformed().into());"
+          },
+          "1962": {
+            "hits": 0,
+            "source": "return Err(malformed().into());"
+          },
+          "1969": {
+            "hits": 0,
+            "source": "return Err(malformed().into());"
+          },
+          "2063": {
+            "hits": 4757,
+            "source": "let contribution = sum_at_z.sub_mul(&sum_at_x, inverse)?;"
+          }
+        }
+      },
+      "fri/src/two_adic_pcs.rs": {
+        "source_sha256": "f54cbe9e760a85c6c5ad13ae6bef013acf42089e0736b465c4cf62ac1c83e164",
+        "lines": {
+          "999": {
+            "hits": 0,
+            "source": "return Err(invalid().into());"
+          },
+          "1008": {
+            "hits": 0,
+            "source": "return Err(invalid().into());"
+          },
+          "1017": {
+            "hits": 0,
+            "source": "return Err(invalid().into());"
+          }
+        }
+      }
+    },
+    "plonky3-parallel": {
+      "fri/src/verifier.rs": {
+        "source_sha256": "108e87245bca9f4570b6011ba3b130af23733d836fcfd8d04a69f4be56468d20",
+        "lines": {
+          "1490": {
+            "hits": 0,
+            "source": "let folded = (previous + (beta_pow * incoming)?)?;"
+          },
+          "1493": {
+            "hits": 22,
+            "source": "let incoming = (beta_pow * incoming)?;"
+          },
+          "1494": {
+            "hits": 22,
+            "source": "let (previous, incoming) = roll_in_fault::substitute("
+          },
+          "1497": {
+            "hits": 22,
+            "source": "(previous + incoming)?"
+          },
+          "1947": {
+            "hits": 0,
+            "source": "return Err(malformed().into());"
+          },
+          "1952": {
+            "hits": 0,
+            "source": "return Err(malformed().into());"
+          },
+          "1956": {
+            "hits": 0,
+            "source": "return Err(malformed().into());"
+          },
+          "1962": {
+            "hits": 0,
+            "source": "return Err(malformed().into());"
+          },
+          "1969": {
+            "hits": 0,
+            "source": "return Err(malformed().into());"
+          },
+          "2063": {
+            "hits": 4757,
+            "source": "let contribution = sum_at_z.sub_mul(&sum_at_x, inverse)?;"
+          }
+        }
+      },
+      "fri/src/two_adic_pcs.rs": {
+        "source_sha256": "f54cbe9e760a85c6c5ad13ae6bef013acf42089e0736b465c4cf62ac1c83e164",
+        "lines": {
+          "999": {
+            "hits": 0,
+            "source": "return Err(invalid().into());"
+          },
+          "1008": {
+            "hits": 0,
+            "source": "return Err(invalid().into());"
+          },
+          "1017": {
+            "hits": 0,
+            "source": "return Err(invalid().into());"
+          }
+        }
+      }
+    }
+  }
+}

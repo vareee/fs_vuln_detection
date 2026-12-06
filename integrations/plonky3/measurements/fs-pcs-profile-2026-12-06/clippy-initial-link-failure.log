@@ -1,0 +1,356 @@
+    Checking cfg-if v1.0.5
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling autocfg v1.5.1
+   Compiling serde_core v1.0.229
+    Checking zeroize v1.9.1
+   Compiling serde v1.0.229
+   Compiling libc v0.2.191
+   Compiling num-traits v0.2.19
+   Compiling syn v3.0.9
+   Compiling version_check v0.9.5
+    Checking num-integer v0.1.47
+   Compiling generic-array v0.14.7
+   Compiling syn v2.0.119
+    Checking rand_core v0.10.1
+    Checking cpufeatures v0.3.1
+   Compiling paste v1.0.15
+    Checking chacha20 v0.10.2
+    Checking tracing-core v0.1.36
+   Compiling thiserror v2.0.21
+    Checking typenum v1.20.1
+    Checking p3-maybe-rayon v0.8.0 (/home/vare/projets/plonky3-fs-inspection/maybe-rayon)
+    Checking pin-project-lite v0.2.17
+    Checking either v1.19.0
+    Checking itertools v0.15.0
+   Compiling serde_derive v1.0.229
+   Compiling thiserror-impl v2.0.21
+error: linking with `cc` failed: exit status: 1
+  |
+  = note:  "cc" "-Wl,--version-script=/tmp/fs-pcs-profile-2026-12-06/target/debug/deps/rustcxZkW5E/list" "-Wl,--no-undefined-version" "-m64" "/tmp/fs-pcs-profile-2026-12-06/target/debug/deps/rustcxZkW5E/symbols.o" "<8 object files omitted>" "/tmp/fs-pcs-profile-2026-12-06/target/debug/deps/rustcxZkW5E/rmeta.o" "<1 object files omitted>" "-Wl,--as-needed" "-Wl,-Bstatic" "<sysroot>/lib/rustlib/x86_64-unknown-linux-gnu/lib/{libproc_macro-*,librustc_literal_escaper-*,libstd-*,libpanic_unwind-*,libobject-*,libmemchr-*,libaddr2line-*,libgimli-*,libcfg_if-*,librustc_demangle-*,libstd_detect-*,libhashbrown-*,librustc_std_workspace_alloc-*,libminiz_oxide-*,libadler2-*,libunwind-*,liblibc-*,librustc_std_workspace_core-*,liballoc-*,libcore-*,libcompiler_builtins-*}.rlib" "-Wl,-Bdynamic" "-lgcc_s" "-lutil" "-lrt" "-lpthread" "-lm" "-ldl" "-lc" "-L" "/tmp/fs-pcs-profile-2026-12-06/target/debug/deps/rustcxZkW5E/raw-dylibs" "-B<sysroot>/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld" "-fuse-ld=lld" "-Wl,--eh-frame-hdr" "-Wl,-z,noexecstack" "-L" "<sysroot>/lib/rustlib/x86_64-unknown-linux-gnu/lib" "-o" "/tmp/fs-pcs-profile-2026-12-06/target/debug/deps/libpaste-49c85b5622e77fc3.so" "-Wl,--gc-sections" "-shared" "-Wl,-z,relro,-z,now" "-nodefaultlibs"
+  = note: some arguments are omitted. use `--verbose` to show all linker arguments
+  = note: rust-lld: error: relocation R_X86_64_64 cannot be used against local symbol; recompile with -fPIC
+          >>> defined in /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/paste-49c85b5622e77fc3.paste.865315351dd191db-cgu.0.rcgu.o
+          >>> referenced by ub_checks.rs:78 (/home/vare/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ub_checks.rs:78)
+          >>>               /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/paste-49c85b5622e77fc3.paste.865315351dd191db-cgu.0.rcgu.o:(_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$::size_hint::h4ebdd38b55bb1c42)
+          
+          rust-lld: error: relocation R_X86_64_32S cannot be used against local symbol; recompile with -fPIC
+          >>> defined in /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/paste-49c85b5622e77fc3.paste.865315351dd191db-cgu.6.rcgu.o
+          >>> referenced by spec_from_iter_nested.rs:57 (/home/vare/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/spec_from_iter_nested.rs:57)
+          >>>               /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/paste-49c85b5622e77fc3.paste.865315351dd191db-cgu.6.rcgu.o:(_$LT$alloc..vec..Vec$LT$T$GT$$u20$as$u20$alloc..vec..spec_from_iter_nested..SpecFromIterNested$LT$T$C$I$GT$$GT$::from_iter::heae944da09832436)
+          
+          rust-lld: error: relocation R_X86_64_32 cannot be used against symbol 'rust_eh_personality'; recompile with -fPIC
+          >>> defined in /home/vare/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/libstd-d1237ef7159db0a2.rlib(std-d1237ef7159db0a2.std.e28293b1aa0f68bd-cgu.0.rcgu.o)
+          >>> referenced by paste.865315351dd191db-cgu.0
+          >>>               /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/paste-49c85b5622e77fc3.paste.865315351dd191db-cgu.0.rcgu.o:(.eh_frame+0x72db)
+          
+          rust-lld: error: relocation R_X86_64_64 cannot be used against local symbol; recompile with -fPIC
+          >>> defined in /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/paste-49c85b5622e77fc3.paste.865315351dd191db-cgu.0.rcgu.o
+          >>> referenced by ub_checks.rs:78 (/home/vare/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ub_checks.rs:78)
+          >>>               /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/paste-49c85b5622e77fc3.paste.865315351dd191db-cgu.0.rcgu.o:(_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$::size_hint::h63f70ba66125b38e)
+          
+          rust-lld: error: relocation R_X86_64_32 cannot be used against local symbol; recompile with -fPIC
+          >>> defined in /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/paste-49c85b5622e77fc3.paste.865315351dd191db-cgu.0.rcgu.o
+          >>> referenced by paste.865315351dd191db-cgu.0
+          >>>               /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/paste-49c85b5622e77fc3.paste.865315351dd191db-cgu.0.rcgu.o:(.eh_frame+0x72f9)
+          
+          rust-lld: error: relocation R_X86_64_32 cannot be used against local symbol; recompile with -fPIC
+          >>> defined in /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/paste-49c85b5622e77fc3.paste.865315351dd191db-cgu.6.rcgu.o
+          >>> referenced by spec_from_iter_nested.rs:57 (/home/vare/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/spec_from_iter_nested.rs:57)
+          >>>               /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/paste-49c85b5622e77fc3.paste.865315351dd191db-cgu.6.rcgu.o:(_$LT$alloc..vec..Vec$LT$T$GT$$u20$as$u20$alloc..vec..spec_from_iter_nested..SpecFromIterNested$LT$T$C$I$GT$$GT$::from_iter::heae944da09832436)
+          
+          rust-lld: error: relocation R_X86_64_32 cannot be used against local symbol; recompile with -fPIC
+          >>> defined in /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/paste-49c85b5622e77fc3.paste.865315351dd191db-cgu.0.rcgu.o
+          >>> referenced by paste.865315351dd191db-cgu.0
+          >>>               /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/paste-49c85b5622e77fc3.paste.865315351dd191db-cgu.0.rcgu.o:(.eh_frame+0x7321)
+          
+          rust-lld: error: relocation R_X86_64_32S cannot be used against local symbol; recompile with -fPIC
+          >>> defined in /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/paste-49c85b5622e77fc3.paste.865315351dd191db-cgu.3.rcgu.o
+          >>> referenced by lib.rs:681 (/home/vare/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/proc_macro/src/lib.rs:681)
+          >>>               /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/paste-49c85b5622e77fc3.paste.865315351dd191db-cgu.3.rcgu.o:(proc_macro::TokenTree::span::hd8cd785911e6a3de)
+          
+          rust-lld: error: relocation R_X86_64_32 cannot be used against local symbol; recompile with -fPIC
+          >>> defined in /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/paste-49c85b5622e77fc3.paste.865315351dd191db-cgu.0.rcgu.o
+          >>> referenced by paste.865315351dd191db-cgu.0
+          >>>               /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/paste-49c85b5622e77fc3.paste.865315351dd191db-cgu.0.rcgu.o:(.eh_frame+0x7349)
+          
+          rust-lld: error: relocation R_X86_64_64 cannot be used against local symbol; recompile with -fPIC
+          >>> defined in /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/paste-49c85b5622e77fc3.paste.865315351dd191db-cgu.3.rcgu.o
+          >>> referenced by paste.865315351dd191db-cgu.3
+          >>>               /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/paste-49c85b5622e77fc3.paste.865315351dd191db-cgu.3.rcgu.o:(.rodata._ZN10proc_macro9TokenTree4span17hd8cd785911e6a3deE+0x0)
+          
+          rust-lld: error: relocation R_X86_64_64 cannot be used against local symbol; recompile with -fPIC
+          >>> defined in /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/paste-49c85b5622e77fc3.paste.865315351dd191db-cgu.3.rcgu.o
+          >>> referenced by paste.865315351dd191db-cgu.3
+          >>>               /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/paste-49c85b5622e77fc3.paste.865315351dd191db-cgu.3.rcgu.o:(.rodata._ZN10proc_macro9TokenTree4span17hd8cd785911e6a3deE+0x8)
+          
+          rust-lld: error: relocation R_X86_64_32 cannot be used against local symbol; recompile with -fPIC
+          >>> defined in /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/paste-49c85b5622e77fc3.paste.865315351dd191db-cgu.0.rcgu.o
+          >>> referenced by paste.865315351dd191db-cgu.0
+          >>>               /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/paste-49c85b5622e77fc3.paste.865315351dd191db-cgu.0.rcgu.o:(.eh_frame+0x7371)
+          
+          rust-lld: error: relocation R_X86_64_64 cannot be used against local symbol; recompile with -fPIC
+          >>> defined in /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/paste-49c85b5622e77fc3.paste.865315351dd191db-cgu.0.rcgu.o
+          >>> referenced by ub_checks.rs:78 (/home/vare/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ub_checks.rs:78)
+          >>>               /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/paste-49c85b5622e77fc3.paste.865315351dd191db-cgu.0.rcgu.o:(_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$::size_hint::he07d91629167f3f3)
+          
+          rust-lld: error: relocation R_X86_64_32S cannot be used against local symbol; recompile with -fPIC
+          >>> defined in /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/paste-49c85b5622e77fc3.paste.865315351dd191db-cgu.5.rcgu.o
+          >>> referenced by repr_bitpacked.rs:249 (/home/vare/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/io/error/repr_bitpacked.rs:249)
+          >>>               /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/paste-49c85b5622e77fc3.paste.865315351dd191db-cgu.5.rcgu.o:(std::io::error::repr_bitpacked::decode_repr::h258ca06216107ec8)
+          
+          rust-lld: error: relocation R_X86_64_64 cannot be used against local symbol; recompile with -fPIC
+          >>> defined in /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/paste-49c85b5622e77fc3.paste.865315351dd191db-cgu.0.rcgu.o
+          >>> referenced by ub_checks.rs:78 (/home/vare/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ub_checks.rs:78)
+          >>>               /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/paste-49c85b5622e77fc3.paste.865315351dd191db-cgu.0.rcgu.o:(_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$::size_hint::hec9543fee0c78fbc)
+          
+          rust-lld: error: relocation R_X86_64_32 cannot be used against local symbol; recompile with -fPIC
+          >>> defined in /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/paste-49c85b5622e77fc3.paste.865315351dd191db-cgu.0.rcgu.o
+          >>> referenced by paste.865315351dd191db-cgu.0
+          >>>               /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/paste-49c85b5622e77fc3.paste.865315351dd191db-cgu.0.rcgu.o:(.eh_frame+0x7399)
+          
+          rust-lld: error: relocation R_X86_64_32 cannot be used against local symbol; recompile with -fPIC
+          >>> defined in /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/paste-49c85b5622e77fc3.paste.865315351dd191db-cgu.5.rcgu.o
+          >>> referenced by repr_bitpacked.rs:281 (/home/vare/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/io/error/repr_bitpacked.rs:281)
+          >>>               /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/paste-49c85b5622e77fc3.paste.865315351dd191db-cgu.5.rcgu.o:(std::io::error::repr_bitpacked::decode_repr::h258ca06216107ec8)
+          
+          rust-lld: error: relocation R_X86_64_64 cannot be used against local symbol; recompile with -fPIC
+          >>> defined in /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/paste-49c85b5622e77fc3.paste.865315351dd191db-cgu.1.rcgu.o
+          >>> referenced by ub_checks.rs:70 (/home/vare/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ub_checks.rs:70)
+          >>>               /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/paste-49c85b5622e77fc3.paste.865315351dd191db-cgu.1.rcgu.o:(core::hint::assert_unchecked::precondition_check::h31fa63fbbf1c39d3)
+          
+          rust-lld: error: relocation R_X86_64_64 cannot be used against local symbol; recompile with -fPIC
+          >>> defined in /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/paste-49c85b5622e77fc3.paste.865315351dd191db-cgu.3.rcgu.o
+          >>> referenced by paste.865315351dd191db-cgu.3
+          >>>               /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/paste-49c85b5622e77fc3.paste.865315351dd191db-cgu.3.rcgu.o:(.rodata._ZN10proc_macro9TokenTree4span17hd8cd785911e6a3deE+0x10)
+          
+          rust-lld: error: relocation R_X86_64_32 cannot be used against local symbol; recompile with -fPIC
+          >>> defined in /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/paste-49c85b5622e77fc3.paste.865315351dd191db-cgu.5.rcgu.o
+          >>> referenced by repr_bitpacked.rs:281 (/home/vare/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/io/error/repr_bitpacked.rs:281)
+          >>>               /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/paste-49c85b5622e77fc3.paste.865315351dd191db-cgu.5.rcgu.o:(std::io::error::repr_bitpacked::decode_repr::h258ca06216107ec8)
+          
+          rust-lld: error: too many errors emitted, stopping now (use --error-limit=0 to see all errors)
+          collect2: error: ld returned 1 exit status
+          
+
+error: could not compile `paste` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: linking with `cc` failed: exit status: 1
+  |
+  = note:  "cc" "-Wl,--version-script=/tmp/fs-pcs-profile-2026-12-06/target/debug/deps/rustcJqhhtJ/list" "-Wl,--no-undefined-version" "-m64" "/tmp/fs-pcs-profile-2026-12-06/target/debug/deps/rustcJqhhtJ/symbols.o" "<16 object files omitted>" "/tmp/fs-pcs-profile-2026-12-06/target/debug/deps/rustcJqhhtJ/rmeta.o" "<1 object files omitted>" "-Wl,--as-needed" "-Wl,-Bstatic" "/tmp/fs-pcs-profile-2026-12-06/target/debug/deps/{libsyn-26b56b4a1afe636d,libquote-2001794d9a4bb659,libproc_macro2-453d833b016776cf,libunicode_ident-31b98ed5a93d59e2}.rlib" "<sysroot>/lib/rustlib/x86_64-unknown-linux-gnu/lib/{libproc_macro-*,librustc_literal_escaper-*,libstd-*,libpanic_unwind-*,libobject-*,libmemchr-*,libaddr2line-*,libgimli-*,libcfg_if-*,librustc_demangle-*,libstd_detect-*,libhashbrown-*,librustc_std_workspace_alloc-*,libminiz_oxide-*,libadler2-*,libunwind-*,liblibc-*,librustc_std_workspace_core-*,liballoc-*,libcore-*,libcompiler_builtins-*}.rlib" "-Wl,-Bdynamic" "-lgcc_s" "-lutil" "-lrt" "-lpthread" "-lm" "-ldl" "-lc" "-L" "/tmp/fs-pcs-profile-2026-12-06/target/debug/deps/rustcJqhhtJ/raw-dylibs" "-B<sysroot>/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld" "-fuse-ld=lld" "-Wl,--eh-frame-hdr" "-Wl,-z,noexecstack" "-L" "<sysroot>/lib/rustlib/x86_64-unknown-linux-gnu/lib" "-o" "/tmp/fs-pcs-profile-2026-12-06/target/debug/deps/libthiserror_impl-6c43b1142bcec3ca.so" "-Wl,--gc-sections" "-shared" "-Wl,-z,relro,-z,now" "-nodefaultlibs"
+  = note: some arguments are omitted. use `--verbose` to show all linker arguments
+  = note: rust-lld: error: relocation R_X86_64_32 cannot be used against local symbol; recompile with -fPIC
+          >>> defined in /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/thiserror_impl-6c43b1142bcec3ca.thiserror_impl.fb0443f0ec295e9c-cgu.01.rcgu.o
+          >>> referenced by expand.rs:519 (src/expand.rs:519)
+          >>>               /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/thiserror_impl-6c43b1142bcec3ca.thiserror_impl.fb0443f0ec295e9c-cgu.01.rcgu.o:(thiserror_impl::expand::fields_pat::_$u7b$$u7b$closure$u7d$$u7d$::h401e0623dfda2667)
+          
+          rust-lld: error: relocation R_X86_64_64 cannot be used against local symbol; recompile with -fPIC
+          >>> defined in /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/thiserror_impl-6c43b1142bcec3ca.thiserror_impl.fb0443f0ec295e9c-cgu.08.rcgu.o
+          >>> referenced by fmt.rs:290 (src/fmt.rs:290)
+          >>>               /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/thiserror_impl-6c43b1142bcec3ca.thiserror_impl.fb0443f0ec295e9c-cgu.08.rcgu.o:(thiserror_impl::fmt::take_ident::hfb190fc1f9b39247)
+          
+          rust-lld: error: relocation R_X86_64_32 cannot be used against local symbol; recompile with -fPIC
+          >>> defined in /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/thiserror_impl-6c43b1142bcec3ca.thiserror_impl.fb0443f0ec295e9c-cgu.08.rcgu.o
+          >>> referenced by fmt.rs:263 (src/fmt.rs:263)
+          >>>               /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/thiserror_impl-6c43b1142bcec3ca.thiserror_impl.fb0443f0ec295e9c-cgu.08.rcgu.o:(thiserror_impl::fmt::is_syn_full::hb22ca311d0ceceef)
+          
+          rust-lld: error: relocation R_X86_64_32 cannot be used against local symbol; recompile with -fPIC
+          >>> defined in /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/thiserror_impl-6c43b1142bcec3ca.thiserror_impl.fb0443f0ec295e9c-cgu.08.rcgu.o
+          >>> referenced by fmt.rs:263 (src/fmt.rs:263)
+          >>>               /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/thiserror_impl-6c43b1142bcec3ca.thiserror_impl.fb0443f0ec295e9c-cgu.08.rcgu.o:(thiserror_impl::fmt::is_syn_full::hb22ca311d0ceceef)
+          
+          rust-lld: error: relocation R_X86_64_32 cannot be used against local symbol; recompile with -fPIC
+          >>> defined in /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/thiserror_impl-6c43b1142bcec3ca.thiserror_impl.fb0443f0ec295e9c-cgu.08.rcgu.o
+          >>> referenced by fmt.rs:269 (src/fmt.rs:269)
+          >>>               /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/thiserror_impl-6c43b1142bcec3ca.thiserror_impl.fb0443f0ec295e9c-cgu.08.rcgu.o:(thiserror_impl::fmt::is_syn_full::hb22ca311d0ceceef)
+          
+          rust-lld: error: relocation R_X86_64_32 cannot be used against local symbol; recompile with -fPIC
+          >>> defined in /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/thiserror_impl-6c43b1142bcec3ca.thiserror_impl.fb0443f0ec295e9c-cgu.08.rcgu.o
+          >>> referenced by fmt.rs:269 (src/fmt.rs:269)
+          >>>               /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/thiserror_impl-6c43b1142bcec3ca.thiserror_impl.fb0443f0ec295e9c-cgu.08.rcgu.o:(thiserror_impl::fmt::is_syn_full::hb22ca311d0ceceef)
+          
+          rust-lld: error: relocation R_X86_64_64 cannot be used against local symbol; recompile with -fPIC
+          >>> defined in /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/thiserror_impl-6c43b1142bcec3ca.thiserror_impl.fb0443f0ec295e9c-cgu.07.rcgu.o
+          >>> referenced by option.rs:968 (/home/vare/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:968)
+          >>>               /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/thiserror_impl-6c43b1142bcec3ca.thiserror_impl.fb0443f0ec295e9c-cgu.07.rcgu.o:(_$LT$alloc..collections..btree..map..BTreeMap$LT$K$C$V$C$A$GT$$u20$as$u20$core..ops..index..Index$LT$$RF$Q$GT$$GT$::index::hf5802cd7a288928d)
+          
+          rust-lld: error: relocation R_X86_64_32 cannot be used against local symbol; recompile with -fPIC
+          >>> defined in /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/thiserror_impl-6c43b1142bcec3ca.thiserror_impl.fb0443f0ec295e9c-cgu.08.rcgu.o
+          >>> referenced by result.rs:1233 (/home/vare/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:1233)
+          >>>               /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/thiserror_impl-6c43b1142bcec3ca.thiserror_impl.fb0443f0ec295e9c-cgu.08.rcgu.o:(thiserror_impl::fmt::explicit_named_args::h00a55095656fbc71)
+          
+          rust-lld: error: relocation R_X86_64_32 cannot be used against local symbol; recompile with -fPIC
+          >>> defined in /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/thiserror_impl-6c43b1142bcec3ca.thiserror_impl.fb0443f0ec295e9c-cgu.08.rcgu.o
+          >>> referenced by result.rs:1233 (/home/vare/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:1233)
+          >>>               /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/thiserror_impl-6c43b1142bcec3ca.thiserror_impl.fb0443f0ec295e9c-cgu.08.rcgu.o:(thiserror_impl::fmt::explicit_named_args::h00a55095656fbc71)
+          
+          rust-lld: error: relocation R_X86_64_32 cannot be used against local symbol; recompile with -fPIC
+          >>> defined in /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/thiserror_impl-6c43b1142bcec3ca.thiserror_impl.fb0443f0ec295e9c-cgu.08.rcgu.o
+          >>> referenced by result.rs:1233 (/home/vare/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:1233)
+          >>>               /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/thiserror_impl-6c43b1142bcec3ca.thiserror_impl.fb0443f0ec295e9c-cgu.08.rcgu.o:(thiserror_impl::fmt::explicit_named_args::h00a55095656fbc71)
+          
+          rust-lld: error: relocation R_X86_64_64 cannot be used against local symbol; recompile with -fPIC
+          >>> defined in /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/thiserror_impl-6c43b1142bcec3ca.thiserror_impl.fb0443f0ec295e9c-cgu.07.rcgu.o
+          >>> referenced by option.rs:971 (/home/vare/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:971)
+          >>>               /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/thiserror_impl-6c43b1142bcec3ca.thiserror_impl.fb0443f0ec295e9c-cgu.07.rcgu.o:(_$LT$alloc..collections..btree..map..BTreeMap$LT$K$C$V$C$A$GT$$u20$as$u20$core..ops..index..Index$LT$$RF$Q$GT$$GT$::index::hf5802cd7a288928d)
+          
+          rust-lld: error: relocation R_X86_64_32S cannot be used against local symbol; recompile with -fPIC
+          >>> defined in /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/thiserror_impl-6c43b1142bcec3ca.thiserror_impl.fb0443f0ec295e9c-cgu.02.rcgu.o
+          >>> referenced by uint_macros.rs:1162 (/home/vare/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/num/uint_macros.rs:1162)
+          >>>               /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/thiserror_impl-6c43b1142bcec3ca.thiserror_impl.fb0443f0ec295e9c-cgu.02.rcgu.o:(hashbrown::raw::TableLayout::calculate_layout_for::h587c7ec7f392aa67)
+          
+          rust-lld: error: relocation R_X86_64_32 cannot be used against local symbol; recompile with -fPIC
+          >>> defined in /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/thiserror_impl-6c43b1142bcec3ca.thiserror_impl.fb0443f0ec295e9c-cgu.08.rcgu.o
+          >>> referenced by fmt.rs:200 (src/fmt.rs:200)
+          >>>               /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/thiserror_impl-6c43b1142bcec3ca.thiserror_impl.fb0443f0ec295e9c-cgu.08.rcgu.o:(thiserror_impl::fmt::try_explicit_named_args::h29ee9daa416d1acb)
+          
+          rust-lld: error: relocation R_X86_64_32 cannot be used against local symbol; recompile with -fPIC
+          >>> defined in /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/thiserror_impl-6c43b1142bcec3ca.thiserror_impl.fb0443f0ec295e9c-cgu.08.rcgu.o
+          >>> referenced by fmt.rs:207 (src/fmt.rs:207)
+          >>>               /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/thiserror_impl-6c43b1142bcec3ca.thiserror_impl.fb0443f0ec295e9c-cgu.08.rcgu.o:(thiserror_impl::fmt::try_explicit_named_args::h29ee9daa416d1acb)
+          
+          rust-lld: error: relocation R_X86_64_32S cannot be used against symbol '.Lanon.258bad48d81a69195afdb6445622c62e.0'; recompile with -fPIC
+          >>> defined in /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/thiserror_impl-6c43b1142bcec3ca.thiserror_impl.fb0443f0ec295e9c-cgu.02.rcgu.o
+          >>> referenced by uint_macros.rs:1162 (/home/vare/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/num/uint_macros.rs:1162)
+          >>>               /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/thiserror_impl-6c43b1142bcec3ca.thiserror_impl.fb0443f0ec295e9c-cgu.02.rcgu.o:(hashbrown::raw::TableLayout::calculate_layout_for::h587c7ec7f392aa67)
+          
+          rust-lld: error: relocation R_X86_64_32 cannot be used against local symbol; recompile with -fPIC
+          >>> defined in /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/thiserror_impl-6c43b1142bcec3ca.thiserror_impl.fb0443f0ec295e9c-cgu.08.rcgu.o
+          >>> referenced by fmt.rs:208 (src/fmt.rs:208)
+          >>>               /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/thiserror_impl-6c43b1142bcec3ca.thiserror_impl.fb0443f0ec295e9c-cgu.08.rcgu.o:(thiserror_impl::fmt::try_explicit_named_args::h29ee9daa416d1acb)
+          
+          rust-lld: error: relocation R_X86_64_32S cannot be used against local symbol; recompile with -fPIC
+          >>> defined in /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/thiserror_impl-6c43b1142bcec3ca.thiserror_impl.fb0443f0ec295e9c-cgu.02.rcgu.o
+          >>> referenced by uint_macros.rs:770 (/home/vare/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/num/uint_macros.rs:770)
+          >>>               /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/thiserror_impl-6c43b1142bcec3ca.thiserror_impl.fb0443f0ec295e9c-cgu.02.rcgu.o:(hashbrown::raw::TableLayout::calculate_layout_for::h587c7ec7f392aa67)
+          
+          rust-lld: error: relocation R_X86_64_64 cannot be used against local symbol; recompile with -fPIC
+          >>> defined in /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/thiserror_impl-6c43b1142bcec3ca.thiserror_impl.fb0443f0ec295e9c-cgu.07.rcgu.o
+          >>> referenced by prop.rs:105 (src/prop.rs:105)
+          >>>               /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/thiserror_impl-6c43b1142bcec3ca.thiserror_impl.fb0443f0ec295e9c-cgu.07.rcgu.o:(thiserror_impl::prop::source_field::hec4a59c727a9b9c2)
+          
+          rust-lld: error: relocation R_X86_64_32 cannot be used against local symbol; recompile with -fPIC
+          >>> defined in /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/thiserror_impl-6c43b1142bcec3ca.thiserror_impl.fb0443f0ec295e9c-cgu.08.rcgu.o
+          >>> referenced by fmt.rs:218 (src/fmt.rs:218)
+          >>>               /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/thiserror_impl-6c43b1142bcec3ca.thiserror_impl.fb0443f0ec295e9c-cgu.08.rcgu.o:(thiserror_impl::fmt::try_explicit_named_args::h29ee9daa416d1acb)
+          
+          rust-lld: error: relocation R_X86_64_32S cannot be used against symbol '.Lanon.258bad48d81a69195afdb6445622c62e.0'; recompile with -fPIC
+          >>> defined in /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/thiserror_impl-6c43b1142bcec3ca.thiserror_impl.fb0443f0ec295e9c-cgu.02.rcgu.o
+          >>> referenced by uint_macros.rs:770 (/home/vare/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/num/uint_macros.rs:770)
+          >>>               /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/thiserror_impl-6c43b1142bcec3ca.thiserror_impl.fb0443f0ec295e9c-cgu.02.rcgu.o:(hashbrown::raw::TableLayout::calculate_layout_for::h587c7ec7f392aa67)
+          
+          rust-lld: error: too many errors emitted, stopping now (use --error-limit=0 to see all errors)
+          collect2: error: ld returned 1 exit status
+          
+
+error: could not compile `thiserror-impl` (lib) due to 1 previous error
+error: linking with `cc` failed: exit status: 1
+  |
+  = note:  "cc" "-Wl,--version-script=/tmp/fs-pcs-profile-2026-12-06/target/debug/deps/rustcxuGOZx/list" "-Wl,--no-undefined-version" "-m64" "/tmp/fs-pcs-profile-2026-12-06/target/debug/deps/rustcxuGOZx/symbols.o" "<16 object files omitted>" "/tmp/fs-pcs-profile-2026-12-06/target/debug/deps/rustcxuGOZx/rmeta.o" "<1 object files omitted>" "-Wl,--as-needed" "-Wl,-Bstatic" "/tmp/fs-pcs-profile-2026-12-06/target/debug/deps/{libsyn-26b56b4a1afe636d,libquote-2001794d9a4bb659,libproc_macro2-453d833b016776cf,libunicode_ident-31b98ed5a93d59e2}.rlib" "<sysroot>/lib/rustlib/x86_64-unknown-linux-gnu/lib/{libproc_macro-*,librustc_literal_escaper-*,libstd-*,libpanic_unwind-*,libobject-*,libmemchr-*,libaddr2line-*,libgimli-*,libcfg_if-*,librustc_demangle-*,libstd_detect-*,libhashbrown-*,librustc_std_workspace_alloc-*,libminiz_oxide-*,libadler2-*,libunwind-*,liblibc-*,librustc_std_workspace_core-*,liballoc-*,libcore-*,libcompiler_builtins-*}.rlib" "-Wl,-Bdynamic" "-lgcc_s" "-lutil" "-lrt" "-lpthread" "-lm" "-ldl" "-lc" "-L" "/tmp/fs-pcs-profile-2026-12-06/target/debug/deps/rustcxuGOZx/raw-dylibs" "-B<sysroot>/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld" "-fuse-ld=lld" "-Wl,--eh-frame-hdr" "-Wl,-z,noexecstack" "-L" "<sysroot>/lib/rustlib/x86_64-unknown-linux-gnu/lib" "-o" "/tmp/fs-pcs-profile-2026-12-06/target/debug/deps/libserde_derive-2859c34333b5eb80.so" "-Wl,--gc-sections" "-shared" "-Wl,-z,relro,-z,now" "-nodefaultlibs"
+  = note: some arguments are omitted. use `--verbose` to show all linker arguments
+  = note: rust-lld: error: relocation R_X86_64_64 cannot be used against local symbol; recompile with -fPIC
+          >>> defined in /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/libproc_macro2-453d833b016776cf.rlib(proc_macro2-453d833b016776cf.proc_macro2.84e758426be2a102-cgu.5.rcgu.o)
+          >>> referenced by ub_checks.rs:78 (/home/vare/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ub_checks.rs:78)
+          >>>               proc_macro2-453d833b016776cf.proc_macro2.84e758426be2a102-cgu.5.rcgu.o:(_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$::size_hint::hd1d2fc930a5bedd1) in archive /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/libproc_macro2-453d833b016776cf.rlib
+          
+          rust-lld: error: relocation R_X86_64_64 cannot be used against local symbol; recompile with -fPIC
+          >>> defined in /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/libproc_macro2-453d833b016776cf.rlib(proc_macro2-453d833b016776cf.proc_macro2.84e758426be2a102-cgu.3.rcgu.o)
+          >>> referenced by parse.rs:273 (src/parse.rs:273)
+          >>>               proc_macro2-453d833b016776cf.proc_macro2.84e758426be2a102-cgu.3.rcgu.o:(proc_macro2::parse::leaf_token::h74c0a823eda69e04) in archive /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/libproc_macro2-453d833b016776cf.rlib
+          
+          rust-lld: error: relocation R_X86_64_64 cannot be used against local symbol; recompile with -fPIC
+          >>> defined in /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/libproc_macro2-453d833b016776cf.rlib(proc_macro2-453d833b016776cf.proc_macro2.84e758426be2a102-cgu.3.rcgu.o)
+          >>> referenced by parse.rs:274 (src/parse.rs:274)
+          >>>               proc_macro2-453d833b016776cf.proc_macro2.84e758426be2a102-cgu.3.rcgu.o:(proc_macro2::parse::leaf_token::h74c0a823eda69e04) in archive /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/libproc_macro2-453d833b016776cf.rlib
+          
+          rust-lld: error: relocation R_X86_64_64 cannot be used against local symbol; recompile with -fPIC
+          >>> defined in /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/libproc_macro2-453d833b016776cf.rlib(proc_macro2-453d833b016776cf.proc_macro2.84e758426be2a102-cgu.3.rcgu.o)
+          >>> referenced by parse.rs:275 (src/parse.rs:275)
+          >>>               proc_macro2-453d833b016776cf.proc_macro2.84e758426be2a102-cgu.3.rcgu.o:(proc_macro2::parse::leaf_token::h74c0a823eda69e04) in archive /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/libproc_macro2-453d833b016776cf.rlib
+          
+          rust-lld: error: relocation R_X86_64_64 cannot be used against local symbol; recompile with -fPIC
+          >>> defined in /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/libproc_macro2-453d833b016776cf.rlib(proc_macro2-453d833b016776cf.proc_macro2.84e758426be2a102-cgu.3.rcgu.o)
+          >>> referenced by parse.rs:900 (src/parse.rs:900)
+          >>>               proc_macro2-453d833b016776cf.proc_macro2.84e758426be2a102-cgu.3.rcgu.o:(proc_macro2::parse::punct_char::h228e8dbbdedd456b) in archive /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/libproc_macro2-453d833b016776cf.rlib
+          
+          rust-lld: error: relocation R_X86_64_64 cannot be used against local symbol; recompile with -fPIC
+          >>> defined in /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/libproc_macro2-453d833b016776cf.rlib(proc_macro2-453d833b016776cf.proc_macro2.84e758426be2a102-cgu.3.rcgu.o)
+          >>> referenced by parse.rs:891 (src/parse.rs:891)
+          >>>               proc_macro2-453d833b016776cf.proc_macro2.84e758426be2a102-cgu.3.rcgu.o:(proc_macro2::parse::punct_char::h228e8dbbdedd456b) in archive /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/libproc_macro2-453d833b016776cf.rlib
+          
+          rust-lld: error: relocation R_X86_64_64 cannot be used against local symbol; recompile with -fPIC
+          >>> defined in /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/libproc_macro2-453d833b016776cf.rlib(proc_macro2-453d833b016776cf.proc_macro2.84e758426be2a102-cgu.3.rcgu.o)
+          >>> referenced by parse.rs:891 (src/parse.rs:891)
+          >>>               proc_macro2-453d833b016776cf.proc_macro2.84e758426be2a102-cgu.3.rcgu.o:(proc_macro2::parse::punct_char::h228e8dbbdedd456b) in archive /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/libproc_macro2-453d833b016776cf.rlib
+          
+          rust-lld: error: relocation R_X86_64_64 cannot be used against local symbol; recompile with -fPIC
+          >>> defined in /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/libproc_macro2-453d833b016776cf.rlib(proc_macro2-453d833b016776cf.proc_macro2.84e758426be2a102-cgu.3.rcgu.o)
+          >>> referenced by parse.rs:901 (src/parse.rs:901)
+          >>>               proc_macro2-453d833b016776cf.proc_macro2.84e758426be2a102-cgu.3.rcgu.o:(proc_macro2::parse::punct_char::h228e8dbbdedd456b) in archive /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/libproc_macro2-453d833b016776cf.rlib
+          
+          rust-lld: error: relocation R_X86_64_64 cannot be used against local symbol; recompile with -fPIC
+          >>> defined in /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/libproc_macro2-453d833b016776cf.rlib(proc_macro2-453d833b016776cf.proc_macro2.84e758426be2a102-cgu.3.rcgu.o)
+          >>> referenced by parse.rs:414 (src/parse.rs:414)
+          >>>               proc_macro2-453d833b016776cf.proc_macro2.84e758426be2a102-cgu.3.rcgu.o:(proc_macro2::parse::raw_string::h1c77a5363b9f7d3a) in archive /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/libproc_macro2-453d833b016776cf.rlib
+          
+          rust-lld: error: relocation R_X86_64_64 cannot be used against local symbol; recompile with -fPIC
+          >>> defined in /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/libproc_macro2-453d833b016776cf.rlib(proc_macro2-453d833b016776cf.proc_macro2.84e758426be2a102-cgu.3.rcgu.o)
+          >>> referenced by parse.rs:418 (src/parse.rs:418)
+          >>>               proc_macro2-453d833b016776cf.proc_macro2.84e758426be2a102-cgu.3.rcgu.o:(proc_macro2::parse::raw_string::h1c77a5363b9f7d3a) in archive /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/libproc_macro2-453d833b016776cf.rlib
+          
+          rust-lld: error: relocation R_X86_64_64 cannot be used against local symbol; recompile with -fPIC
+          >>> defined in /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/libproc_macro2-453d833b016776cf.rlib(proc_macro2-453d833b016776cf.proc_macro2.84e758426be2a102-cgu.3.rcgu.o)
+          >>> referenced by parse.rs:418 (src/parse.rs:418)
+          >>>               proc_macro2-453d833b016776cf.proc_macro2.84e758426be2a102-cgu.3.rcgu.o:(proc_macro2::parse::raw_string::h1c77a5363b9f7d3a) in archive /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/libproc_macro2-453d833b016776cf.rlib
+          
+          rust-lld: error: relocation R_X86_64_64 cannot be used against local symbol; recompile with -fPIC
+          >>> defined in /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/libproc_macro2-453d833b016776cf.rlib(proc_macro2-453d833b016776cf.proc_macro2.84e758426be2a102-cgu.3.rcgu.o)
+          >>> referenced by parse.rs:419 (src/parse.rs:419)
+          >>>               proc_macro2-453d833b016776cf.proc_macro2.84e758426be2a102-cgu.3.rcgu.o:(proc_macro2::parse::raw_string::h1c77a5363b9f7d3a) in archive /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/libproc_macro2-453d833b016776cf.rlib
+          
+          rust-lld: error: relocation R_X86_64_64 cannot be used against local symbol; recompile with -fPIC
+          >>> defined in /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/libproc_macro2-453d833b016776cf.rlib(proc_macro2-453d833b016776cf.proc_macro2.84e758426be2a102-cgu.3.rcgu.o)
+          >>> referenced by parse.rs:419 (src/parse.rs:419)
+          >>>               proc_macro2-453d833b016776cf.proc_macro2.84e758426be2a102-cgu.3.rcgu.o:(proc_macro2::parse::raw_string::h1c77a5363b9f7d3a) in archive /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/libproc_macro2-453d833b016776cf.rlib
+          
+          rust-lld: error: relocation R_X86_64_64 cannot be used against local symbol; recompile with -fPIC
+          >>> defined in /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/libproc_macro2-453d833b016776cf.rlib(proc_macro2-453d833b016776cf.proc_macro2.84e758426be2a102-cgu.3.rcgu.o)
+          >>> referenced by parse.rs:676 (src/parse.rs:676)
+          >>>               proc_macro2-453d833b016776cf.proc_macro2.84e758426be2a102-cgu.3.rcgu.o:(proc_macro2::parse::backslash_u::had6b658244600d0f) in archive /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/libproc_macro2-453d833b016776cf.rlib
+          
+          rust-lld: error: relocation R_X86_64_64 cannot be used against local symbol; recompile with -fPIC
+          >>> defined in /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/libproc_macro2-453d833b016776cf.rlib(proc_macro2-453d833b016776cf.proc_macro2.84e758426be2a102-cgu.1.rcgu.o)
+          >>> referenced by option.rs:968 (/home/vare/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:968)
+          >>>               proc_macro2-453d833b016776cf.proc_macro2.84e758426be2a102-cgu.1.rcgu.o:(core::str::pattern::simd_contains::h0be1d511067d73fe) in archive /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/libproc_macro2-453d833b016776cf.rlib
+          
+          rust-lld: error: relocation R_X86_64_64 cannot be used against local symbol; recompile with -fPIC
+          >>> defined in /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/libproc_macro2-453d833b016776cf.rlib(proc_macro2-453d833b016776cf.proc_macro2.84e758426be2a102-cgu.1.rcgu.o)
+          >>> referenced by pattern.rs:1800 (/home/vare/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/str/pattern.rs:1800)
+          >>>               proc_macro2-453d833b016776cf.proc_macro2.84e758426be2a102-cgu.1.rcgu.o:(core::str::pattern::simd_contains::h0be1d511067d73fe) in archive /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/libproc_macro2-453d833b016776cf.rlib
+          
+          rust-lld: error: relocation R_X86_64_64 cannot be used against local symbol; recompile with -fPIC
+          >>> defined in /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/libproc_macro2-453d833b016776cf.rlib(proc_macro2-453d833b016776cf.proc_macro2.84e758426be2a102-cgu.1.rcgu.o)
+          >>> referenced by pattern.rs:1826 (/home/vare/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/str/pattern.rs:1826)
+          >>>               proc_macro2-453d833b016776cf.proc_macro2.84e758426be2a102-cgu.1.rcgu.o:(core::str::pattern::simd_contains::h0be1d511067d73fe) in archive /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/libproc_macro2-453d833b016776cf.rlib
+          
+          rust-lld: error: relocation R_X86_64_64 cannot be used against local symbol; recompile with -fPIC
+          >>> defined in /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/libproc_macro2-453d833b016776cf.rlib(proc_macro2-453d833b016776cf.proc_macro2.84e758426be2a102-cgu.1.rcgu.o)
+          >>> referenced by index.rs:569 (/home/vare/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:569)
+          >>>               proc_macro2-453d833b016776cf.proc_macro2.84e758426be2a102-cgu.1.rcgu.o:(core::str::pattern::simd_contains::h0be1d511067d73fe) in archive /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/libproc_macro2-453d833b016776cf.rlib
+          
+          rust-lld: error: relocation R_X86_64_64 cannot be used against local symbol; recompile with -fPIC
+          >>> defined in /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/libproc_macro2-453d833b016776cf.rlib(proc_macro2-453d833b016776cf.proc_macro2.84e758426be2a102-cgu.1.rcgu.o)
+          >>> referenced by ub_checks.rs:78 (/home/vare/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ub_checks.rs:78)
+          >>>               proc_macro2-453d833b016776cf.proc_macro2.84e758426be2a102-cgu.1.rcgu.o:(core::str::pattern::simd_contains::h0be1d511067d73fe) in archive /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/libproc_macro2-453d833b016776cf.rlib
+          
+          rust-lld: error: relocation R_X86_64_64 cannot be used against local symbol; recompile with -fPIC
+          >>> defined in /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/libproc_macro2-453d833b016776cf.rlib(proc_macro2-453d833b016776cf.proc_macro2.84e758426be2a102-cgu.1.rcgu.o)
+          >>> referenced by pattern.rs:1884 (/home/vare/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/str/pattern.rs:1884)
+          >>>               proc_macro2-453d833b016776cf.proc_macro2.84e758426be2a102-cgu.1.rcgu.o:(core::str::pattern::simd_contains::h0be1d511067d73fe) in archive /tmp/fs-pcs-profile-2026-12-06/target/debug/deps/libproc_macro2-453d833b016776cf.rlib
+          
+          rust-lld: error: too many errors emitted, stopping now (use --error-limit=0 to see all errors)
+          collect2: error: ld returned 1 exit status
+          
+
+error: could not compile `serde_derive` (lib) due to 1 previous error

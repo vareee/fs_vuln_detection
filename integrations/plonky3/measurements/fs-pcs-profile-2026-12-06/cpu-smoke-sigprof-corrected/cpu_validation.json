@@ -1,0 +1,18 @@
+{
+  "runs": [
+    {
+      "name": "baby-bear-fibonacci-full-0",
+      "samples": 138,
+      "unknown_leaf": 0,
+      "origin_path_samples": 70,
+      "journal_path_samples": 37,
+      "summary_path_samples": 8,
+      "stop_reasons": {
+        "order": 136,
+        "bounds": 2
+      }
+    }
+  ],
+  "exclusive_counts_reconcile": true,
+  "note": "inclusive percentages overlap; sampled PCs are statistical CPU attribution, not timings"
+}

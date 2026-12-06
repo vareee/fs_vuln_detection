@@ -1,0 +1,108 @@
+{
+  "core": {
+    "all_preexisting_files_checked": 794,
+    "all_working_files_unchanged": false,
+    "changed_existing_documentation": {
+      "README.md": {
+        "before_sha256": "25b3b3bf5a1b9263dbdfebdf1ef49ab969a151064241cac5e85076a716f6a7ff",
+        "current_sha256": "f69466f3f660b0fdfaefc9613ac179c15b523aff5d7b2cdaa54be580476f391a"
+      },
+      "integrations/plonky3/JOURNAL_LABELS.md": {
+        "before_sha256": "f6375ca2c87af07015ee391275ec4fb1c96a596a1f6db65f3e0658f8561e7d24",
+        "current_sha256": "910fbfc530e71bfefcce2fbb3a332040a0f70986fa3b48af31ac3ed509b8f763"
+      },
+      "integrations/plonky3/PCS_PROFILING.md": {
+        "before_sha256": "f6a2c49ff4507e154fce629d2c81ba0d10da43c59272d90ffabaecb7dd3c868d",
+        "current_sha256": "782ba8ff2590e7400be036c313b76351ac5f23757677611c853166bf5854ddf3"
+      },
+      "integrations/plonky3/README.md": {
+        "before_sha256": "e3230b14ace85d2abeb01f56b2c3d0f042851ce03dee777b971f7f0268acef0d",
+        "current_sha256": "cee08e0ce6c0b509332de96a8c8d33657311d543f0eba13fc7210e164eb4f8ab"
+      },
+      "integrations/plonky3/prepare.py": {
+        "before_sha256": "ff587ea500046551737b0669750161add1caa24d1ffb12475a47b6b6c8037681",
+        "current_sha256": "46faa383feba9f23adb6ef44f75f16b1abcd6d5b22ed18db5e0ec28520ef4585"
+      }
+    },
+    "head": "5cfccc82ba96d678aabae980b6479ec9dccae76f",
+    "new_archived_diagnostic_rust": [
+      "integrations/plonky3/measurements/fs-round-union-2026-12-06/trace_sources/core/lib.rs",
+      "integrations/plonky3/measurements/fs-round-union-2026-12-06/trace_sources/core/round_union_probe.rs",
+      "integrations/plonky3/measurements/fs-round-union-2026-12-06/trace_sources/core/transcript.rs",
+      "integrations/plonky3/measurements/fs-round-union-2026-12-06/trace_sources/plonky3/uni-stark/benches/inspection_time.rs",
+      "integrations/plonky3/measurements/fs-round-union-2026-12-06/transcript.before.rs",
+      "integrations/plonky3/measurements/fs-round-union-2026-12-06/union_microbench.rs"
+    ],
+    "new_files": [
+      "integrations/plonky3/ROUND_UNIONS.md",
+      "integrations/plonky3/measurements/fs-round-union-2026-12-06/README.md",
+      "integrations/plonky3/measurements/fs-round-union-2026-12-06/SHA256SUMS",
+      "integrations/plonky3/measurements/fs-round-union-2026-12-06/analyze_union_trace.py",
+      "integrations/plonky3/measurements/fs-round-union-2026-12-06/build_trace.py",
+      "integrations/plonky3/measurements/fs-round-union-2026-12-06/collect_trace.py",
+      "integrations/plonky3/measurements/fs-round-union-2026-12-06/core-before.json",
+      "integrations/plonky3/measurements/fs-round-union-2026-12-06/cost-assessment.md",
+      "integrations/plonky3/measurements/fs-round-union-2026-12-06/cost-review.md",
+      "integrations/plonky3/measurements/fs-round-union-2026-12-06/design-review.md",
+      "integrations/plonky3/measurements/fs-round-union-2026-12-06/independent-cost-audit.json",
+      "integrations/plonky3/measurements/fs-round-union-2026-12-06/independent-cost-audit.strict.json",
+      "integrations/plonky3/measurements/fs-round-union-2026-12-06/independent-trace-audit.json",
+      "integrations/plonky3/measurements/fs-round-union-2026-12-06/independent-trace-audit.strict.json",
+      "integrations/plonky3/measurements/fs-round-union-2026-12-06/microbench.log",
+      "integrations/plonky3/measurements/fs-round-union-2026-12-06/microbench/environment.json",
+      "integrations/plonky3/measurements/fs-round-union-2026-12-06/microbench/samples.jsonl",
+      "integrations/plonky3/measurements/fs-round-union-2026-12-06/microbench/stderr.log",
+      "integrations/plonky3/measurements/fs-round-union-2026-12-06/microbench/summary.csv",
+      "integrations/plonky3/measurements/fs-round-union-2026-12-06/microbench/validation.json",
+      "integrations/plonky3/measurements/fs-round-union-2026-12-06/plonky3-before.json",
+      "integrations/plonky3/measurements/fs-round-union-2026-12-06/prepare_trace.py",
+      "integrations/plonky3/measurements/fs-round-union-2026-12-06/run_union_microbench.original.py",
+      "integrations/plonky3/measurements/fs-round-union-2026-12-06/run_union_microbench.py",
+      "integrations/plonky3/measurements/fs-round-union-2026-12-06/simulation.log",
+      "integrations/plonky3/measurements/fs-round-union-2026-12-06/simulation/cases.json",
+      "integrations/plonky3/measurements/fs-round-union-2026-12-06/simulation/simulation.csv",
+      "integrations/plonky3/measurements/fs-round-union-2026-12-06/simulation/simulation.json",
+      "integrations/plonky3/measurements/fs-round-union-2026-12-06/simulation/validation.json",
+      "integrations/plonky3/measurements/fs-round-union-2026-12-06/trace-build-driver.log",
+      "integrations/plonky3/measurements/fs-round-union-2026-12-06/trace-build-provenance.json",
+      "integrations/plonky3/measurements/fs-round-union-2026-12-06/trace-build.jsonl",
+      "integrations/plonky3/measurements/fs-round-union-2026-12-06/trace-build.log",
+      "integrations/plonky3/measurements/fs-round-union-2026-12-06/trace-collection.log",
+      "integrations/plonky3/measurements/fs-round-union-2026-12-06/trace-instrumentation.patch",
+      "integrations/plonky3/measurements/fs-round-union-2026-12-06/trace-manifest.json",
+      "integrations/plonky3/measurements/fs-round-union-2026-12-06/trace-preparation.log",
+      "integrations/plonky3/measurements/fs-round-union-2026-12-06/trace-review.md",
+      "integrations/plonky3/measurements/fs-round-union-2026-12-06/trace-selfcheck-output/allocation_table.csv",
+      "integrations/plonky3/measurements/fs-round-union-2026-12-06/trace-selfcheck-output/content_table.csv",
+      "integrations/plonky3/measurements/fs-round-union-2026-12-06/trace-selfcheck-output/counters.csv",
+      "integrations/plonky3/measurements/fs-round-union-2026-12-06/trace-selfcheck-output/union_events.csv",
+      "integrations/plonky3/measurements/fs-round-union-2026-12-06/trace-selfcheck.log",
+      "integrations/plonky3/measurements/fs-round-union-2026-12-06/trace-source-bundle.json",
+      "integrations/plonky3/measurements/fs-round-union-2026-12-06/trace_sources/core/lib.rs",
+      "integrations/plonky3/measurements/fs-round-union-2026-12-06/trace_sources/core/round_union_probe.rs",
+      "integrations/plonky3/measurements/fs-round-union-2026-12-06/trace_sources/core/transcript.rs",
+      "integrations/plonky3/measurements/fs-round-union-2026-12-06/trace_sources/plonky3/uni-stark/benches/inspection_time.rs",
+      "integrations/plonky3/measurements/fs-round-union-2026-12-06/traces.tar.gz",
+      "integrations/plonky3/measurements/fs-round-union-2026-12-06/transcript.before.rs",
+      "integrations/plonky3/measurements/fs-round-union-2026-12-06/union_microbench.rs",
+      "integrations/plonky3/measurements/fs-round-union-2026-12-06/verify_union_cost.py",
+      "integrations/plonky3/measurements/fs-round-union-2026-12-06/verify_union_cost.strict.py",
+      "integrations/plonky3/measurements/fs-round-union-2026-12-06/verify_union_trace.py",
+      "integrations/plonky3/measurements/fs-round-union-2026-12-06/verify_union_trace.strict.py"
+    ],
+    "preexisting_files_unchanged": 789,
+    "runtime_rust_manifest_and_lock_files_checked": 25,
+    "runtime_rust_manifest_and_lock_files_unchanged": true
+  },
+  "plonky3": {
+    "all_preexisting_files_checked": 1587,
+    "all_working_files_unchanged": true,
+    "changed_existing_documentation": {},
+    "head": "7607d4717ec00d72958a17b8e48ac6482dc5103c",
+    "new_archived_diagnostic_rust": [],
+    "new_files": [],
+    "preexisting_files_unchanged": 1587,
+    "runtime_rust_manifest_and_lock_files_checked": 1031,
+    "runtime_rust_manifest_and_lock_files_unchanged": true
+  }
+}

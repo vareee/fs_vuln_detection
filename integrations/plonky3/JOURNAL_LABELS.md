@@ -204,6 +204,9 @@ binaries. Frozen executables and build caches are not committed as data.
 - [x] Verify baseline-compatible behavior, label storage and compiled structure sizes
 - [x] Run core and serial/parallel uni-STARK/FRI correctness checks
 - [x] Measure paired Full proving time and the complete heap effect
-- [ ] Measure round-set pair repetition before considering a bounded union cache
-- [ ] Refresh final coverage and the broader performance matrix after subsequent changes
+- [x] Measure round-set pair repetition and bounded-cache costs ([assessment](ROUND_UNIONS.md))
+- [x] Prototype a bounded one-slot identity cache and validate full-prove cost, poor-reuse regressions and failure atomicity ([results](UNION_CACHE.md))
+- [x] Reject and remove the cache; preserve accepted owned-link and label-table optimizations
+- [x] Refresh core and serial/parallel Plonky3 coverage on the accepted uncached runtime ([report](../../coverage/2026-12-06/README.md))
+- [ ] Refresh the broader performance matrix, including parallel timings
 - [ ] Perform the separately planned ProveKit assessment

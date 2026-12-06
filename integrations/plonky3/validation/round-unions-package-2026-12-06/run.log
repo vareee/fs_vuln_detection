@@ -1,0 +1,27 @@
+$ ['git', '-C', '/home/vare/projets/nir', 'rev-parse', 'HEAD']
+$ ['git', '-C', '/home/vare/projets/nir', 'ls-files', '-c', '-o', '--exclude-standard', '-z']
+$ ['git', '-C', '/home/vare/projets/nir', 'rev-parse', 'HEAD']
+$ ['git', '-C', '/home/vare/projets/nir', 'status', '--porcelain', '--untracked-files=all']
+$ ['git', '-C', '/home/vare/projets/plonky3-fs-inspection', 'rev-parse', 'HEAD']
+$ ['git', '-C', '/home/vare/projets/plonky3-fs-inspection', 'ls-files', '-c', '-o', '--exclude-standard', '-z']
+$ ['git', '-C', '/home/vare/projets/plonky3-fs-inspection', 'status', '--porcelain']
+$ ['git', '-C', '/home/vare/projets/plonky3-fs-inspection', 'rev-parse', 'HEAD']
+$ ['git', '-C', '/home/vare/projets/plonky3-fs-inspection', 'status', '--porcelain', '--untracked-files=all']
+$ ['git', '-C', '/home/vare/projets/plonky3-fs-inspection', 'cat-file', '-e', 'a21e3ed42905040ad49c519e402f018381c12d0c^{commit}']
+$ ['git', 'clone', '--local', '--shared', '--no-checkout', '--template=', '/home/vare/projets/plonky3-fs-inspection', '/tmp/fs-round-union-2026-12-06/package-validation/plonky3']
+Cloning into '/tmp/fs-round-union-2026-12-06/package-validation/plonky3'...
+done.
+$ ['git', '-C', '/tmp/fs-round-union-2026-12-06/package-validation/plonky3', 'checkout', '--detach', 'a21e3ed42905040ad49c519e402f018381c12d0c']
+HEAD is now at a21e3ed4 chore: release v0.8.0 (#2315)
+$ ['/usr/bin/python3', '/home/vare/projets/nir/integrations/plonky3/prepare.py', '/tmp/fs-round-union-2026-12-06/package-validation/plonky3']
+applied 18 patches to /tmp/fs-round-union-2026-12-06/package-validation/plonky3
+configured the mechanism dependency at /home/vare/projets/nir
+local working-tree changes only; no commits, remote changes or network operations
+$ ['git', '-C', '/tmp/fs-round-union-2026-12-06/package-validation/plonky3', 'rev-parse', 'HEAD']
+$ ['git', '-C', '/tmp/fs-round-union-2026-12-06/package-validation/plonky3', 'ls-files', '-c', '-o', '--exclude-standard', '-z']
+$ ['git', '-C', '/home/vare/projets/nir', 'rev-parse', 'HEAD']
+$ ['git', '-C', '/home/vare/projets/nir', 'ls-files', '-c', '-o', '--exclude-standard', '-z']
+$ ['git', '-C', '/home/vare/projets/nir', 'status', '--porcelain', '--untracked-files=all']
+$ ['git', '-C', '/home/vare/projets/plonky3-fs-inspection', 'rev-parse', 'HEAD']
+$ ['git', '-C', '/home/vare/projets/plonky3-fs-inspection', 'ls-files', '-c', '-o', '--exclude-standard', '-z']
+$ ['git', '-C', '/home/vare/projets/plonky3-fs-inspection', 'status', '--porcelain', '--untracked-files=all']

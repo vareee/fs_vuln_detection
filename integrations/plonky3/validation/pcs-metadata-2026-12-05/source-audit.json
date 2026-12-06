@@ -1,0 +1,39 @@
+{
+  "local_only": true,
+  "heads_unchanged": true,
+  "indexes_unstaged": true,
+  "core_head": "20920af83d45a5e8720e0e05f97479d9a4e67cf3",
+  "plonky3_head": "7607d4717ec00d72958a17b8e48ac6482dc5103c",
+  "core_existing_files_changed": [
+    "TESTING.md",
+    "integrations/plonky3/PCS.md",
+    "integrations/plonky3/README.md",
+    "integrations/plonky3/series"
+  ],
+  "core_source_and_tests_unchanged": true,
+  "plonky3_existing_files_changed": [],
+  "plonky3_new_files": [
+    "fri/tests/pcs_metadata.rs"
+  ],
+  "test_sha256": "92d547150f9bcf99388cb75e2a3c4ebdee0c38857e252de9df1906e61f831194",
+  "patch_sha256": "ed1f37f19137bcc27554f9d432b326d2115f4a3f6917b03bf0021d9143c930aa",
+  "preexisting_patches_0014_0015_0016_and_results_preserved": true,
+  "historical_coverage_and_performance_preserved": true,
+  "all_preexisting_plonky3_files_including_lock_unchanged": true,
+  "changed_file_sha256": {
+    "TESTING.md": "e3e2946e661d00064171bd0667619a0e1ce52ffdb50c9a7b1499773f06fa3149",
+    "integrations/plonky3/PCS.md": "a6dfadc82f071fe0bac525d76fd5938ccef608da2035a543590169eb201be3f5",
+    "integrations/plonky3/README.md": "e750131494b11d345a7ed1e94df3695b7fdc2235197a499af2e23217b46aa48e",
+    "integrations/plonky3/series": "93fdb7eca14721f5690fb37c6d6f6be5570cf446074cc5efe52f74f36463f5c5"
+  },
+  "raw_export_sha256": {
+    "serial": {
+      "coverage.json": "fc167670268aea29bfd7dea9a80a9fe637775e4c50dcc856782fccbe64804f13",
+      "coverage.lcov": "1916c868988c970ec8dfe109f7a82429314401220aadc6df7d51fbad453d618d"
+    },
+    "parallel": {
+      "coverage.json": "37d18c93a33f3d2cef44eb86f757204edfd8c7e5e7c7b9447565acfe26b4fdac",
+      "coverage.lcov": "7b340c0031416ef569c5bb4746923eb7b39669ff6228e8bbfc5cb9c7f6a58f30"
+    }
+  }
+}

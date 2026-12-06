@@ -1,0 +1,113 @@
+{
+  "before": {
+    "fri": "reproduced assertion failure with parallel and four workers",
+    "uni_stark": "corrected focused invocation passed once; nondeterministic failure not reproduced",
+    "initial_uni_cli_error": "p3-uni-stark does not have test-utils; not counted as a test failure"
+  },
+  "after": [
+    {
+      "build": "serial",
+      "crate": "p3-uni-stark",
+      "test": "transcript::tests::inspection_preserves_native_challenges",
+      "exit_code": 0,
+      "log": "/tmp/fs-coverage-2026-12-04/parallel-unit/serial-p3-uni-stark.log",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "p3-uni-stark",
+        "--features",
+        "fs-inspection",
+        "--lib",
+        "transcript::tests::inspection_preserves_native_challenges",
+        "--",
+        "--exact"
+      ],
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "build": "serial",
+      "crate": "p3-fri",
+      "test": "transcript::tests::inspection_preserves_fri_rounds_and_queries",
+      "exit_code": 0,
+      "log": "/tmp/fs-coverage-2026-12-04/parallel-unit/serial-p3-fri.log",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "p3-fri",
+        "--features",
+        "fs-inspection,test-utils",
+        "--lib",
+        "transcript::tests::inspection_preserves_fri_rounds_and_queries",
+        "--",
+        "--exact"
+      ],
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "build": "parallel",
+      "crate": "p3-uni-stark",
+      "test": "transcript::tests::inspection_preserves_native_challenges",
+      "exit_code": 0,
+      "log": "/tmp/fs-coverage-2026-12-04/parallel-unit/parallel-p3-uni-stark.log",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "p3-uni-stark",
+        "--features",
+        "fs-inspection,parallel",
+        "--lib",
+        "transcript::tests::inspection_preserves_native_challenges",
+        "--",
+        "--exact"
+      ],
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "build": "parallel",
+      "crate": "p3-fri",
+      "test": "transcript::tests::inspection_preserves_fri_rounds_and_queries",
+      "exit_code": 0,
+      "log": "/tmp/fs-coverage-2026-12-04/parallel-unit/parallel-p3-fri.log",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "p3-fri",
+        "--features",
+        "fs-inspection,test-utils,parallel",
+        "--lib",
+        "transcript::tests::inspection_preserves_fri_rounds_and_queries",
+        "--",
+        "--exact"
+      ],
+      "passed": 1,
+      "failed": 0
+    }
+  ],
+  "clippy": {
+    "serial": "passed",
+    "parallel": "passed",
+    "scope": "p3-fri and p3-uni-stark --lib --tests",
+    "flags": [
+      "-D",
+      "warnings",
+      "-A",
+      "clippy::nonminimal_bool"
+    ]
+  },
+  "only_targeted_unit_test_bodies_changed": true
+}

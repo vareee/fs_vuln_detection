@@ -1,0 +1,7 @@
+{
+  "profile_count": 16,
+  "all_control_heap_metrics_match": true,
+  "zero_truncated_stacks": true,
+  "all_raw_and_grouped_reconciliations_pass": true,
+  "unique_addresses": 2047
+}

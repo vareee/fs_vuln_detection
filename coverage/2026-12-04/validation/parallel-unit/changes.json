@@ -1,0 +1,10 @@
+{
+  "uni-stark/src/transcript.rs": {
+    "sha256": "16afe363595f72c9ed70077092926c5dcbbf8e1ffd1954cb2b416602a2ea6971",
+    "only_target_test_body_changed": true
+  },
+  "fri/src/transcript.rs": {
+    "sha256": "b040fa9f1e4b45b6ad57ac4f981da4727f2c9ebd1881eb9e2941e107706122cd",
+    "only_target_test_body_changed": true
+  }
+}

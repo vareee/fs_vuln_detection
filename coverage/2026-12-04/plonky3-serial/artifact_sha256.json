@@ -1,0 +1,62 @@
+{
+  "algorithm": "sha256",
+  "summarizer_sha256": "4a3e63830ec3c275713ba73d523e80698a35291fd33724adce72486957854bfd",
+  "files": {
+    "environment.json": {
+      "sha256": "f5b210e9a3c45bdf5807c598ab73c04b2d5724e55b5201870bd6057bd26c3a63",
+      "bytes": 5002
+    },
+    "source_sha256.json": {
+      "sha256": "b0cbd8f9190e93097598ea488fe42a6b99bdc12f5e13eccccaa2843a5ee60873",
+      "bytes": 107831
+    },
+    "coverage.json": {
+      "sha256": "16d453e27b92c0894243bc4b7fbf1b4e75dcdbf52737743d414d9a2e52ef583b",
+      "bytes": 56674500
+    },
+    "coverage.lcov": {
+      "sha256": "a55955033827315c9f252f25792fb2ab8eb0fff463ce930a735c2fe832a436c4",
+      "bytes": 30488050
+    },
+    "coverage.json.gz": {
+      "sha256": "619c8ed7bc4c53395ce1c5594c2df7aa18138e82f4309f3581f23a50df1f2cb9",
+      "bytes": 4963116
+    },
+    "coverage.lcov.gz": {
+      "sha256": "bbcb5e19dab81439f4a12cc8820af8c2e94009addd30d1243a4622714f0df007",
+      "bytes": 1174257
+    },
+    "summary.json": {
+      "sha256": "d54b40a5c332e967f9ae3443a77f27c5291319ba503eec2bd5770aa07a6490aa",
+      "bytes": 55568
+    },
+    "summary.csv": {
+      "sha256": "7530e260f255d8713a36e277d20a995c636c1061b7a30544fd196558a70c9850",
+      "bytes": 9517
+    },
+    "missed-lines.txt": {
+      "sha256": "ed1789905825f43b8964bdc4d74dba5a41aca0c9532f1804d8e9aefa49c8ba8e",
+      "bytes": 8644
+    },
+    "test-targets.json": {
+      "sha256": "7ebb7ca942142645b941a127e0387679fe4adc7a2a6670f23cfd4ce2d26ac6f4",
+      "bytes": 87607
+    },
+    "export-json-cli-error.log": {
+      "sha256": "45fc3cd371517602616a84856867dfc5e2ec60c78d075e3cefeefa880ddb2b3c",
+      "bytes": 59
+    },
+    "export-json.log": {
+      "sha256": "b3853abff9331a0ed7ac2c0178b1b54c4b4638ec7414eddaff351eca603f8b43",
+      "bytes": 87
+    },
+    "export-lcov.log": {
+      "sha256": "c806d8a4d4a0123e7b60702dcdbc196064c2c26e9f2066714d135d6dc7910a13",
+      "bytes": 87
+    },
+    "run.log": {
+      "sha256": "b2d06b4b71e6e2815f4ebad4123c67ba8685049bdcd5e669848b6b49e18f1cef",
+      "bytes": 51701
+    }
+  }
+}

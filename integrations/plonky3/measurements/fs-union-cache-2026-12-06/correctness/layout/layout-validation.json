@@ -1,0 +1,152 @@
+{
+  "started_utc": "2026-12-06T18:11:59Z",
+  "checks": [
+    {
+      "version": "before",
+      "profile": "debug",
+      "command": [
+        "cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "--lib",
+        "union_cache_layout_probe::layout",
+        "--",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "cwd": "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/correctness/layout/before",
+      "environment": {
+        "CARGO_BUILD_JOBS": "4",
+        "CARGO_PROFILE_DEV_DEBUG": "0",
+        "CARGO_PROFILE_TEST_DEBUG": "0",
+        "CARGO_INCREMENTAL": "0",
+        "CARGO_TARGET_DIR": "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/correctness/layout/target-before"
+      },
+      "source_sha256": "0df3094c56bbf9fe8cc613093157059c6485d48a412ce1a1126919a4d0306f05",
+      "layout": {
+        "origin": 72,
+        "journal": 72,
+        "tagged_value": 184,
+        "tagged_u64": 48,
+        "pointer": 8,
+        "default_allocations": 0,
+        "debug": true
+      },
+      "exit_code": 0
+    },
+    {
+      "version": "before",
+      "profile": "release",
+      "command": [
+        "cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "--lib",
+        "--release",
+        "union_cache_layout_probe::layout",
+        "--",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "cwd": "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/correctness/layout/before",
+      "environment": {
+        "CARGO_BUILD_JOBS": "4",
+        "CARGO_PROFILE_DEV_DEBUG": "0",
+        "CARGO_PROFILE_TEST_DEBUG": "0",
+        "CARGO_INCREMENTAL": "0",
+        "CARGO_TARGET_DIR": "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/correctness/layout/target-before"
+      },
+      "source_sha256": "0df3094c56bbf9fe8cc613093157059c6485d48a412ce1a1126919a4d0306f05",
+      "layout": {
+        "origin": 72,
+        "journal": 72,
+        "tagged_value": 168,
+        "tagged_u64": 48,
+        "pointer": 8,
+        "default_allocations": 0,
+        "debug": false
+      },
+      "exit_code": 0
+    },
+    {
+      "version": "after",
+      "profile": "debug",
+      "command": [
+        "cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "--lib",
+        "union_cache_layout_probe::layout",
+        "--",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "cwd": "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/correctness/layout/after",
+      "environment": {
+        "CARGO_BUILD_JOBS": "4",
+        "CARGO_PROFILE_DEV_DEBUG": "0",
+        "CARGO_PROFILE_TEST_DEBUG": "0",
+        "CARGO_INCREMENTAL": "0",
+        "CARGO_TARGET_DIR": "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/correctness/layout/target-after"
+      },
+      "source_sha256": "48e7c4bd054013d667580f6825a7233b12633115aeeee86dd6ee42f2b413ee63",
+      "layout": {
+        "origin": 72,
+        "journal": 120,
+        "tagged_value": 184,
+        "tagged_u64": 48,
+        "pointer": 8,
+        "default_allocations": 0,
+        "debug": true,
+        "cache_entry": 48,
+        "cache_option": 48,
+        "max_inputs": 16
+      },
+      "exit_code": 0
+    },
+    {
+      "version": "after",
+      "profile": "release",
+      "command": [
+        "cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "--lib",
+        "--release",
+        "union_cache_layout_probe::layout",
+        "--",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "cwd": "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/correctness/layout/after",
+      "environment": {
+        "CARGO_BUILD_JOBS": "4",
+        "CARGO_PROFILE_DEV_DEBUG": "0",
+        "CARGO_PROFILE_TEST_DEBUG": "0",
+        "CARGO_INCREMENTAL": "0",
+        "CARGO_TARGET_DIR": "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/correctness/layout/target-after"
+      },
+      "source_sha256": "48e7c4bd054013d667580f6825a7233b12633115aeeee86dd6ee42f2b413ee63",
+      "layout": {
+        "origin": 72,
+        "journal": 120,
+        "tagged_value": 168,
+        "tagged_u64": 48,
+        "pointer": 8,
+        "default_allocations": 0,
+        "debug": false,
+        "cache_entry": 48,
+        "cache_option": 48,
+        "max_inputs": 16
+      },
+      "exit_code": 0
+    }
+  ],
+  "actual_transcript_sha256": "ec6453c05b99e2cef71cdd0ea189346fee2516db5a5c91bd412cc64710754a4d",
+  "valid": true,
+  "finished_utc": "2026-12-06T18:13:41Z"
+}

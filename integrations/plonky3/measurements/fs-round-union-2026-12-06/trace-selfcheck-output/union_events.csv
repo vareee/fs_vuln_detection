@@ -1,0 +1,5 @@
+sequence,left_allocation,right_allocation,output_allocation,left_content,right_content,output_content
+0,0,1,2,0,1,2
+1,3,4,5,3,4,5
+2,5,0,6,5,0,6
+3,7,8,9,3,4,5

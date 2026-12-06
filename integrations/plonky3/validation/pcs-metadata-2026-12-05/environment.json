@@ -1,0 +1,222 @@
+{
+  "local_date": "2026-12-05",
+  "timezone": "Europe/Moscow",
+  "root": "/home/vare/projets/plonky3-fs-inspection",
+  "source": "fri/tests/pcs_metadata.rs",
+  "source_sha256": "92d547150f9bcf99388cb75e2a3c4ebdee0c38857e252de9df1906e61f831194",
+  "rustc": "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.95.0\nLLVM version: 22.1.2",
+  "cargo_llvm_cov": "cargo-llvm-cov 0.9.0",
+  "git_head": "7607d4717ec00d72958a17b8e48ac6482dc5103c",
+  "steps": [
+    {
+      "command": [
+        "cargo",
+        "clippy",
+        "--offline",
+        "--locked",
+        "-p",
+        "p3-fri",
+        "--features",
+        "fs-inspection",
+        "--test",
+        "pcs_metadata",
+        "--",
+        "-D",
+        "warnings",
+        "-A",
+        "clippy::nonminimal_bool"
+      ],
+      "log": "clippy-serial.log",
+      "exit_code": 0,
+      "elapsed_seconds": 0.6230783749997499,
+      "environment": {
+        "CARGO_BUILD_JOBS": "4",
+        "CARGO_TARGET_DIR": null,
+        "CARGO_LLVM_COV_TARGET_DIR": null,
+        "FS_INSPECTION_EXPECT_PARALLEL": "0",
+        "RAYON_NUM_THREADS": "1"
+      }
+    },
+    {
+      "command": [
+        "cargo",
+        "llvm-cov",
+        "--offline",
+        "--locked",
+        "--no-report",
+        "-p",
+        "p3-fri",
+        "--features",
+        "fs-inspection",
+        "--test",
+        "pcs_metadata",
+        "--",
+        "--test-threads=1"
+      ],
+      "log": "serial/run.log",
+      "exit_code": 0,
+      "elapsed_seconds": 28.591515718000664,
+      "environment": {
+        "CARGO_BUILD_JOBS": "4",
+        "CARGO_TARGET_DIR": "/home/vare/projets/plonky3-fs-inspection/target/fs-pcs-metadata-2026-12-05/serial",
+        "CARGO_LLVM_COV_TARGET_DIR": "/home/vare/projets/plonky3-fs-inspection/target/fs-pcs-metadata-2026-12-05/serial",
+        "FS_INSPECTION_EXPECT_PARALLEL": "0",
+        "RAYON_NUM_THREADS": "1"
+      }
+    },
+    {
+      "command": [
+        "cargo",
+        "llvm-cov",
+        "report",
+        "--offline",
+        "--locked",
+        "-p",
+        "p3-fri",
+        "--json",
+        "--output-path",
+        "/tmp/fs-pcs-metadata-2026-12-05/serial/coverage.json"
+      ],
+      "log": "serial/export-json.log",
+      "exit_code": 0,
+      "elapsed_seconds": 0.5662019579995103,
+      "environment": {
+        "CARGO_BUILD_JOBS": "4",
+        "CARGO_TARGET_DIR": "/home/vare/projets/plonky3-fs-inspection/target/fs-pcs-metadata-2026-12-05/serial",
+        "CARGO_LLVM_COV_TARGET_DIR": "/home/vare/projets/plonky3-fs-inspection/target/fs-pcs-metadata-2026-12-05/serial",
+        "FS_INSPECTION_EXPECT_PARALLEL": "0",
+        "RAYON_NUM_THREADS": "1"
+      }
+    },
+    {
+      "command": [
+        "cargo",
+        "llvm-cov",
+        "report",
+        "--offline",
+        "--locked",
+        "-p",
+        "p3-fri",
+        "--lcov",
+        "--output-path",
+        "/tmp/fs-pcs-metadata-2026-12-05/serial/coverage.lcov"
+      ],
+      "log": "serial/export-lcov.log",
+      "exit_code": 0,
+      "elapsed_seconds": 0.45653125399985583,
+      "environment": {
+        "CARGO_BUILD_JOBS": "4",
+        "CARGO_TARGET_DIR": "/home/vare/projets/plonky3-fs-inspection/target/fs-pcs-metadata-2026-12-05/serial",
+        "CARGO_LLVM_COV_TARGET_DIR": "/home/vare/projets/plonky3-fs-inspection/target/fs-pcs-metadata-2026-12-05/serial",
+        "FS_INSPECTION_EXPECT_PARALLEL": "0",
+        "RAYON_NUM_THREADS": "1"
+      }
+    },
+    {
+      "command": [
+        "cargo",
+        "clippy",
+        "--offline",
+        "--locked",
+        "-p",
+        "p3-fri",
+        "--features",
+        "fs-inspection,parallel",
+        "--test",
+        "pcs_metadata",
+        "--",
+        "-D",
+        "warnings",
+        "-A",
+        "clippy::nonminimal_bool"
+      ],
+      "log": "clippy-parallel.log",
+      "exit_code": 0,
+      "elapsed_seconds": 0.5905454080002528,
+      "environment": {
+        "CARGO_BUILD_JOBS": "4",
+        "CARGO_TARGET_DIR": null,
+        "CARGO_LLVM_COV_TARGET_DIR": null,
+        "FS_INSPECTION_EXPECT_PARALLEL": "1",
+        "RAYON_NUM_THREADS": "4"
+      }
+    },
+    {
+      "command": [
+        "cargo",
+        "llvm-cov",
+        "--offline",
+        "--locked",
+        "--no-report",
+        "-p",
+        "p3-fri",
+        "--features",
+        "fs-inspection,parallel",
+        "--test",
+        "pcs_metadata",
+        "--",
+        "--test-threads=1"
+      ],
+      "log": "parallel/run.log",
+      "exit_code": 0,
+      "elapsed_seconds": 30.480278245999216,
+      "environment": {
+        "CARGO_BUILD_JOBS": "4",
+        "CARGO_TARGET_DIR": "/home/vare/projets/plonky3-fs-inspection/target/fs-pcs-metadata-2026-12-05/parallel",
+        "CARGO_LLVM_COV_TARGET_DIR": "/home/vare/projets/plonky3-fs-inspection/target/fs-pcs-metadata-2026-12-05/parallel",
+        "FS_INSPECTION_EXPECT_PARALLEL": "1",
+        "RAYON_NUM_THREADS": "4"
+      }
+    },
+    {
+      "command": [
+        "cargo",
+        "llvm-cov",
+        "report",
+        "--offline",
+        "--locked",
+        "-p",
+        "p3-fri",
+        "--json",
+        "--output-path",
+        "/tmp/fs-pcs-metadata-2026-12-05/parallel/coverage.json"
+      ],
+      "log": "parallel/export-json.log",
+      "exit_code": 0,
+      "elapsed_seconds": 0.6186540720009361,
+      "environment": {
+        "CARGO_BUILD_JOBS": "4",
+        "CARGO_TARGET_DIR": "/home/vare/projets/plonky3-fs-inspection/target/fs-pcs-metadata-2026-12-05/parallel",
+        "CARGO_LLVM_COV_TARGET_DIR": "/home/vare/projets/plonky3-fs-inspection/target/fs-pcs-metadata-2026-12-05/parallel",
+        "FS_INSPECTION_EXPECT_PARALLEL": "1",
+        "RAYON_NUM_THREADS": "4"
+      }
+    },
+    {
+      "command": [
+        "cargo",
+        "llvm-cov",
+        "report",
+        "--offline",
+        "--locked",
+        "-p",
+        "p3-fri",
+        "--lcov",
+        "--output-path",
+        "/tmp/fs-pcs-metadata-2026-12-05/parallel/coverage.lcov"
+      ],
+      "log": "parallel/export-lcov.log",
+      "exit_code": 0,
+      "elapsed_seconds": 0.4575995260001946,
+      "environment": {
+        "CARGO_BUILD_JOBS": "4",
+        "CARGO_TARGET_DIR": "/home/vare/projets/plonky3-fs-inspection/target/fs-pcs-metadata-2026-12-05/parallel",
+        "CARGO_LLVM_COV_TARGET_DIR": "/home/vare/projets/plonky3-fs-inspection/target/fs-pcs-metadata-2026-12-05/parallel",
+        "FS_INSPECTION_EXPECT_PARALLEL": "1",
+        "RAYON_NUM_THREADS": "4"
+      }
+    }
+  ],
+  "source_unchanged": true,
+  "finished_utc": "2026-12-05T13:42:05Z"
+}

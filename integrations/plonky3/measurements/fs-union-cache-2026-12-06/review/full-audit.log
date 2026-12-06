@@ -1,0 +1,33 @@
+{
+  "timing_samples": 1920,
+  "heap_samples": 96,
+  "process_count": 288,
+  "full_cases": 12,
+  "control_cases": 4,
+  "primary_metric": "median of six paired process-median(after/before) ratios",
+  "full_time_reduction_percent_min": -2.208600233304292,
+  "full_time_reduction_percent_max": 3.248268880661942,
+  "full_time_reduction_percent_unweighted_median": 0.22715479042313413,
+  "full_individual_pairs_faster": 37,
+  "full_individual_pairs": 72,
+  "full_extra_heap_reduction_percent_min": 1.590328185394363,
+  "full_extra_heap_reduction_percent_max": 1.6934984353362714,
+  "full_extra_heap_saved_mib_min": 0.4999237060546875,
+  "full_extra_heap_saved_mib_max": 1.9999237060546875
+}
+('baby-bear', 'fibonacci', 'disabled', 12) time -0.200% peak-extra 5.146 -> 5.146 MiB all heap deltas {'baseline_live_bytes': 0, 'peak_live_bytes': 48, 'peak_extra_bytes': 48, 'end_live_bytes': 0, 'phase_allocation_calls': 0, 'phase_requested_bytes': 48}
+('baby-bear', 'fibonacci', 'disabled', 14) time -1.027% peak-extra 20.522 -> 20.522 MiB all heap deltas {'baseline_live_bytes': 0, 'peak_live_bytes': 48, 'peak_extra_bytes': 48, 'end_live_bytes': 0, 'phase_allocation_calls': 0, 'phase_requested_bytes': 48}
+('baby-bear', 'fibonacci', 'full', 12) time -0.540% peak-extra 31.280 -> 30.781 MiB all heap deltas {'baseline_live_bytes': 0, 'peak_live_bytes': -524208, 'peak_extra_bytes': -524208, 'end_live_bytes': 0, 'phase_allocation_calls': -32766, 'phase_requested_bytes': -786336}
+('baby-bear', 'fibonacci', 'full', 14) time -0.084% peak-extra 124.022 -> 122.022 MiB all heap deltas {'baseline_live_bytes': 0, 'peak_live_bytes': -2097072, 'peak_extra_bytes': -2097072, 'end_live_bytes': 0, 'phase_allocation_calls': -131070, 'phase_requested_bytes': -3145632}
+('baby-bear', 'fibonacci', 'native', 12) time +1.496% peak-extra 4.607 -> 4.607 MiB all heap deltas {'baseline_live_bytes': 0, 'peak_live_bytes': 0, 'peak_extra_bytes': 0, 'end_live_bytes': 0, 'phase_allocation_calls': 0, 'phase_requested_bytes': 0}
+('baby-bear', 'fibonacci', 'native', 14) time -0.241% peak-extra 18.213 -> 18.213 MiB all heap deltas {'baseline_live_bytes': 0, 'peak_live_bytes': 0, 'peak_extra_bytes': 0, 'end_live_bytes': 0, 'phase_allocation_calls': 0, 'phase_requested_bytes': 0}
+('baby-bear', 'preprocessing', 'full', 12) time +0.511% peak-extra 29.800 -> 29.300 MiB all heap deltas {'baseline_live_bytes': 0, 'peak_live_bytes': -524208, 'peak_extra_bytes': -524208, 'end_live_bytes': 0, 'phase_allocation_calls': -32766, 'phase_requested_bytes': -786336}
+('baby-bear', 'preprocessing', 'full', 14) time -1.411% peak-extra 118.094 -> 116.094 MiB all heap deltas {'baseline_live_bytes': 0, 'peak_live_bytes': -2097072, 'peak_extra_bytes': -2097072, 'end_live_bytes': 0, 'phase_allocation_calls': -131070, 'phase_requested_bytes': -3145632}
+('goldilocks', 'fibonacci', 'full', 12) time -0.370% peak-extra 31.435 -> 30.935 MiB all heap deltas {'baseline_live_bytes': 0, 'peak_live_bytes': -524208, 'peak_extra_bytes': -524208, 'end_live_bytes': 0, 'phase_allocation_calls': -32766, 'phase_requested_bytes': -786336}
+('goldilocks', 'fibonacci', 'full', 14) time +0.436% peak-extra 124.652 -> 122.652 MiB all heap deltas {'baseline_live_bytes': 0, 'peak_live_bytes': -2097072, 'peak_extra_bytes': -2097072, 'end_live_bytes': 0, 'phase_allocation_calls': -131070, 'phase_requested_bytes': -3145632}
+('goldilocks', 'preprocessing', 'full', 12) time -1.978% peak-extra 29.913 -> 29.413 MiB all heap deltas {'baseline_live_bytes': 0, 'peak_live_bytes': -524208, 'peak_extra_bytes': -524208, 'end_live_bytes': 0, 'phase_allocation_calls': -32766, 'phase_requested_bytes': -786336}
+('goldilocks', 'preprocessing', 'full', 14) time -1.886% peak-extra 118.536 -> 116.536 MiB all heap deltas {'baseline_live_bytes': 0, 'peak_live_bytes': -2097072, 'peak_extra_bytes': -2097072, 'end_live_bytes': 0, 'phase_allocation_calls': -131070, 'phase_requested_bytes': -3145632}
+('koala-bear', 'fibonacci', 'full', 12) time -3.248% peak-extra 31.277 -> 30.777 MiB all heap deltas {'baseline_live_bytes': 0, 'peak_live_bytes': -524208, 'peak_extra_bytes': -524208, 'end_live_bytes': 0, 'phase_allocation_calls': -32766, 'phase_requested_bytes': -786336}
+('koala-bear', 'fibonacci', 'full', 14) time +1.542% peak-extra 124.023 -> 122.023 MiB all heap deltas {'baseline_live_bytes': 0, 'peak_live_bytes': -2097072, 'peak_extra_bytes': -2097072, 'end_live_bytes': 0, 'phase_allocation_calls': -131070, 'phase_requested_bytes': -3145632}
+('koala-bear', 'preprocessing', 'full', 12) time +2.209% peak-extra 29.806 -> 29.306 MiB all heap deltas {'baseline_live_bytes': 0, 'peak_live_bytes': -524208, 'peak_extra_bytes': -524208, 'end_live_bytes': 0, 'phase_allocation_calls': -32766, 'phase_requested_bytes': -786336}
+('koala-bear', 'preprocessing', 'full', 14) time +0.528% peak-extra 118.100 -> 116.100 MiB all heap deltas {'baseline_live_bytes': 0, 'peak_live_bytes': -2097072, 'peak_extra_bytes': -2097072, 'end_live_bytes': 0, 'phase_allocation_calls': -131070, 'phase_requested_bytes': -3145632}

@@ -1,0 +1,11 @@
+{
+  "patches": 16,
+  "files_including_lock": 1295,
+  "allowed_dependency_rebases": [
+    "challenger/Cargo.toml",
+    "fri/Cargo.toml",
+    "uni-stark/Cargo.toml"
+  ],
+  "all_other_files_identical": true,
+  "base": "a21e3ed42905040ad49c519e402f018381c12d0c"
+}

@@ -1,0 +1,70 @@
+{
+  "algorithm": "sha256",
+  "summarizer_sha256": "4a3e63830ec3c275713ba73d523e80698a35291fd33724adce72486957854bfd",
+  "files": {
+    "environment.json": {
+      "sha256": "bbbe7a945c8b7ea85ef09f52f13575ab342cf58a613e09b7f40379b7956fbbef",
+      "bytes": 2364
+    },
+    "source_sha256.json": {
+      "sha256": "8a4f1d987830125a78034ba300b2d5f980898237510e1f1822eb777bb66c648d",
+      "bytes": 3930
+    },
+    "coverage.json": {
+      "sha256": "bcff35d1af7ca93d0cbf0dd5252f6db5e835901212324f98a0a9495c72559d00",
+      "bytes": 1503545
+    },
+    "coverage.lcov": {
+      "sha256": "87ae145de620c0f7b4f98bea07175260576ead41e933784b6056b826a254336d",
+      "bytes": 408165
+    },
+    "coverage.json.gz": {
+      "sha256": "25f89f5a5e750b70a74eae84e7d5f5c41878c2a55704d062eb4ab4d4efba1c65",
+      "bytes": 220614
+    },
+    "coverage.lcov.gz": {
+      "sha256": "d5026fdc57c7a73c1e0983daf9f6e97e7bb5e2719c482dd3d42774845474cd7f",
+      "bytes": 35575
+    },
+    "summary.json": {
+      "sha256": "f3abb467283d6de952a2e615d695d41d5c15886b94c48fbf2beba99672dd248b",
+      "bytes": 11478
+    },
+    "summary.csv": {
+      "sha256": "8c257c90c47744820a2fe02956cc590a02e778b1c485c976d838a7d9838e72ce",
+      "bytes": 1111
+    },
+    "missed-lines.txt": {
+      "sha256": "67e12ba21e20071db99ddd30dee0efe1414b65ab9c51d89a0dc16689561aac91",
+      "bytes": 1608
+    },
+    "test-targets.json": {
+      "sha256": "50a65ed6fc44cac894b2cc82cd9433bfa1386e0f75114a1af5fa3fdb54a28d96",
+      "bytes": 38943
+    },
+    "validation.json": {
+      "sha256": "792e0001962e33bcab2fb1172d1730fbc3e02ab9cee3a675da84544334fdca72",
+      "bytes": 491
+    },
+    "clippy.log": {
+      "sha256": "22e0df986057b9ba5be07526ac5fb348862a3dedef42108383cc3e088acbb889",
+      "bytes": 72
+    },
+    "doctest.log": {
+      "sha256": "ed7e22cf3107827b45e594b9f007ce46fb397ed12fda154d132a45fdc66a35f4",
+      "bytes": 459
+    },
+    "export-json.log": {
+      "sha256": "d645d3494fe84f7b32de298d7774ba3891a4c92e945bc846891ff21a2d224035",
+      "bytes": 77
+    },
+    "export-lcov.log": {
+      "sha256": "b0732a3ca5f40b3ff7ae6eae79a9c30671ec9ddd6a99dae1b7623f360d2ff38f",
+      "bytes": 77
+    },
+    "run.log": {
+      "sha256": "63d58c3454bf5c1496aa8a71a82225626500d9b749efdda584c0578aef182307",
+      "bytes": 20267
+    }
+  }
+}

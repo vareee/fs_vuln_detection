@@ -1,0 +1,11 @@
+{
+  "all_historical_measurement_files_unchanged": true,
+  "baseline_kind": "observed pre-removal inventory containing cache and cache tests",
+  "cache_tests_removed_and_archived": true,
+  "changed_tracked_runtime_files_from_head": [
+    "tests/support/owned_operations.rs"
+  ],
+  "historical_measurement_files_checked": 655,
+  "restored_transcript_sha256": "4314251b5f02cb6a6a77330fbb77efe62d3c68d07a8648caeb1530e8310f132a",
+  "tracked_runtime_files_compared": 24
+}

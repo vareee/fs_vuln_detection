@@ -1,0 +1,44 @@
+   Compiling p3-maybe-rayon v0.8.0 (/home/vare/projets/plonky3-fs-inspection/maybe-rayon)
+   Compiling p3-util v0.8.0 (/home/vare/projets/plonky3-fs-inspection/util)
+   Compiling p3-field v0.8.0 (/home/vare/projets/plonky3-fs-inspection/field)
+   Compiling p3-symmetric v0.8.0 (/home/vare/projets/plonky3-fs-inspection/symmetric)
+   Compiling p3-matrix v0.8.0 (/home/vare/projets/plonky3-fs-inspection/matrix)
+   Compiling p3-keccak v0.8.0 (/home/vare/projets/plonky3-fs-inspection/keccak)
+   Compiling p3-challenger v0.8.0 (/home/vare/projets/plonky3-fs-inspection/challenger)
+   Compiling p3-dft v0.8.0 (/home/vare/projets/plonky3-fs-inspection/dft)
+   Compiling p3-air v0.8.0 (/home/vare/projets/plonky3-fs-inspection/air)
+   Compiling p3-mds v0.8.0 (/home/vare/projets/plonky3-fs-inspection/mds)
+   Compiling p3-poseidon2 v0.8.0 (/home/vare/projets/plonky3-fs-inspection/poseidon2)
+   Compiling p3-poseidon1 v0.8.0 (/home/vare/projets/plonky3-fs-inspection/poseidon1)
+   Compiling p3-commit v0.8.0 (/home/vare/projets/plonky3-fs-inspection/commit)
+   Compiling p3-monty-31 v0.8.0 (/home/vare/projets/plonky3-fs-inspection/monty-31)
+   Compiling p3-mersenne-31 v0.8.0 (/home/vare/projets/plonky3-fs-inspection/mersenne-31)
+   Compiling p3-goldilocks v0.8.0 (/home/vare/projets/plonky3-fs-inspection/goldilocks)
+   Compiling p3-security v0.8.0 (/home/vare/projets/plonky3-fs-inspection/security)
+   Compiling p3-merkle-tree v0.8.0 (/home/vare/projets/plonky3-fs-inspection/merkle-tree)
+   Compiling p3-baby-bear v0.8.0 (/home/vare/projets/plonky3-fs-inspection/baby-bear)
+   Compiling p3-fri v0.8.0 (/home/vare/projets/plonky3-fs-inspection/fri)
+   Compiling p3-circle v0.8.0 (/home/vare/projets/plonky3-fs-inspection/circle)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 9.81s
+     Running unittests src/lib.rs (target/debug/deps/p3_fri-78139fbb41d25452)
+
+running 1 test
+test transcript::tests::inspection_preserves_fri_rounds_and_queries ... FAILED
+
+failures:
+
+---- transcript::tests::inspection_preserves_fri_rounds_and_queries stdout ----
+
+thread 'transcript::tests::inspection_preserves_fri_rounds_and_queries' (83316) panicked at fri/src/transcript.rs:990:21:
+assertion `left == right` failed
+  left: ([], [], [112, 174], Some(1006632960), 1857085846)
+ right: ([], [], [126, 162], Some(503316480), 803023849)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    transcript::tests::inspection_preserves_fri_rounds_and_queries
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 121 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `-p p3-fri --lib`

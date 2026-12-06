@@ -1,5 +1,10 @@
 # Direct Plonky3 integration: time and memory
 
+This is the historical 2026-11-29 snapshot, before PCS arithmetic tracking.
+For measurements of the expanded PCS path, see
+[PCS_PERFORMANCE.md](PCS_PERFORMANCE.md). The results below retain their original
+scope and source fingerprints.
+
 Measured locally on 2026-11-29 against the current direct uni-STARK → non-hiding
 TwoAdicFriPcs → FRI integration. Protocol implementations and the mechanism were
 not changed for these measurements. The added code is confined to benchmark

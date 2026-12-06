@@ -1,0 +1,15 @@
+warning: ptype/o does not work with dynamic types; disabling '/o'
+type = struct fs_vuln_detection::transcript::ValueOrigin {
+  operation: fs_vuln_detection::transcript::OriginOperation,
+  submitted_rounds: core::option::Option<alloc::sync::Arc<[usize], alloc::alloc::Global>>,
+  latest_challenge: core::option::Option<usize>,
+  required_challenge_round: usize,
+  label: core::option::Option<alloc::sync::Arc<str, alloc::alloc::Global>>,
+}
+type = namespace fs_vuln_detection::transcript::OriginOperation
+/* offset      |    size */  type = struct fs_vuln_detection::transcript::OriginJournal {
+/*      0      |      24 */    chunks: alloc::vec::Vec<alloc::vec::Vec<fs_vuln_detection::transcript::ValueOrigin, alloc::alloc::Global>, alloc::alloc::Global>,
+/*     24      |      24 */    current: alloc::vec::Vec<fs_vuln_detection::transcript::ValueOrigin, alloc::alloc::Global>,
+
+                               /* total size (bytes):   48 */
+                             }

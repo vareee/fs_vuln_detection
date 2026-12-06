@@ -1,0 +1,10 @@
+   Compiling p3-fri v0.8.0 (/home/vare/projets/plonky3-fs-inspection/fri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.72s
+     Running tests/mixed_height_inspection.rs (target/debug/deps/mixed_height_inspection-205a5bceba262f6a)
+
+running 2 tests
+test test_inspection_mixed_heights ... ok
+test test_inspection_mixed_heights_multiple_points ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.26s
+

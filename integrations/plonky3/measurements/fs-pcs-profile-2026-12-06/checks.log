@@ -1,0 +1,2 @@
+allocator checks passed: allocate/zero/realloc/free, preexisting free, failures, reset
+allocation profile checks passed: allocate/zero/realloc/free, preexisting free, failures, reset

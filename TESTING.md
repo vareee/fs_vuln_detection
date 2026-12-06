@@ -38,62 +38,67 @@ component.
 
 ## Coverage targets
 
-These percentages describe a saved source snapshot. They have not been
-recomputed after the owned-arithmetic optimization below; the new test totals
-must not be presented as a fresh LLVM coverage measurement.
-
-The targets apply to line coverage because it directly shows which implementation
-paths were executed and is stable for the current Rust toolchain.
+The current measurement is from 2026-12-06, after removing the rejected one-entry
+cache and retaining the accepted owned-Weak and label-table optimizations.
 
 | Scope | Target | Measured | Status |
 | --- | ---: | ---: | --- |
-| Core mechanism file `transcript.rs` | 90% | 98.18% | reached |
+| Core mechanism file `transcript.rs` | 90% | 97.61% | reached |
 | Scalar backend in `transcript_backend.rs` | 90% | 100.00% | reached |
-| Default project report | 75% | 89.01% | reached |
+| Default project report | 75% | 88.94% | reached |
 
-The saved measurement was collected on 2026-12-01 with Rust 1.95.0,
-LLVM 22.1.2 and `cargo-llvm-cov` 0.9.0. Its command is shown above.
+The run uses Rust 1.95.0, LLVM 22.1.2 and `cargo-llvm-cov` 0.9.0 with a fresh
+isolated target. `cargo llvm-cov --offline --locked --no-report --all-targets`
+is followed by separate JSON/LCOV exports; the JSON export enforces the 75%
+line target.
 
 | File | Regions | Functions | Lines | Covered / total lines |
 | --- | ---: | ---: | ---: | ---: |
-| `transcript.rs` | 97.30% | 98.12% | 98.18% | 2212 / 2253 |
+| `transcript.rs` | 97.03% | 98.25% | 97.61% | 2323 / 2380 |
 | `transcript_backend.rs` | 100.00% | 100.00% | 100.00% | 66 / 66 |
 | `weak_bulletproofs.rs` | 45.25% | 35.59% | 50.00% | 145 / 290 |
 | `weak_shnorr.rs` | 68.27% | 15.31% | 63.37% | 192 / 303 |
 | `main.rs` | 0.00% | 0.00% | 0.00% | 0 / 26 |
-| Total | 85.78% | 66.67% | 89.01% | 2615 / 2938 |
+| Total | 85.99% | 67.94% | 88.94% | 2726 / 3065 |
 
-These are LLVM file-level totals. `transcript.rs` includes inline unit tests;
-separate `tests/`, `benches/` and `examples/` files are not included in the
-default report's denominator. The figures therefore are not production-only
-coverage. `main.rs` is a demonstration binary whose main function is not executed
-by the test suite. The forged Bulletproof scenario stops at its first detected
-violation; code after that point is intentionally not reached by that negative
-test. Branch coverage was not collected: zero branch counters do not mean 100%
-branch coverage. None of these percentages proves protocol security.
+These are LLVM file-level totals, including inline tests in `transcript.rs`.
+Separate `tests/`, `benches/` and `examples/` files are excluded from the default
+denominator, so this is not production-only coverage. The demonstration main
+function is not executed, and the negative Bulletproof example stops at its
+first violation. Branch and MC/DC coverage were not collected; zero branch
+counters do not mean 100% branch coverage.
 
-The coverage run passed 194 runtime tests: 80 unit and 114 integration tests.
-The three compile-fail doctests passed in a separate `cargo test --doc` run,
-giving **197 core tests** in total. Clippy passed with
-`cargo clippy --all-targets --offline --locked -- -D warnings`. The all-targets
-coverage command also ran Criterion targets in test mode; these executions are
-not additional unit tests or performance measurements. The six historical
-Python/Rust scenario comparisons remain a separate check and were not rerun by
-this coverage command.
+The current core suite passes **225 tests**: 222 runtime tests (108 unit and
+114 integration) and three separately run compile-fail doctests. Clippy
+all-targets passes with `-D warnings`. The 40 Criterion smoke cases in the
+coverage command are not extra Rust tests or timing measurements. The six
+historical Python/Rust comparisons were not rerun by this coverage command.
 
-[The core artifacts](coverage/2026-12-01/core/summary.json) retain exact totals,
-CSV, toolchain/command metadata, source hashes, target-level test results and
-validation logs. Raw LLVM JSON and LCOV reports are stored as `.gz` files in
-the same directory. The `initial/` subdirectory preserves the measurement before
-the two modular-arithmetic regressions: 98.00% for `transcript.rs`, 100.00% for
-the backend and 88.87% overall. The older 97.46% / 98.00% / 87.05% result was
-measured before the optional generator requirement and subsequent optimizations;
-it is historical, not the current coverage result.
+The mechanism/backend subtotal is 2389/2446 mapped lines (97.67%). The
+[current coverage report](coverage/2026-12-06/README.md) retains exact totals,
+compressed raw exports, commands, source hashes and independent checks.
+The full affected Plonky3 scope passes 551 tests
+in serial and 551 in parallel, with
+5 ignored per build. It includes the challenger,
+FRI and uni-STARK packages; earlier 330-test runs used a narrower package scope.
+The serial/parallel results are repeated executions, not a sum of unique tests.
+
+The [2026-12-04](coverage/2026-12-04/README.md),
+[2026-12-01](coverage/2026-12-01/core/summary.json) and initial snapshots remain
+historical. Their percentages and counts are not relabelled as current.
+The old cache candidate's 236-test result is also historical and is excluded
+from the accepted suite.
+
+`test_native_callback_poisoning` retains a useful general failure case after
+removing the cache-only tests. A native callback poisons the journal lock;
+registration then returns `InspectionStatePoisoned`. The callback runs once,
+and the journal and transcript bytes remain unchanged. The previously unexecuted
+second-lock error region is now exercised, although its line was already
+covered by the successful path. No production hook was introduced for this test.
 
 The historical cross-round example intentionally differs: Python rejects an
-early value with a later challenge, while Rust accepts it. The other five
-scenario outcomes agree. The comparison script asserts both expected sets of
-outcomes rather than silently requiring identical behaviour.
+early value with a later challenge, while Rust accepts it. The comparison script
+asserts these expected outcomes; the other five scenario outcomes agree.
 
 ## Computation-origin tests
 
@@ -356,7 +361,9 @@ from the original, `Full` and `Disabled` paths. All three proofs are byte-identi
 and each verifies through all three paths, covering nine producer/verifier
 combinations. `inspection_preserves_fri_parameters` repeats this at trace heights
 8, 32 and 128, with different final polynomial lengths, folding arities and zero
-or one-bit grinding on BabyBear with its degree-four extension.
+or one-bit grinding on BabyBear with its degree-four extension. With parallel
+grinding, nonzero-PoW cases require cross-verification rather than identical bytes;
+the separate deterministic byte-equality fixtures use PoW zero.
 
 The `fs_inspection_tests::goldilocks` and `fs_inspection_tests::koala_bear`
 modules extend the same full-cycle checks to Goldilocks/quadratic and
@@ -513,7 +520,7 @@ add profiler self-checks, 36 profile/control matches and 1,080 isolated folds
 with output equality checks. They are measurement validations, not additional
 unit tests or an expansion of the supported protocol boundary.
 
-## Measured coverage of the direct Plonky3 integration
+## Historical coverage of the direct Plonky3 integration (2026-12-01)
 
 The measurement started on 2026-12-01 against the patched Plonky3 checkout,
 including the Disabled and Full optimizations, and was extended with the
@@ -819,10 +826,240 @@ Clippy passes for the new target with and without `fs-inspection`, using
 only the three intended Cargo dependency path rebases. Both repository HEADs and
 all preexisting Plonky3 source files remain unchanged.
 
+## Serial and parallel full cycles
+
+Patch `0014-parallel-validation.patch` adds opt-in proof artifact export, checks
+of the actual `p3-maybe-rayon` backend/pool, and the runner
+`uni-stark/scripts/check_inspection_parallel.py`. Native protocol and mechanism
+runtime files are unchanged. Test fixtures used for byte comparisons explicitly
+set PoW zero; the existing nonzero-PoW case still requires all nine cross-mode
+verifications with parallel grinding.
+
+The final runner passes the same **54 tests in each of four runs**: serial,
+parallel with one worker, two workers and four workers. Two existing fixture
+generators remain ignored per run. The matrix includes the original small cases
+and six 4096-row next-row preprocessing cases across the three fields and two
+column selections. Every run captures **99 reference proofs and 80 preprocessing
+commitments**, after three-mode proof equality and nine cross-mode verifications
+per captured case. All captured protocol bytes match the serial reference.
+
+This also reruns the existing real message-omission and arithmetic-fault tests.
+The initial Fibonacci failures were byte-equality assertions on native unordered
+PoW search; they were corrected as test expectations without changing grinding.
+See [PARALLEL.md](integrations/plonky3/PARALLEL.md) for reproduction, saved logs and
+hashes, the distinction between parallel compatibility and sequential tagged
+loops, and the measurement limits. The subsequent complete serial/parallel
+coverage run is recorded below. Later serial time/heap/scaling measurements are
+recorded separately in [PCS_PERFORMANCE.md](integrations/plonky3/PCS_PERFORMANCE.md).
+
+The native parallel build without `fs-inspection` passes 24 tests across the same
+three targets, with four Rayon workers and two existing fixture generators ignored.
+Clippy passes for the inspected serial and parallel targets with the existing
+`nonminimal_bool` exception. All 14 patches reproduce 1,293 files from a clean
+pinned checkout, with only three dependency path rebases. Logs and these checks
+are retained alongside the parallel summary.
+
+## Refreshed coverage after PCS and parallel validation
+
+The 2026-12-04 run uses fresh independent profiles after patches 0011–0015.
+The core passes **201 runtime tests and three doctests**. The complete affected
+challenger/FRI/uni-STARK suites pass **547 runtime tests in serial** and
+**547 with parallel and four Rayon workers**, with five existing ignored
+cases per build. Both runs include the six 4096-row preprocessing cases, all
+three fields, cross-mode checks and the existing negative regressions. Repeated
+serial/parallel executions are not counted as distinct tests.
+
+The selected Plonky3 file subtotal is **5432 / 5710 (95.13%)** in serial
+and **5432 / 5710 (95.13%)** in parallel. Supplemental transcript files
+are reported separately. These file-level figures include native code and inline
+tests; they are neither production-only coverage nor a security guarantee.
+No branch coverage was collected. The historical 2026-12-04 core figures are
+preserved in that report; the current table at the start of this document uses
+the separate 2026-12-06 run.
+
+Patch `0015-parallel-transcript-tests.patch` fixes only two unit-test expectations
+about independent nonzero-PoW runs. Each run still checks prover/verifier replay;
+cross-run equality remains required in serial and at PoW zero. The uni-STARK
+test additionally checks alpha before grinding and both PoW cases. Four focused
+checks and Clippy for the affected libraries/tests pass in serial/parallel with
+the existing lint exception. Core Clippy passes without an exception.
+
+[The 2026-12-04 report](coverage/2026-12-04/README.md) contains exact per-file totals,
+source hashes, commands, raw exports, test logs, uncovered-line counters and
+the 15-patch reproduction check. Its counters and follow-up checklist remain a
+snapshot of that revision. The ordinary-library mixed-height gap is closed by
+the targeted regression below. The subsequent metadata regression also closes
+the tested public metadata-shape cases. The later
+[post-PCS performance report](integrations/plonky3/PCS_PERFORMANCE.md) records
+the refreshed time, heap and scaling measurements without replacing this
+coverage snapshot.
+
+## Mixed-height PCS through the ordinary library
+
+Patch `0016-mixed-height-integration-test.patch` adds
+`fri/tests/mixed_height_inspection.rs`. This integration target compiles `p3-fri`
+as an ordinary dependency without `cfg(test)`, so the mixed-height merge uses
+the production formula rather than the unit-only fault-injection branch. It
+calls the existing public `open_with_inspection` and `verify_with_inspection`
+entry points; the former selects `open_tracked` internally. Commitment and
+challenge provenance therefore remains attached through PCS and FRI. No runtime
+code, dependency, journal API or fault hook is added or changed.
+
+```sh
+FS_INSPECTION_EXPECT_PARALLEL=0 RAYON_NUM_THREADS=1 \
+  cargo test --locked --offline -p p3-fri --features fs-inspection \
+  --test mixed_height_inspection -- --test-threads=1
+FS_INSPECTION_EXPECT_PARALLEL=1 RAYON_NUM_THREADS=4 \
+  cargo test --locked --offline -p p3-fri --features fs-inspection,parallel \
+  --test mixed_height_inspection -- --test-threads=1
+```
+
+These commands run from the prepared Plonky3 checkout. Each build executes two
+Rust tests covering four cases: heights/widths `[(16, 2), (8, 3)]` and
+`[(16, 2), (8, 3), (4, 1)]`, each opened at one or two points. The field is
+BabyBear with its quartic extension, blowup is two, folding is binary, final
+polynomial length is one, there are two queries and all PoW difficulties are
+zero. These are regression parameters, not a production security claim.
+
+Each case makes one native commitment and shares its immutable prover data
+between three independent Native/Full/Disabled opening computations. Every proof
+is then checked by all three verifier modes with fresh challengers and contexts:
+**12 PCS opening proofs and 36 cross-mode verifications per build**. The prover's
+tags are never passed to a verifier; each verifier obtains its own tagged zeta
+and derives its additional opening point locally. Expected public heights and
+commitment inputs are declared independently before their native observations.
+
+Assertions compare all seven `FriProof` fields, including all current native
+multiproof contents, the opened-value shapes and values, zeta, challenger state
+and input/output buffers, and the next extension-field challenge. Each inspected
+context must remain available in its requested mode. This is proof-content
+comparison inside each build; no serialized proof files or cross-build byte
+exports are produced. The two/three input heights exercise one/two successive
+roll-ins within the same four-round binary schedule.
+
+The targeted serial and four-worker parallel runs each pass **two tests**.
+Focused LLVM evidence records **72 hits** on the ordinary merge at
+`fri/src/verifier.rs:1490` in each profile. The unit-only branch's lines
+1493/1494/1497 are absent from LCOV: they are not compiled into this library build.
+The targeted Clippy checks pass in both builds with `-D warnings` and the existing
+`-A clippy::nonminimal_bool` exception. Applying all 16 patches to the clean pinned
+base reproduces 1,295 files, including `Cargo.lock`, with only three intended
+Cargo dependency path rebases.
+
+[Saved targeted validation](integrations/plonky3/validation/mixed-height-2026-12-05/summary.json)
+retains these results and focused exports. These profiles are separate from the
+complete 2026-12-04 coverage snapshot; its 547-test counts and overall percentages
+are not relabelled as a fresh full-suite result. The mechanism and protocol
+computations remain unchanged. The following metadata regressions cover the next
+validation task. Subsequent time, heap and scaling measurements are recorded in
+the [post-PCS report](integrations/plonky3/PCS_PERFORMANCE.md); the separate
+ProveKit assessment remains a later plan item.
+
+## Invalid PCS provenance metadata
+
+Patch `0017-pcs-metadata-tests.patch` adds `fri/tests/pcs_metadata.rs` through the
+existing public `open_with_inspection` and `verify_with_inspection` APIs. The two
+Rust tests mutate only the caller's `PcsInputOrigins` container and the placement
+of its existing tags. The native requests, claims, proof, recorded journal and
+challenge-generation operations are not edited. Wrong-point cases reuse an
+existing tag for zeta or zeta plus one; they do not forge tag internals.
+
+Each side tests ten faults in both Full and Disabled:
+
+- missing or extra commitment batches
+- empty, short or extra matrix metadata
+- empty, short or extra point metadata in the second matrix
+- a tag with the wrong point value, or two distinct point tags in reversed order
+
+These are structural preconditions of the inspected PCS API and remain checked
+in Disabled. Prover failures must match
+`InspectedPcsError::Native(FriProverError::Inspection(TranscriptError::TypeError(...)))`
+with `PCS input provenance does not match the opening requests`. Verifier failures
+must match `InspectedPcsError::Native(FriError::Inspection(TranscriptError::TypeError(...)))`
+with `PCS input provenance does not match the opening shape`. Any different
+error, panic or successful result fails the test.
+
+The fixture uses BabyBear/quartic, one commitment containing matrices of shapes
+16-by-2 and 8-by-3, and two opening points per matrix. Blowup is two, folding is
+binary, final polynomial length is one, there are two queries and all PoW bits
+are zero. Native proofs are verified in all three modes before the faults.
+
+The prover rejects before native PCS transcript processing, so its challenger
+state, input/output buffers and next sample must match the pre-call state.
+The test then retries with correct metadata in the same context and compares
+opened values, all seven proof fields and current multiproof contents, and the
+final challenger against the original native computation. Earlier matrix bindings
+may have added journal records before a later metadata error; this test does not
+claim whole-journal rollback. Every recovered proof verifies in Native, Full and
+Disabled with fresh verifier contexts.
+
+The verifier checks these metadata conditions after its complete PCS/FRI replay
+and native input-MMCS authentication. Its challenger must therefore match the
+end of a correct native replay and differ from its initial state. The original
+proof then verifies again with fresh Native/Full/Disabled contexts after every
+failure. The tests do not retry an already consumed verifier transcript.
+
+Per build, the two tests perform **40 strict metadata rejections**, **22 successful
+opening-proof generations** and **126 successful verifications**. The generated
+proofs comprise two initial native proofs and twenty successful prover retries.
+Checks compare complete current proof contents within the build; no serialized
+cross-build proof artifacts are exported.
+
+```sh
+FS_INSPECTION_EXPECT_PARALLEL=0 RAYON_NUM_THREADS=1 \
+  cargo test --locked --offline -p p3-fri --features fs-inspection \
+  --test pcs_metadata -- --test-threads=1
+FS_INSPECTION_EXPECT_PARALLEL=1 RAYON_NUM_THREADS=4 \
+  cargo test --locked --offline -p p3-fri --features fs-inspection,parallel \
+  --test pcs_metadata -- --test-threads=1
+```
+
+Run from the prepared Plonky3 checkout. `p3-fri/test-utils` is not required and no
+runtime API, dependency, fault hook or protocol computation is changed.
+
+Both serial and parallel commands pass **2 tests**, and Clippy passes for the new
+target in both configurations. Focused LLVM exports record the following hit
+counts in each build:
+
+| PCS error return | Serial hits | Parallel hits |
+| --- | ---: | ---: |
+| `two_adic_pcs.rs:999` | 4 | 4 |
+| `two_adic_pcs.rs:1008` | 6 | 6 |
+| `two_adic_pcs.rs:1017` | 10 | 10 |
+| `verifier.rs:1947` | 4 | 4 |
+| `verifier.rs:1952` | 6 | 6 |
+| `verifier.rs:1956` | 6 | 6 |
+| `verifier.rs:1962` | 4 | 4 |
+
+All seven returns had zero hits in the 2026-12-04 complete-suite snapshot, with
+the same source-file hashes. The private final-length return at
+`verifier.rs:1969` still has zero hits, as expected from the public API boundary.
+
+The public matrix exercises the metadata return sites in
+`fri/src/two_adic_pcs.rs:999/1008/1017` and
+`fri/src/verifier.rs:1947/1952/1956/1962`. This is not a claim that every logical
+condition on those lines is covered. The separate prover inconsistency between
+`requests.points` and committed matrices is not injected. The verifier's private
+`claimed_values` are generated from the same immutable claims, so their independent
+length/value mismatches and the final length guard at line 1969 are not reachable
+through this clean public API. No hooks or public methods are added solely to
+exercise those internal defenses. This step does not test incorrect commitment
+label associations, foreign contexts or arbitrary Fiat-Shamir vulnerabilities.
+
+[Saved metadata validation](integrations/plonky3/validation/pcs-metadata-2026-12-05/summary.json)
+retains the commands, test results, source fingerprints and focused LLVM evidence.
+The 547-test full-suite results and overall coverage percentages from 2026-12-04,
+and patch 0016's mixed-height profiles, remain historical records of their own
+runs. They are not relabelled as a new full-suite result. The refreshed
+[post-PCS measurements](integrations/plonky3/PCS_PERFORMANCE.md) use the existing
+probes and add no runtime changes. The next performance step is attribution of
+the measured costs, followed by any justified optimization with unchanged checks
+and protocol values. The later ProveKit assessment remains separate.
+
 
 ## Owned arithmetic link reuse (2026-12-06)
 
-The core suite now passes **214 tests**: 211 runtime tests and three compile-fail
+At this optimization snapshot, the core suite passed **214 tests**: 211 runtime tests and three compile-fail
 doctests. Clippy passes with warnings denied. Ten internal regressions in
 `tests/support/owned_operations.rs` cover all ownership forms, native results,
 ordered dependency history and errors, native Clone/Drop order, callbacks outside
@@ -850,7 +1087,7 @@ contains commands and counts; the earlier LLVM coverage snapshots remain unchang
 
 ## Journal label storage (2026-12-06)
 
-The accepted core suite passes **224 tests**: 221 runtime tests and three
+At this optimization snapshot, the accepted core suite passed **224 tests**: 221 runtime tests and three
 compile-fail doctests. Clippy all-targets passes with warnings denied. Ten new
 regressions in `tests/support/origin_labels.rs` cover exact errors and Display
 messages, aliases, committed-value names, arithmetic fallback names, compound
@@ -873,3 +1110,26 @@ directories. Exact commands, source hashes and logs are preserved in
 [the label-storage dataset](integrations/plonky3/measurements/fs-label-table-2026-12-06/test-validation.json).
 [The report](integrations/plonky3/JOURNAL_LABELS.md) contains the paired prove
 and complete heap comparison. LLVM coverage has not been recomputed here.
+
+
+## Rejected one-entry union-cache experiment
+
+This experiment is historical. The cache and its cache-only test module have
+been removed from the working runtime; the archived sources and results remain
+unchanged. Its test count must not be used as the current accepted-suite count.
+
+The measured candidate passed **236 core tests** (233 runtime tests and three
+compile-fail doctests), with core Clippy warnings denied. Twelve new tests cover
+cache reuse, operand order, warm-cache rejection, replacement, temporary compound
+inputs, eligibility boundaries, unchanged fast paths, native failures and panic,
+second-lock poisoning, nested/concurrent callbacks, expiry and Disabled behavior.
+Checks compare both history contents and cache pointer identity where needed.
+
+The uni-STARK/FRI suites pass 330 tests in serial and 330 in parallel, with seven
+preexisting ignored cases each. Compiled layout probes use separate before/after
+target directories and confirm the unchanged per-origin and TaggedValue sizes.
+See [validation and measurements](integrations/plonky3/UNION_CACHE.md) and
+[the raw correctness logs](integrations/plonky3/measurements/fs-union-cache-2026-12-06/correctness/).
+The cache's unique-input CPU regression is recorded separately from these passing
+correctness checks; a successful test suite does not establish a performance win.
+Coverage was not remeasured by this experiment.

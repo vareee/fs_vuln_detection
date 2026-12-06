@@ -1,0 +1,432 @@
+diff --git a/uni-stark/scripts/check_inspection_parallel.py b/uni-stark/scripts/check_inspection_parallel.py
+new file mode 100644
+--- /dev/null
++++ b/uni-stark/scripts/check_inspection_parallel.py
+@@ -0,0 +1,171 @@
++#!/usr/bin/env python3
++"""check full proof cycles and deterministic proof bytes across serial and Rayon builds"""
++
++import argparse
++import hashlib
++import json
++import os
++from pathlib import Path
++import re
++import subprocess
++import time
++import tomllib
++
++
++TARGETS = ('fib_air', 'preprocessed_no_next_row', 'preprocessed_next_row')
++FIELDS = ('baby_bear', 'goldilocks', 'koala_bear')
++
++
++def expected_cases(large):
++    cases = {'fib-baby_bear-h32-a2': False}
++    for field in FIELDS[1:]:
++        for height in (8, 32, 128):
++            for arity in (2, 4, 8):
++                cases[f'fib-{field}-h{height}-a{arity}'] = False
++    for height in (8, 32):
++        cases[f'prep-current-baby_bear-h{height}-a2'] = True
++    for field in FIELDS[1:]:
++        for height in (8, 32, 128):
++            for arity in (2, 4, 8):
++                cases[f'prep-current-{field}-h{height}-a{arity}'] = True
++    for field in FIELDS:
++        for layout in ('all', 'sparse02'):
++            pairs = [(height, arity) for height in (8, 32, 128) for arity in (2, 4, 8)]
++            if large:
++                pairs.append((4096, 2))
++            for height, arity in pairs:
++                cases[f'prep-next-{field}-{layout}-h{height}-a{arity}'] = True
++    return cases
++
++
++def command_output(command, root):
++    return subprocess.check_output(command, cwd=root, text=True).strip()
++
++
++def source_hashes(root):
++    manifest = tomllib.loads((root / 'uni-stark/Cargo.toml').read_text())
++    mechanism = (root / 'uni-stark' / manifest['dependencies']['fs_vuln_detection']['path']).resolve()
++    hashes = {}
++    for label, directory in (('plonky3', root), ('mechanism', mechanism)):
++        names = set(subprocess.check_output(
++            ['git', 'ls-files', '-z', '--cached', '--others', '--exclude-standard'],
++            cwd=directory).decode().split('\0'))
++        names.add('Cargo.lock')
++        for name in sorted(names):
++            source = directory / name
++            if source.is_file() and (source.suffix in ('.rs', '.toml', '.py') or source.name == 'Cargo.lock'):
++                hashes[f'{label}/{name}'] = hashlib.sha256(source.read_bytes()).hexdigest()
++    return hashes
++
++
++def validate_artifacts(directory, cases, parallel, workers):
++    expected = set()
++    hashes = {}
++    for key, preprocessed in cases.items():
++        expected.update((f'{key}.proof', f'{key}.json'))
++        if preprocessed:
++            expected.add(f'{key}.preprocessed_commitment')
++        metadata = json.loads((directory / f'{key}.json').read_text())
++        if (metadata['case'] != key or metadata['backend'] != ('parallel' if parallel else 'serial')
++                or metadata['workers'] != workers):
++            raise RuntimeError(f'unexpected execution backend for {key}: {metadata}')
++        for extension in ('.proof', '.preprocessed_commitment') if preprocessed else ('.proof',):
++            data = (directory / (key + extension)).read_bytes()
++            if not data:
++                raise RuntimeError(f'empty artifact for {key}{extension}')
++            hashes[key + extension] = hashlib.sha256(data).hexdigest()
++    actual = {path.name for path in directory.iterdir()}
++    if actual != expected:
++        raise RuntimeError(f'artifact set differs: missing={sorted(expected - actual)}, extra={sorted(actual - expected)}')
++    return hashes
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('--output', type=Path, required=True)
++    parser.add_argument('--workers', type=int, nargs='+', default=[1, 2, 4])
++    parser.add_argument('--small-only', action='store_true', help='omit the six 4096-row next-row cases')
++    args = parser.parse_args()
++    if any(n < 1 for n in args.workers) or len(set(args.workers)) != len(args.workers):
++        parser.error('worker counts must be distinct positive integers')
++    if not any(n > 1 for n in args.workers):
++        parser.error('include at least one pool with more than one worker')
++    root = Path(__file__).resolve().parents[2]
++    destination = args.output.resolve()
++    destination.mkdir(parents=True, exist_ok=False)
++    cases = expected_cases(not args.small_only)
++    fingerprint = source_hashes(root)
++    (destination / 'source-sha256.json').write_text(json.dumps(fingerprint, indent=2) + '\n')
++    report = {
++        'started_utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
++        'rustc': command_output(['rustc', '-Vv'], root),
++        'git_head': command_output(['git', 'rev-parse', 'HEAD'], root),
++        'test_targets': list(TARGETS),
++        'large_cases': not args.small_only,
++        'cases_per_run': len(cases),
++        'preprocessed_cases_per_run': sum(cases.values()),
++        'proofs_per_run_in_captured_cases': 3 * len(cases),
++        'cross_verifications_per_run_in_captured_cases': 9 * len(cases),
++        'environment': {key: os.environ.get(key) for key in ('RUSTFLAGS', 'CARGO_ENCODED_RUSTFLAGS', 'CARGO_TARGET_DIR')},
++        'native_task_size_overrides': 'cleared to native defaults',
++        'test_threads': 1,
++        'runs': [],
++    }
++    baseline = None
++    for label, parallel, workers in [('serial', False, 1)] + [(f'parallel-{n}', True, n) for n in args.workers]:
++        artifacts = destination / label
++        artifacts.mkdir()
++        environment = os.environ.copy()
++        for key in ('FS_INSPECTION_EXPECT_PARALLEL', 'FS_INSPECTION_PROOF_DIR',
++                    'FS_INSPECTION_LARGE_CASE', 'P3_MIN_PARALLEL_NS', 'P3_MAX_TASK_NS'):
++            environment.pop(key, None)
++        environment.update({
++            'FS_INSPECTION_EXPECT_PARALLEL': str(int(parallel)),
++            'FS_INSPECTION_PROOF_DIR': str(artifacts),
++            'RAYON_NUM_THREADS': str(workers),
++        })
++        if not args.small_only:
++            environment['FS_INSPECTION_LARGE_CASE'] = '1'
++        features = 'fs-inspection,parallel' if parallel else 'fs-inspection'
++        command = ['cargo', 'test', '--locked', '--offline', '-p', 'p3-uni-stark', '--features', features]
++        for target in TARGETS:
++            command.extend(('--test', target))
++        command.extend(('--', '--test-threads=1'))
++        print(f'{label}: checking complete cycles', flush=True)
++        log = destination / f'{label}.log'
++        with log.open('w') as stream:
++            result = subprocess.run(command, cwd=root, env=environment, stdout=stream, stderr=subprocess.STDOUT)
++        if result.returncode:
++            raise RuntimeError(f'{label} failed; see {log}')
++        counts = re.findall(r'test result: ok\. (\d+) passed; 0 failed; (\d+) ignored;', log.read_text())
++        if (len(counts) != 3 or sum(int(passed) for passed, _ in counts) != 54
++                or sum(int(ignored) for _, ignored in counts) != 2):
++            raise RuntimeError(f'unexpected test results for {label}: {counts}')
++        hashes = validate_artifacts(artifacts, cases, parallel, workers)
++        if baseline is None:
++            baseline = hashes
++        else:
++            if hashes != baseline:
++                changed = sorted(name for name, digest in hashes.items() if baseline.get(name) != digest)
++                raise RuntimeError(f'{label} changed deterministic proof bytes: {changed}')
++            for name in hashes:
++                if (artifacts / name).read_bytes() != (destination / 'serial' / name).read_bytes():
++                    raise RuntimeError(f'{label}: byte comparison failed for {name}')
++        report['runs'].append({
++            'name': label, 'backend': 'parallel' if parallel else 'serial', 'workers': workers,
++            'command': command, 'passed': sum(int(p) for p, _ in counts),
++            'ignored': sum(int(i) for _, i in counts), 'proofs': len(cases),
++            'preprocessed_commitments': sum(cases.values()), 'matches_serial_bytes': True,
++        })
++        (destination / 'summary.json').write_text(json.dumps(report, indent=2) + '\n')
++        print(f'{label}: 54 tests passed; {len(hashes)} artifacts match', flush=True)
++    if source_hashes(root) != fingerprint:
++        raise RuntimeError('source files changed during the checks')
++    report.update(finished_utc=time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
++                  artifact_sha256=baseline, source_files_unchanged=True)
++    (destination / 'summary.json').write_text(json.dumps(report, indent=2) + '\n')
++    print(f'validated {len(report["runs"])} runs; summary: {destination / "summary.json"}', flush=True)
++
++
++if __name__ == '__main__':
++    main()
+diff --git a/uni-stark/tests/fib_air.rs b/uni-stark/tests/fib_air.rs
+--- a/uni-stark/tests/fib_air.rs
++++ b/uni-stark/tests/fib_air.rs
+@@ -1,3 +1,7 @@
++#[cfg(feature = "fs-inspection")]
++#[path = "support/inspection_execution.rs"]
++mod inspection_execution;
++
+ use core::borrow::Borrow;
+ use std::borrow::Cow;
+ 
+@@ -731,11 +735,12 @@
+ 
+     #[test]
+     fn inspection_preserves_proof_bytes() {
+-        // fresh configurations use the same seed without cloning a running protocol
++        inspection_execution::assert_execution();
++        // proof-of-work is zero so parallel grinding cannot choose another valid witness
+         let configs = [
+-            make_two_adic_config(0),
+-            make_two_adic_config(0).with_transcript_inspection(InspectionMode::Full),
+-            make_two_adic_config(0).with_transcript_inspection(InspectionMode::Disabled),
++            make_two_adic_config_with_params(0, 1, 0, 0),
++            make_two_adic_config_with_params(0, 1, 0, 0).with_transcript_inspection(InspectionMode::Full),
++            make_two_adic_config_with_params(0, 1, 0, 0).with_transcript_inspection(InspectionMode::Disabled),
+         ];
+         let trace = generate_trace_rows::<Val>(0, 1, 32);
+         let public_values = vec![Val::ZERO, Val::ONE, *trace.values.last().unwrap()];
+@@ -756,10 +761,12 @@
+                 verify(config, &FibonacciAir {}, proof, &public_values).unwrap();
+             }
+         }
++        inspection_execution::record_proof("fib-baby_bear-h32-a2", &direct_bytes, None);
+     }
+ 
+     #[test]
+     fn inspection_preserves_fri_parameters() {
++        inspection_execution::assert_execution();
+         for (height, final_log, arity, pow_bits) in [
+             (8, 2, 1, 0),
+             (32, 1, 2, 0),
+@@ -782,7 +789,10 @@
+             }).collect();
+             let bytes = postcard::to_allocvec(&proofs[0]).unwrap();
+             for proof in &proofs {
+-                assert_eq!(postcard::to_allocvec(proof).unwrap(), bytes);
++                // parallel find_any may return a different valid proof-of-work witness
++                if !p3_maybe_rayon::PARALLEL_ENABLED || pow_bits == 0 {
++                    assert_eq!(postcard::to_allocvec(proof).unwrap(), bytes);
++                }
+                 for config in &configs {
+                     verify(config, &FibonacciAir {}, proof, &public_values).unwrap();
+                 }
+@@ -1027,6 +1037,7 @@
+ 
+                 #[test]
+                 fn inspection_preserves_proof_bytes() {
++                    inspection_execution::assert_execution();
+                     for height in [8, 32, 128] {
+                         for max_log_arity in [1, 2, 3] {
+                             let arity = 1 << max_log_arity;
+@@ -1063,6 +1074,11 @@
+                                         ));
+                                 }
+                             }
++                            inspection_execution::record_proof(
++                                &format!("fib-{}-h{height}-a{arity}", stringify!($module)),
++                                &bytes,
++                                None
++                            );
+                         }
+                     }
+                 }
+diff --git a/uni-stark/tests/preprocessed_next_row.rs b/uni-stark/tests/preprocessed_next_row.rs
+--- a/uni-stark/tests/preprocessed_next_row.rs
++++ b/uni-stark/tests/preprocessed_next_row.rs
+@@ -1,3 +1,7 @@
++#[cfg(feature = "fs-inspection")]
++#[path = "support/inspection_execution.rs"]
++mod inspection_execution;
++
+ use p3_air::{Air, AirBuilder, BaseAir, WindowAccess, check_all_constraints};
+ use p3_challenger::DuplexChallenger;
+ use p3_commit::ExtensionMmcs;
+@@ -229,11 +233,24 @@
+             #[cfg(feature = "fs-inspection")]
+             #[test]
+             fn inspection_preserves_preprocessed_next_row() {
+-                for degree_bits in [3, 5, 7] {
++                inspection_execution::assert_execution();
++                let mut sizes = vec![3, 5, 7];
++                match std::env::var_os("FS_INSPECTION_LARGE_CASE") {
++                    None => {},
++                    Some(value) => match value.to_str() {
++                        Some("0") => {},
++                        Some("1") => sizes.push(12),
++                        _ => panic!("FS_INSPECTION_LARGE_CASE must be 0 or 1"),
++                    },
++                }
++                for degree_bits in sizes {
+                     let num_rows = 1 << degree_bits;
+                     for next_columns in NEXT_COLUMNS {
+                         let air = NextAir { num_rows, next_columns };
+                         for max_log_arity in [1, 2, 3] {
++                            if degree_bits == 12 && max_log_arity != 1 {
++                                continue;
++                            }
+                             let arity = 1 << max_log_arity;
+                             let context = format!(
+                                 "{}: height={num_rows}, arity={arity}, next={next_columns:?}",
+@@ -287,6 +304,16 @@
+                                         ));
+                                 }
+                             }
++                            let layout = match next_columns {
++                                [0, 1, 2] => "all",
++                                [0, 2] => "sparse02",
++                                _ => panic!("unknown next-row layout"),
++                            };
++                            inspection_execution::record_proof(
++                                &format!("prep-next-{}-{layout}-h{num_rows}-a{arity}", stringify!($module)),
++                                &bytes,
++                                Some(&commitment)
++                            );
+                         }
+                     }
+                 }
+diff --git a/uni-stark/tests/preprocessed_no_next_row.rs b/uni-stark/tests/preprocessed_no_next_row.rs
+--- a/uni-stark/tests/preprocessed_no_next_row.rs
++++ b/uni-stark/tests/preprocessed_no_next_row.rs
+@@ -1,3 +1,7 @@
++#[cfg(feature = "fs-inspection")]
++#[path = "support/inspection_execution.rs"]
++mod inspection_execution;
++
+ use p3_air::{Air, AirBuilder, BaseAir, WindowAccess};
+ use p3_baby_bear::{BabyBear, Poseidon2BabyBear};
+ use p3_challenger::DuplexChallenger;
+@@ -80,7 +84,10 @@
+     let compress = MyCompress::new(perm.clone());
+     let val_mmcs = ValMmcs::new(hash, compress, 0);
+     let challenge_mmcs = ChallengeMmcs::new(val_mmcs.clone());
+-    let fri_params = FriParameters::new_testing(challenge_mmcs, 2);
++    let mut fri_params = FriParameters::new_testing(challenge_mmcs, 2);
++    // byte comparisons exclude nondeterministic parallel proof-of-work witnesses
++    fri_params.commit_proof_of_work_bits = 0;
++    fri_params.query_proof_of_work_bits = 0;
+     let pcs = Pcs::new(Dft::default(), val_mmcs, fri_params);
+     let challenger = Challenger::new(perm);
+     MyConfig::new(pcs, challenger)
+@@ -204,6 +211,7 @@
+ 
+     #[test]
+     fn inspection_preserves_preprocessed_proof_bytes() {
++        inspection_execution::assert_execution();
+         for degree_bits in [3, 5] {
+             let num_rows = 1 << degree_bits;
+             let air = CopyAir { num_rows };
+@@ -239,6 +247,11 @@
+                     verify_with_preprocessed(config, &air, proof, &[], Some(vk)).unwrap();
+                 }
+             }
++            inspection_execution::record_proof(
++                &format!("prep-current-baby_bear-h{num_rows}-a2"),
++                &bytes,
++                Some(&commitment)
++            );
+         }
+     }
+ 
+@@ -349,6 +362,7 @@
+ 
+                 #[test]
+                 fn inspection_preserves_preprocessed_proof_bytes() {
++                    inspection_execution::assert_execution();
+                     for degree_bits in [3, 5, 7] {
+                         let num_rows = 1 << degree_bits;
+                         let air = CopyAir { num_rows };
+@@ -408,6 +422,11 @@
+                                         ));
+                                 }
+                             }
++                            inspection_execution::record_proof(
++                                &format!("prep-current-{}-h{num_rows}-a{arity}", stringify!($module)),
++                                &bytes,
++                                Some(&commitment)
++                            );
+                         }
+                     }
+                 }
+diff --git a/uni-stark/tests/support/inspection_execution.rs b/uni-stark/tests/support/inspection_execution.rs
+new file mode 100644
+--- /dev/null
++++ b/uni-stark/tests/support/inspection_execution.rs
+@@ -0,0 +1,61 @@
++use std::env;
++use std::fs::{self, OpenOptions};
++use std::io::Write;
++use std::path::Path;
++
++use p3_maybe_rayon::PARALLEL_ENABLED;
++use p3_maybe_rayon::prelude::current_num_threads;
++
++pub fn assert_execution() {
++    // strict execution checks are opt-in and do not reinterpret an ambient rayon setting
++    let Some(expected) = env::var_os("FS_INSPECTION_EXPECT_PARALLEL") else {
++        return;
++    };
++    let expected = match expected.to_str() {
++        Some("0") => false,
++        Some("1") => true,
++        _ => panic!("FS_INSPECTION_EXPECT_PARALLEL must be 0 or 1"),
++    };
++    assert_eq!(PARALLEL_ENABLED, expected, "unexpected execution backend");
++    if let Some(expected) = env::var_os("RAYON_NUM_THREADS") {
++        let expected: usize = expected.to_str().expect("RAYON_NUM_THREADS must be UTF-8")
++            .parse().expect("RAYON_NUM_THREADS must be a positive integer");
++        assert!(expected > 0, "RAYON_NUM_THREADS must be a positive integer");
++        assert_eq!(current_num_threads(), expected, "unexpected execution worker count");
++    }
++}
++
++fn write_artifact(directory: &Path, case_key: &str, extension: &str, bytes: &[u8]) {
++    let path = directory.join(format!("{case_key}.{extension}"));
++    let mut file = OpenOptions::new().write(true).create_new(true).open(&path)
++        .unwrap_or_else(|error| panic!("cannot create {}: {error}", path.display()));
++    file.write_all(bytes)
++        .unwrap_or_else(|error| panic!("cannot write {}: {error}", path.display()));
++}
++
++pub fn record_proof(case_key: &str, proof: &[u8], preprocessed_commitment: Option<&[u8]>) {
++    assert_execution();
++    assert!(
++        !case_key.is_empty() && case_key.len() <= 128
++            && case_key.bytes().all(|byte| byte.is_ascii_lowercase()
++                || byte.is_ascii_digit() || matches!(byte, b'-' | b'_')),
++        "artifact case key must be a single ASCII filename component"
++    );
++    let Some(directory) = env::var_os("FS_INSPECTION_PROOF_DIR") else {
++        return;
++    };
++    let directory = Path::new(&directory);
++    fs::create_dir_all(directory)
++        .unwrap_or_else(|error| panic!("cannot create {}: {error}", directory.display()));
++    write_artifact(directory, case_key, "proof", proof);
++    if let Some(commitment) = preprocessed_commitment {
++        write_artifact(directory, case_key, "preprocessed_commitment", commitment);
++    }
++    // execution metadata is recorded separately from protocol bytes
++    let backend = if PARALLEL_ENABLED { "parallel" } else { "serial" };
++    let workers = current_num_threads();
++    let metadata = format!(
++        "{{\"case\":\"{case_key}\",\"backend\":\"{backend}\",\"workers\":{workers}}}\n"
++    );
++    write_artifact(directory, case_key, "json", metadata.as_bytes());
++}

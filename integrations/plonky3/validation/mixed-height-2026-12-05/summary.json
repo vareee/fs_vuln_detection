@@ -1,0 +1,189 @@
+{
+  "local_date": "2026-12-05",
+  "timezone": "Europe/Moscow",
+  "scope": "focused ordinary-library PCS/FRI integration target; not a new whole-suite coverage percentage",
+  "target": "p3-fri --test mixed_height_inspection",
+  "source": "fri/src/verifier.rs",
+  "source_sha256": "108e87245bca9f4570b6011ba3b130af23733d836fcfd8d04a69f4be56468d20",
+  "test_source_sha256": "4145e3dc19ed74bba4bf61cc8b2428bada1c7d7e517238851fd80800540ba07a",
+  "modes": [
+    "Native",
+    "Full",
+    "Disabled"
+  ],
+  "configurations": [
+    {
+      "dimensions": [
+        [
+          16,
+          2
+        ],
+        [
+          8,
+          3
+        ]
+      ],
+      "opening_points": 1
+    },
+    {
+      "dimensions": [
+        [
+          16,
+          2
+        ],
+        [
+          8,
+          3
+        ]
+      ],
+      "opening_points": 2
+    },
+    {
+      "dimensions": [
+        [
+          16,
+          2
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "opening_points": 1
+    },
+    {
+      "dimensions": [
+        [
+          16,
+          2
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "opening_points": 2
+    }
+  ],
+  "parameters": {
+    "field": "BabyBear",
+    "extension_degree": 4,
+    "blowup": 2,
+    "folding_arity": 2,
+    "final_polynomial_length": 1,
+    "queries": 2,
+    "all_pow_bits": 0
+  },
+  "profiles": {
+    "serial": {
+      "tests_passed": 2,
+      "test_names": [
+        "test_inspection_mixed_heights",
+        "test_inspection_mixed_heights_multiple_points"
+      ],
+      "failed": 0,
+      "ignored": 0,
+      "backend": "serial",
+      "workers": 1,
+      "actual_backend_and_worker_count_asserted_by_test": true,
+      "cases": 4,
+      "opening_proofs": 12,
+      "cross_mode_verifications": 36,
+      "native_commitments": 4,
+      "normal_library_line": {
+        "line": 1490,
+        "source": "let folded = (previous + (beta_pow * incoming)?)?;",
+        "hits": 72
+      },
+      "unit_hook_lines_not_mapped": [
+        1493,
+        1494,
+        1497
+      ],
+      "verifier_lcov_totals_match_json": true,
+      "previous_full_run_hits_at_same_source": 0,
+      "log": "serial/run.log"
+    },
+    "parallel": {
+      "tests_passed": 2,
+      "test_names": [
+        "test_inspection_mixed_heights",
+        "test_inspection_mixed_heights_multiple_points"
+      ],
+      "failed": 0,
+      "ignored": 0,
+      "backend": "parallel",
+      "workers": 4,
+      "actual_backend_and_worker_count_asserted_by_test": true,
+      "cases": 4,
+      "opening_proofs": 12,
+      "cross_mode_verifications": 36,
+      "native_commitments": 4,
+      "normal_library_line": {
+        "line": 1490,
+        "source": "let folded = (previous + (beta_pow * incoming)?)?;",
+        "hits": 72
+      },
+      "unit_hook_lines_not_mapped": [
+        1493,
+        1494,
+        1497
+      ],
+      "verifier_lcov_totals_match_json": true,
+      "previous_full_run_hits_at_same_source": 0,
+      "log": "parallel/run.log"
+    }
+  },
+  "comparison": "within each case: all seven proof fields and multiproof contents, opening values, zeta, challenger state/buffers and the next extension-field sample",
+  "cross_build_artifact_comparison": false,
+  "provenance": "each prover/verifier creates its own context and tagged point; public open_with_inspection and verify_with_inspection retain PCS origins",
+  "shared_setup": "one native commitment and immutable prover data per case, reused by three independent opening provers",
+  "runtime_changes": false,
+  "new_dependencies": false,
+  "new_fault_hooks": false,
+  "branch_coverage": "not collected; mapped line execution evidence only",
+  "clippy": {
+    "serial": "passed",
+    "parallel": "passed",
+    "scope": "new integration target and its dependencies",
+    "existing_exception": "clippy::nonminimal_bool"
+  },
+  "initial_serial_test": {
+    "passed": 2,
+    "failed": 0,
+    "log": "serial.log",
+    "note": "uninstrumented check before focused coverage"
+  },
+  "initial_build_correction": {
+    "log": "serial-initial-build.log",
+    "note": "corrected current_num_threads import to prelude; initial compile failure is not counted as a runtime test or included in coverage"
+  },
+  "reproduction": {
+    "patches": 16,
+    "files_including_lock": 1295,
+    "allowed_dependency_rebases": [
+      "challenger/Cargo.toml",
+      "fri/Cargo.toml",
+      "uni-stark/Cargo.toml"
+    ],
+    "all_other_files_identical": true,
+    "base": "a21e3ed42905040ad49c519e402f018381c12d0c"
+  },
+  "historical_full_run": {
+    "report": "../../../../coverage/2026-12-04/README.md",
+    "runtime_tests_per_build": 547,
+    "rerun_this_step": false
+  },
+  "remaining_validation": [
+    "invalid PCS provenance metadata shapes",
+    "post-PCS time/heap/scaling measurements"
+  ]
+}

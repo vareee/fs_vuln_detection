@@ -1,0 +1,10 @@
+   Compiling fs_vuln_detection v0.1.0 (/tmp/fs-round-union-2026-12-06/trace-core)
+   Compiling p3-challenger v0.8.0 (/tmp/fs-round-union-2026-12-06/trace-plonky3/challenger)
+   Compiling p3-commit v0.8.0 (/tmp/fs-round-union-2026-12-06/trace-plonky3/commit)
+   Compiling p3-security v0.8.0 (/tmp/fs-round-union-2026-12-06/trace-plonky3/security)
+   Compiling p3-merkle-tree v0.8.0 (/tmp/fs-round-union-2026-12-06/trace-plonky3/merkle-tree)
+   Compiling p3-fri v0.8.0 (/tmp/fs-round-union-2026-12-06/trace-plonky3/fri)
+   Compiling p3-stir v0.8.0 (/tmp/fs-round-union-2026-12-06/trace-plonky3/stir)
+   Compiling p3-uni-stark v0.8.0 (/tmp/fs-round-union-2026-12-06/trace-plonky3/uni-stark)
+   Compiling p3-circle v0.8.0 (/tmp/fs-round-union-2026-12-06/trace-plonky3/circle)
+    Finished `bench` profile [optimized] target(s) in 24.73s

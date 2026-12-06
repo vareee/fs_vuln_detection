@@ -1,0 +1,7 @@
+{
+  "runtime_restored_byte_exact_to_saved_baseline": true,
+  "transcript_sha256": "4314251b5f02cb6a6a77330fbb77efe62d3c68d07a8648caeb1530e8310f132a",
+  "cache_test_file_removed_from_active_suite": true,
+  "cache_source_and_tests_retained_in_measurement_archive": true,
+  "head": "5cfccc82ba96d678aabae980b6479ec9dccae76f"
+}

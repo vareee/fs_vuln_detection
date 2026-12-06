@@ -1,0 +1,245 @@
+diff --git a/core/lib.rs b/core/lib.rs
+--- a/core/lib.rs
++++ b/core/lib.rs
+@@ -17,3 +17,6 @@
+     non_constant_interaction_example, safe_transcript_example,
+     transcript_error_example,
+ };
++
++// temporary diagnostic API, absent from the source repository
++pub mod round_union_probe;
+diff --git a/core/transcript.rs b/core/transcript.rs
+--- a/core/transcript.rs
++++ b/core/transcript.rs
+@@ -927,9 +927,11 @@
+         right: &Option<Arc<[usize]>>
+     ) -> Option<Arc<[usize]>> {
+         let (Some(left), Some(right)) = (left, right) else {
++            crate::round_union_probe::path(0);
+             return left.as_ref().or(right.as_ref()).cloned();
+         };
+         if Arc::ptr_eq(left, right) || left == right {
++            crate::round_union_probe::path(if Arc::ptr_eq(left, right) { 1 } else { 2 });
+             return Some(Arc::clone(left));
+         }
+         let (smaller, larger) = if left.len() < right.len() { (left, right) } else { (right, left) };
+@@ -939,6 +941,7 @@
+                 if smaller.get(index) == Some(round) {
+                     index += 1;
+                     if index == smaller.len() {
++                        crate::round_union_probe::path(3);
+                         return Some(Arc::clone(larger));
+                     }
+                 }
+@@ -966,7 +969,9 @@
+         }
+         merged.extend_from_slice(&left[left_index..]);
+         merged.extend_from_slice(&right[right_index..]);
+-        Some(merged.into())
++        let result: Arc<[usize]> = merged.into();
++        crate::round_union_probe::allocated(left, right, &result);
++        Some(result)
+     }
+ 
+     fn from_operation(
+@@ -3399,3 +3404,44 @@
+         assert_eq!(*transcript.inspection.lock().unwrap_err().into_inner(), before);
+     }
+ }
++
++#[cfg(test)]
++mod union_trace_selfcheck {
++    use super::*;
++
++    #[test]
++    fn test_probe_paths_and_identities() {
++        let directory = std::env::temp_dir().join(format!("union-probe-selfcheck-{}", std::process::id()));
++        crate::round_union_probe::start_at(directory.clone());
++        let first = Arc::<[usize]>::from([0]);
++        let equal = Arc::<[usize]>::from([0]);
++        let other = Arc::<[usize]>::from([1]);
++        let larger = Arc::<[usize]>::from([0, 1]);
++        let join = |a: Option<Arc<[usize]>>, b: Option<Arc<[usize]>>| ValueOrigin::merge_submitted_rounds(&a, &b);
++        assert_eq!(join(None, Some(first.clone())).as_deref(), Some([0].as_slice()));
++        join(Some(first.clone()), Some(first.clone()));
++        join(Some(first.clone()), Some(equal.clone()));
++        join(Some(first.clone()), Some(larger));
++        let combined = join(Some(first.clone()), Some(other.clone())).unwrap();
++        assert_eq!(combined.as_ref(), [0, 1]);
++        assert_eq!(Arc::strong_count(&first), 1);
++        let temporary = join(Some(Arc::from([2])), Some(Arc::from([3]))).unwrap();
++        let result = join(Some(temporary), Some(first.clone())).unwrap();
++        assert_eq!(result.as_ref(), [0, 2, 3]);
++        drop(result);
++        drop(combined);
++        let fresh = join(Some(Arc::from([2])), Some(Arc::from([3]))).unwrap();
++        assert_eq!(fresh.as_ref(), [2, 3]);
++        assert_eq!(crate::round_union_probe::stop(), 4);
++        let lines = std::fs::read_to_string(directory.join("union_events.csv")).unwrap();
++        let rows: Vec<Vec<usize>> = lines.lines().skip(1).map(|row| row.split(',').map(|x| x.parse().unwrap()).collect()).collect();
++        assert_ne!(rows[1][1], rows[3][1]);
++        assert_ne!(rows[1][2], rows[3][2]);
++        assert_eq!(rows[1][4], rows[3][4]);
++        assert_eq!(rows[1][5], rows[3][5]);
++        assert_eq!(rows[2][1], rows[1][3]);
++        let counters = std::fs::read_to_string(directory.join("counters.csv")).unwrap();
++        assert_eq!(counters, "path,count\nempty,1\npointer_equal,1\ncontent_equal,1\nsubset,1\nallocated,4\n");
++        println!("selfcheck output {}", directory.display());
++    }
++}
+diff --git a/core/round_union_probe.rs b/core/round_union_probe.rs
+new file mode 100644
+--- /dev/null
++++ b/core/round_union_probe.rs
+@@ -0,0 +1,118 @@
++// temporary diagnostic only: weak pins identify allocations without increasing strong counts
++use std::collections::{BTreeMap, HashMap};
++use std::fs::{File, OpenOptions};
++use std::io::{BufWriter, Write};
++use std::path::PathBuf;
++use std::sync::{Arc, Mutex, OnceLock, Weak};
++use std::sync::atomic::{AtomicBool, Ordering};
++
++static ACTIVE: AtomicBool = AtomicBool::new(false);
++static STATE: OnceLock<Mutex<Option<State>>> = OnceLock::new();
++const PATHS: [&str; 5] = ["empty", "pointer_equal", "content_equal", "subset", "allocated"];
++
++struct State {
++    directory: PathBuf,
++    events: BufWriter<File>,
++    pointers: HashMap<usize, usize>,
++    allocations: Vec<(Weak<[usize]>, usize)>,
++    contents: BTreeMap<Vec<usize>, usize>,
++    counters: [u64; 5],
++}
++
++fn file(directory: &std::path::Path, name: &str) -> BufWriter<File> {
++    BufWriter::new(OpenOptions::new().write(true).create_new(true).open(directory.join(name)).unwrap())
++}
++
++impl State {
++    fn identity(&mut self, value: &Arc<[usize]>) -> (usize, usize) {
++        let address = Arc::as_ptr(value) as *const usize as usize;
++        if let Some(&id) = self.pointers.get(&address) {
++            let (weak, content) = &self.allocations[id];
++            // a weak pin retains the allocation, so its address cannot be recycled during capture
++            assert_eq!(weak.as_ptr() as *const usize as usize, address);
++            return (id, *content);
++        }
++        let next_content = self.contents.len();
++        let content = *self.contents.entry(value.to_vec()).or_insert(next_content);
++        let id = self.allocations.len();
++        self.allocations.push((Arc::downgrade(value), content));
++        self.pointers.insert(address, id);
++        (id, content)
++    }
++}
++
++pub fn start_at(directory: PathBuf) {
++    assert!(!ACTIVE.swap(true, Ordering::SeqCst));
++    std::fs::create_dir_all(&directory).unwrap();
++    let mut events = file(&directory, "union_events.csv");
++    writeln!(events, "sequence,left_allocation,right_allocation,output_allocation,left_content,right_content,output_content").unwrap();
++    let mut state = STATE.get_or_init(|| Mutex::new(None)).lock().unwrap();
++    assert!(state.is_none());
++    *state = Some(State { directory, events, pointers: HashMap::new(), allocations: Vec::new(), contents: BTreeMap::new(), counters: [0; 5] });
++}
++
++pub fn start() { start_at(std::env::var_os("FS_UNION_TRACE_DIR").expect("trace output required").into()); }
++
++pub fn path(index: usize) {
++    if !ACTIVE.load(Ordering::Relaxed) { return; }
++    let mut state = STATE.get().unwrap().lock().unwrap();
++    state.as_mut().unwrap().counters[index] += 1;
++}
++
++pub fn allocated(left: &Arc<[usize]>, right: &Arc<[usize]>, output: &Arc<[usize]>) {
++    if !ACTIVE.load(Ordering::Relaxed) { return; }
++    let mut state = STATE.get().unwrap().lock().unwrap();
++    let state = state.as_mut().unwrap();
++    let (left_id, left_content) = state.identity(left);
++    let (right_id, right_content) = state.identity(right);
++    let (output_id, output_content) = state.identity(output);
++    let sequence = state.counters[4];
++    state.counters[4] += 1;
++    writeln!(state.events, "{sequence},{left_id},{right_id},{output_id},{left_content},{right_content},{output_content}").unwrap();
++}
++
++pub fn stop() -> u64 {
++    assert!(ACTIVE.swap(false, Ordering::SeqCst));
++    let mut state = STATE.get().unwrap().lock().unwrap().take().unwrap();
++    state.events.flush().unwrap();
++    let mut allocations = file(&state.directory, "allocation_table.csv");
++    writeln!(allocations, "allocation_id,content_id").unwrap();
++    for (id, (_, content)) in state.allocations.iter().enumerate() {
++        writeln!(allocations, "{id},{content}").unwrap();
++    }
++    let mut contents = file(&state.directory, "content_table.csv");
++    writeln!(contents, "content_id,rounds").unwrap();
++    for (rounds, id) in &state.contents {
++        let text = rounds.iter().map(usize::to_string).collect::<Vec<_>>().join(";");
++        writeln!(contents, "{id},{text}").unwrap();
++    }
++    let mut counters = file(&state.directory, "counters.csv");
++    writeln!(counters, "path,count").unwrap();
++    for (name, count) in PATHS.iter().zip(state.counters) { writeln!(counters, "{name},{count}").unwrap(); }
++    state.counters[4]
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn test_union_trace_weak_identity() {
++        let directory = std::env::temp_dir().join(format!("union-weak-selfcheck-{}", std::process::id()));
++        std::fs::create_dir(&directory).unwrap();
++        let mut state = State {
++            events: file(&directory, "events.csv"), directory,
++            pointers: HashMap::new(), allocations: Vec::new(), contents: BTreeMap::new(), counters: [0; 5]
++        };
++        let first = Arc::<[usize]>::from([2, 4]);
++        let (first_id, first_content) = state.identity(&first);
++        assert_eq!(Arc::strong_count(&first), 1);
++        drop(first);
++        assert!(state.allocations[first_id].0.upgrade().is_none());
++        let next = Arc::<[usize]>::from([2, 4]);
++        let (next_id, next_content) = state.identity(&next);
++        assert_ne!(first_id, next_id);
++        assert_eq!(first_content, next_content);
++        assert_eq!(Arc::strong_count(&next), 1);
++    }
++}
+diff --git a/plonky3/uni-stark/benches/inspection_time.rs b/plonky3/uni-stark/benches/inspection_time.rs
+--- a/plonky3/uni-stark/benches/inspection_time.rs
++++ b/plonky3/uni-stark/benches/inspection_time.rs
+@@ -1,20 +1,14 @@
+-use std::time::Instant;
+ use serde_json::{Value, json};
+-
+ #[path = "inspection/common.rs"]
+ mod common;
+-
+-struct TimeProbe;
+-impl common::Probe for TimeProbe {
+-    type State = Instant;
+-    const KIND: &'static str = "time";
+-    fn start() -> Instant { Instant::now() }
+-    fn stop(start: Instant) -> Value {
+-        let elapsed_ns = u64::try_from(start.elapsed().as_nanos()).expect("elapsed time overflow");
+-        json!({ "elapsed_ns": elapsed_ns })
++struct UnionProbe;
++impl common::Probe for UnionProbe {
++    type State = ();
++    const KIND: &'static str = "union_trace";
++    fn start() { fs_vuln_detection::round_union_probe::start(); }
++    fn stop(_: ()) -> Value {
++        let count = fs_vuln_detection::round_union_probe::stop();
++        json!({ "captured_unions": count, "diagnostic_only": true })
+     }
+ }
+-
+-fn main() {
+-    common::run::<TimeProbe>(&common::Options::parse(30));
+-}
++fn main() { common::run::<UnionProbe>(&common::Options::parse(1)); }

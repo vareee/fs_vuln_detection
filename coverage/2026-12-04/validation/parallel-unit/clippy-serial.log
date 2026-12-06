@@ -1,0 +1,4 @@
+    Checking p3-fri v0.8.0 (/home/vare/projets/plonky3-fs-inspection/fri)
+    Checking p3-uni-stark v0.8.0 (/home/vare/projets/plonky3-fs-inspection/uni-stark)
+    Checking p3-circle v0.8.0 (/home/vare/projets/plonky3-fs-inspection/circle)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.05s

@@ -1,0 +1,117 @@
+{
+  "started_utc": "2026-12-06T18:11:13Z",
+  "checks": {
+    "core-tests": {
+      "command": [
+        "cargo",
+        "test",
+        "--offline",
+        "--locked"
+      ],
+      "cwd": "/home/vare/projets/nir",
+      "environment": {
+        "CARGO_BUILD_JOBS": "4",
+        "CARGO_PROFILE_DEV_DEBUG": "0",
+        "CARGO_PROFILE_TEST_DEBUG": "0",
+        "CARGO_INCREMENTAL": "0",
+        "CARGO_TARGET_DIR": "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/correctness/core-target"
+      },
+      "exit_code": 0,
+      "passed": 236,
+      "failed": 0,
+      "ignored": 0
+    },
+    "core-clippy": {
+      "command": [
+        "cargo",
+        "clippy",
+        "--all-targets",
+        "--offline",
+        "--locked",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "cwd": "/home/vare/projets/nir",
+      "environment": {
+        "CARGO_BUILD_JOBS": "4",
+        "CARGO_PROFILE_DEV_DEBUG": "0",
+        "CARGO_PROFILE_TEST_DEBUG": "0",
+        "CARGO_INCREMENTAL": "0",
+        "CARGO_TARGET_DIR": "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/correctness/core-target"
+      },
+      "exit_code": 0,
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0
+    },
+    "p3-serial-tests": {
+      "command": [
+        "cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "-p",
+        "p3-uni-stark",
+        "-p",
+        "p3-fri",
+        "--features",
+        "fs-inspection",
+        "--",
+        "--test-threads=1"
+      ],
+      "cwd": "/home/vare/projets/plonky3-fs-inspection",
+      "environment": {
+        "CARGO_BUILD_JOBS": "4",
+        "CARGO_PROFILE_DEV_DEBUG": "0",
+        "CARGO_PROFILE_TEST_DEBUG": "0",
+        "CARGO_INCREMENTAL": "0",
+        "CARGO_TARGET_DIR": "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/correctness/p3-target",
+        "FS_INSPECTION_EXPECT_PARALLEL": "0",
+        "RAYON_NUM_THREADS": "1"
+      },
+      "exit_code": 0,
+      "passed": 330,
+      "failed": 0,
+      "ignored": 7
+    },
+    "p3-parallel-tests": {
+      "command": [
+        "cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "-p",
+        "p3-uni-stark",
+        "-p",
+        "p3-fri",
+        "--features",
+        "fs-inspection,parallel",
+        "--",
+        "--test-threads=1"
+      ],
+      "cwd": "/home/vare/projets/plonky3-fs-inspection",
+      "environment": {
+        "CARGO_BUILD_JOBS": "4",
+        "CARGO_PROFILE_DEV_DEBUG": "0",
+        "CARGO_PROFILE_TEST_DEBUG": "0",
+        "CARGO_INCREMENTAL": "0",
+        "CARGO_TARGET_DIR": "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/correctness/p3-target",
+        "FS_INSPECTION_EXPECT_PARALLEL": "1",
+        "RAYON_NUM_THREADS": "4"
+      },
+      "exit_code": 0,
+      "passed": 330,
+      "failed": 0,
+      "ignored": 7
+    }
+  },
+  "source_sha256": {
+    "transcript.rs": "ec6453c05b99e2cef71cdd0ea189346fee2516db5a5c91bd412cc64710754a4d",
+    "tests/support/round_union_cache.rs": "919014141a2db6680e16c16d4d629365b486d242439f197542634ff08b687ea5",
+    "Cargo.toml": "21796ae99b9af39484940c186f5b65c67f4f90130849e74da58f3810cfcf4bee",
+    "Cargo.lock": "1466e5b8530d13cd698997ca7f0a81655c4b49ae4677b134f68055b185122332"
+  },
+  "finished_utc": "2026-12-06T18:15:03Z",
+  "valid": true
+}

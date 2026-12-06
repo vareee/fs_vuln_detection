@@ -1,0 +1,67 @@
+   Compiling p3-field v0.8.0 (/home/vare/projets/plonky3-fs-inspection/field)
+   Compiling p3-matrix v0.8.0 (/home/vare/projets/plonky3-fs-inspection/matrix)
+   Compiling p3-symmetric v0.8.0 (/home/vare/projets/plonky3-fs-inspection/symmetric)
+   Compiling p3-keccak v0.8.0 (/home/vare/projets/plonky3-fs-inspection/keccak)
+   Compiling p3-challenger v0.8.0 (/home/vare/projets/plonky3-fs-inspection/challenger)
+   Compiling p3-dft v0.8.0 (/home/vare/projets/plonky3-fs-inspection/dft)
+   Compiling p3-air v0.8.0 (/home/vare/projets/plonky3-fs-inspection/air)
+   Compiling p3-mds v0.8.0 (/home/vare/projets/plonky3-fs-inspection/mds)
+   Compiling p3-commit v0.8.0 (/home/vare/projets/plonky3-fs-inspection/commit)
+   Compiling p3-poseidon2 v0.8.0 (/home/vare/projets/plonky3-fs-inspection/poseidon2)
+   Compiling p3-poseidon1 v0.8.0 (/home/vare/projets/plonky3-fs-inspection/poseidon1)
+   Compiling p3-monty-31 v0.8.0 (/home/vare/projets/plonky3-fs-inspection/monty-31)
+   Compiling p3-mersenne-31 v0.8.0 (/home/vare/projets/plonky3-fs-inspection/mersenne-31)
+   Compiling p3-goldilocks v0.8.0 (/home/vare/projets/plonky3-fs-inspection/goldilocks)
+   Compiling p3-security v0.8.0 (/home/vare/projets/plonky3-fs-inspection/security)
+   Compiling p3-merkle-tree v0.8.0 (/home/vare/projets/plonky3-fs-inspection/merkle-tree)
+   Compiling p3-koala-bear v0.8.0 (/home/vare/projets/plonky3-fs-inspection/koala-bear)
+   Compiling p3-baby-bear v0.8.0 (/home/vare/projets/plonky3-fs-inspection/baby-bear)
+   Compiling p3-fri v0.8.0 (/home/vare/projets/plonky3-fs-inspection/fri)
+   Compiling p3-stir v0.8.0 (/home/vare/projets/plonky3-fs-inspection/stir)
+   Compiling p3-uni-stark v0.8.0 (/home/vare/projets/plonky3-fs-inspection/uni-stark)
+   Compiling p3-circle v0.8.0 (/home/vare/projets/plonky3-fs-inspection/circle)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 16.91s
+     Running tests/fib_air.rs (target/debug/deps/fib_air-a45b10d018ef3a93)
+
+running 17 tests
+test circle_nonlinear_transition_extension_constraints ... ok
+test circle_nonlinear_transition_with_hint ... ok
+test circle_nonlinear_transition_without_hint ... ok
+test circle_periodic_products_use_full_trace_degree ... ok
+test generate_circle_fixture ... ignored
+test generate_two_adic_fixture ... ignored
+test hiding_budget_failure_is_recoverable ... ok
+test test_degree_bits_below_circle_pcs_minimum_rejected ... ok
+test test_degree_bits_too_large_rejected ... ok
+test test_degree_bits_too_small_for_zk_rejected ... ok
+test test_incorrect_public_value - should panic ... ok
+test test_one_row_trace ... ok
+test test_public_value ... ok
+test test_short_public_values_rejected ... ok
+test test_zk ... ok
+test verify_circle_compat_fixture ... ok
+test verify_two_adic_compat_fixture ... ok
+
+test result: ok. 15 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 1.72s
+
+     Running tests/preprocessed_next_row.rs (target/debug/deps/preprocessed_next_row-f0a0194cc7d3332b)
+
+running 6 tests
+test baby_bear::native_preprocessed_next_row ... ok
+test baby_bear::preprocessed_next_row_constraints ... ok
+test goldilocks::native_preprocessed_next_row ... ok
+test goldilocks::preprocessed_next_row_constraints ... ok
+test koala_bear::native_preprocessed_next_row ... ok
+test koala_bear::preprocessed_next_row_constraints ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.24s
+
+     Running tests/preprocessed_no_next_row.rs (target/debug/deps/preprocessed_no_next_row-65f68c0e154597eb)
+
+running 3 tests
+test test_no_next_row_rejects_present_trace_next ... ok
+test test_preprocessed_no_next_row_air ... ok
+test test_preprocessed_no_next_row_rejects_present_preprocessed_next ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+

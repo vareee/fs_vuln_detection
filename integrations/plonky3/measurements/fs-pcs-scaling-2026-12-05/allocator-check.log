@@ -1,0 +1,1 @@
+allocator checks passed: allocate/zero/realloc/free, preexisting free, failures, reset

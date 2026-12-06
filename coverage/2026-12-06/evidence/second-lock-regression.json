@@ -1,0 +1,25 @@
+{
+  "test": "transcript::owned_operations_tests::test_native_callback_poisoning",
+  "file": "tests/support/owned_operations.rs",
+  "runtime_unchanged_sha256": "4314251b5f02cb6a6a77330fbb77efe62d3c68d07a8648caeb1530e8310f132a",
+  "region": [
+    255,
+    67,
+    255,
+    68
+  ],
+  "before": {
+    "scope": "core-initial",
+    "count": 0,
+    "tests": 221,
+    "source_file_sha256": "7e42d257cd7fcfab3052061aabf1d66c579a59e1d2a8e97337dd050887066a77"
+  },
+  "after": {
+    "scope": "core",
+    "count": 1,
+    "tests": 222,
+    "source_file_sha256": "9b5bbcec5398b638b69fba9176d5c9b964db9394f75626986607e08bd6b3012c"
+  },
+  "meaning": "The native callback poisons the inspection lock after validation and returns its computed value; recording refuses with InspectionStatePoisoned and preserves the existing journal and transcript bytes. It does not exercise cache state.",
+  "scope_note": "Initial and final profiles are separate; initial profile is retained solely as evidence of the missing error path, not merged into final coverage."
+}

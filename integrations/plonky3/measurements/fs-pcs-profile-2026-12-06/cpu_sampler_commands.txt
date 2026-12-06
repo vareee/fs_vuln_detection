@@ -1,0 +1,5 @@
+cc -std=c11 -O2 -g -fPIC -shared -pthread -Wall -Wextra -Werror -fno-omit-frame-pointer /tmp/fs-pcs-profile-2026-12-06/cpu_sampler.c -o /tmp/fs-pcs-profile-2026-12-06/cpu_sampler.so
+cc -std=c11 -O2 -g -fno-omit-frame-pointer -fno-ipa-icf -no-pie -pthread -Wall -Wextra -Werror /tmp/fs-pcs-profile-2026-12-06/cpu_sampler_selfcheck.c -ldl -o /tmp/fs-pcs-profile-2026-12-06/cpu_sampler_selfcheck
+FS_CPU_OUTPUT=/tmp/fs-pcs-profile-2026-12-06/cpu-sampler-selfcheck-final.jsonl LD_PRELOAD=/tmp/fs-pcs-profile-2026-12-06/cpu_sampler.so /tmp/fs-pcs-profile-2026-12-06/cpu_sampler_selfcheck
+FS_CPU_OUTPUT=/tmp/fs-pcs-profile-2026-12-06/cpu-sampler-overflow.jsonl FS_CPU_MAX_SAMPLES=1 LD_PRELOAD=/tmp/fs-pcs-profile-2026-12-06/cpu_sampler.so /tmp/fs-pcs-profile-2026-12-06/cpu_sampler_selfcheck
+FS_CPU_OUTPUT=/tmp/fs-pcs-profile-2026-12-06/cpu-sampler-wrong-owner.jsonl LD_PRELOAD=/tmp/fs-pcs-profile-2026-12-06/cpu_sampler.so /tmp/fs-pcs-profile-2026-12-06/cpu_sampler_selfcheck wrong-owner

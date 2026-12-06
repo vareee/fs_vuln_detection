@@ -1,0 +1,297 @@
+diff --git a/fri/tests/pcs_metadata.rs b/fri/tests/pcs_metadata.rs
+new file mode 100644
+index 00000000..9774c55e
+--- /dev/null
++++ b/fri/tests/pcs_metadata.rs
+@@ -0,0 +1,291 @@
++#![cfg(feature = "fs-inspection")]
++
++use fs_vuln_detection::{InspectionMode, TranscriptError};
++use p3_baby_bear::{BabyBear, Poseidon2BabyBear};
++use p3_challenger::fs::inspection::InspectionContext;
++use p3_challenger::{CanObserve, DuplexChallenger, FieldChallenger};
++use p3_commit::{
++    CommitmentOpening, ExtensionMmcs, InspectedPcsError, OpenedValues, OpeningRequest,
++    Pcs, PcsInputOrigins, UnivariateStarkPcs,
++};
++use p3_dft::Radix2Dit;
++use p3_field::extension::BinomialExtensionField;
++use p3_field::{Field, PrimeCharacteristicRing};
++use p3_fri::{FriParameters, FriProof, FriProverError, TwoAdicFriPcs};
++use p3_fri::verifier::FriError;
++use p3_matrix::dense::RowMajorMatrix;
++use p3_merkle_tree::MerkleTreeMmcs;
++use p3_symmetric::{PaddingFreeSponge, TruncatedPermutation};
++use rand::SeedableRng;
++use rand::rngs::SmallRng;
++
++type F = BabyBear;
++type EF = BinomialExtensionField<F, 4>;
++type Perm = Poseidon2BabyBear<16>;
++type MyHash = PaddingFreeSponge<Perm, 16, 8, 8>;
++type MyCompress = TruncatedPermutation<Perm, 2, 8, 16>;
++type ValMmcs =
++    MerkleTreeMmcs<<F as Field>::Packing, <F as Field>::Packing, MyHash, MyCompress, 2, 8>;
++type ChallengeMmcs = ExtensionMmcs<F, EF, ValMmcs>;
++type Challenger = DuplexChallenger<F, Perm, 16, 8>;
++type MyPcs = TwoAdicFriPcs<F, Radix2Dit<F>, ValMmcs, ChallengeMmcs>;
++type MyProof = <MyPcs as Pcs<EF, Challenger>>::Proof;
++type Commitment = <MyPcs as Pcs<EF, Challenger>>::Commitment;
++type ProverData = <MyPcs as Pcs<EF, Challenger>>::ProverData;
++type Domain = <MyPcs as Pcs<EF, Challenger>>::Domain;
++
++const MODES: [InspectionMode; 2] = [InspectionMode::Full, InspectionMode::Disabled];
++
++struct Fixture {
++    pcs: MyPcs,
++    perm: Perm,
++    commitment: Commitment,
++    data: ProverData,
++    domains: Vec<Domain>,
++}
++
++impl Fixture {
++    fn new() -> Self {
++        if let Ok(expected) = std::env::var("FS_INSPECTION_EXPECT_PARALLEL") {
++            assert_eq!(expected, if p3_maybe_rayon::PARALLEL_ENABLED { "1" } else { "0" });
++            if let Ok(workers) = std::env::var("RAYON_NUM_THREADS") {
++                assert_eq!(p3_maybe_rayon::prelude::current_num_threads(), workers.parse::<usize>().unwrap());
++            }
++        }
++        let mut rng = SmallRng::seed_from_u64(0xF21);
++        let perm = Perm::new_from_rng_128(&mut rng);
++        let mmcs = ValMmcs::new(MyHash::new(perm.clone()), MyCompress::new(perm.clone()), 0);
++        let params = FriParameters {
++            log_blowup: 1,
++            log_final_poly_len: 0,
++            max_log_arity: 1,
++            num_queries: 2,
++            batch_proof_of_work_bits: 0,
++            commit_proof_of_work_bits: 0,
++            query_proof_of_work_bits: 0,
++            mmcs: ChallengeMmcs::new(mmcs.clone()),
++        };
++        let pcs = MyPcs::new(Radix2Dit::default(), mmcs, params);
++        let traces: Vec<_> = [(16, 2), (8, 3)].into_iter().map(|(height, width)| {
++            (
++                <MyPcs as Pcs<EF, Challenger>>::natural_domain_for_degree(&pcs, height),
++                RowMajorMatrix::<F>::rand_nonzero(&mut rng, height, width),
++            )
++        }).collect();
++        let domains = traces.iter().map(|(domain, _)| *domain).collect();
++        let (commitment, data) = <MyPcs as Pcs<EF, Challenger>>::commit(&pcs, traces).unwrap();
++        Self { pcs, perm, commitment, data, domains }
++    }
++
++    fn initialize(
++        &self,
++        mode: Option<InspectionMode>
++    ) -> (Challenger, Option<InspectionContext>, EF, Option<PcsInputOrigins<EF>>) {
++        let mut challenger = Challenger::new(self.perm.clone());
++        let mut inspection = mode.map(InspectionContext::new);
++        let heights = [F::from_u32(16), F::from_u32(8)];
++        let (zeta, origins) = if let Some(context) = inspection.as_mut() {
++            context.expect_input("pcs/heights");
++            context.observe_message("pcs/heights", heights, |values| {
++                challenger.observe_slice(values);
++            }).unwrap();
++            context.expect_input("pcs/input_commitment");
++            context.observe_commitment("pcs/input_commitment", self.commitment.clone(), |value| {
++                challenger.observe(value);
++            }).unwrap();
++            let zeta = context.sample_tagged("pcs/zeta", || challenger.sample_algebra_element::<EF>()).unwrap();
++            let next = zeta.map(|value| *value + EF::ONE).unwrap();
++            let value = *zeta.value();
++            let origins = vec![("pcs/input_commitment".into(), vec![vec![zeta, next]; self.domains.len()])];
++            (value, Some(origins))
++        } else {
++            challenger.observe_slice(&heights);
++            challenger.observe(&self.commitment);
++            (challenger.sample_algebra_element(), None)
++        };
++        (challenger, inspection, zeta, origins)
++    }
++
++    fn requests(&self, zeta: EF) -> Vec<OpeningRequest<'_, ProverData, EF>> {
++        vec![(&self.data, vec![vec![zeta, zeta + EF::ONE]; self.domains.len()]).into()]
++    }
++
++    fn claims(&self, zeta: EF, opened: &OpenedValues<EF>) -> Vec<CommitmentOpening<EF, Commitment, Domain>> {
++        vec![(self.commitment.clone(), self.domains.iter().zip(&opened[0]).map(|(domain, values)| {
++            (*domain, [zeta, zeta + EF::ONE].into_iter().zip(values.iter().cloned()).collect::<Vec<_>>())
++        }).collect::<Vec<_>>()).into()]
++    }
++
++    fn native_proof(&self) -> (OpenedValues<EF>, MyProof, Challenger) {
++        let (mut challenger, _, zeta, _) = self.initialize(None);
++        let (opened, proof) = self.pcs.open(self.requests(zeta), &mut challenger).unwrap();
++        assert_eq!(opened.len(), 1);
++        assert_eq!(opened[0].len(), 2);
++        assert_eq!(opened[0][0].len(), 2);
++        assert_eq!(opened[0][1].len(), 2);
++        assert!(opened[0][0].iter().all(|values| values.len() == 2));
++        assert!(opened[0][1].iter().all(|values| values.len() == 3));
++        (opened, proof, challenger)
++    }
++
++    fn verify_all(&self, opened: &OpenedValues<EF>, proof: &MyProof, expected: &Challenger) {
++        for mode in [None, Some(InspectionMode::Full), Some(InspectionMode::Disabled)] {
++            let (mut challenger, mut inspection, zeta, origins) = self.initialize(mode);
++            match inspection.as_mut() {
++                Some(context) => self.pcs.verify_with_inspection(
++                    self.claims(zeta, opened), proof, &mut challenger, None,
++                    &origins.unwrap(), context
++                ).unwrap(),
++                None => self.pcs.verify(self.claims(zeta, opened), proof, &mut challenger).unwrap(),
++            }
++            assert_eq!(inspection.as_ref().map(|context| context.mode().unwrap()), mode);
++            assert_challenger(&challenger, expected);
++        }
++    }
++}
++
++#[derive(Clone, Copy, Debug)]
++enum MetadataFault {
++    MissingBatch,
++    ExtraBatch,
++    EmptyMatrices,
++    MissingMatrix,
++    ExtraMatrix,
++    EmptyPoints,
++    MissingPoint,
++    ExtraPoint,
++    WrongPoint,
++    ReversedPoints,
++}
++
++const FAULTS: [MetadataFault; 10] = [
++    MetadataFault::MissingBatch, MetadataFault::ExtraBatch,
++    MetadataFault::EmptyMatrices, MetadataFault::MissingMatrix, MetadataFault::ExtraMatrix,
++    MetadataFault::EmptyPoints, MetadataFault::MissingPoint, MetadataFault::ExtraPoint,
++    MetadataFault::WrongPoint, MetadataFault::ReversedPoints,
++];
++
++impl MetadataFault {
++    fn apply(self, origins: &mut PcsInputOrigins<EF>) {
++        // only the caller's metadata changes; tags themselves keep their original history
++        match self {
++            Self::MissingBatch => { origins.pop(); },
++            Self::ExtraBatch => origins.push(origins[0].clone()),
++            Self::EmptyMatrices => origins[0].1.clear(),
++            Self::MissingMatrix => { origins[0].1.pop(); },
++            Self::ExtraMatrix => {
++                let extra = origins[0].1[1].clone();
++                origins[0].1.push(extra);
++            },
++            Self::EmptyPoints => origins[0].1[1].clear(),
++            Self::MissingPoint => { origins[0].1[1].pop(); },
++            Self::ExtraPoint => {
++                let extra = origins[0].1[1][1].clone();
++                origins[0].1[1].push(extra);
++            },
++            Self::WrongPoint => origins[0].1[1][1] = origins[0].1[1][0].clone(),
++            Self::ReversedPoints => origins[0].1[1].swap(0, 1),
++        }
++    }
++}
++
++fn assert_challenger(actual: &Challenger, expected: &Challenger) {
++    assert_eq!(actual.sponge_state, expected.sponge_state);
++    assert_eq!(actual.input_buffer, expected.input_buffer);
++    assert_eq!(actual.output_buffer, expected.output_buffer);
++    let mut actual = actual.clone();
++    let mut expected = expected.clone();
++    assert_eq!(actual.sample_algebra_element::<EF>(), expected.sample_algebra_element::<EF>());
++}
++
++fn assert_proof(actual: &MyProof, expected: &MyProof) {
++    // exhaustively list the native proof fields, including the complete current multiproofs
++    let FriProof {
++        batch_pow_witness, commit_phase_commits, commit_pow_witnesses,
++        input_openings, commit_phase_openings, final_poly, query_pow_witness,
++    } = actual;
++    assert_eq!(batch_pow_witness, &expected.batch_pow_witness);
++    assert_eq!(commit_phase_commits, &expected.commit_phase_commits);
++    assert_eq!(commit_pow_witnesses, &expected.commit_pow_witnesses);
++    assert_eq!(input_openings.len(), expected.input_openings.len());
++    for (actual, expected) in input_openings.iter().zip(&expected.input_openings) {
++        assert_eq!(actual.opened_values, expected.opened_values);
++        assert_eq!(actual.opening_proof.sibling_hashes, expected.opening_proof.sibling_hashes);
++    }
++    assert_eq!(commit_phase_openings.len(), expected.commit_phase_openings.len());
++    for (actual, expected) in commit_phase_openings.iter().zip(&expected.commit_phase_openings) {
++        assert_eq!(actual.sibling_values, expected.sibling_values);
++        assert_eq!(actual.opening_proof.sibling_hashes, expected.opening_proof.sibling_hashes);
++    }
++    assert_eq!(final_poly, &expected.final_poly);
++    assert_eq!(query_pow_witness, &expected.query_pow_witness);
++}
++
++#[test]
++fn test_prover_pcs_metadata() {
++    let fixture = Fixture::new();
++    let (opened, proof, expected) = fixture.native_proof();
++    fixture.verify_all(&opened, &proof, &expected);
++    for mode in MODES {
++        for fault in FAULTS {
++            let (mut challenger, mut inspection, zeta, origins) = fixture.initialize(Some(mode));
++            let context = inspection.as_mut().unwrap();
++            let origins = origins.unwrap();
++            let mut wrong = origins.clone();
++            fault.apply(&mut wrong);
++            let before = challenger.clone();
++            let result = fixture.pcs.open_with_inspection(
++                fixture.requests(zeta), &mut challenger, None, &wrong, context
++            );
++            match result {
++                Err(InspectedPcsError::Native(FriProverError::Inspection(TranscriptError::TypeError(message)))) => {
++                    assert_eq!(message, "PCS input provenance does not match the opening requests", "{mode:?}, {fault:?}");
++                },
++                Err(error) => panic!("{mode:?}, {fault:?}: unexpected error {error:?}"),
++                Ok(_) => panic!("{mode:?}, {fault:?}: invalid metadata was accepted"),
++            }
++            assert_eq!(context.mode().unwrap(), mode);
++            assert_challenger(&challenger, &before);
++            // retry the same context; earlier bindings may exist but native state did not advance
++            let (recovered, recovered_proof) = fixture.pcs.open_with_inspection(
++                fixture.requests(zeta), &mut challenger, None, &origins, context
++            ).unwrap();
++            assert_eq!(recovered, opened);
++            assert_proof(&recovered_proof, &proof);
++            assert_challenger(&challenger, &expected);
++            fixture.verify_all(&recovered, &recovered_proof, &expected);
++        }
++    }
++}
++
++#[test]
++fn test_verifier_pcs_metadata() {
++    let fixture = Fixture::new();
++    let (opened, proof, expected) = fixture.native_proof();
++    fixture.verify_all(&opened, &proof, &expected);
++    for mode in MODES {
++        for fault in FAULTS {
++            let (mut challenger, mut inspection, zeta, origins) = fixture.initialize(Some(mode));
++            let context = inspection.as_mut().unwrap();
++            let mut wrong = origins.unwrap();
++            fault.apply(&mut wrong);
++            let before = (challenger.sponge_state, challenger.input_buffer.clone(), challenger.output_buffer.clone());
++            let result = fixture.pcs.verify_with_inspection(
++                fixture.claims(zeta, &opened), &proof, &mut challenger, None, &wrong, context
++            );
++            match result {
++                Err(InspectedPcsError::Native(FriError::Inspection(TranscriptError::TypeError(message)))) => {
++                    assert_eq!(message, "PCS input provenance does not match the opening shape", "{mode:?}, {fault:?}");
++                },
++                Err(error) => panic!("{mode:?}, {fault:?}: unexpected error {error:?}"),
++                Ok(()) => panic!("{mode:?}, {fault:?}: invalid metadata was accepted"),
++            }
++            assert_eq!(context.mode().unwrap(), mode);
++            // metadata validation follows the complete native replay and input authentication
++            assert_challenger(&challenger, &expected);
++            assert_ne!(before, (challenger.sponge_state, challenger.input_buffer.clone(), challenger.output_buffer.clone()));
++            // a new verification starts from fresh state after an already consumed replay
++            fixture.verify_all(&opened, &proof, &expected);
++        }
++    }
++}

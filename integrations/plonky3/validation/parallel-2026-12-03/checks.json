@@ -1,0 +1,27 @@
+{
+  "native_parallel_without_inspection": {
+    "workers": 4,
+    "passed": 24,
+    "ignored": 2
+  },
+  "clippy": {
+    "serial": "passed",
+    "parallel": "passed",
+    "flags": [
+      "-D",
+      "warnings",
+      "-A",
+      "clippy::nonminimal_bool"
+    ]
+  },
+  "reproduction": {
+    "patches": 14,
+    "matched_files": 1293,
+    "rebased_manifests": [
+      "challenger/Cargo.toml",
+      "fri/Cargo.toml",
+      "uni-stark/Cargo.toml"
+    ],
+    "reverse_check": "passed"
+  }
+}

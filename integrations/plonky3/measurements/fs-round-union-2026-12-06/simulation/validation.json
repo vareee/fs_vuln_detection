@@ -1,0 +1,14 @@
+{
+  "cases": 17,
+  "all_outputs_equal_sorted_union": true,
+  "all_records_are_allocating_path": true,
+  "identity_lifetime_source": "diagnostic Weak-pinned allocation registry",
+  "counterfactual_output_identity_remapping": true,
+  "length_limit": 16,
+  "notes": [
+    "content IDs model equality, not runtime lookup cost",
+    "allocation_fixed is observational, allocation_propagated accounts for output sharing",
+    "Arc bytes conservatively count shared blocks repeatedly; not additional heap",
+    "simulation excludes fast paths and native callback/atomic cache commit"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "error": "working Plonky3 Git status differs from baseline",
+  "network_protocols_disabled": true,
+  "runtime_change_expected": false,
+  "source_repositories_read_only": true,
+  "valid": false
+}

@@ -1,0 +1,110 @@
+{
+  "started_utc": "2026-12-03T22:22:40Z",
+  "root": "/home/vare/projets/plonky3-fs-inspection",
+  "target": "/home/vare/projets/plonky3-fs-inspection/target/fs-coverage-2026-12-04/plonky3-parallel",
+  "run_command": [
+    "cargo",
+    "llvm-cov",
+    "--offline",
+    "--locked",
+    "--no-report",
+    "-p",
+    "p3-challenger",
+    "-p",
+    "p3-fri",
+    "-p",
+    "p3-uni-stark",
+    "--features",
+    "fs-inspection,test-utils,parallel",
+    "--lib",
+    "--tests",
+    "--",
+    "--test-threads=1"
+  ],
+  "environment": {
+    "CARGO_TARGET_DIR": "/home/vare/projets/plonky3-fs-inspection/target/fs-coverage-2026-12-04/plonky3-parallel",
+    "CARGO_LLVM_COV_TARGET_DIR": "/home/vare/projets/plonky3-fs-inspection/target/fs-coverage-2026-12-04/plonky3-parallel",
+    "CARGO_BUILD_JOBS": "4",
+    "RUSTFLAGS": null,
+    "CARGO_ENCODED_RUSTFLAGS": null,
+    "FS_INSPECTION_EXPECT_PARALLEL": "1",
+    "FS_INSPECTION_LARGE_CASE": "1",
+    "RAYON_NUM_THREADS": "4"
+  },
+  "rustc": "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.95.0\nLLVM version: 22.1.2",
+  "cargo_llvm_cov": "cargo-llvm-cov 0.9.0",
+  "git_head": "7607d4717ec00d72958a17b8e48ac6482dc5103c",
+  "git_status": "M challenger/src/fs/inspection.rs\n M commit/src/pcs/univariate.rs\n M fri/src/pcs_transcript.rs\n M fri/src/prover.rs\n M fri/src/transcript.rs\n M fri/src/two_adic_pcs.rs\n M fri/src/verifier.rs\n M uni-stark/Cargo.toml\n M uni-stark/benches/inspection/common.rs\n M uni-stark/scripts/measure_inspection.py\n M uni-stark/src/prover.rs\n M uni-stark/src/transcript.rs\n M uni-stark/src/verifier.rs\n M uni-stark/tests/fib_air.rs\n M uni-stark/tests/preprocessed_no_next_row.rs\n?? fri/tests/disabled_inspection.rs\n?? uni-stark/DISABLED.md\n?? uni-stark/FULL.md\n?? uni-stark/JOURNAL.md\n?? uni-stark/JOURNAL_SPEED.md\n?? uni-stark/OPTIMIZATION.md\n?? uni-stark/PROFILING.md\n?? uni-stark/SCALING.md\n?? uni-stark/benches/inspection/check_profile.rs\n?? uni-stark/benches/inspection/profile.rs\n?? uni-stark/benches/inspection_fold.rs\n?? uni-stark/benches/inspection_profile.rs\n?? uni-stark/measurements/fs-constants-2026-11-29/\n?? uni-stark/measurements/fs-disabled-2026-12-01/\n?? uni-stark/measurements/fs-full-2026-12-01/\n?? uni-stark/measurements/fs-journal-2026-11-29/\n?? uni-stark/measurements/fs-journal-speed-2026-11-29/\n?? uni-stark/measurements/fs-overhead-2026-11-29/\n?? uni-stark/measurements/fs-scaling-2026-12-01/\n?? uni-stark/scripts/check_inspection_parallel.py\n?? uni-stark/scripts/compare_inspection.py\n?? uni-stark/scripts/profile_inspection.py\n?? uni-stark/scripts/summarize_profile.py\n?? uni-stark/tests/preprocessed_next_row.rs\n?? uni-stark/tests/support/",
+  "fresh_target": true,
+  "branch_coverage": "not collected",
+  "steps": [
+    {
+      "command": [
+        "cargo",
+        "llvm-cov",
+        "--offline",
+        "--locked",
+        "--no-report",
+        "-p",
+        "p3-challenger",
+        "-p",
+        "p3-fri",
+        "-p",
+        "p3-uni-stark",
+        "--features",
+        "fs-inspection,test-utils,parallel",
+        "--lib",
+        "--tests",
+        "--",
+        "--test-threads=1"
+      ],
+      "log": "run.log",
+      "exit_code": 0,
+      "elapsed_seconds": 687.0689243819998
+    },
+    {
+      "command": [
+        "cargo",
+        "llvm-cov",
+        "report",
+        "--offline",
+        "--locked",
+        "-p",
+        "p3-challenger",
+        "-p",
+        "p3-fri",
+        "-p",
+        "p3-uni-stark",
+        "--json",
+        "--output-path",
+        "/tmp/fs-coverage-2026-12-04/plonky3-parallel/coverage.json"
+      ],
+      "log": "export-json.log",
+      "exit_code": 0,
+      "elapsed_seconds": 1.963187127999845
+    },
+    {
+      "command": [
+        "cargo",
+        "llvm-cov",
+        "report",
+        "--offline",
+        "--locked",
+        "-p",
+        "p3-challenger",
+        "-p",
+        "p3-fri",
+        "-p",
+        "p3-uni-stark",
+        "--lcov",
+        "--output-path",
+        "/tmp/fs-coverage-2026-12-04/plonky3-parallel/coverage.lcov"
+      ],
+      "log": "export-lcov.log",
+      "exit_code": 0,
+      "elapsed_seconds": 1.2141387749998103
+    }
+  ],
+  "finished_utc": "2026-12-03T22:34:10Z",
+  "source_files_unchanged": true
+}

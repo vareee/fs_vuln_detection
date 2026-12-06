@@ -1,0 +1,16 @@
+{
+  "valid": true,
+  "review_kind": "source and regression review; not execution results",
+  "core_head": "5cfccc82ba96d678aabae980b6479ec9dccae76f",
+  "source_sha256": {
+    "transcript.rs": "ec6453c05b99e2cef71cdd0ea189346fee2516db5a5c91bd412cc64710754a4d",
+    "tests/support/round_union_cache.rs": "919014141a2db6680e16c16d4d629365b486d242439f197542634ff08b687ea5"
+  },
+  "baseline_sha256": "4314251b5f02cb6a6a77330fbb77efe62d3c68d07a8648caeb1530e8310f132a",
+  "blocking_findings": [],
+  "regression_tests": 12,
+  "limits": [
+    "performance not yet measured",
+    "resident bound excludes existing history and concurrent pending states"
+  ]
+}

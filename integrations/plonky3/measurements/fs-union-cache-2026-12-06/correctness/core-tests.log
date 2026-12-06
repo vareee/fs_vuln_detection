@@ -1,0 +1,405 @@
+   Compiling cfg-if v1.0.4
+   Compiling libc v0.2.186
+   Compiling zeroize v1.8.2
+   Compiling proc-macro2 v1.0.106
+   Compiling unicode-ident v1.0.24
+   Compiling version_check v0.9.5
+   Compiling quote v1.0.45
+   Compiling typenum v1.20.0
+   Compiling generic-array v0.14.9
+   Compiling subtle v2.6.1
+   Compiling const-oid v0.9.6
+   Compiling zerocopy v0.8.48
+   Compiling autocfg v1.5.0
+   Compiling syn v2.0.117
+   Compiling getrandom v0.2.17
+   Compiling rand_core v0.6.4
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.6
+   Compiling num-traits v0.2.19
+   Compiling digest v0.10.7
+   Compiling der v0.7.10
+   Compiling serde_core v1.0.228
+   Compiling crossbeam-utils v0.8.23
+   Compiling ff v0.13.1
+   Compiling base16ct v0.2.0
+   Compiling crossbeam-epoch v0.9.21
+   Compiling group v0.13.0
+   Compiling spki v0.7.3
+   Compiling sec1 v0.7.3
+   Compiling pkcs8 v0.10.2
+   Compiling hmac v0.12.1
+   Compiling crypto-bigint v0.5.5
+   Compiling zmij v1.0.21
+   Compiling serde v1.0.228
+   Compiling crossbeam-deque v0.8.8
+   Compiling find-msvc-tools v0.1.12
+   Compiling getrandom v0.4.2
+   Compiling shlex v2.0.1
+   Compiling cc v1.4.5
+   Compiling elliptic-curve v0.13.8
+   Compiling rfc6979 v0.4.0
+   Compiling signature v2.2.0
+   Compiling cpufeatures v0.2.17
+   Compiling zerocopy-derive v0.8.48
+   Compiling serde_derive v1.0.228
+   Compiling serde_json v1.0.149
+   Compiling either v1.18.0
+   Compiling rayon-core v1.13.0
+   Compiling sha2 v0.10.9
+   Compiling alloca v0.4.0
+   Compiling ecdsa v0.16.9
+   Compiling num-integer v0.1.46
+   Compiling once_cell v1.21.4
+   Compiling plotters-backend v0.3.7
+   Compiling ciborium-io v0.2.2
+   Compiling anstyle v1.0.14
+   Compiling regex-syntax v0.8.11
+   Compiling memchr v2.8.0
+   Compiling itoa v1.0.18
+   Compiling keccak v0.1.6
+   Compiling clap_lex v1.1.0
+   Compiling clap_builder v4.6.6
+   Compiling regex-automata v0.4.18
+   Compiling sha3 v0.10.9
+   Compiling ppv-lite86 v0.2.21
+   Compiling half v2.7.1
+   Compiling rand_chacha v0.3.1
+   Compiling rand v0.8.6
+   Compiling ciborium-ll v0.2.2
+   Compiling plotters-svg v0.3.7
+   Compiling k256 v0.13.4
+   Compiling uuid v1.23.1
+   Compiling num-bigint v0.4.6
+   Compiling itertools v0.13.0
+   Compiling cast v0.3.0
+   Compiling hex v0.4.3
+   Compiling same-file v1.0.6
+   Compiling walkdir v2.5.0
+   Compiling rayon v1.12.0
+   Compiling plotters v0.3.7
+   Compiling ciborium v0.2.2
+   Compiling criterion-plot v0.8.2
+   Compiling regex v1.13.1
+   Compiling tinytemplate v1.2.1
+   Compiling clap v4.6.6
+   Compiling page_size v0.6.0
+   Compiling oorandom v11.1.5
+   Compiling anes v0.1.6
+   Compiling fs_vuln_detection v0.1.0 (/home/vare/projets/nir)
+   Compiling criterion v0.8.2
+    Finished `test` profile [unoptimized] target(s) in 18.67s
+     Running unittests lib.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/correctness/core-target/debug/deps/fs_vuln_detection-a7bbe5e0f7d800c6)
+
+running 119 tests
+test transcript::origin_identity_tests::test_committed_response_drop_order ... ok
+test transcript::origin_identity_tests::test_response_identity ... ok
+test transcript::origin_labels_tests::test_disabled_origin_labels ... ok
+test transcript::origin_labels_tests::test_compound_origin_labels ... ok
+test transcript::origin_identity_tests::test_disabled_response_identity ... ok
+test transcript::origin_labels_tests::test_committed_origin_labels ... ok
+test transcript::origin_labels_tests::test_arithmetic_origin_labels ... ok
+test transcript::origin_labels_tests::test_failed_origin_labels ... ok
+test transcript::owned_operations_tests::test_owned_native_rejection ... ok
+test transcript::origin_labels_tests::test_origin_label_snapshot ... ok
+test transcript::origin_labels_tests::test_registered_origin_labels ... ok
+test transcript::origin_labels_tests::test_parked_origin_labels ... ok
+test transcript::owned_operations_tests::test_owned_native_evaluation ... ok
+test transcript::journal_storage_tests::test_journal_operation_edges ... ok
+test transcript::owned_operations_tests::test_owned_native_reentrancy ... ok
+test transcript::pcs_arithmetic_tests::test_map_batch_contexts ... ok
+test transcript::pcs_arithmetic_tests::test_map_batch_disabled_and_empty ... ok
+test transcript::pcs_arithmetic_tests::test_sub_mul ... ok
+test transcript::pcs_arithmetic_tests::test_map_batch_origins ... ok
+test transcript::owned_operations_tests::test_owned_operation_errors ... ok
+test transcript::pcs_arithmetic_tests::test_sub_mul_errors ... ok
+test transcript::owned_operations_tests::test_owned_native_releases_inspector ... ok
+test transcript::journal_storage_tests::test_journal_errors ... ok
+test transcript::journal_storage_tests::test_journal_commitment_order ... ok
+test transcript::owned_operations_tests::test_owned_link_transfer ... ok
+test transcript::pcs_arithmetic_tests::test_sub_mul_rounding ... ok
+test transcript::round_union_cache_tests::test_round_union_fast_paths ... ok
+test transcript::owned_operations_tests::test_owned_operation_lifetime ... ok
+test transcript::round_union_cache_tests::test_round_union_checks ... ok
+test transcript::round_union_cache_tests::test_round_union_disabled ... ok
+test transcript::pcs_arithmetic_tests::test_map_batch_atomicity ... ok
+test transcript::origin_labels_tests::test_poisoned_origin_labels ... ok
+test transcript::round_union_cache_tests::test_round_union_lifetime ... ok
+test transcript::owned_operations_tests::test_owned_native_panic ... ok
+test transcript::round_union_cache_tests::test_round_union_replacement ... ok
+test transcript::tests::add_response_does_not_mutate_transcript_when_origin_is_invalid ... ok
+test transcript::round_union_cache_tests::test_round_union_temporary ... ok
+test transcript::owned_operations_tests::test_owned_operation_poisoning ... ok
+test transcript::owned_operations_tests::test_owned_operation_history ... ok
+test transcript::tests::add_response_rejects_name_of_an_existing_non_response ... ok
+test transcript::tests::add_response_rejects_repeated_response_name ... ok
+test transcript::round_union_cache_tests::test_round_union_limits ... ok
+test transcript::round_union_cache_tests::test_round_union_poisoned_callback ... ok
+test transcript::round_union_cache_tests::test_round_union_native_failures ... ok
+test transcript::round_union_cache_tests::test_round_union_reuse ... ok
+test transcript::round_union_cache_tests::test_round_union_concurrent_callbacks ... ok
+test transcript::tests::challenge_validation_reports_input_errors ... ok
+test transcript::tests::committed_response_keeps_source_at_a_new_submission_boundary ... ok
+test transcript::round_union_cache_tests::test_round_union_reentrant_callback ... ok
+test transcript::tests::challenges_can_use_different_orders_in_one_transcript ... ok
+test transcript::tests::challenge_inputs_are_stored_as_element_indices ... ok
+test transcript::tests::disabled_mode_accepts_foreign_response ... ok
+test transcript::tests::challenge_labels_do_not_change_challenge_values ... ok
+test transcript::tests::cross_round_check_rejects_unknown_target ... ok
+test transcript::journal_storage_tests::test_journal_capacity ... ok
+test transcript::tests::disabled_transcripts_allow_cross_transcript_arithmetic ... ok
+test transcript::tests::disabled_mode_skips_security_checks ... ok
+test transcript::tests::empty_element_label_is_rejected_without_mutation ... ok
+test transcript::tests::empty_challenge_batch_and_invalid_order_are_rejected ... ok
+test transcript::tests::invalid_challenge_batch_does_not_mutate_transcript ... ok
+test transcript::tests::element_labels_do_not_change_challenge_values ... ok
+test transcript::tests::identical_transcripts_generate_identical_challenges ... ok
+test transcript::tests::inspection_mode_does_not_change_valid_challenges ... ok
+test transcript::tests::empty_protocol_label_is_allowed ... ok
+test transcript::tests::local_input_keeps_unknown_provenance_without_registration ... ok
+test transcript::tests::new_enables_full_inspection ... ok
+test transcript::tests::owned_tagged_values_support_natural_rust_operators ... ok
+test transcript::tests::disabled_mode_does_not_retain_inspection_graphs ... ok
+test transcript::tests::later_multiplication_does_not_change_an_earlier_origin ... ok
+test transcript::tests::repeated_element_label_is_rejected_without_mutation ... ok
+test transcript::tests::same_round_objects_do_not_require_challenge_registration ... ok
+test transcript::tests::disabled_mode_keeps_structural_validation ... ok
+test transcript::tests::private_constants_do_not_change_challenge_values ... ok
+test transcript::tests::protocol_labels_separate_challenge_values ... ok
+test transcript::tests::repeated_response_registration_preserves_dependencies ... ok
+test transcript::tests::tagged_list_access_is_checked ... ok
+test transcript::tests::test_arithmetic_origins ... ok
+test transcript::tests::test_auxiliary_origins ... ok
+test transcript::tests::test_challenge_origins ... ok
+test transcript::tests::test_compound_atomicity ... ok
+test transcript::tests::several_challenges_can_belong_to_one_round ... ok
+test transcript::tests::test_cross_transcript_error ... ok
+test transcript::tests::test_cross_round_without_challenge ... ok
+test transcript::tests::test_cross_round_arithmetic_atomicity ... ok
+test transcript::tests::test_failed_response_preserves_computation ... ok
+test transcript::tests::test_disabled_origins ... ok
+test transcript::tests::test_compound_origin ... ok
+test transcript::tests::test_cross_round_check_reads_origins ... ok
+test transcript::tests::test_origin_errors ... ok
+test transcript::tests::test_origin_identity ... ok
+test transcript::tests::test_origin_layout ... ok
+test transcript::tests::test_poisoned_inspection ... ok
+test transcript::tests::test_origin_rounds ... ok
+test transcript::tests::test_multi_round_interaction ... ok
+test transcript::tests::test_cross_round_poisoned_inspection ... ok
+test transcript::tests::test_received_response_origin ... ok
+test transcript::tests::test_cross_round_challenge ... ok
+test transcript::tests::test_response_origin ... ok
+test transcript::tests::test_response_preserves_dependencies ... ok
+test transcript::tests::test_owned_operation_origins ... ok
+test transcript::tests::test_raw_challenge_copy ... ok
+test weak_bulletproofs::tests::gexp_inverse_consistency ... ok
+test transcript::tests::test_shared_origin_storage ... ok
+test transcript::tests::test_sparse_round_interaction ... ok
+test transcript::tests::test_specialized_add_methods ... ok
+test weak_shnorr::tests::non_const_ok ... ok
+test transcript::tests::test_scalar_mul_real_curve ... ok
+test transcript::tests::test_submitted_rounds_union ... ok
+test transcript::tests::test_tagged_arithmetic_points ... ok
+test weak_bulletproofs::tests::delta_smoke ... ok
+test weak_shnorr::tests::cross_round_ok ... ok
+test transcript::journal_storage_tests::test_journal_history ... ok
+test weak_shnorr::tests::cross_transcript_err ... ok
+test weak_shnorr::tests::transcript_err ... ok
+test weak_shnorr::tests::safe_ok ... ok
+test transcript::origin_labels_tests::test_origin_label_storage ... ok
+test weak_bulletproofs::tests::test_forged_bulletproofs ... ok
+test transcript::tests::cross_round_check_supports_an_arbitrary_number_of_rounds ... ok
+test transcript::tests::test_round_sets ... ok
+
+test result: ok. 119 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+     Running unittests main.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/correctness/core-target/debug/deps/fs_vuln_detection-7513a007622ec1bd)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/arithmetic_constants.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/correctness/core-target/debug/deps/arithmetic_constants-e8a0bbce1fcada9a)
+
+running 6 tests
+test constant_creation_order_is_preserved_when_binding_commitments ... ok
+test named_constants_keep_label_validation_in_both_modes ... ok
+test constants_retain_transcript_and_lifetime_checks ... ok
+test native_constants_keep_values_across_backend_mapping ... ok
+test constants_do_not_observe_values_or_replace_required_inputs ... ok
+test constants_preserve_round_checks_and_protocol_results ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/automatic_arithmetic.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/correctness/core-target/debug/deps/automatic_arithmetic-74ba1e4eaaf46422)
+
+running 19 tests
+test addition_checks_all_ownership_forms_immediately ... ok
+test an_earlier_challenge_does_not_cover_a_later_message ... ok
+test challenges_can_participate_in_any_arithmetic_operation ... ok
+test constants_and_generators_are_neutral_but_are_not_challenges ... ok
+test challenges_in_one_batch_share_their_transcript_boundary ... ok
+test disabled_mode_preserves_numbers_without_arithmetic_checks ... ok
+test later_challenges_cover_earlier_messages ... ok
+test list_elements_preserve_their_source_provenance ... ok
+test messages_from_one_round_do_not_require_a_challenge ... ok
+test arithmetic_checks_survive_inspector_moves_and_scoped_threads ... ok
+test modulo_checks_and_preserves_both_operands ... ok
+test multiplication_checks_all_ownership_forms_immediately ... ok
+test rejected_subexpressions_are_reported_before_outer_operations ... ok
+test registering_aliases_does_not_reassign_their_provenance ... ok
+test rejected_arithmetic_does_not_change_bytes_or_later_challenges ... ok
+test subtraction_checks_all_ownership_forms_immediately ... ok
+test raw_modpow_preserves_known_base_provenance ... ok
+test unused_operations_do_not_authorize_other_values ... ok
+test test_multi_round_arithmetic ... ok
+
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/compound_operations.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/correctness/core-target/debug/deps/compound_operations-a133b3d84a9cccaa)
+
+running 12 tests
+test test_invalid_types ... ok
+test test_expired_context ... ok
+test test_foreign_operand ... ok
+test test_missing_challenge ... ok
+test test_native_mul_sum_rounding ... ok
+test test_native_execution_order ... ok
+test test_operator_order ... ok
+test test_mul_sum ... ok
+test test_native_types ... ok
+test test_modes ... ok
+test test_result_dependencies ... ok
+test test_points ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/integer_encoding.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/correctness/core-target/debug/deps/integer_encoding-834a3e86f9c4a37c)
+
+running 9 tests
+test test_integer_collision_pairs ... ok
+test test_challenge_encoding ... ok
+test test_integer_canonical_form ... ok
+test test_integer_wire_format ... ok
+test test_integer_boundaries ... ok
+test test_scalar_compatibility ... ok
+test test_value_framing ... ok
+test test_distinct_inputs_affect_challenges ... ok
+test test_modes_and_labels ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/modular_arithmetic.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/correctness/core-target/debug/deps/modular_arithmetic-761e88dc1f527032)
+
+running 2 tests
+test test_negative_modpow_origin ... ok
+test test_negative_modpow ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/native_backend.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/correctness/core-target/debug/deps/native_backend-3fe45cbb9ef54b61)
+
+running 25 tests
+test a_panicking_native_conversion_does_not_poison_the_journal ... ok
+test committed_binding_rejects_unregistered_and_wrong_category_labels ... ok
+test committed_binding_rejects_foreign_computed_values ... ok
+test committed_binding_rejects_retroactive_computed_values ... ok
+test committed_rounds_are_checked_before_arithmetic ... ok
+test local_inputs_do_not_replace_required_transcript_messages ... ok
+test local_inputs_preserve_native_values_and_execution ... ok
+test invalid_native_inputs_do_not_advance_the_backend ... ok
+test committed_values_do_not_change_native_execution ... ok
+test mapped_backend_keeps_default_generator_requirement ... ok
+test mapped_backend_keeps_disabled_mode ... ok
+test native_arithmetic_uses_field_operations_and_mixed_types ... ok
+test native_challenge_batch_has_one_generation_round ... ok
+test mapped_backend_preserves_history_and_native_state ... ok
+test native_conversions_keep_computation_origins ... ok
+test native_first_challenge_keeps_existing_requirements ... ok
+test native_generator_requirement_rejects_before_sampling ... ok
+test native_transcript_matches_direct_execution_in_both_modes ... ok
+test native_values_keep_transcript_identity_and_lifetime_checks ... ok
+test optional_native_generator_keeps_input_validation ... ok
+test native_response_is_not_converted_again_when_checks_are_disabled ... ok
+test rejected_native_arithmetic_does_not_run_the_operator ... ok
+test optional_native_generator_keeps_provenance_checks ... ok
+test panicking_backend_mapping_releases_inspection_context ... ok
+test optional_native_generator_preserves_direct_execution ... ok
+
+test result: ok. 25 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/protocol_binding.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/correctness/core-target/debug/deps/protocol_binding-36692376003c4826)
+
+running 8 tests
+test bulletproof_shaped_mixing_warns_without_a_late_challenge ... ok
+test bulletproof_challenge_requires_late_commitments_in_declaration ... ok
+test schnorr_proof_decoder_rejects_noncanonical_scalar_and_invalid_point ... ok
+test test_schnorr_residual ... ok
+test schnorr_proof_verifies_with_independent_inspectors ... ok
+test schnorr_proof_and_transcript_do_not_depend_on_inspection_mode ... ok
+test bulletproof_late_challenge_can_multiply_an_early_commitment ... ok
+test schnorr_verifier_rejects_tampered_proof_and_public_inputs ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/provenance_api.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/correctness/core-target/debug/deps/provenance_api-d5656f2d63efaaf0)
+
+running 5 tests
+test full_inspection_requires_a_live_transcript ... ok
+test moving_the_transcript_preserves_tagged_values ... ok
+test disabled_values_can_outlive_the_transcript ... ok
+test tagged_values_support_scoped_thread_arithmetic ... ok
+test inspection_modes_preserve_arithmetic_and_challenges ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/public_api.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/correctness/core-target/debug/deps/public_api-a8f3a72d6059d098)
+
+running 23 tests
+test derived_challenge_expression_preserves_dependencies ... ok
+test challenge_dependencies_do_not_require_multiplication ... ok
+test each_challenge_in_a_round_preserves_dependencies ... ok
+test failed_validation_does_not_change_a_later_challenge ... ok
+test challenge_alias_keeps_its_original_round ... ok
+test equal_values_do_not_share_challenge_identity ... ok
+test generator_is_required_by_default ... ok
+test modulo_preserves_dependencies_from_both_operands ... ok
+test later_challenges_can_cover_earlier_messages ... ok
+test local_and_received_response_provenance ... ok
+test generator_requirement_is_fixed_before_registration ... ok
+test modpow_preserves_known_base_dependencies ... ok
+test unused_multiplication_does_not_change_response_dependencies ... ok
+test response_from_another_transcript_is_rejected ... ok
+test scalar_arithmetic_keeps_borrow_operands ... ok
+test public_api_tracks_a_multi_round_dependency_chain ... ok
+test registered_response_alias_preserves_dependencies ... ok
+test public_api_supports_a_complete_protocol_round ... ok
+test received_responses_do_not_inherit_local_computation_history ... ok
+test optional_generator_preserves_scalar_challenges ... ok
+test received_responses_preserve_hashing_when_inspection_is_disabled ... ok
+test public_api_preserves_challenges_when_inspection_is_disabled ... ok
+test long_expression_chains_preserve_dependencies ... ok
+
+test result: ok. 23 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/response_rounds.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/correctness/core-target/debug/deps/response_rounds-b1183adcb5dcc529)
+
+running 5 tests
+test test_early_response ... ok
+test test_response_alias ... ok
+test test_late_response ... ok
+test test_message_after_challenge ... ok
+test test_response_without_challenge ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests fs_vuln_detection
+
+running 3 tests
+test transcript.rs - transcript::TaggedValue (line 181) - compile fail ... ok
+test transcript.rs - transcript::TaggedValue (line 192) - compile fail ... ok
+test transcript.rs - transcript::TranscriptInspector (line 1102) - compile fail ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+

@@ -1,0 +1,11 @@
+{
+  "baseline_kind": "Git HEAD transcript.rs, recovered after interruption",
+  "baseline_transcript_sha256": "4314251b5f02cb6a6a77330fbb77efe62d3c68d07a8648caeb1530e8310f132a",
+  "candidate_transcript_sha256": "ec6453c05b99e2cef71cdd0ea189346fee2516db5a5c91bd412cc64710754a4d",
+  "changed_tracked_runtime_files_from_head": [
+    "transcript.rs"
+  ],
+  "preservation_baseline_kind": "observed resume inventory already containing cache and tests",
+  "regression_tests_sha256": "919014141a2db6680e16c16d4d629365b486d242439f197542634ff08b687ea5",
+  "tracked_runtime_files_compared": 24
+}

@@ -1,0 +1,31 @@
+{
+  "local_only": true,
+  "heads_unchanged": true,
+  "indexes_unstaged": true,
+  "core_head": "20920af83d45a5e8720e0e05f97479d9a4e67cf3",
+  "plonky3_head": "7607d4717ec00d72958a17b8e48ac6482dc5103c",
+  "mechanism_runtime_and_tests_unchanged": true,
+  "all_preexisting_plonky3_files_including_lock_unchanged": true,
+  "all_preexisting_patches_and_measurement_data_preserved": true,
+  "core_existing_files_changed": [
+    "README.md",
+    "TESTING.md",
+    "integrations/plonky3/PCS.md",
+    "integrations/plonky3/PERFORMANCE.md",
+    "integrations/plonky3/README.md",
+    "integrations/plonky3/SCALING.md",
+    "integrations/plonky3/prepare.py"
+  ],
+  "new_report": "integrations/plonky3/PCS_PERFORMANCE.md",
+  "changed_file_sha256": {
+    "README.md": "341dd914d17f4c1f176b76c37e99506c6853bc79b67606872ae5cd01cd0379dc",
+    "TESTING.md": "9e93c8e6ef4a3d76c6c70c0b2e4d51c07ab0c594960e394df208ab71006e18ff",
+    "integrations/plonky3/PCS.md": "c1ee8db5216294c18d5f467f5b0bf9527b25ed2d5de7812cc28a2f8fa98ee71b",
+    "integrations/plonky3/PERFORMANCE.md": "19a85a63b6c1ebe6c9c99b36db87ccb8e44012999f73953639e40a84c4aa58fb",
+    "integrations/plonky3/README.md": "8998a763ca196edf911a699a3dbe9f66c8823e277aa93dd3294fc3fb732f5bb0",
+    "integrations/plonky3/SCALING.md": "0c51469ac16a1c96cb018465fe9de2f4fa8dd43c1051ca1485821ce0af87b7c1",
+    "integrations/plonky3/prepare.py": "b6f056a153e8295c5cf2b111f31141c395ef428b18a502f9c159a42b02091de3"
+  },
+  "report_sha256": "f63188339f00c990665b526e1df2fff70dbcfb28925b84a373bbce0c97b16d00",
+  "prepare_change": "copy the new report with the unchanged 17-patch source series and measurement assets"
+}

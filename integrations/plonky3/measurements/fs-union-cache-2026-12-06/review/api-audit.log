@@ -1,0 +1,108 @@
+{
+  "valid": true,
+  "process_count": 108,
+  "timing_samples": 216,
+  "heap_samples": 36,
+  "primary_metric": "median of six paired process-median(after/before) ratios",
+  "frozen_binaries_required": true,
+  "binary_checks": {
+    "before_time": {
+      "expected_sha256": "ec25c918c9dd36d3564b558269381954eca35ce9e96721109d0bdd682df60e95",
+      "status": "available",
+      "verification": "passed"
+    },
+    "before_memory": {
+      "expected_sha256": "8e7d7f0a607851f8c2c1088f6319ad4d2a752e9d07cda9205c630f4bfb45af8c",
+      "status": "available",
+      "verification": "passed"
+    },
+    "after_time": {
+      "expected_sha256": "0cbfe1385f3e677cc758504da415bd9d38360570b50a9652e261bae76eab039e",
+      "status": "available",
+      "verification": "passed"
+    },
+    "after_memory": {
+      "expected_sha256": "fa64966fdc4740c10e88adf8f955dfd3e10363a02afd2a67701df9631a60db29",
+      "status": "available",
+      "verification": "passed"
+    }
+  },
+  "chunk_runs": [
+    {
+      "start": 0,
+      "stop": 18,
+      "started_utc": "2026-12-06T18:23:42Z",
+      "finished_utc": "2026-12-06T18:24:41Z"
+    },
+    {
+      "start": 18,
+      "stop": 36,
+      "started_utc": "2026-12-06T18:24:52Z",
+      "finished_utc": "2026-12-06T18:25:25Z"
+    },
+    {
+      "start": 36,
+      "stop": 54,
+      "started_utc": "2026-12-06T18:25:28Z",
+      "finished_utc": "2026-12-06T18:26:17Z"
+    },
+    {
+      "start": 54,
+      "stop": 72,
+      "started_utc": "2026-12-06T18:26:23Z",
+      "finished_utc": "2026-12-06T18:26:54Z"
+    },
+    {
+      "start": 72,
+      "stop": 90,
+      "started_utc": "2026-12-06T18:26:57Z",
+      "finished_utc": "2026-12-06T18:27:34Z"
+    },
+    {
+      "start": 90,
+      "stop": 108,
+      "started_utc": "2026-12-06T18:27:34Z",
+      "finished_utc": "2026-12-06T18:27:54Z"
+    }
+  ],
+  "expected_fixture_outputs": {
+    "repeat": {
+      "checksum": 589824,
+      "backend_state": 1103958312977
+    },
+    "unique_rounds": {
+      "checksum": 25484906,
+      "backend_state": 1684290569574266630
+    },
+    "unique_identity": {
+      "checksum": 25484906,
+      "backend_state": 3711631270301785652
+    }
+  },
+  "checks": [
+    "all raw process rows match the complete balanced schedule",
+    "all checksums and native backend states independently derived",
+    "all paired and pooled statistics independently recomputed",
+    "all heap repetitions agree and summary fields match",
+    "repeat allocation saving and unique/disabled non-saving agree with implementation",
+    "phase-entry header delta is 48 bytes in every fixture",
+    "available frozen binaries and build/source provenance match"
+  ],
+  "raw_sha256": {
+    "samples.jsonl": "414c02bac9108ca88a77ecb586025b988be927776e943cdca17a8966a2ac590c",
+    "environment.json": "5d304bbcacbeea6a603f23cbd677b62168346f6616d6c96e9e73eea28da4f176"
+  },
+  "script_sha256": "816ae18ecb29a42a297a04dbbe9501c930f79ec7e88aa4303226d054e2b0a9a4",
+  "limitations": [
+    "actual public API arithmetic loop, not a complete proof",
+    "setup, output-vector reservation, validation and teardown excluded",
+    "unique_rounds has 31 semantic pairs and 65536 unique allocation-identity pairs",
+    "deterministic native backend is not cryptographic sampling"
+  ]
+}
+repeat disabled time -0.517% heap deltas {'baseline_live_bytes': 48, 'peak_live_bytes': 48, 'peak_extra_bytes': 0, 'end_live_bytes': 48, 'phase_allocation_calls': 0, 'phase_requested_bytes': 0}
+repeat full time -9.438% heap deltas {'baseline_live_bytes': 48, 'peak_live_bytes': -2097088, 'peak_extra_bytes': -2097136, 'end_live_bytes': -2097072, 'phase_allocation_calls': -131070, 'phase_requested_bytes': -3145680}
+unique_identity disabled time -0.604% heap deltas {'baseline_live_bytes': 48, 'peak_live_bytes': 48, 'peak_extra_bytes': 0, 'end_live_bytes': 48, 'phase_allocation_calls': 0, 'phase_requested_bytes': 0}
+unique_identity full time +41.075% heap deltas {'baseline_live_bytes': 48, 'peak_live_bytes': 48, 'peak_extra_bytes': 0, 'end_live_bytes': 48, 'phase_allocation_calls': 0, 'phase_requested_bytes': 0}
+unique_rounds disabled time +0.627% heap deltas {'baseline_live_bytes': 48, 'peak_live_bytes': 48, 'peak_extra_bytes': 0, 'end_live_bytes': 48, 'phase_allocation_calls': 0, 'phase_requested_bytes': 0}
+unique_rounds full time +36.062% heap deltas {'baseline_live_bytes': 48, 'peak_live_bytes': 48, 'peak_extra_bytes': 0, 'end_live_bytes': 48, 'phase_allocation_calls': 0, 'phase_requested_bytes': 0}

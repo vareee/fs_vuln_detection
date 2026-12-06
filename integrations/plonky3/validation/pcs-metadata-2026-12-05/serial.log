@@ -1,0 +1,10 @@
+   Compiling p3-fri v0.8.0 (/home/vare/projets/plonky3-fs-inspection/fri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.48s
+     Running tests/pcs_metadata.rs (target/debug/deps/pcs_metadata-ee40087712f5d6e9)
+
+running 2 tests
+test test_prover_pcs_metadata ... ok
+test test_verifier_pcs_metadata ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.65s
+

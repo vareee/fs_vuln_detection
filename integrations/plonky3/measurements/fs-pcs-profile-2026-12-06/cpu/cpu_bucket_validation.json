@@ -1,0 +1,22 @@
+{
+  "runs": 16,
+  "cases": 8,
+  "every_sample_classified_once": true,
+  "inputs_sha256": {
+    "cpu_environment.json": "88dd8e498708ac9f879a3f4a6299e2de6bb3aa846b1241fe14394cc4d180635c",
+    "cpu_resolved.jsonl": "c76112cb09ff1bf6bb281e4a57439347b2c655e0462333617bb153593a04387a"
+  },
+  "script_sha256": "33686f632fc67496ed0c6f87828536caca2b475b50fc049de4ace5151ffd3dfe",
+  "first_physical_rule": "same module/address prefix of inline-resolved interrupted PC",
+  "bucket_priority": [
+    "mutex",
+    "arc_weak",
+    "other_atomic",
+    "journal_append",
+    "origin_summary",
+    "tagged_other",
+    "native_runtime_other",
+    "shared_library_or_unmapped"
+  ],
+  "native_callback_guard": "native p3/value inline frame before wrapper prevents wrapper attribution"
+}

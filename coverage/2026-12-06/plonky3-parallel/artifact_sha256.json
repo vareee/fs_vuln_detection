@@ -1,0 +1,156 @@
+{
+  "algorithm": "sha256",
+  "summarizer_sha256": "4a3e63830ec3c275713ba73d523e80698a35291fd33724adce72486957854bfd",
+  "files": {
+    "coverage.json": {
+      "sha256": "44291309c2ac4267cf4374f7a6d4628c31fe662e4b2455de1a98da48b39a7a0c",
+      "bytes": 57995264
+    },
+    "coverage.json.gz": {
+      "sha256": "25bfc807511eebb09b4c003ce317ec485e40b478d14d7e05d47bb4eeaa4ce53c",
+      "bytes": 5151235
+    },
+    "coverage.lcov": {
+      "sha256": "09535a5ce82887cd5cd0ef3c8ff1c9cd19e30c931affb3849fe9465e39cb2c90",
+      "bytes": 31732778
+    },
+    "coverage.lcov.gz": {
+      "sha256": "daa8e4cb9adc848c110829e179612667642e03662559c628668e87068ab6ec93",
+      "bytes": 1215014
+    },
+    "environment.json": {
+      "sha256": "069df3f3ec5f3a5de2dd22304baa2fd828d9fa31f434dbbb30822ad0db33cd69",
+      "bytes": 15384
+    },
+    "export-json.log": {
+      "sha256": "ec792c70a58faf6c5db161d6605bc467cb39b842287a74fc3e4687af1fc81918",
+      "bytes": 138
+    },
+    "export-lcov.log": {
+      "sha256": "234e5f2d786124a47525a01f95b12f413a8ca6613cd673010d54ba96d7ba934d",
+      "bytes": 138
+    },
+    "failed-cli-target-fib_air.log": {
+      "sha256": "654b3cd1e504e076f9fd79a2e7ab5a8240cbe4f9e6d543d6d83d8d764525da11",
+      "bytes": 60
+    },
+    "mechanism_source_sha256.json": {
+      "sha256": "62f5424d55cdd718fa34b2c12c9dedc1a6bf357da24ee05aa5282c5ad7a3870f",
+      "bytes": 2420
+    },
+    "missed-lines.txt": {
+      "sha256": "91d6c274b30fee1a468c49ddb13208cf2cd9e2eebec943f9992f93ca9ca2bba1",
+      "bytes": 8611
+    },
+    "raw_profile_sha256.json": {
+      "sha256": "9a28d7c9330add0b6a1c5db835b512d43a34b4f550e7aaeb672989aa99c959b1",
+      "bytes": 2851
+    },
+    "run-lib.log": {
+      "sha256": "9f8934a0d435f731ca285a8a8b849311eb804af8d4b81ce43d897c33505b45a5",
+      "bytes": 38818
+    },
+    "run-target-disabled_inspection.log": {
+      "sha256": "e45ccc1644c242735dffc7149f596808bd8f268647b8ddf999ad1eea661e43a2",
+      "bytes": 10917
+    },
+    "run-target-fib_air.log": {
+      "sha256": "c9690cb710c004bc316e7e40f9819e646e3a89f57aa85f8fb0c24cfd5a876474",
+      "bytes": 12983
+    },
+    "run-target-fri.log": {
+      "sha256": "e74616fd270fda369f5734e3d63bc088fef1347a8d7905157829f0e3894df41e",
+      "bytes": 10753
+    },
+    "run-target-grinding.log": {
+      "sha256": "ec8354b9ae5981bd929b262a0b1eb4fb09eeba6fe9c1e9788b10f19ace65962c",
+      "bytes": 11355
+    },
+    "run-target-mixed_height_inspection.log": {
+      "sha256": "90acff8dcb5eb9357a47def4332a04a3513f3e15f7018ffc9d894f7e7e7e1191",
+      "bytes": 10814
+    },
+    "run-target-mul_air.log": {
+      "sha256": "8a4d69809f836b65c082680abfc67d260122dac28bf28f5db43be8db2fdaf820",
+      "bytes": 11040
+    },
+    "run-target-mul_fib_pair.log": {
+      "sha256": "482345d4513364ed190287e80621fe82df5d68d95690bd94c20dc0ee5eafed7b",
+      "bytes": 10813
+    },
+    "run-target-no_next_row.log": {
+      "sha256": "ad8eae1380aa2695dfaa581eb672e4870dd38241cb3f508c85270a9b8464ddb2",
+      "bytes": 10791
+    },
+    "run-target-pcs.log": {
+      "sha256": "9cc11268e28dc94e3b0c8a9990b62a5fc78815f948585bd63ce9422e3f4121cb",
+      "bytes": 12727
+    },
+    "run-target-pcs_metadata.log": {
+      "sha256": "595372dbe003348ed406453ee1f2f9ce5380e28c663eec0aa6cce65cc5c074be",
+      "bytes": 10768
+    },
+    "run-target-periodic_air.log": {
+      "sha256": "73a1ee190543018e56339794337c8dd07af448c13bf03643c850aa526fca07af",
+      "bytes": 10972
+    },
+    "run-target-periodic_column_shape.log": {
+      "sha256": "58335c1a1e89cfdd95299c04f61e0ff7a8e7e69568935e9e0e3f5476f71070e8",
+      "bytes": 10935
+    },
+    "run-target-periodic_shape_agreement.log": {
+      "sha256": "28b7406b350aedc421f30855de86dc95f0777f98bb31c8a4652cd8890425744f",
+      "bytes": 10786
+    },
+    "run-target-preprocessed_next_row.log": {
+      "sha256": "7fb14b0708f34acfe695a906a98bc2f0d48741604b9a87317cd4473e06e51b1d",
+      "bytes": 11255
+    },
+    "run-target-preprocessed_no_next_row.log": {
+      "sha256": "050f67c11a028862e49ea4cae2278f23d62622839ec25ad368e1684d8b2bd8cb",
+      "bytes": 11729
+    },
+    "run-target-rc_sub_builder.log": {
+      "sha256": "fa8cbefe200620690fe2922a631ba55afdb0502bbf44803dc78de489aac1bfa7",
+      "bytes": 10745
+    },
+    "run-target-security_params.log": {
+      "sha256": "590b7d56e6ce4536e863ec5c433bc97a57aa73bf76a1e8c032923ee95d257a7f",
+      "bytes": 10967
+    },
+    "run-target-stir_fibonacci.log": {
+      "sha256": "a31581970fbef65fb89345cc1e47180516a177a52d46ed6c1ed232dc144008e4",
+      "bytes": 11119
+    },
+    "run-target-transcript_binding.log": {
+      "sha256": "d3e5e9e830f2cccbfd7dd79daf9da93dd11aeac2fb9775c252b84d15533c9096",
+      "bytes": 11094
+    },
+    "run.log": {
+      "sha256": "5ed6cfa323d824aaf493a5afeda26b97128521276f2331b0e938d4af57fbd69d",
+      "bytes": 251381
+    },
+    "source_sha256.json": {
+      "sha256": "c317feaaba079eac518422b2280981f59e0599eb41fd6e34d3e38a48b3a2168a",
+      "bytes": 105717
+    },
+    "summary-generation.log": {
+      "sha256": "3eb7b5c25e22e170482b5bef67b7683ca3a23b050fdc61a7fd6398c612d29545",
+      "bytes": 3094
+    },
+    "summary.csv": {
+      "sha256": "761f40bdc39a079ad72990f1a5d8cd0c5707fe5fa0e965ba8965c0dd4a627850",
+      "bytes": 9491
+    },
+    "summary.json": {
+      "sha256": "7cb0f0639eb3649d332e1e51169743b781bb8a58945810ad81634b1a1671d572",
+      "bytes": 66904
+    },
+    "test-targets.json": {
+      "sha256": "3b7fbac1ad27abde3b7f0ad18e72c659c4390f08d773890217e4426bf1d11946",
+      "bytes": 90473
+    }
+  },
+  "finalizer_sha256": "b372d27807d9116c757a1ed4092ae95e7ee5f7207c1f5668ff78cfc78bcfe60b",
+  "finalization_note": "all streams closed before hashing, including summary-generation.log; also hash the dependency mechanism source manifest when present"
+}

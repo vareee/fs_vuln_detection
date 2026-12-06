@@ -1,0 +1,9 @@
+field,scenario,mode,bucket,processes,samples,total_samples,percent,process_min_percent,process_max_percent
+baby-bear,fibonacci,full,mutex,1,28,138,20.28985507246377,20.28985507246377,20.28985507246377
+baby-bear,fibonacci,full,arc_weak,1,28,138,20.28985507246377,20.28985507246377,20.28985507246377
+baby-bear,fibonacci,full,other_atomic,1,0,138,0.0,0.0,0.0
+baby-bear,fibonacci,full,journal_append,1,10,138,7.246376811594203,7.246376811594203,7.246376811594203
+baby-bear,fibonacci,full,origin_summary,1,4,138,2.898550724637681,2.898550724637681,2.898550724637681
+baby-bear,fibonacci,full,tagged_other,1,10,138,7.246376811594203,7.246376811594203,7.246376811594203
+baby-bear,fibonacci,full,native_runtime_other,1,54,138,39.130434782608695,39.130434782608695,39.130434782608695
+baby-bear,fibonacci,full,shared_library_or_unmapped,1,4,138,2.898550724637681,2.898550724637681,2.898550724637681

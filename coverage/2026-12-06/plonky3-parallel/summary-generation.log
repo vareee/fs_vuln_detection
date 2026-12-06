@@ -1,0 +1,134 @@
+{
+  "profile": "plonky3-parallel",
+  "aggregates": {
+    "selected": {
+      "requested_files": [
+        "challenger/src/fs/inspection.rs",
+        "uni-stark/src/config.rs",
+        "uni-stark/src/prover.rs",
+        "uni-stark/src/verifier.rs",
+        "fri/src/prover.rs",
+        "fri/src/verifier.rs",
+        "fri/src/two_adic_pcs.rs",
+        "fri/src/lib.rs"
+      ],
+      "mapped_files": [
+        "challenger/src/fs/inspection.rs",
+        "uni-stark/src/config.rs",
+        "uni-stark/src/prover.rs",
+        "uni-stark/src/verifier.rs",
+        "fri/src/prover.rs",
+        "fri/src/verifier.rs",
+        "fri/src/two_adic_pcs.rs"
+      ],
+      "not_mapped_files": [
+        "fri/src/lib.rs"
+      ],
+      "lines": {
+        "count": 5710,
+        "covered": 5437,
+        "uncovered": 273,
+        "percent": 95.21891418563924
+      },
+      "functions": {
+        "count": 550,
+        "covered": 523,
+        "uncovered": 27,
+        "percent": 95.0909090909091
+      },
+      "instantiations": {
+        "count": 13586,
+        "covered": 6741,
+        "uncovered": 6845,
+        "percent": 49.61725305461505
+      },
+      "regions": {
+        "count": 9849,
+        "covered": 9311,
+        "uncovered": 538,
+        "percent": 94.53751649913697
+      }
+    },
+    "supplemental": {
+      "requested_files": [
+        "uni-stark/src/transcript.rs",
+        "fri/src/transcript.rs",
+        "fri/src/pcs_transcript.rs"
+      ],
+      "mapped_files": [
+        "uni-stark/src/transcript.rs",
+        "fri/src/transcript.rs",
+        "fri/src/pcs_transcript.rs"
+      ],
+      "not_mapped_files": [],
+      "lines": {
+        "count": 2103,
+        "covered": 2050,
+        "uncovered": 53,
+        "percent": 97.47979077508322
+      },
+      "functions": {
+        "count": 213,
+        "covered": 207,
+        "uncovered": 6,
+        "percent": 97.1830985915493
+      },
+      "instantiations": {
+        "count": 3349,
+        "covered": 2243,
+        "uncovered": 1106,
+        "percent": 66.9752164825321
+      },
+      "regions": {
+        "count": 3093,
+        "covered": 2991,
+        "uncovered": 102,
+        "percent": 96.70223084384094
+      }
+    },
+    "interfaces": {
+      "requested_files": [
+        "commit/src/pcs/univariate.rs"
+      ],
+      "mapped_files": [],
+      "not_mapped_files": [
+        "commit/src/pcs/univariate.rs"
+      ],
+      "lines": {
+        "count": 0,
+        "covered": 0,
+        "uncovered": 0,
+        "percent": null
+      },
+      "functions": {
+        "count": 0,
+        "covered": 0,
+        "uncovered": 0,
+        "percent": null
+      },
+      "instantiations": {
+        "count": 0,
+        "covered": 0,
+        "uncovered": 0,
+        "percent": null
+      },
+      "regions": {
+        "count": 0,
+        "covered": 0,
+        "uncovered": 0,
+        "percent": null
+      }
+    }
+  },
+  "runtime_tests": {
+    "passed": 551,
+    "failed": 0,
+    "ignored": 5,
+    "measured": 0,
+    "filtered_out": 0,
+    "targets": 22,
+    "benchmark_smoke_cases": 0
+  },
+  "doctests": null,
+  "validated_mapped_files": 46
+}

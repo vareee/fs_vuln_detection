@@ -1,0 +1,29 @@
+{
+  "doctests": {
+    "command": [
+      "cargo",
+      "test",
+      "--locked",
+      "--offline",
+      "--doc"
+    ],
+    "passed": 3,
+    "failed": 0,
+    "log": "doctest.log"
+  },
+  "clippy": {
+    "command": [
+      "cargo",
+      "clippy",
+      "--locked",
+      "--offline",
+      "--all-targets",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "status": "passed",
+    "log": "clippy.log"
+  },
+  "evidence": "completed command logs, separate from runtime coverage profiles"
+}

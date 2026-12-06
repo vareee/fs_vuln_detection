@@ -1,0 +1,36 @@
+{
+  "primary_time_statistic": "median of six paired process-median(after/before) ratios per case",
+  "full_cases": 12,
+  "full_time_change_pct_min": -3.248268880661942,
+  "full_time_change_pct_max": 2.208600233304292,
+  "full_time_change_pct_unweighted_median": -0.22715479042313969,
+  "full_faster_case_medians": 7,
+  "full_faster_individual_pairs": 37,
+  "full_individual_pairs": 72,
+  "full_extra_heap_change_pct_min": -1.6934984353362714,
+  "full_extra_heap_change_pct_max": -1.590328185394363,
+  "full_extra_heap_reduced_cases": 12,
+  "limits": [
+    "serial measured fixture matrix, not a universal or statistically proven speedup",
+    "unweighted median across configurations, not a workload-weighted speedup",
+    "pooled millisecond ratio is a different aggregate from primary paired percentages",
+    "heap means requested Rust allocations, not RSS, stack or allocator arenas",
+    "native/disabled timing controls cover BabyBear/Fibonacci at two sizes only"
+  ]
+}
+baby-bear fibonacci disabled 4096 time -0.200% heap 5.146 -> 5.146 MiB (+0.001%) allocations +0
+baby-bear fibonacci disabled 16384 time -1.027% heap 20.522 -> 20.522 MiB (+0.000%) allocations +0
+baby-bear fibonacci full 4096 time -0.540% heap 31.280 -> 30.781 MiB (-1.598%) allocations -32766
+baby-bear fibonacci full 16384 time -0.084% heap 124.022 -> 122.022 MiB (-1.613%) allocations -131070
+baby-bear fibonacci native 4096 time +1.496% heap 4.607 -> 4.607 MiB (+0.000%) allocations +0
+baby-bear fibonacci native 16384 time -0.241% heap 18.213 -> 18.213 MiB (+0.000%) allocations +0
+baby-bear preprocessing full 4096 time +0.511% heap 29.800 -> 29.300 MiB (-1.678%) allocations -32766
+baby-bear preprocessing full 16384 time -1.411% heap 118.094 -> 116.094 MiB (-1.693%) allocations -131070
+goldilocks fibonacci full 4096 time -0.370% heap 31.435 -> 30.935 MiB (-1.590%) allocations -32766
+goldilocks fibonacci full 16384 time +0.436% heap 124.652 -> 122.652 MiB (-1.604%) allocations -131070
+goldilocks preprocessing full 4096 time -1.978% heap 29.913 -> 29.413 MiB (-1.671%) allocations -32766
+goldilocks preprocessing full 16384 time -1.886% heap 118.536 -> 116.536 MiB (-1.687%) allocations -131070
+koala-bear fibonacci full 4096 time -3.248% heap 31.277 -> 30.777 MiB (-1.598%) allocations -32766
+koala-bear fibonacci full 16384 time +1.542% heap 124.023 -> 122.023 MiB (-1.613%) allocations -131070
+koala-bear preprocessing full 4096 time +2.209% heap 29.806 -> 29.306 MiB (-1.677%) allocations -32766
+koala-bear preprocessing full 16384 time +0.528% heap 118.100 -> 116.100 MiB (-1.693%) allocations -131070

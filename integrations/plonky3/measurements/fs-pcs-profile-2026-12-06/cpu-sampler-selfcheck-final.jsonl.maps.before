@@ -1,0 +1,28 @@
+00400000-00401000 r--p 00000000 00:2a 6852                               /tmp/fs-pcs-profile-2026-12-06/cpu_sampler_selfcheck
+00401000-00402000 r-xp 00001000 00:2a 6852                               /tmp/fs-pcs-profile-2026-12-06/cpu_sampler_selfcheck
+00402000-00403000 r--p 00002000 00:2a 6852                               /tmp/fs-pcs-profile-2026-12-06/cpu_sampler_selfcheck
+00403000-00404000 r--p 00002000 00:2a 6852                               /tmp/fs-pcs-profile-2026-12-06/cpu_sampler_selfcheck
+00404000-00405000 rw-p 00003000 00:2a 6852                               /tmp/fs-pcs-profile-2026-12-06/cpu_sampler_selfcheck
+06247000-06268000 rw-p 00000000 00:00 0                                  [heap]
+7f383297f000-7f3834a83000 rw-p 00000000 00:00 0 
+7f3834a83000-7f3834aab000 r--p 00000000 103:02 4026466                   /usr/lib/x86_64-linux-gnu/libc.so.6
+7f3834aab000-7f3834c0e000 r-xp 00028000 103:02 4026466                   /usr/lib/x86_64-linux-gnu/libc.so.6
+7f3834c0e000-7f3834c64000 r--p 0018b000 103:02 4026466                   /usr/lib/x86_64-linux-gnu/libc.so.6
+7f3834c64000-7f3834c68000 r--p 001e0000 103:02 4026466                   /usr/lib/x86_64-linux-gnu/libc.so.6
+7f3834c68000-7f3834c6a000 rw-p 001e4000 103:02 4026466                   /usr/lib/x86_64-linux-gnu/libc.so.6
+7f3834c6a000-7f3834c77000 rw-p 00000000 00:00 0 
+7f3834c96000-7f3834c97000 r--p 00000000 00:2a 7042                       /tmp/fs-pcs-profile-2026-12-06/cpu_sampler.so
+7f3834c97000-7f3834c99000 r-xp 00001000 00:2a 7042                       /tmp/fs-pcs-profile-2026-12-06/cpu_sampler.so
+7f3834c99000-7f3834c9a000 r--p 00003000 00:2a 7042                       /tmp/fs-pcs-profile-2026-12-06/cpu_sampler.so
+7f3834c9a000-7f3834c9b000 r--p 00003000 00:2a 7042                       /tmp/fs-pcs-profile-2026-12-06/cpu_sampler.so
+7f3834c9b000-7f3834c9c000 rw-p 00004000 00:2a 7042                       /tmp/fs-pcs-profile-2026-12-06/cpu_sampler.so
+7f3834c9c000-7f3834cae000 rw-p 00000000 00:00 0 
+7f3834cae000-7f3834cb2000 r--p 00000000 00:00 0                          [vvar]
+7f3834cb2000-7f3834cb4000 r-xp 00000000 00:00 0                          [vdso]
+7f3834cb4000-7f3834cb5000 r--p 00000000 103:02 4026460                   /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+7f3834cb5000-7f3834cdd000 r-xp 00001000 103:02 4026460                   /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+7f3834cdd000-7f3834ce8000 r--p 00029000 103:02 4026460                   /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+7f3834ce8000-7f3834cea000 r--p 00034000 103:02 4026460                   /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+7f3834cea000-7f3834ceb000 rw-p 00036000 103:02 4026460                   /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+7f3834ceb000-7f3834cec000 rw-p 00000000 00:00 0 
+7fffaf680000-7fffaf6a2000 rw-p 00000000 00:00 0                          [stack]

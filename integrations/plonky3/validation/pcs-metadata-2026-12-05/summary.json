@@ -1,0 +1,243 @@
+{
+  "local_date": "2026-12-05",
+  "timezone": "Europe/Moscow",
+  "scope": "focused negative public PCS metadata tests, with successful native/full/disabled controls",
+  "target": "p3-fri --test pcs_metadata",
+  "test_source_sha256": "92d547150f9bcf99388cb75e2a3c4ebdee0c38857e252de9df1906e61f831194",
+  "faults": [
+    "MissingBatch",
+    "ExtraBatch",
+    "EmptyMatrices",
+    "MissingMatrix",
+    "ExtraMatrix",
+    "EmptyPoints",
+    "MissingPoint",
+    "ExtraPoint",
+    "WrongPoint",
+    "ReversedPoints"
+  ],
+  "negative_modes": [
+    "Full",
+    "Disabled"
+  ],
+  "negative_sides": [
+    "prover",
+    "verifier"
+  ],
+  "control_modes": [
+    "Native",
+    "Full",
+    "Disabled"
+  ],
+  "parameters": {
+    "field": "BabyBear",
+    "extension_degree": 4,
+    "dimensions": [
+      [
+        16,
+        2
+      ],
+      [
+        8,
+        3
+      ]
+    ],
+    "opening_points_per_matrix": 2,
+    "blowup": 2,
+    "folding_arity": 2,
+    "final_polynomial_length": 1,
+    "queries": 2,
+    "all_pow_bits": 0
+  },
+  "profiles": {
+    "serial": {
+      "passed": 2,
+      "failed": 0,
+      "ignored": 0,
+      "test_names": [
+        "test_prover_pcs_metadata",
+        "test_verifier_pcs_metadata"
+      ],
+      "workers": 1,
+      "actual_backend_and_workers_asserted": true,
+      "negative_api_calls": 40,
+      "expected_rejections": 40,
+      "successful_opening_proofs": 22,
+      "successful_verifications": 126,
+      "coverage_evidence": {
+        "fri/src/two_adic_pcs.rs": {
+          "source_sha256": "f54cbe9e760a85c6c5ad13ae6bef013acf42089e0736b465c4cf62ac1c83e164",
+          "return_lines": {
+            "999": {
+              "hits": 4,
+              "previous_full_run_hits": 0,
+              "source": "return Err(invalid().into());"
+            },
+            "1008": {
+              "hits": 6,
+              "previous_full_run_hits": 0,
+              "source": "return Err(invalid().into());"
+            },
+            "1017": {
+              "hits": 10,
+              "previous_full_run_hits": 0,
+              "source": "return Err(invalid().into());"
+            }
+          },
+          "lcov_totals_match_json": true
+        },
+        "fri/src/verifier.rs": {
+          "source_sha256": "108e87245bca9f4570b6011ba3b130af23733d836fcfd8d04a69f4be56468d20",
+          "return_lines": {
+            "1947": {
+              "hits": 4,
+              "previous_full_run_hits": 0,
+              "source": "return Err(malformed().into());"
+            },
+            "1952": {
+              "hits": 6,
+              "previous_full_run_hits": 0,
+              "source": "return Err(malformed().into());"
+            },
+            "1956": {
+              "hits": 6,
+              "previous_full_run_hits": 0,
+              "source": "return Err(malformed().into());"
+            },
+            "1962": {
+              "hits": 4,
+              "previous_full_run_hits": 0,
+              "source": "return Err(malformed().into());"
+            }
+          },
+          "lcov_totals_match_json": true
+        }
+      },
+      "private_final_opening_count_guard_hits": 0
+    },
+    "parallel": {
+      "passed": 2,
+      "failed": 0,
+      "ignored": 0,
+      "test_names": [
+        "test_prover_pcs_metadata",
+        "test_verifier_pcs_metadata"
+      ],
+      "workers": 4,
+      "actual_backend_and_workers_asserted": true,
+      "negative_api_calls": 40,
+      "expected_rejections": 40,
+      "successful_opening_proofs": 22,
+      "successful_verifications": 126,
+      "coverage_evidence": {
+        "fri/src/two_adic_pcs.rs": {
+          "source_sha256": "f54cbe9e760a85c6c5ad13ae6bef013acf42089e0736b465c4cf62ac1c83e164",
+          "return_lines": {
+            "999": {
+              "hits": 4,
+              "previous_full_run_hits": 0,
+              "source": "return Err(invalid().into());"
+            },
+            "1008": {
+              "hits": 6,
+              "previous_full_run_hits": 0,
+              "source": "return Err(invalid().into());"
+            },
+            "1017": {
+              "hits": 10,
+              "previous_full_run_hits": 0,
+              "source": "return Err(invalid().into());"
+            }
+          },
+          "lcov_totals_match_json": true
+        },
+        "fri/src/verifier.rs": {
+          "source_sha256": "108e87245bca9f4570b6011ba3b130af23733d836fcfd8d04a69f4be56468d20",
+          "return_lines": {
+            "1947": {
+              "hits": 4,
+              "previous_full_run_hits": 0,
+              "source": "return Err(malformed().into());"
+            },
+            "1952": {
+              "hits": 6,
+              "previous_full_run_hits": 0,
+              "source": "return Err(malformed().into());"
+            },
+            "1956": {
+              "hits": 6,
+              "previous_full_run_hits": 0,
+              "source": "return Err(malformed().into());"
+            },
+            "1962": {
+              "hits": 4,
+              "previous_full_run_hits": 0,
+              "source": "return Err(malformed().into());"
+            }
+          },
+          "lcov_totals_match_json": true
+        }
+      },
+      "private_final_opening_count_guard_hits": 0
+    }
+  },
+  "mutation": "only PcsInputOrigins containers and existing tag positions change; native requests, claims and proof remain valid; no journal edits",
+  "prover_error": "InspectedPcsError::Native(FriProverError::Inspection(TranscriptError::TypeError(\"PCS input provenance does not match the opening requests\")))",
+  "verifier_error": "InspectedPcsError::Native(FriError::Inspection(TranscriptError::TypeError(\"PCS input provenance does not match the opening shape\")))",
+  "prover_after_error": "native challenger state/buffers/next sample unchanged; retry in the same context yields native-equal openings and complete proof contents",
+  "verifier_after_error": "native replay already consumed; challenger equals the valid native end state and differs from initial state; controls use fresh contexts",
+  "journal_rollback_asserted": false,
+  "structural_validation_in_disabled": "these API shape/value consistency checks remain active in both modes; no mode semantics changed",
+  "control_counts": {
+    "prover_test": {
+      "proofs": 21,
+      "valid_verifications": 63
+    },
+    "verifier_test": {
+      "proofs": 1,
+      "valid_verifications": 63
+    }
+  },
+  "limits": [
+    "private claimed_values inconsistency and final count mismatch cannot be injected independently through these public entry points",
+    "the native requests.points shape is not mutated; hitting a return line does not cover every disjunct",
+    "unknown commitment labels and equal-valued wrong origins are separate classes, not this TypeError matrix",
+    "proof contents are compared within each build; no serialized cross-build artifact comparison",
+    "test-only negative fixtures are not newly discovered upstream vulnerabilities"
+  ],
+  "runtime_changes": false,
+  "new_dependencies": false,
+  "new_fault_hooks": false,
+  "branch_coverage": "not collected; coverage evidence is source-line execution, not branch or MC/DC coverage",
+  "clippy": {
+    "serial": "passed",
+    "parallel": "passed",
+    "scope": "new integration target and dependencies",
+    "existing_exception": "clippy::nonminimal_bool"
+  },
+  "initial_serial_test": {
+    "passed": 2,
+    "failed": 0,
+    "log": "serial.log",
+    "note": "uninstrumented check before focused coverage"
+  },
+  "reproduction": {
+    "patches": 17,
+    "files_including_lock": 1296,
+    "allowed_dependency_rebases": [
+      "challenger/Cargo.toml",
+      "fri/Cargo.toml",
+      "uni-stark/Cargo.toml"
+    ],
+    "all_other_files_identical": true,
+    "base": "a21e3ed42905040ad49c519e402f018381c12d0c"
+  },
+  "historical_full_run": {
+    "report": "../../../../coverage/2026-12-04/README.md",
+    "runtime_tests_per_build": 547,
+    "rerun_this_step": false
+  },
+  "remaining_validation": [
+    "post-PCS time/heap/scaling measurements"
+  ]
+}

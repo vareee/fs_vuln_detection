@@ -1,0 +1,248 @@
+{
+  "local_date": "2026-12-05",
+  "timezone": "Europe/Moscow",
+  "scope": "current direct uni-STARK/non-hiding TwoAdicFriPcs/FRI including tracked PCS; serial only",
+  "runtime_changes": false,
+  "protocol_computations_unchanged": true,
+  "new_patches": false,
+  "build_provenance": {
+    "started_utc": "2026-12-05T13:48:29Z",
+    "build_command": [
+      "cargo",
+      "bench",
+      "--offline",
+      "--locked",
+      "-p",
+      "p3-uni-stark",
+      "--features",
+      "fs-inspection",
+      "--bench",
+      "inspection_time",
+      "--bench",
+      "inspection_memory",
+      "--no-run",
+      "--message-format=json"
+    ],
+    "cwd": "/home/vare/projets/plonky3-fs-inspection",
+    "environment": {
+      "RUSTFLAGS": "-C target-cpu=native",
+      "CARGO_ENCODED_RUSTFLAGS": null,
+      "CARGO_TARGET_DIR": "/tmp/fs-pcs-performance-2026-12-05/target",
+      "CARGO_BUILD_JOBS": "4",
+      "RAYON_NUM_THREADS": "1"
+    },
+    "scope": "post-PCS serial direct uni-STARK/non-hiding TwoAdicFriPcs/FRI measurements; runtime unchanged",
+    "finished_utc": "2026-12-05T13:49:29Z",
+    "build_artifacts": {
+      "inspection_time": {
+        "reason": "compiler-artifact",
+        "package_id": "path+file:///home/vare/projets/plonky3-fs-inspection/uni-stark#p3-uni-stark@0.8.0",
+        "manifest_path": "/home/vare/projets/plonky3-fs-inspection/uni-stark/Cargo.toml",
+        "target": {
+          "kind": [
+            "bench"
+          ],
+          "crate_types": [
+            "bin"
+          ],
+          "name": "inspection_time",
+          "src_path": "/home/vare/projets/plonky3-fs-inspection/uni-stark/benches/inspection_time.rs",
+          "edition": "2024",
+          "required-features": [
+            "fs-inspection"
+          ],
+          "doc": false,
+          "doctest": false,
+          "test": false
+        },
+        "profile": {
+          "opt_level": "3",
+          "debuginfo": 0,
+          "debug_assertions": false,
+          "overflow_checks": false,
+          "test": true
+        },
+        "features": [
+          "fs-inspection"
+        ],
+        "filenames": [
+          "/tmp/fs-pcs-performance-2026-12-05/target/release/deps/inspection_time-5f83add5d5f5da6e"
+        ],
+        "executable": "/tmp/fs-pcs-performance-2026-12-05/target/release/deps/inspection_time-5f83add5d5f5da6e",
+        "fresh": false
+      },
+      "inspection_memory": {
+        "reason": "compiler-artifact",
+        "package_id": "path+file:///home/vare/projets/plonky3-fs-inspection/uni-stark#p3-uni-stark@0.8.0",
+        "manifest_path": "/home/vare/projets/plonky3-fs-inspection/uni-stark/Cargo.toml",
+        "target": {
+          "kind": [
+            "bench"
+          ],
+          "crate_types": [
+            "bin"
+          ],
+          "name": "inspection_memory",
+          "src_path": "/home/vare/projets/plonky3-fs-inspection/uni-stark/benches/inspection_memory.rs",
+          "edition": "2024",
+          "required-features": [
+            "fs-inspection"
+          ],
+          "doc": false,
+          "doctest": false,
+          "test": false
+        },
+        "profile": {
+          "opt_level": "3",
+          "debuginfo": 0,
+          "debug_assertions": false,
+          "overflow_checks": false,
+          "test": true
+        },
+        "features": [
+          "fs-inspection"
+        ],
+        "filenames": [
+          "/tmp/fs-pcs-performance-2026-12-05/target/release/deps/inspection_memory-26efe13420e25de7"
+        ],
+        "executable": "/tmp/fs-pcs-performance-2026-12-05/target/release/deps/inspection_memory-26efe13420e25de7",
+        "fresh": false
+      }
+    },
+    "executable_sha256": {
+      "inspection_time": "aa6c4a8c2c13f9fad426bbe629c2fd1495bccd8a827d2368b218227bab95b1a5",
+      "inspection_memory": "75efa17a0a7a007940949a4332491a29f42192465b5abdfedd3bf596ff1744ac"
+    }
+  },
+  "run_provenance": {
+    "started_utc": "2026-12-05T13:49:51Z",
+    "finished_utc": "2026-12-05T14:06:10Z",
+    "sweep_commands": {
+      "size_arity": [
+        "python3",
+        "uni-stark/scripts/measure_inspection.py",
+        "--time-bin",
+        "/tmp/fs-pcs-performance-2026-12-05/target/release/deps/inspection_time-5f83add5d5f5da6e",
+        "--memory-bin",
+        "/tmp/fs-pcs-performance-2026-12-05/target/release/deps/inspection_memory-26efe13420e25de7",
+        "--cpu",
+        "0",
+        "--output",
+        "/tmp/fs-pcs-performance-2026-12-05/results/size_arity",
+        "--log-heights",
+        "8",
+        "10",
+        "12",
+        "14",
+        "--max-log-arities",
+        "1",
+        "2",
+        "3"
+      ],
+      "blowup": [
+        "python3",
+        "uni-stark/scripts/measure_inspection.py",
+        "--time-bin",
+        "/tmp/fs-pcs-performance-2026-12-05/target/release/deps/inspection_time-5f83add5d5f5da6e",
+        "--memory-bin",
+        "/tmp/fs-pcs-performance-2026-12-05/target/release/deps/inspection_memory-26efe13420e25de7",
+        "--cpu",
+        "0",
+        "--output",
+        "/tmp/fs-pcs-performance-2026-12-05/results/blowup",
+        "--log-heights",
+        "12",
+        "--log-blowups",
+        "1",
+        "3"
+      ],
+      "final_poly": [
+        "python3",
+        "uni-stark/scripts/measure_inspection.py",
+        "--time-bin",
+        "/tmp/fs-pcs-performance-2026-12-05/target/release/deps/inspection_time-5f83add5d5f5da6e",
+        "--memory-bin",
+        "/tmp/fs-pcs-performance-2026-12-05/target/release/deps/inspection_memory-26efe13420e25de7",
+        "--cpu",
+        "0",
+        "--output",
+        "/tmp/fs-pcs-performance-2026-12-05/results/final_poly",
+        "--log-heights",
+        "12",
+        "--log-final-poly-lens",
+        "2",
+        "4"
+      ],
+      "queries": [
+        "python3",
+        "uni-stark/scripts/measure_inspection.py",
+        "--time-bin",
+        "/tmp/fs-pcs-performance-2026-12-05/target/release/deps/inspection_time-5f83add5d5f5da6e",
+        "--memory-bin",
+        "/tmp/fs-pcs-performance-2026-12-05/target/release/deps/inspection_memory-26efe13420e25de7",
+        "--cpu",
+        "0",
+        "--output",
+        "/tmp/fs-pcs-performance-2026-12-05/results/queries",
+        "--log-heights",
+        "12",
+        "--query-counts",
+        "8",
+        "32"
+      ]
+    },
+    "cpu": 0,
+    "concurrent_task_builds_tests_or_profiling": false,
+    "sources_and_binary_hashes_verified_before_and_after_each_sweep": true,
+    "native_host_background_load_unchanged": true
+  },
+  "clippy": "passed with preexisting clippy::nonminimal_bool exception",
+  "allocator_checks": "passed",
+  "smoke_checks": 12,
+  "validation": {
+    "complete": true,
+    "case_count": 648,
+    "time_samples_per_case": 30,
+    "memory_samples_per_case": 3,
+    "time_samples": 19440,
+    "memory_samples": 1944,
+    "total_raw_samples": 21384,
+    "process_count": 3888,
+    "sweep_cases": {
+      "size_arity": 432,
+      "blowup": 72,
+      "final_poly": 72,
+      "queries": 72
+    },
+    "proof_sizes_match_modes_and_phases": true,
+    "summary_recomputed_from_raw": true,
+    "matched_native_ratios_recomputed": true,
+    "source_hashes_equal_across_sweeps": true
+  },
+  "varying_heap_cases": [],
+  "analysis_command": [
+    "/home/vare/projets/ml/venv/bin/python",
+    "/tmp/fs-pcs-performance-2026-12-05/results/analyze_scaling.py",
+    "--results",
+    "/tmp/fs-pcs-performance-2026-12-05/results"
+  ],
+  "analyzer_sha256": "d90b5bd1d6c10b33561fe81a32b369b7c6f4d82ec2250bc5c9e3bda05512c5e9",
+  "boundaries": [
+    "Fibonacci and one-column current-row preprocessing; multi-column next-row preprocessing is not measured",
+    "PCS native kernels are recorded at explicit operand boundaries, not at every internal scalar operation",
+    "AIR constraint evaluation and quotient polynomial construction/recomposition remain native",
+    "requested Rust heap above phase-entry baseline is not RSS and excludes stack and allocator bookkeeping",
+    "no parallel, hiding PCS, other PCS backends or production security parameter claim",
+    "no isolated before/after build: changes from older snapshots cannot be attributed solely to PCS",
+    "proof byte equality is asserted within each probe; cross-executable proof sizes agree but bytes are not exported",
+    "all timing samples retained; descriptive statistics, no confidence intervals or causal attribution"
+  ],
+  "next_step": "profile observed Full/Disabled costs before selecting further optimizations",
+  "confirmation": {
+    "summary": "confirmation/summary.json",
+    "samples": 540,
+    "processes": 18,
+    "matrix_samples_replaced": false,
+    "scope": "selected largest-IQR and lowest-verify-ratio configurations"
+  }
+}

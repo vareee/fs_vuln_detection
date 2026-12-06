@@ -1,0 +1,667 @@
+{
+  "valid": true,
+  "processes": 840,
+  "timing_processes": 768,
+  "heap_processes": 72,
+  "checks": [
+    "source and binary SHA-256 match saved environment",
+    "all samples match exact recorded launch schedule",
+    "complete 8 fixtures x 8 candidates x 6 paired batches",
+    "three baseline-first and three candidate-first pairs per case",
+    "every checksum independently derived from fixture definition",
+    "all 72 heap runs match analytical allocation, requested, retained, and peak counts",
+    "all 64 summary ratios and absolute times independently recomputed",
+    "all 408 simulation rows match independently verified trace events"
+  ],
+  "results": [
+    {
+      "fixture": "trace:/tmp/fs-round-union-2026-12-06/traces/01-baby-bear-fibonacci-14-full-r0",
+      "capacity": 1,
+      "key": "identity",
+      "paired_ratio": 0.3403972975259355,
+      "ratio_min": 0.29969230497435384,
+      "ratio_max": 0.41330078899208683,
+      "before_pooled_ms": 3.214695,
+      "after_pooled_ms": 1.1079585
+    },
+    {
+      "fixture": "trace:/tmp/fs-round-union-2026-12-06/traces/01-baby-bear-fibonacci-14-full-r0",
+      "capacity": 1,
+      "key": "semantic",
+      "paired_ratio": 0.37455551658847946,
+      "ratio_min": 0.32310167346683993,
+      "ratio_max": 0.41334014733303187,
+      "before_pooled_ms": 3.116345,
+      "after_pooled_ms": 1.1311505
+    },
+    {
+      "fixture": "trace:/tmp/fs-round-union-2026-12-06/traces/01-baby-bear-fibonacci-14-full-r0",
+      "capacity": 4,
+      "key": "identity",
+      "paired_ratio": 0.3817214545650991,
+      "ratio_min": 0.31219122850632636,
+      "ratio_max": 0.45392290225807735,
+      "before_pooled_ms": 3.195171,
+      "after_pooled_ms": 1.244122
+    },
+    {
+      "fixture": "trace:/tmp/fs-round-union-2026-12-06/traces/01-baby-bear-fibonacci-14-full-r0",
+      "capacity": 4,
+      "key": "semantic",
+      "paired_ratio": 0.3562737344117722,
+      "ratio_min": 0.319855095094578,
+      "ratio_max": 0.37254975887014574,
+      "before_pooled_ms": 3.3015955,
+      "after_pooled_ms": 1.139183
+    },
+    {
+      "fixture": "trace:/tmp/fs-round-union-2026-12-06/traces/01-baby-bear-fibonacci-14-full-r0",
+      "capacity": 16,
+      "key": "identity",
+      "paired_ratio": 0.3452908947415352,
+      "ratio_min": 0.3343150940035302,
+      "ratio_max": 0.3684157919374426,
+      "before_pooled_ms": 3.0761495,
+      "after_pooled_ms": 1.066485
+    },
+    {
+      "fixture": "trace:/tmp/fs-round-union-2026-12-06/traces/01-baby-bear-fibonacci-14-full-r0",
+      "capacity": 16,
+      "key": "semantic",
+      "paired_ratio": 0.3656623604486708,
+      "ratio_min": 0.3203900515690542,
+      "ratio_max": 0.3958746399791763,
+      "before_pooled_ms": 3.145919,
+      "after_pooled_ms": 1.128441
+    },
+    {
+      "fixture": "trace:/tmp/fs-round-union-2026-12-06/traces/01-baby-bear-fibonacci-14-full-r0",
+      "capacity": 64,
+      "key": "identity",
+      "paired_ratio": 0.6107138029916639,
+      "ratio_min": 0.568524167231622,
+      "ratio_max": 0.7607882248140344,
+      "before_pooled_ms": 3.1298575,
+      "after_pooled_ms": 1.900852
+    },
+    {
+      "fixture": "trace:/tmp/fs-round-union-2026-12-06/traces/01-baby-bear-fibonacci-14-full-r0",
+      "capacity": 64,
+      "key": "semantic",
+      "paired_ratio": 0.6133982326028984,
+      "ratio_min": 0.5413073841545204,
+      "ratio_max": 0.6285414109093971,
+      "before_pooled_ms": 3.150257,
+      "after_pooled_ms": 1.940913
+    },
+    {
+      "fixture": "repeat_shared",
+      "capacity": 1,
+      "key": "identity",
+      "paired_ratio": 0.35638727457671693,
+      "ratio_min": 0.3316189202406425,
+      "ratio_max": 0.37414156873621435,
+      "before_pooled_ms": 6.9320745,
+      "after_pooled_ms": 2.419556
+    },
+    {
+      "fixture": "repeat_shared",
+      "capacity": 1,
+      "key": "semantic",
+      "paired_ratio": 0.36549878832472515,
+      "ratio_min": 0.342835262745654,
+      "ratio_max": 0.4102663622784303,
+      "before_pooled_ms": 7.022643,
+      "after_pooled_ms": 2.5551585
+    },
+    {
+      "fixture": "repeat_shared",
+      "capacity": 4,
+      "key": "identity",
+      "paired_ratio": 0.34750891113102633,
+      "ratio_min": 0.31712756197150155,
+      "ratio_max": 0.36591716771030997,
+      "before_pooled_ms": 7.1679535,
+      "after_pooled_ms": 2.450242
+    },
+    {
+      "fixture": "repeat_shared",
+      "capacity": 4,
+      "key": "semantic",
+      "paired_ratio": 0.35943266050125855,
+      "ratio_min": 0.3432023892693732,
+      "ratio_max": 0.3766826107314068,
+      "before_pooled_ms": 7.0872105,
+      "after_pooled_ms": 2.5008625
+    },
+    {
+      "fixture": "repeat_shared",
+      "capacity": 16,
+      "key": "identity",
+      "paired_ratio": 0.34359781728198036,
+      "ratio_min": 0.31493372417461185,
+      "ratio_max": 0.3523523891802376,
+      "before_pooled_ms": 7.027409,
+      "after_pooled_ms": 2.420185
+    },
+    {
+      "fixture": "repeat_shared",
+      "capacity": 16,
+      "key": "semantic",
+      "paired_ratio": 0.34764488934384713,
+      "ratio_min": 0.3360783661294844,
+      "ratio_max": 0.377531519466993,
+      "before_pooled_ms": 7.0147445,
+      "after_pooled_ms": 2.493812
+    },
+    {
+      "fixture": "repeat_shared",
+      "capacity": 64,
+      "key": "identity",
+      "paired_ratio": 0.35936905474857345,
+      "ratio_min": 0.3395249292454777,
+      "ratio_max": 0.4007598024351169,
+      "before_pooled_ms": 6.959362,
+      "after_pooled_ms": 2.4701455
+    },
+    {
+      "fixture": "repeat_shared",
+      "capacity": 64,
+      "key": "semantic",
+      "paired_ratio": 0.35383071751877626,
+      "ratio_min": 0.3347673847345622,
+      "ratio_max": 0.3762299129498168,
+      "before_pooled_ms": 7.0754035,
+      "after_pooled_ms": 2.525564
+    },
+    {
+      "fixture": "repeat_distinct",
+      "capacity": 1,
+      "key": "identity",
+      "paired_ratio": 1.647417329113587,
+      "ratio_min": 1.5925546151173147,
+      "ratio_max": 1.676949777335747,
+      "before_pooled_ms": 7.680393,
+      "after_pooled_ms": 12.5028285
+    },
+    {
+      "fixture": "repeat_distinct",
+      "capacity": 1,
+      "key": "semantic",
+      "paired_ratio": 0.4205643057792785,
+      "ratio_min": 0.41004852534579456,
+      "ratio_max": 0.45835045932159346,
+      "before_pooled_ms": 7.363841,
+      "after_pooled_ms": 3.068025
+    },
+    {
+      "fixture": "repeat_distinct",
+      "capacity": 4,
+      "key": "identity",
+      "paired_ratio": 1.6717691094601188,
+      "ratio_min": 1.5981363459818116,
+      "ratio_max": 1.709553182797397,
+      "before_pooled_ms": 7.3375235,
+      "after_pooled_ms": 12.288444
+    },
+    {
+      "fixture": "repeat_distinct",
+      "capacity": 4,
+      "key": "semantic",
+      "paired_ratio": 0.42929424220767415,
+      "ratio_min": 0.39610615808323263,
+      "ratio_max": 0.4517866110228339,
+      "before_pooled_ms": 7.172347,
+      "after_pooled_ms": 3.0914895
+    },
+    {
+      "fixture": "repeat_distinct",
+      "capacity": 16,
+      "key": "identity",
+      "paired_ratio": 1.8460448557111593,
+      "ratio_min": 1.7566433969655881,
+      "ratio_max": 1.9699384094290615,
+      "before_pooled_ms": 7.329674,
+      "after_pooled_ms": 13.602131
+    },
+    {
+      "fixture": "repeat_distinct",
+      "capacity": 16,
+      "key": "semantic",
+      "paired_ratio": 0.4147708715890006,
+      "ratio_min": 0.37106629811317476,
+      "ratio_max": 0.42574615216953493,
+      "before_pooled_ms": 7.3424,
+      "after_pooled_ms": 3.0077025
+    },
+    {
+      "fixture": "repeat_distinct",
+      "capacity": 64,
+      "key": "identity",
+      "paired_ratio": 2.7355484016680776,
+      "ratio_min": 2.4534944585091423,
+      "ratio_max": 2.7799842381576396,
+      "before_pooled_ms": 7.3464005,
+      "after_pooled_ms": 19.506123
+    },
+    {
+      "fixture": "repeat_distinct",
+      "capacity": 64,
+      "key": "semantic",
+      "paired_ratio": 0.4356049747906972,
+      "ratio_min": 0.4014210604258481,
+      "ratio_max": 0.457648492280194,
+      "before_pooled_ms": 7.5935065,
+      "after_pooled_ms": 3.3660845
+    },
+    {
+      "fixture": "unique",
+      "capacity": 1,
+      "key": "identity",
+      "paired_ratio": 1.6481570614873595,
+      "ratio_min": 1.5619640560047505,
+      "ratio_max": 1.8036097079321562,
+      "before_pooled_ms": 7.1255065,
+      "after_pooled_ms": 11.937785
+    },
+    {
+      "fixture": "unique",
+      "capacity": 1,
+      "key": "semantic",
+      "paired_ratio": 1.7487632034384566,
+      "ratio_min": 1.7150138642838038,
+      "ratio_max": 1.9012292194441682,
+      "before_pooled_ms": 7.390381,
+      "after_pooled_ms": 12.976387
+    },
+    {
+      "fixture": "unique",
+      "capacity": 4,
+      "key": "identity",
+      "paired_ratio": 1.6878036768499405,
+      "ratio_min": 1.6326471915441114,
+      "ratio_max": 1.7121287870508801,
+      "before_pooled_ms": 7.1225935,
+      "after_pooled_ms": 12.1053365
+    },
+    {
+      "fixture": "unique",
+      "capacity": 4,
+      "key": "semantic",
+      "paired_ratio": 1.8682696762847846,
+      "ratio_min": 1.7569390579895292,
+      "ratio_max": 1.9481436299529031,
+      "before_pooled_ms": 7.2140355,
+      "after_pooled_ms": 13.806735
+    },
+    {
+      "fixture": "unique",
+      "capacity": 16,
+      "key": "identity",
+      "paired_ratio": 1.8803914350674091,
+      "ratio_min": 1.8279928139388377,
+      "ratio_max": 1.9631002600396608,
+      "before_pooled_ms": 7.292909,
+      "after_pooled_ms": 13.902837
+    },
+    {
+      "fixture": "unique",
+      "capacity": 16,
+      "key": "semantic",
+      "paired_ratio": 2.819528811653485,
+      "ratio_min": 2.725452382732615,
+      "ratio_max": 3.165298915227534,
+      "before_pooled_ms": 7.5487175,
+      "after_pooled_ms": 21.331725
+    },
+    {
+      "fixture": "unique",
+      "capacity": 64,
+      "key": "identity",
+      "paired_ratio": 2.6695995352172854,
+      "ratio_min": 2.6046359177583622,
+      "ratio_max": 2.8622752324926837,
+      "before_pooled_ms": 7.2951515,
+      "after_pooled_ms": 19.6528135
+    },
+    {
+      "fixture": "unique",
+      "capacity": 64,
+      "key": "semantic",
+      "paired_ratio": 8.207162950817889,
+      "ratio_min": 7.188244378439733,
+      "ratio_max": 8.497074522233572,
+      "before_pooled_ms": 7.1088235,
+      "after_pooled_ms": 58.0206855
+    },
+    {
+      "fixture": "working8",
+      "capacity": 1,
+      "key": "identity",
+      "paired_ratio": 1.7342033006561701,
+      "ratio_min": 1.6847090853965465,
+      "ratio_max": 1.7853049939313232,
+      "before_pooled_ms": 7.086441,
+      "after_pooled_ms": 12.2695265
+    },
+    {
+      "fixture": "working8",
+      "capacity": 1,
+      "key": "semantic",
+      "paired_ratio": 1.8719114468226667,
+      "ratio_min": 1.790682643857558,
+      "ratio_max": 1.9519876159418112,
+      "before_pooled_ms": 6.6686445,
+      "after_pooled_ms": 12.5500375
+    },
+    {
+      "fixture": "working8",
+      "capacity": 4,
+      "key": "identity",
+      "paired_ratio": 1.7655304483658671,
+      "ratio_min": 1.6764927254815605,
+      "ratio_max": 1.8071473128418973,
+      "before_pooled_ms": 6.6086935,
+      "after_pooled_ms": 11.8330655
+    },
+    {
+      "fixture": "working8",
+      "capacity": 4,
+      "key": "semantic",
+      "paired_ratio": 1.9909554590951946,
+      "ratio_min": 1.921152831064096,
+      "ratio_max": 2.0368689954047516,
+      "before_pooled_ms": 6.8218945,
+      "after_pooled_ms": 13.477117
+    },
+    {
+      "fixture": "working8",
+      "capacity": 16,
+      "key": "identity",
+      "paired_ratio": 0.3567627220481424,
+      "ratio_min": 0.34486989486951114,
+      "ratio_max": 0.3912711051201857,
+      "before_pooled_ms": 6.887947,
+      "after_pooled_ms": 2.4567005
+    },
+    {
+      "fixture": "working8",
+      "capacity": 16,
+      "key": "semantic",
+      "paired_ratio": 0.5408787586474723,
+      "ratio_min": 0.5132608108964636,
+      "ratio_max": 0.5663042992113392,
+      "before_pooled_ms": 6.812286,
+      "after_pooled_ms": 3.720233
+    },
+    {
+      "fixture": "working8",
+      "capacity": 64,
+      "key": "identity",
+      "paired_ratio": 0.35641475792101107,
+      "ratio_min": 0.29743895834898,
+      "ratio_max": 0.38738404239218077,
+      "before_pooled_ms": 7.15179,
+      "after_pooled_ms": 2.5103245
+    },
+    {
+      "fixture": "working8",
+      "capacity": 64,
+      "key": "semantic",
+      "paired_ratio": 0.5109099264085392,
+      "ratio_min": 0.4247836726286826,
+      "ratio_max": 0.5443474352758192,
+      "before_pooled_ms": 7.1567565,
+      "after_pooled_ms": 3.714221
+    },
+    {
+      "fixture": "working65",
+      "capacity": 1,
+      "key": "identity",
+      "paired_ratio": 1.7184775763172868,
+      "ratio_min": 1.6343354368317144,
+      "ratio_max": 1.8524436023575008,
+      "before_pooled_ms": 6.914705,
+      "after_pooled_ms": 11.917011
+    },
+    {
+      "fixture": "working65",
+      "capacity": 1,
+      "key": "semantic",
+      "paired_ratio": 1.8191150274985033,
+      "ratio_min": 1.7540812737939455,
+      "ratio_max": 1.877356018997642,
+      "before_pooled_ms": 6.9561615,
+      "after_pooled_ms": 12.4226815
+    },
+    {
+      "fixture": "working65",
+      "capacity": 4,
+      "key": "identity",
+      "paired_ratio": 1.73584563482023,
+      "ratio_min": 1.6328176177217937,
+      "ratio_max": 1.7868902529123785,
+      "before_pooled_ms": 6.8292925,
+      "after_pooled_ms": 11.8501665
+    },
+    {
+      "fixture": "working65",
+      "capacity": 4,
+      "key": "semantic",
+      "paired_ratio": 2.0125187155611535,
+      "ratio_min": 1.9513633481750978,
+      "ratio_max": 2.052726806633008,
+      "before_pooled_ms": 6.8124915,
+      "after_pooled_ms": 13.6183655
+    },
+    {
+      "fixture": "working65",
+      "capacity": 16,
+      "key": "identity",
+      "paired_ratio": 1.9531076282451214,
+      "ratio_min": 1.806602100189232,
+      "ratio_max": 2.0761744494357774,
+      "before_pooled_ms": 6.911311,
+      "after_pooled_ms": 13.461562
+    },
+    {
+      "fixture": "working65",
+      "capacity": 16,
+      "key": "semantic",
+      "paired_ratio": 2.8435074145448773,
+      "ratio_min": 2.7844999132276107,
+      "ratio_max": 2.956715736565246,
+      "before_pooled_ms": 6.917214,
+      "after_pooled_ms": 19.651657
+    },
+    {
+      "fixture": "working65",
+      "capacity": 64,
+      "key": "identity",
+      "paired_ratio": 2.8857879605889654,
+      "ratio_min": 2.785369758606807,
+      "ratio_max": 2.9640319145308722,
+      "before_pooled_ms": 6.6574675,
+      "after_pooled_ms": 19.457525
+    },
+    {
+      "fixture": "working65",
+      "capacity": 64,
+      "key": "semantic",
+      "paired_ratio": 7.458813154985388,
+      "ratio_min": 6.915809960295256,
+      "ratio_max": 7.674406965537657,
+      "before_pooled_ms": 6.6615885,
+      "after_pooled_ms": 48.9281135
+    },
+    {
+      "fixture": "large_repeat",
+      "capacity": 1,
+      "key": "identity",
+      "paired_ratio": 1.0450953996911574,
+      "ratio_min": 0.995983847368762,
+      "ratio_max": 1.0742650398667466,
+      "before_pooled_ms": 16.682473,
+      "after_pooled_ms": 17.584563
+    },
+    {
+      "fixture": "large_repeat",
+      "capacity": 1,
+      "key": "semantic",
+      "paired_ratio": 1.0319241844597271,
+      "ratio_min": 0.9936777276312897,
+      "ratio_max": 1.0904651304396653,
+      "before_pooled_ms": 16.7520685,
+      "after_pooled_ms": 17.279257
+    },
+    {
+      "fixture": "large_repeat",
+      "capacity": 4,
+      "key": "identity",
+      "paired_ratio": 1.0380561814614502,
+      "ratio_min": 1.0288407058086522,
+      "ratio_max": 1.0716925196560985,
+      "before_pooled_ms": 16.614747,
+      "after_pooled_ms": 17.4320035
+    },
+    {
+      "fixture": "large_repeat",
+      "capacity": 4,
+      "key": "semantic",
+      "paired_ratio": 1.0389082951785995,
+      "ratio_min": 1.0033958507737293,
+      "ratio_max": 1.0490065556758794,
+      "before_pooled_ms": 16.5668875,
+      "after_pooled_ms": 17.211439
+    },
+    {
+      "fixture": "large_repeat",
+      "capacity": 16,
+      "key": "identity",
+      "paired_ratio": 1.0583949266213297,
+      "ratio_min": 0.975252988537751,
+      "ratio_max": 1.0840185207193729,
+      "before_pooled_ms": 16.5851895,
+      "after_pooled_ms": 17.206952
+    },
+    {
+      "fixture": "large_repeat",
+      "capacity": 16,
+      "key": "semantic",
+      "paired_ratio": 1.0396535788767673,
+      "ratio_min": 1.0121106818740921,
+      "ratio_max": 1.145068851613555,
+      "before_pooled_ms": 16.6041565,
+      "after_pooled_ms": 17.478244
+    },
+    {
+      "fixture": "large_repeat",
+      "capacity": 64,
+      "key": "identity",
+      "paired_ratio": 1.012941546977396,
+      "ratio_min": 1.009502628738397,
+      "ratio_max": 1.1134902069568042,
+      "before_pooled_ms": 16.8192195,
+      "after_pooled_ms": 17.123285
+    },
+    {
+      "fixture": "large_repeat",
+      "capacity": 64,
+      "key": "semantic",
+      "paired_ratio": 1.043122640135571,
+      "ratio_min": 0.972758967826378,
+      "ratio_max": 1.0639656077546165,
+      "before_pooled_ms": 16.7584405,
+      "after_pooled_ms": 17.1860515
+    },
+    {
+      "fixture": "subset",
+      "capacity": 1,
+      "key": "identity",
+      "paired_ratio": 0.9908061887887907,
+      "ratio_min": 0.8922401323495524,
+      "ratio_max": 1.046424914067119,
+      "before_pooled_ms": 2.5180965,
+      "after_pooled_ms": 2.487448
+    },
+    {
+      "fixture": "subset",
+      "capacity": 1,
+      "key": "semantic",
+      "paired_ratio": 1.0255747639788997,
+      "ratio_min": 0.9708292606407966,
+      "ratio_max": 1.1133400397242568,
+      "before_pooled_ms": 2.3943935,
+      "after_pooled_ms": 2.5564655
+    },
+    {
+      "fixture": "subset",
+      "capacity": 4,
+      "key": "identity",
+      "paired_ratio": 1.0320219662697387,
+      "ratio_min": 0.9463977513509846,
+      "ratio_max": 1.2195958119960462,
+      "before_pooled_ms": 2.5241065,
+      "after_pooled_ms": 2.6579845
+    },
+    {
+      "fixture": "subset",
+      "capacity": 4,
+      "key": "semantic",
+      "paired_ratio": 1.0321404111343648,
+      "ratio_min": 0.9652987109896948,
+      "ratio_max": 1.177564389204221,
+      "before_pooled_ms": 2.339154,
+      "after_pooled_ms": 2.5201205
+    },
+    {
+      "fixture": "subset",
+      "capacity": 16,
+      "key": "identity",
+      "paired_ratio": 1.0106724779936838,
+      "ratio_min": 0.9789249707044358,
+      "ratio_max": 1.04511298870113,
+      "before_pooled_ms": 2.4367095,
+      "after_pooled_ms": 2.477335
+    },
+    {
+      "fixture": "subset",
+      "capacity": 16,
+      "key": "semantic",
+      "paired_ratio": 1.044015783166298,
+      "ratio_min": 0.9785922867868951,
+      "ratio_max": 1.0714855129638063,
+      "before_pooled_ms": 2.485924,
+      "after_pooled_ms": 2.60321
+    },
+    {
+      "fixture": "subset",
+      "capacity": 64,
+      "key": "identity",
+      "paired_ratio": 0.9679381374391269,
+      "ratio_min": 0.9563899006473986,
+      "ratio_max": 1.0424045873773489,
+      "before_pooled_ms": 2.489998,
+      "after_pooled_ms": 2.441664
+    },
+    {
+      "fixture": "subset",
+      "capacity": 64,
+      "key": "semantic",
+      "paired_ratio": 1.0438688335758133,
+      "ratio_min": 0.9396514740234033,
+      "ratio_max": 1.0995023027264448,
+      "before_pooled_ms": 2.498957,
+      "after_pooled_ms": 2.5701675
+    }
+  ],
+  "samples_sha256": "cb7b37bbe1d6ef662ca99ebe3421f75795ff5e121149f1253154f9a23c79f7e5",
+  "script_sha256": "5a493366b5856200132511c64b77f7ab577d69da372730fedf4659ce2783eef5",
+  "limitations": [
+    "standalone union loop, not Full prove",
+    "allocating trace events omit empty/equal/subset calls",
+    "excludes input slots, output buffer, checks, locks, native callback, atomic delayed insertion, and teardown",
+    "one deterministic allocator measurement per heap case",
+    "paired timings are millisecond-scale helper measurements"
+  ]
+}

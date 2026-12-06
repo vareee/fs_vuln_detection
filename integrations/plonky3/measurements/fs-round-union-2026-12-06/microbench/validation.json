@@ -1,0 +1,19 @@
+{
+  "processes": 840,
+  "timing_processes": 768,
+  "heap_processes": 72,
+  "all_outputs_checked": true,
+  "checksums_equal_per_fixture": true,
+  "balanced_pairs": true,
+  "no_samples_removed": true,
+  "cache_entry_bytes": 48,
+  "cache_header_bytes": 48,
+  "retained_arc_and_entry_conservative_byte_bound": 22576,
+  "limits": [
+    "pure union replay and synthetic tests, not complete helpers or Fullprove",
+    "realtrace replay omits empty/equal/subset fast calls",
+    "no inspection lock/native callback/delayed commit plumbing",
+    "cache and outputs destruction excluded",
+    "input allocations and output-slot buffer preallocated before measured phase"
+  ]
+}

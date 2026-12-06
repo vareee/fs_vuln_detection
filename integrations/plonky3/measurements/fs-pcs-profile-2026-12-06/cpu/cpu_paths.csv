@@ -1,0 +1,9 @@
+field,scenario,mode,path,samples,total_samples,percent,process_min_percent,process_max_percent,leaf_without_source
+baby-bear,fibonacci,disabled,record_origin_inclusive,0,1205,0.0,0.0,0.0,31
+baby-bear,fibonacci,full,record_origin_inclusive,1417,2889,49.048113534094846,48.512888301387974,49.63662790697674,66
+baby-bear,fibonacci,native,record_origin_inclusive,0,1141,0.0,0.0,0.0,28
+baby-bear,preprocessing,full,record_origin_inclusive,1201,2590,46.37065637065637,46.19565217391305,46.54377880184332,82
+goldilocks,fibonacci,full,record_origin_inclusive,1454,4272,34.03558052434457,33.9568345323741,34.11065386374028,108
+goldilocks,preprocessing,full,record_origin_inclusive,1338,3904,34.27254098360656,34.20378904249872,34.34136340338288,72
+koala-bear,fibonacci,full,record_origin_inclusive,1385,2772,49.96392496392497,49.23525127458121,50.67905646890636,75
+koala-bear,preprocessing,full,record_origin_inclusive,1303,2628,49.58143074581431,49.148418491484186,49.96415770609319,69

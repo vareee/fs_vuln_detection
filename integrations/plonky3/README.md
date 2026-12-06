@@ -20,12 +20,16 @@ measurement harness and recorded results.
 
 ## Package contents
 
-- `patches/`: thirteen ordered source patches
+- `patches/`: eighteen ordered source patches
 - `prepare.py`: applies the series to an existing clean checkout at the pinned revision
 - `Cargo.lock.snapshot`: the saved workspace lockfile used with the integration
 - [PERFORMANCE.md](PERFORMANCE.md): measurement scope, method, results and reproduction commands
+- [PCS_PERFORMANCE.md](PCS_PERFORMANCE.md): refreshed time/heap/scaling measurements with PCS arithmetic tracking
+- [PCS_PROFILING.md](PCS_PROFILING.md): current Full proving CPU samples, allocation attribution and next optimization proposals
 - [OWNED_ARITHMETIC.md](OWNED_ARITHMETIC.md): consumed-operand Weak transfer, regression checks and balanced Full prove comparison
 - [JOURNAL_LABELS.md](JOURNAL_LABELS.md): registration label table, exact diagnostics and measured journal memory/prove-time effects
+- [ROUND_UNIONS.md](ROUND_UNIONS.md): observed round-set reuse, bounded-cache cost assessment and negative workloads; no runtime cache added
+- [UNION_CACHE.md](UNION_CACHE.md): rejected and removed one-entry experiment; historical measurements explain the decision
 - [PROFILING.md](PROFILING.md): allocation-site attribution and isolated FRI folding diagnosis
 - [OPTIMIZATION.md](OPTIMIZATION.md): arithmetic constant/label optimization and before/after results
 - [JOURNAL.md](JOURNAL.md): chunked journal storage with preserved history and before/after measurements
@@ -33,8 +37,13 @@ measurement harness and recorded results.
 - [DISABLED.md](DISABLED.md): Disabled arithmetic/FRI optimization and before/after results
 - [FULL.md](FULL.md): Full response-binding optimization, memory checks and timing confirmation
 - [PCS.md](PCS.md): retained PCS inputs, reduction arithmetic and FRI provenance
+- [PARALLEL.md](PARALLEL.md): serial/Rayon full-cycle checks and cross-build proof comparisons
+- [Current full-suite coverage](../../coverage/2026-12-06/README.md): accepted uncached core and complete serial/parallel challenger, FRI and uni-STARK suites
+- [Mixed-height library validation](validation/mixed-height-2026-12-05/summary.json): targeted ordinary-library PCS/FRI cycles and merge-path evidence
+- [PCS metadata validation](validation/pcs-metadata-2026-12-05/summary.json): malformed public metadata, exact refusals and recovery controls
 - [SCALING.md](SCALING.md): trace size/FRI parameter matrix, time/heap scaling and figures
 - `measurements/`: raw samples, summary CSV, environment and source fingerprints
+- `validation/`: saved correctness-run logs, comparison hashes and source fingerprints
 
 The patches are separated by functionality:
 
@@ -51,6 +60,29 @@ The patches are separated by functionality:
 11. PCS input/challenge provenance, native reduction kernels and transfer into FRI
 12. full-cycle PCS foreign-operand fault and scoped test-hook regression
 13. multi-column preprocessing with actual next-row constraints and cross-mode full cycles
+14. parallel test expectations, proof artifact checks and a serial/Rayon validation runner
+15. PoW-aware expectations in the uni-STARK and FRI transcript unit tests
+16. mixed-height PCS opening/verification through the ordinary library in all modes
+17. public PCS metadata-shape rejection and recovery regressions in Full and Disabled
+18. phase-controlled serial CPU sampling, sampler self-check and analysis tools (diagnostics only)
+
+The [metadata validation](validation/pcs-metadata-2026-12-05/summary.json)
+records the earlier 17-patch reproduction of 1,296 files, including `Cargo.lock`,
+with only three intended Cargo dependency path rebases. It retains serial/parallel
+results and focused LLVM evidence. The package was subsequently rechecked with
+the new performance report and dataset; see the
+[post-PCS package validation](validation/pcs-performance-package-2026-12-05/summary.json).
+The runtime source changes remain those of the first 17 patches. Patch 18 adds
+diagnostics only; its full reproduction is recorded in
+[post-PCS profiling package validation](validation/pcs-profile-package-2026-12-06/summary.json).
+
+The [mixed-height validation](validation/mixed-height-2026-12-05/summary.json)
+retains the earlier 16-patch reproduction and targeted ordinary-library checks.
+The [2026-12-04 validation report](../../coverage/2026-12-04/README.md) retains source
+fingerprints and evidence for the earlier 15-patch snapshot. The current
+[post-cache package check](validation/post-cache-2026-12-06/summary.json)
+reproduces all eighteen unchanged patches and verifies that the accepted core,
+working Plonky3 sources and historical measurement assets are preserved.
 
 The saved lockfile records the dependencies used with the integration, including
 the mechanism and integration test dependencies.
@@ -107,9 +139,10 @@ cargo test --locked -p p3-challenger --features fs-inspection,test-utils --lib f
 The first command currently passes 54 tests, with two fixture generators ignored.
 It executes real prove/verify calls using BabyBear/quartic, Goldilocks/quadratic
 and KoalaBear/quartic, including current-row and multi-column next-row preprocessing.
-Tests compare Native, `Full` and `Disabled` proof bytes and cross-verify modes,
-and inject real omissions
-or arithmetic faults without editing recorded journals. Add `--offline` if all
+Tests compare Native, `Full` and `Disabled` proof bytes for PoW-zero fixtures,
+cross-verify modes, and inject real omissions or arithmetic faults without editing
+recorded journals. Nonzero-PoW parallel cases retain cross-verification without
+requiring the native unordered grinding search to choose identical witnesses. Add `--offline` if all
 locked dependencies are already cached.
 
 The mixed-height PCS regressions can be run directly with:
@@ -125,6 +158,55 @@ native `FinalPolyMismatch`. The original proof, transcript replay and next sampl
 remain unchanged. The one-shot fault hook exists only in unit-test builds, not
 in normal libraries, integration-test dependencies or benchmark executables,
 even when `test-utils` is enabled. No journal contents are edited.
+
+The ordinary-library mixed-height regression can be run separately:
+
+```sh
+FS_INSPECTION_EXPECT_PARALLEL=0 RAYON_NUM_THREADS=1 \
+  cargo test --locked --offline -p p3-fri --features fs-inspection \
+  --test mixed_height_inspection -- --test-threads=1
+FS_INSPECTION_EXPECT_PARALLEL=1 RAYON_NUM_THREADS=4 \
+  cargo test --locked --offline -p p3-fri --features fs-inspection,parallel \
+  --test mixed_height_inspection -- --test-threads=1
+```
+
+Each build runs two tests with four cases, producing 12 PCS opening proofs and
+36 cross-mode verifications. These use public provenance-aware PCS entry points
+and exercise the ordinary FRI merge without the unit-only fault hook. Each case
+shares one commitment and its immutable data between independent Native, Full
+and Disabled provers, then compares complete proof contents, openings and native
+challenger state. No serialized cross-build artifact comparison is performed.
+Both targeted builds pass the two tests and Clippy with the existing lint
+exception. The focused LLVM profiles each record 72 executions of the ordinary
+merge; the unit-only merge branch is not compiled. See
+[PCS.md](PCS.md#ordinary-library-mixed-height-validation) for exact parameters and
+evidence. This addition changes only test code and adds no dependencies or runtime
+hooks. The full-suite counts and percentages from 2026-12-04 remain historical.
+
+The metadata-shape regressions can be run through the public PCS API:
+
+```sh
+FS_INSPECTION_EXPECT_PARALLEL=0 RAYON_NUM_THREADS=1 \
+  cargo test --locked --offline -p p3-fri --features fs-inspection \
+  --test pcs_metadata -- --test-threads=1
+FS_INSPECTION_EXPECT_PARALLEL=1 RAYON_NUM_THREADS=4 \
+  cargo test --locked --offline -p p3-fri --features fs-inspection,parallel \
+  --test pcs_metadata -- --test-threads=1
+```
+
+Both serial and parallel runs pass two tests, and Clippy passes for the new
+target in both configurations. The tests exercise ten faults on both sides in
+Full and Disabled: 40 exact structural rejections per build. Their controls
+generate 22 successful opening proofs and perform 126 successful
+Native/Full/Disabled verifications. Only caller metadata changes; native requests, claims and proof remain valid. Prover retries
+use the same context with unchanged native challenger state. Verifier failures
+follow the completed native replay, so subsequent checks use fresh contexts.
+See [PCS.md](PCS.md#invalid-metadata-at-the-public-pcs-boundary) for the phase
+boundaries and unexposed defensive cases, and
+[saved validation](validation/pcs-metadata-2026-12-05/summary.json) for results.
+This adds no runtime code, dependency or fault hook. Subsequent
+[post-PCS time/heap/scaling measurements](PCS_PERFORMANCE.md) use the existing
+probes; the historical full-suite percentages are unchanged.
 
 The full-cycle PCS arithmetic fault can be run separately:
 
@@ -154,6 +236,17 @@ The first command runs nine tests, including three full Native/Full/Disabled
 matrices. The second runs six native fixture and proof regressions without
 `fs-inspection`.
 
+The serial/parallel comparison, including the larger preprocessing cases, is
+reproduced with:
+
+```sh
+python3 uni-stark/scripts/check_inspection_parallel.py --output /tmp/plonky3-parallel-check
+```
+
+It checks actual backends and 1/2/4-worker pools, then compares deterministic proof
+and preprocessing-commitment bytes across builds. See [PARALLEL.md](PARALLEL.md)
+for test counts, the PoW caveat and preserved implementation boundary.
+
 The wider affected suites can be run with:
 
 ```sh
@@ -176,21 +269,42 @@ path in the same feature-enabled build.
 
 ## Repeat the measurements
 
-The saved performance and coverage snapshots predate patch 0011. They are not
-measurements of the expanded PCS arithmetic path.
+The refreshed [post-PCS performance report](PCS_PERFORMANCE.md) measures the
+expanded PCS arithmetic path using the existing release probes and the same
+648-case serial matrix as the earlier scaling experiment. It retains new raw
+samples, source/executable hashes and environment metadata in
+`measurements/fs-pcs-scaling-2026-12-05/`. Earlier performance snapshots predate
+patch 0011 and remain historical. The separate
+[2026-12-06 coverage report](../../coverage/2026-12-06/README.md) records the full
+serial and parallel suites after the accepted Weak-transfer and label-table
+optimizations and removal of the rejected cache. It includes the existing
+ordinary-library mixed-height and PCS metadata regressions. Performance runs
+do not refresh coverage counts or percentages.
 
 The helper restores the reports, including `uni-stark/PERFORMANCE.md` and
-`uni-stark/SCALING.md`, and the recorded data
+`uni-stark/SCALING.md` and `uni-stark/PCS_PERFORMANCE.md`, and the recorded data
 under `uni-stark/measurements/` in the prepared workspace. Follow the report's
 commands from that workspace to build and run `inspection_time` and
-`inspection_memory`. [SCALING.md](SCALING.md) adds four parameter sweeps,
-648 measured cases and plots, with exact source/binary fingerprints. They measure the actual prove/verify calls separately from
-setup, and the memory metric is additional peak requested heap rather than RSS.
+`inspection_memory`. [PCS_PERFORMANCE.md](PCS_PERFORMANCE.md) describes the
+current run; [SCALING.md](SCALING.md) retains the earlier four-sweep results.
+These probes measure the actual prove/verify calls separately from setup, and
+the memory metric is additional peak requested heap rather than RSS. The
+performance fixtures use Fibonacci and one-column current-row preprocessing;
+the multicolumn next-row fixture is covered by correctness tests, not by this
+measurement matrix. Performance execution is serial; Rayon correctness is
+documented separately in [PARALLEL.md](PARALLEL.md).
 
 The original environment, absolute paths, executable hashes and source fingerprints
 are retained as provenance of the recorded run. A different local directory or a
 rebased Cargo dependency path can differ from that original source fingerprint.
 New measurements should use a new output directory and retain their own environment.
+
+Cost attribution, owned-Weak transfer and the label-table optimization are
+complete. The one-entry cache was measured and removed because it lacked a
+consistent Full-prove speedup and slowed unique-input workloads. The next step
+is to refresh the broader time/heap/scaling matrix, including a validated
+parallel runner; the existing serial collector cannot produce Rayon results.
+The separate ProveKit assessment remains a later plan item.
 
 ## Supported boundary
 
@@ -222,3 +336,19 @@ The current constant path uses `TranscriptInspector::track_constant` without
 synthetic element labels. Full retains distinct creation records; Disabled
 allocates no constant metadata. See [the optimization report](OPTIMIZATION.md)
 for the preserved checks, explicit named API and measured improvements.
+
+
+The [owned-arithmetic validation](validation/owned-arithmetic-package-2026-12-06/summary.json)
+rechecks the same 18-patch Plonky3 series against the updated local mechanism.
+It adds no Plonky3 runtime patch: only the mechanism's arithmetic link ownership,
+its regression tests and the saved measurements change. Rebuilding the existing
+Cargo dependency uses the optimized operators. All other preexisting files are
+preserved except the explicitly updated documentation/preparation files recorded
+by the source audit.
+
+The subsequent [journal-label optimization](JOURNAL_LABELS.md) removes the optional
+label slot from each mechanism history node. It keeps the same Plonky3 runtime
+patch series and protocol computations. The
+[label-package validation](validation/journal-labels-package-2026-12-06/summary.json)
+records a fresh reproduction of the existing series and preservation of earlier
+working-tree files; measurements use the accepted local mechanism dependency.

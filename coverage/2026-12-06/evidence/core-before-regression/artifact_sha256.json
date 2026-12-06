@@ -1,0 +1,64 @@
+{
+  "algorithm": "sha256",
+  "summarizer_sha256": "4a3e63830ec3c275713ba73d523e80698a35291fd33724adce72486957854bfd",
+  "files": {
+    "coverage.json": {
+      "sha256": "317eb2564446f2b442269ffb06d81fea87e888e9cec6b58a73135aeebc678727",
+      "bytes": 1824731
+    },
+    "coverage.json.gz": {
+      "sha256": "126e00782fd07b418ba55094ee31b7232ea4f69902e4cde29031055bf994f594",
+      "bytes": 250515
+    },
+    "coverage.lcov": {
+      "sha256": "70fabe5e5f97b3664a2c76b1c8914a5fea62701216e4387538bbb1ecc2dc68d6",
+      "bytes": 526956
+    },
+    "coverage.lcov.gz": {
+      "sha256": "e34eba9895d3cc02fa62ee7207a23c227e3baaad675bc587381b011761a6a275",
+      "bytes": 40929
+    },
+    "environment.json": {
+      "sha256": "7d98c5571e64d6da9f44920cc81a2670a11b837dfe865be3196425d60e4a5e38",
+      "bytes": 2415
+    },
+    "export-json.log": {
+      "sha256": "d3cfd90b772a4292f914cfde46828524eb5732ca0952518f2292ae884d99566d",
+      "bytes": 134
+    },
+    "export-lcov.log": {
+      "sha256": "9164bed8b83fb3daa28b4ca6152a1c5aee9d1e35328731df033e9d4c7c6cd20c",
+      "bytes": 134
+    },
+    "missed-lines.txt": {
+      "sha256": "859c3e0c175d773a57ede2cde7f6dbce0d37bcd144b2fdf03a2b81d8f279333e",
+      "bytes": 1605
+    },
+    "run.log": {
+      "sha256": "b61a0a13a1d4945915fed0917b8d84df9221ee4df29a06f300d6caa0398308bc",
+      "bytes": 22649
+    },
+    "source_sha256.json": {
+      "sha256": "c5f61299f0ced89c9592e5e5bbe85da7371838d64bea794f8629053eaf0870d0",
+      "bytes": 2420
+    },
+    "summary-generation.log": {
+      "sha256": "354a86d0993185a62d5c68ec7aaa555697d253e4204ada613c14d1a6b079bbfd",
+      "bytes": 2031
+    },
+    "summary.csv": {
+      "sha256": "e261fc60c03bd0296870d51982b2f481a15d0b30e630c28e7e89aa928938e3f1",
+      "bytes": 1114
+    },
+    "summary.json": {
+      "sha256": "e67eaabad908e2c391de35cd7a75daa29ce2b2fc2eaa1d8be7e5d9fe4621a2b3",
+      "bytes": 10850
+    },
+    "test-targets.json": {
+      "sha256": "f3ab810c135fa0e1db6800cd12ec2ea8341f7791205c4f1ffa11bedad6acba30",
+      "bytes": 41483
+    }
+  },
+  "finalizer_sha256": "b372d27807d9116c757a1ed4092ae95e7ee5f7207c1f5668ff78cfc78bcfe60b",
+  "finalization_note": "all streams closed before hashing, including summary-generation.log; also hash the dependency mechanism source manifest when present"
+}

@@ -1,0 +1,1102 @@
+{
+  "summary": {
+    "timing_samples": 1920,
+    "heap_samples": 96,
+    "process_count": 288,
+    "full_cases": 12,
+    "control_cases": 4,
+    "primary_metric": "median of six paired process-median(after/before) ratios",
+    "full_time_reduction_percent_min": -2.208600233304292,
+    "full_time_reduction_percent_max": 3.248268880661942,
+    "full_time_reduction_percent_unweighted_median": 0.22715479042313413,
+    "full_individual_pairs_faster": 37,
+    "full_individual_pairs": 72,
+    "full_extra_heap_reduction_percent_min": 1.590328185394363,
+    "full_extra_heap_reduction_percent_max": 1.6934984353362714,
+    "full_extra_heap_saved_mib_min": 0.4999237060546875,
+    "full_extra_heap_saved_mib_max": 1.9999237060546875
+  },
+  "all_checks_passed": true,
+  "resumption": {
+    "reason": "launcher returned exit143/SIGTERM during heap tail; no benchmark error returned",
+    "completed_processes": 272,
+    "completed_timing_processes": 192,
+    "prefix_bytes": 995351,
+    "prefix_sha256": "b8ac48c1e0c23ebac8cff5590d93892ca51258a40e7c81886b54b6a2c6b1ab3f",
+    "started_utc": "2026-12-06T18:23:04Z",
+    "script_sha256": "047ef7434bcb43a1f1757975e1018dd9592909c8bb099c01dff780d404f15724",
+    "finished_utc": "2026-12-06T18:23:12Z",
+    "all_completed_samples_preserved": true,
+    "completed_processes_after": 288,
+    "recorded_complete_process_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150,
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160,
+      161,
+      162,
+      163,
+      164,
+      165,
+      166,
+      167,
+      168,
+      169,
+      170,
+      171,
+      172,
+      173,
+      174,
+      175,
+      176,
+      177,
+      178,
+      179,
+      180,
+      181,
+      182,
+      183,
+      184,
+      185,
+      186,
+      187,
+      188,
+      189,
+      190,
+      191,
+      192,
+      193,
+      194,
+      195,
+      196,
+      197,
+      198,
+      199,
+      200,
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210,
+      211,
+      212,
+      213,
+      214,
+      215,
+      216,
+      217,
+      218,
+      219,
+      220,
+      221,
+      222,
+      223,
+      224,
+      225,
+      226,
+      227,
+      228,
+      229,
+      230,
+      231,
+      232,
+      233,
+      234,
+      235,
+      236,
+      237,
+      238,
+      239,
+      240,
+      241,
+      242,
+      243,
+      244,
+      245,
+      246,
+      247,
+      248,
+      249,
+      250,
+      251,
+      252,
+      253,
+      254,
+      255,
+      256,
+      257,
+      258,
+      259,
+      260,
+      261,
+      262,
+      263,
+      264,
+      265,
+      266,
+      267,
+      268,
+      269,
+      270,
+      271
+    ],
+    "missing_process_indices": [
+      272,
+      273,
+      274,
+      275,
+      276,
+      277,
+      278,
+      279,
+      280,
+      281,
+      282,
+      283,
+      284,
+      285,
+      286,
+      287
+    ],
+    "original_prefix_complete_json_lines": true,
+    "note": "no recorded complete samples dropped or repeated; an unrecorded final process may have started before SIGTERM"
+  },
+  "checks": [
+    "all raw rows and iterations accounted for",
+    "planned parameters and serial release build confirmed",
+    "balanced time pair order confirmed",
+    "all six heap metrics recomputed; repeat equality confirmed",
+    "primary paired and secondary pooled time statistics independently recomputed",
+    "published comparison and pair CSVs match independent calculation",
+    "cross-version/mode/probe proof sizes agree",
+    "available frozen binaries match recorded run; absent binaries explicitly skipped",
+    "identical build settings and allowed source changes confirmed"
+  ],
+  "source_changes": {
+    "changed": [
+      "mechanism/transcript.rs"
+    ],
+    "added": [
+      "mechanism/tests/support/round_union_cache.rs"
+    ],
+    "removed": []
+  },
+  "binary_sha256": {
+    "before_time": "db8c5506eaf68407bb1a7110092213021c799e0d21a1449445b8be6ee023893c",
+    "before_memory": "a0c110f31b0d275a3174722d2bfbf2c012a1e87a1dde26c39548dcc7d64851cd",
+    "after_time": "3fbcb1afdad66732b64025524a5d7a5dd8dae8025b7db6a350204f969d0a88ef",
+    "after_memory": "9958bd339b07a907a53fee4f6dda3645a255d462b39c2855867fd0ed5a8e4474"
+  },
+  "binary_checks": {
+    "before_time": {
+      "expected_sha256": "db8c5506eaf68407bb1a7110092213021c799e0d21a1449445b8be6ee023893c",
+      "status": "not_available",
+      "verification": "skipped"
+    },
+    "before_memory": {
+      "expected_sha256": "a0c110f31b0d275a3174722d2bfbf2c012a1e87a1dde26c39548dcc7d64851cd",
+      "status": "not_available",
+      "verification": "skipped"
+    },
+    "after_time": {
+      "expected_sha256": "3fbcb1afdad66732b64025524a5d7a5dd8dae8025b7db6a350204f969d0a88ef",
+      "status": "not_available",
+      "verification": "skipped"
+    },
+    "after_memory": {
+      "expected_sha256": "9958bd339b07a907a53fee4f6dda3645a255d462b39c2855867fd0ed5a8e4474",
+      "status": "not_available",
+      "verification": "skipped"
+    }
+  },
+  "frozen_binaries_required": false,
+  "raw_sha256": {
+    "samples.jsonl": "f2a7553982f48c286f93b97c85a84c8f0c0ccf92d242c480a5230c328886c795",
+    "environment.json": "5a83157588130911bfed9202cf3877a7cbc75bae4ee14a20c027839315aab31d"
+  },
+  "cases": [
+    {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "disabled",
+      "log_height": 12,
+      "paired_ratio_median": 0.9979960394495127,
+      "paired_ratio_min": 0.909548797082034,
+      "paired_ratio_max": 1.0436911141788678,
+      "paired_time_change_percent": -0.20039605504873492,
+      "faster_pairs": 4,
+      "before_pooled_ms": 19.397845,
+      "after_pooled_ms": 19.440284,
+      "heap": {
+        "baseline_live_bytes": {
+          "before": 307814,
+          "after": 307814,
+          "change": 0
+        },
+        "peak_live_bytes": {
+          "before": 5703274,
+          "after": 5703322,
+          "change": 48
+        },
+        "peak_extra_bytes": {
+          "before": 5395460,
+          "after": 5395508,
+          "change": 48
+        },
+        "end_live_bytes": {
+          "before": 336062,
+          "after": 336062,
+          "change": 0
+        },
+        "phase_allocation_calls": {
+          "before": 8120,
+          "after": 8120,
+          "change": 0
+        },
+        "phase_requested_bytes": {
+          "before": 10638385,
+          "after": 10638433,
+          "change": 48
+        }
+      }
+    },
+    {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "disabled",
+      "log_height": 14,
+      "paired_ratio_median": 0.9897328539647632,
+      "paired_ratio_min": 0.9650519534229065,
+      "paired_ratio_max": 1.0121175645586864,
+      "paired_time_change_percent": -1.0267146035236818,
+      "faster_pairs": 4,
+      "before_pooled_ms": 81.7084095,
+      "after_pooled_ms": 80.21565,
+      "heap": {
+        "baseline_live_bytes": {
+          "before": 947174,
+          "after": 947174,
+          "change": 0
+        },
+        "peak_live_bytes": {
+          "before": 22466338,
+          "after": 22466386,
+          "change": 48
+        },
+        "peak_extra_bytes": {
+          "before": 21519164,
+          "after": 21519212,
+          "change": 48
+        },
+        "end_live_bytes": {
+          "before": 888598,
+          "after": 888598,
+          "change": 0
+        },
+        "phase_allocation_calls": {
+          "before": 26837,
+          "after": 26837,
+          "change": 0
+        },
+        "phase_requested_bytes": {
+          "before": 41799275,
+          "after": 41799323,
+          "change": 48
+        }
+      }
+    },
+    {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "log_height": 12,
+      "paired_ratio_median": 0.9945983121736208,
+      "paired_ratio_min": 0.9797821796009865,
+      "paired_ratio_max": 1.0073966756942514,
+      "paired_time_change_percent": -0.5401687826379176,
+      "faster_pairs": 4,
+      "before_pooled_ms": 44.140251,
+      "after_pooled_ms": 43.939545,
+      "heap": {
+        "baseline_live_bytes": {
+          "before": 307814,
+          "after": 307814,
+          "change": 0
+        },
+        "peak_live_bytes": {
+          "before": 33107719,
+          "after": 32583511,
+          "change": -524208
+        },
+        "peak_extra_bytes": {
+          "before": 32799905,
+          "after": 32275697,
+          "change": -524208
+        },
+        "end_live_bytes": {
+          "before": 336062,
+          "after": 336062,
+          "change": 0
+        },
+        "phase_allocation_calls": {
+          "before": 41164,
+          "after": 8398,
+          "change": -32766
+        },
+        "phase_requested_bytes": {
+          "before": 40740848,
+          "after": 39954512,
+          "change": -786336
+        }
+      }
+    },
+    {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "log_height": 14,
+      "paired_ratio_median": 0.9991550964125965,
+      "paired_ratio_min": 0.9319677641185374,
+      "paired_ratio_max": 1.0177478474436739,
+      "paired_time_change_percent": -0.08449035874035227,
+      "faster_pairs": 3,
+      "before_pooled_ms": 167.212073,
+      "after_pooled_ms": 167.7289135,
+      "heap": {
+        "baseline_live_bytes": {
+          "before": 947174,
+          "after": 947174,
+          "change": 0
+        },
+        "peak_live_bytes": {
+          "before": 130993283,
+          "after": 128896211,
+          "change": -2097072
+        },
+        "peak_extra_bytes": {
+          "before": 130046109,
+          "after": 127949037,
+          "change": -2097072
+        },
+        "end_live_bytes": {
+          "before": 888598,
+          "after": 888598,
+          "change": 0
+        },
+        "phase_allocation_calls": {
+          "before": 158500,
+          "after": 27430,
+          "change": -131070
+        },
+        "phase_requested_bytes": {
+          "before": 160395792,
+          "after": 157250160,
+          "change": -3145632
+        }
+      }
+    },
+    {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "native",
+      "log_height": 12,
+      "paired_ratio_median": 1.0149608626200037,
+      "paired_ratio_min": 0.9680563690371797,
+      "paired_ratio_max": 1.0425750119986958,
+      "paired_time_change_percent": 1.4960862620003734,
+      "faster_pairs": 2,
+      "before_pooled_ms": 15.342869,
+      "after_pooled_ms": 15.5104865,
+      "heap": {
+        "baseline_live_bytes": {
+          "before": 307814,
+          "after": 307814,
+          "change": 0
+        },
+        "peak_live_bytes": {
+          "before": 5138234,
+          "after": 5138234,
+          "change": 0
+        },
+        "peak_extra_bytes": {
+          "before": 4830420,
+          "after": 4830420,
+          "change": 0
+        },
+        "end_live_bytes": {
+          "before": 336222,
+          "after": 336222,
+          "change": 0
+        },
+        "phase_allocation_calls": {
+          "before": 7840,
+          "after": 7840,
+          "change": 0
+        },
+        "phase_requested_bytes": {
+          "before": 6631851,
+          "after": 6631851,
+          "change": 0
+        }
+      }
+    },
+    {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "native",
+      "log_height": 14,
+      "paired_ratio_median": 0.9975851814531507,
+      "paired_ratio_min": 0.9654018956939281,
+      "paired_ratio_max": 1.1582467171144328,
+      "paired_time_change_percent": -0.24148185468493288,
+      "faster_pairs": 4,
+      "before_pooled_ms": 66.8739205,
+      "after_pooled_ms": 67.201566,
+      "heap": {
+        "baseline_live_bytes": {
+          "before": 947174,
+          "after": 947174,
+          "change": 0
+        },
+        "peak_live_bytes": {
+          "before": 20044922,
+          "after": 20044922,
+          "change": 0
+        },
+        "peak_extra_bytes": {
+          "before": 19097748,
+          "after": 19097748,
+          "change": 0
+        },
+        "end_live_bytes": {
+          "before": 888702,
+          "after": 888702,
+          "change": 0
+        },
+        "phase_allocation_calls": {
+          "before": 26512,
+          "after": 26512,
+          "change": 0
+        },
+        "phase_requested_bytes": {
+          "before": 25823467,
+          "after": 25823467,
+          "change": 0
+        }
+      }
+    },
+    {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "mode": "full",
+      "log_height": 12,
+      "paired_ratio_median": 1.0051078220517249,
+      "paired_ratio_min": 0.8368626069393577,
+      "paired_ratio_max": 1.033040487125293,
+      "paired_time_change_percent": 0.5107822051724886,
+      "faster_pairs": 2,
+      "before_pooled_ms": 43.5411975,
+      "after_pooled_ms": 43.4549735,
+      "heap": {
+        "baseline_live_bytes": {
+          "before": 1389726,
+          "after": 1389726,
+          "change": 0
+        },
+        "peak_live_bytes": {
+          "before": 32636811,
+          "after": 32112603,
+          "change": -524208
+        },
+        "peak_extra_bytes": {
+          "before": 31247085,
+          "after": 30722877,
+          "change": -524208
+        },
+        "end_live_bytes": {
+          "before": 1437446,
+          "after": 1437446,
+          "change": 0
+        },
+        "phase_allocation_calls": {
+          "before": 41197,
+          "after": 8431,
+          "change": -32766
+        },
+        "phase_requested_bytes": {
+          "before": 39180208,
+          "after": 38393872,
+          "change": -786336
+        }
+      }
+    },
+    {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "mode": "full",
+      "log_height": 14,
+      "paired_ratio_median": 0.9858946439409388,
+      "paired_ratio_min": 0.9620919176331851,
+      "paired_ratio_max": 1.038696415297798,
+      "paired_time_change_percent": -1.4105356059061158,
+      "faster_pairs": 3,
+      "before_pooled_ms": 164.4814415,
+      "after_pooled_ms": 163.807827,
+      "heap": {
+        "baseline_live_bytes": {
+          "before": 5273502,
+          "after": 5273502,
+          "change": 0
+        },
+        "peak_live_bytes": {
+          "before": 129104263,
+          "after": 127007191,
+          "change": -2097072
+        },
+        "peak_extra_bytes": {
+          "before": 123830761,
+          "after": 121733689,
+          "change": -2097072
+        },
+        "end_live_bytes": {
+          "before": 5290462,
+          "after": 5290462,
+          "change": 0
+        },
+        "phase_allocation_calls": {
+          "before": 158522,
+          "after": 27452,
+          "change": -131070
+        },
+        "phase_requested_bytes": {
+          "before": 154132384,
+          "after": 150986752,
+          "change": -3145632
+        }
+      }
+    },
+    {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "log_height": 12,
+      "paired_ratio_median": 0.9963018077789408,
+      "paired_ratio_min": 0.9639934991939906,
+      "paired_ratio_max": 1.0022175731799954,
+      "paired_time_change_percent": -0.369819222105916,
+      "faster_pairs": 5,
+      "before_pooled_ms": 62.4521175,
+      "after_pooled_ms": 62.2247325,
+      "heap": {
+        "baseline_live_bytes": {
+          "before": 512767,
+          "after": 512767,
+          "change": 0
+        },
+        "peak_live_bytes": {
+          "before": 33475020,
+          "after": 32950812,
+          "change": -524208
+        },
+        "peak_extra_bytes": {
+          "before": 32962253,
+          "after": 32438045,
+          "change": -524208
+        },
+        "end_live_bytes": {
+          "before": 508647,
+          "after": 508647,
+          "change": 0
+        },
+        "phase_allocation_calls": {
+          "before": 43019,
+          "after": 10253,
+          "change": -32766
+        },
+        "phase_requested_bytes": {
+          "before": 41145188,
+          "after": 40358852,
+          "change": -786336
+        }
+      }
+    },
+    {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "log_height": 14,
+      "paired_ratio_median": 1.0043620316596265,
+      "paired_ratio_min": 0.8120898808275391,
+      "paired_ratio_max": 1.0230948263496988,
+      "paired_time_change_percent": 0.4362031659626453,
+      "faster_pairs": 3,
+      "before_pooled_ms": 246.864325,
+      "after_pooled_ms": 247.676585,
+      "heap": {
+        "baseline_live_bytes": {
+          "before": 1791103,
+          "after": 1791103,
+          "change": 0
+        },
+        "peak_live_bytes": {
+          "before": 132497872,
+          "after": 130400800,
+          "change": -2097072
+        },
+        "peak_extra_bytes": {
+          "before": 130706769,
+          "after": 128609697,
+          "change": -2097072
+        },
+        "end_live_bytes": {
+          "before": 1608647,
+          "after": 1608647,
+          "change": 0
+        },
+        "phase_allocation_calls": {
+          "before": 166467,
+          "after": 35397,
+          "change": -131070
+        },
+        "phase_requested_bytes": {
+          "before": 162043092,
+          "after": 158897460,
+          "change": -3145632
+        }
+      }
+    },
+    {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "mode": "full",
+      "log_height": 12,
+      "paired_ratio_median": 0.9802228344000371,
+      "paired_ratio_min": 0.9124271879420439,
+      "paired_ratio_max": 1.0109217701570343,
+      "paired_time_change_percent": -1.9777165599962898,
+      "faster_pairs": 3,
+      "before_pooled_ms": 62.0653805,
+      "after_pooled_ms": 62.0440085,
+      "heap": {
+        "baseline_live_bytes": {
+          "before": 1627435,
+          "after": 1627435,
+          "change": 0
+        },
+        "peak_live_bytes": {
+          "before": 32993604,
+          "after": 32469396,
+          "change": -524208
+        },
+        "peak_extra_bytes": {
+          "before": 31366169,
+          "after": 30841961,
+          "change": -524208
+        },
+        "end_live_bytes": {
+          "before": 1665059,
+          "after": 1665059,
+          "change": 0
+        },
+        "phase_allocation_calls": {
+          "before": 43052,
+          "after": 10286,
+          "change": -32766
+        },
+        "phase_requested_bytes": {
+          "before": 39531480,
+          "after": 38745144,
+          "change": -786336
+        }
+      }
+    },
+    {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "mode": "full",
+      "log_height": 14,
+      "paired_ratio_median": 0.9811403467394837,
+      "paired_ratio_min": 0.8324550077266307,
+      "paired_ratio_max": 1.2537969469144745,
+      "paired_time_change_percent": -1.8859653260516307,
+      "faster_pairs": 4,
+      "before_pooled_ms": 243.2811825,
+      "after_pooled_ms": 239.473522,
+      "heap": {
+        "baseline_live_bytes": {
+          "before": 6248491,
+          "after": 6248491,
+          "change": 0
+        },
+        "peak_live_bytes": {
+          "before": 130542280,
+          "after": 128445208,
+          "change": -2097072
+        },
+        "peak_extra_bytes": {
+          "before": 124293789,
+          "after": 122196717,
+          "change": -2097072
+        },
+        "end_live_bytes": {
+          "before": 6206083,
+          "after": 6206083,
+          "change": 0
+        },
+        "phase_allocation_calls": {
+          "before": 166488,
+          "after": 35418,
+          "change": -131070
+        },
+        "phase_requested_bytes": {
+          "before": 155515008,
+          "after": 152369376,
+          "change": -3145632
+        }
+      }
+    },
+    {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "log_height": 12,
+      "paired_ratio_median": 0.9675173111933806,
+      "paired_ratio_min": 0.9177112527494232,
+      "paired_ratio_max": 1.0292955588090407,
+      "paired_time_change_percent": -3.248268880661942,
+      "faster_pairs": 5,
+      "before_pooled_ms": 42.183061,
+      "after_pooled_ms": 40.9910495,
+      "heap": {
+        "baseline_live_bytes": {
+          "before": 276307,
+          "after": 276307,
+          "change": 0
+        },
+        "peak_live_bytes": {
+          "before": 33072584,
+          "after": 32548376,
+          "change": -524208
+        },
+        "peak_extra_bytes": {
+          "before": 32796277,
+          "after": 32272069,
+          "change": -524208
+        },
+        "end_live_bytes": {
+          "before": 300715,
+          "after": 300715,
+          "change": 0
+        },
+        "phase_allocation_calls": {
+          "before": 41165,
+          "after": 8399,
+          "change": -32766
+        },
+        "phase_requested_bytes": {
+          "before": 40732804,
+          "after": 39946468,
+          "change": -786336
+        }
+      }
+    },
+    {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "log_height": 14,
+      "paired_ratio_median": 1.0154244393861356,
+      "paired_ratio_min": 0.9783701685862761,
+      "paired_ratio_max": 1.0349960534569993,
+      "paired_time_change_percent": 1.542443938613558,
+      "faster_pairs": 1,
+      "before_pooled_ms": 161.5454245,
+      "after_pooled_ms": 164.0553755,
+      "heap": {
+        "baseline_live_bytes": {
+          "before": 948435,
+          "after": 948435,
+          "change": 0
+        },
+        "peak_live_bytes": {
+          "before": 130995692,
+          "after": 128898620,
+          "change": -2097072
+        },
+        "peak_extra_bytes": {
+          "before": 130047257,
+          "after": 127950185,
+          "change": -2097072
+        },
+        "end_live_bytes": {
+          "before": 890755,
+          "after": 890755,
+          "change": 0
+        },
+        "phase_allocation_calls": {
+          "before": 158500,
+          "after": 27430,
+          "change": -131070
+        },
+        "phase_requested_bytes": {
+          "before": 160398116,
+          "after": 157252484,
+          "change": -3145632
+        }
+      }
+    },
+    {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "mode": "full",
+      "log_height": 12,
+      "paired_ratio_median": 1.022086002333043,
+      "paired_ratio_min": 0.9740731166568828,
+      "paired_ratio_max": 1.0248742133693147,
+      "paired_time_change_percent": 2.208600233304292,
+      "faster_pairs": 1,
+      "before_pooled_ms": 42.147015,
+      "after_pooled_ms": 42.0717605,
+      "heap": {
+        "baseline_live_bytes": {
+          "before": 1390987,
+          "after": 1390987,
+          "change": 0
+        },
+        "peak_live_bytes": {
+          "before": 32644340,
+          "after": 32120132,
+          "change": -524208
+        },
+        "peak_extra_bytes": {
+          "before": 31253353,
+          "after": 30729145,
+          "change": -524208
+        },
+        "end_live_bytes": {
+          "before": 1444723,
+          "after": 1444723,
+          "change": 0
+        },
+        "phase_allocation_calls": {
+          "before": 41198,
+          "after": 8432,
+          "change": -32766
+        },
+        "phase_requested_bytes": {
+          "before": 39192812,
+          "after": 38406476,
+          "change": -786336
+        }
+      }
+    },
+    {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "mode": "full",
+      "log_height": 14,
+      "paired_ratio_median": 1.0052836108856025,
+      "paired_ratio_min": 0.9609596210807294,
+      "paired_ratio_max": 1.0509205863149613,
+      "paired_time_change_percent": 0.5283610885602474,
+      "faster_pairs": 3,
+      "before_pooled_ms": 156.716127,
+      "after_pooled_ms": 156.2091395,
+      "heap": {
+        "baseline_live_bytes": {
+          "before": 5274763,
+          "after": 5274763,
+          "change": 0
+        },
+        "peak_live_bytes": {
+          "before": 129111792,
+          "after": 127014720,
+          "change": -2097072
+        },
+        "peak_extra_bytes": {
+          "before": 123837029,
+          "after": 121739957,
+          "change": -2097072
+        },
+        "end_live_bytes": {
+          "before": 5297739,
+          "after": 5297739,
+          "change": 0
+        },
+        "phase_allocation_calls": {
+          "before": 158523,
+          "after": 27453,
+          "change": -131070
+        },
+        "phase_requested_bytes": {
+          "before": 154144996,
+          "after": 150999364,
+          "change": -3145632
+        }
+      }
+    }
+  ],
+  "verifier_sha256": "580613aada817b8185e88e497c54c62c02a4348462d2e4c7f37b683f3b5ba073"
+}

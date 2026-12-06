@@ -1,0 +1,72 @@
+diff --git a/uni-stark/src/transcript.rs b/uni-stark/src/transcript.rs
+--- a/uni-stark/src/transcript.rs
++++ b/uni-stark/src/transcript.rs
+@@ -1316,11 +1316,11 @@
+     #[cfg(feature = "fs-inspection")]
+     #[test]
+     fn inspection_preserves_native_challenges() {
+-        for has_preprocessing in [false, true] {
++        for (has_preprocessing, pow_bits) in [(false, 0), (false, 1), (true, 0), (true, 1)] {
+             let mut shape = plain_shape();
+             shape.preprocessed_width = if has_preprocessing { 3 } else { 0 };
+             shape.has_randomization = true;
+-            shape.ood_pow_bits = 1;
++            shape.ood_pow_bits = pow_bits;
+             let preprocessed = has_preprocessing.then_some([F::TWO; 8]);
+             let public_values = [F::from_u8(9)];
+ 
+@@ -1342,6 +1342,7 @@
+                     ).unwrap(),
+                     None => prover.ood_phase([F::from_u8(3); 8], Some([F::from_u8(4); 8])),
+                 };
++                assert_eq!(witness.is_some(), pow_bits > 0);
+                 assert_eq!(prover.tagged_zeta().map(|value| *value.value()), mode.map(|_| zeta));
+                 // this driver test checks subsequent native state without exercising FRI
+                 prover.delegate(|_| ());
+@@ -1363,10 +1364,10 @@
+                 };
+                 let verifier_zeta = match mode {
+                     Some(_) => verifier.ood_phase_with_inspection(
+-                        [F::from_u8(3); 8], Some([F::from_u8(4); 8]), witness.unwrap()
++                        [F::from_u8(3); 8], Some([F::from_u8(4); 8]), witness.unwrap_or(F::ZERO)
+                     ).unwrap(),
+                     None => verifier.ood_phase(
+-                        [F::from_u8(3); 8], Some([F::from_u8(4); 8]), witness.unwrap()
++                        [F::from_u8(3); 8], Some([F::from_u8(4); 8]), witness.unwrap_or(F::ZERO)
+                     ).unwrap(),
+                 };
+                 assert_eq!(verifier.tagged_zeta().map(|value| *value.value()), mode.map(|_| verifier_zeta));
+@@ -1382,7 +1383,13 @@
+ 
+             let direct = run(None);
+             for mode in [InspectionMode::Full, InspectionMode::Disabled] {
+-                assert_eq!(run(Some(mode)), direct);
++                let inspected = run(Some(mode));
++                // alpha precedes grinding and must agree even if later witnesses differ
++                assert_eq!(inspected.0, direct.0);
++                // parallel grinding may choose another valid witness in an independent run
++                if !p3_maybe_rayon::PARALLEL_ENABLED || pow_bits == 0 {
++                    assert_eq!(inspected, direct);
++                }
+             }
+         }
+     }
+diff --git a/fri/src/transcript.rs b/fri/src/transcript.rs
+--- a/fri/src/transcript.rs
++++ b/fri/src/transcript.rs
+@@ -987,8 +987,13 @@
+ 
+                 let direct = run(None, false);
+                 for mode in [InspectionMode::Full, InspectionMode::Disabled] {
+-                    assert_eq!(run(Some(mode), false), direct);
+-                    assert_eq!(run(Some(mode), true), direct);
++                    let received = run(Some(mode), false);
++                    let computed = run(Some(mode), true);
++                    // each run checks its own replay before comparing independent grinding results
++                    if !p3_maybe_rayon::PARALLEL_ENABLED || pow_bits == 0 {
++                        assert_eq!(received, direct);
++                        assert_eq!(computed, direct);
++                    }
+                 }
+             }
+         }

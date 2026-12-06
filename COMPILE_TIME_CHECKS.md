@@ -74,14 +74,17 @@ read-only diagnostic, not a required enforcement checkpoint. Unknown labels
 produce `UnknownElement`; heuristic findings produce
 `SuspiciousCrossRoundInteraction`.
 
-`mul_sum` (`e * (a + b)`) checks all three operand pairs against the actual
-latest challenge among those operands before numerical execution, then records
-one result with three source IDs. It preserves addition-then-multiplication
-order, and does not alter the checks on individual operators or the origins of
-existing values. The journal retains the union of submitted rounds and the
-maximum challenge and required boundary of all three inputs. All inputs must
-be `TaggedValue` instances; native arithmetic compatibility is checked by Rust,
-while variants of the default `Value` are checked at runtime.
+`mul_sum` evaluates `e * (a + b)` in addition-then-multiplication order;
+`sub_mul` evaluates `(a - b) * c` in subtraction-then-multiplication order.
+Each checks all three operand pairs against the actual latest challenge among
+those operands before numerical execution, then records one result with three
+ordered source IDs. Neither helper redistributes the expression, changes the
+checks on individual operators or alters the origins of existing values.
+The journal retains the union of submitted rounds and the maximum challenge and
+required boundary of all three inputs. All inputs must be `TaggedValue`
+instances; native arithmetic compatibility is checked by Rust, while variants
+of the default `Value` are checked at runtime. These helpers apply the existing
+provenance heuristic; they do not prove the algebraic correctness of a protocol.
 
 Fixed validated generators are neutral to round provenance but remain hashed;
 their fixed-parameter role is a caller contract, not a property proven by the
@@ -138,9 +141,11 @@ the integrated proof system. `ChallengeSource<T>` now allows that system to
 return its native value, and `TaggedValue<T>` retains its concrete type. This
 type parameter describes the stored value, not its protocol role. The local
 Plonky3 integration now instruments transcript phases in uni-STARK, PCS and FRI.
-FRI has explicit fallible arithmetic paths using `TaggedValue<T>`; it is not a
-drop-in implementation of Plonky3's `Field` trait. Quotient and PCS reduction
-arithmetic remain uninstrumented.
+PCS interpolation/reduction and FRI have explicit fallible arithmetic paths
+using `TaggedValue<T>`, preserving sources across the PCS/FRI boundary. This is
+not a drop-in implementation of Plonky3's `Field` trait. Quotient/AIR arithmetic
+and the internal operations of native SIMD, FFT, hash and MMCS kernels remain
+outside the added arithmetic tracking boundary.
 
 ## Typestate evaluation
 
@@ -170,6 +175,11 @@ constructors are crate-visible for its demonstration code.
 
 Native backends and value types are also trusted. A shared reference does not
 prevent interior mutation inside a custom type. `map` and `zip_map` preserve the
-origins of their explicit operands, but cannot discover additional protocol
-values captured by closures. No free-witness state or separate required-message
-registry is introduced by the native backend API.
+origins of their explicit operands. `map_batch` preserves input `i`'s origin for
+output `i`; its callback must implement a componentwise unary transformation
+of each corresponding input and fixed parameters. It may share implementation
+intermediates, as batch inversion does, but must not mix or reorder logical
+outputs. Context and output-length validation do not prove that contract or
+discover additional protocol operands captured by any of these callbacks.
+No free-witness state or separate required-message registry is introduced by the
+native backend API.

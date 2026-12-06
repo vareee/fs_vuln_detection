@@ -1,0 +1,14 @@
+$ ['git', '-C', '/home/vare/projets/nir', 'rev-parse', 'HEAD']
+$ ['git', '-C', '/home/vare/projets/nir', 'ls-files', '-c', '-o', '--exclude-standard', '-z']
+$ ['git', '-C', '/home/vare/projets/nir', 'rev-parse', 'HEAD']
+$ ['git', '-C', '/home/vare/projets/nir', 'status', '--porcelain', '--untracked-files=all']
+$ ['git', '-C', '/home/vare/projets/plonky3-fs-inspection', 'rev-parse', 'HEAD']
+$ ['git', '-C', '/home/vare/projets/plonky3-fs-inspection', 'ls-files', '-c', '-o', '--exclude-standard', '-z']
+$ ['git', '-C', '/home/vare/projets/plonky3-fs-inspection', 'status', '--porcelain', '--untracked-files=all']
+Traceback (most recent call last):
+  File "/tmp/fs-round-union-2026-12-06/validate_package.py", line 149, in main
+    require(status(root) == before['status'], 'working Plonky3 Git status differs from baseline')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/fs-round-union-2026-12-06/validate_package.py", line 33, in require
+    raise RuntimeError(message)
+RuntimeError: working Plonky3 Git status differs from baseline

@@ -1,0 +1,76 @@
+{
+  "started_utc": "2026-12-03T22:13:45Z",
+  "root": "/home/vare/projets/nir",
+  "target": "/home/vare/projets/nir/target/fs-coverage-2026-12-04/core",
+  "run_command": [
+    "cargo",
+    "llvm-cov",
+    "--offline",
+    "--locked",
+    "--no-report",
+    "--all-targets"
+  ],
+  "environment": {
+    "CARGO_TARGET_DIR": "/home/vare/projets/nir/target/fs-coverage-2026-12-04/core",
+    "CARGO_LLVM_COV_TARGET_DIR": "/home/vare/projets/nir/target/fs-coverage-2026-12-04/core",
+    "CARGO_BUILD_JOBS": "4",
+    "RUSTFLAGS": null,
+    "CARGO_ENCODED_RUSTFLAGS": null,
+    "FS_INSPECTION_EXPECT_PARALLEL": null,
+    "FS_INSPECTION_LARGE_CASE": null,
+    "RAYON_NUM_THREADS": null
+  },
+  "rustc": "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.95.0\nLLVM version: 22.1.2",
+  "cargo_llvm_cov": "cargo-llvm-cov 0.9.0",
+  "git_head": "20920af83d45a5e8720e0e05f97479d9a4e67cf3",
+  "git_status": "M README.md\n M TESTING.md\n M integrations/plonky3/PCS.md\n M integrations/plonky3/README.md\n M integrations/plonky3/series\n?? integrations/plonky3/PARALLEL.md\n?? integrations/plonky3/patches/0014-parallel-validation.patch\n?? integrations/plonky3/validation/",
+  "fresh_target": true,
+  "branch_coverage": "not collected",
+  "steps": [
+    {
+      "command": [
+        "cargo",
+        "llvm-cov",
+        "--offline",
+        "--locked",
+        "--no-report",
+        "--all-targets"
+      ],
+      "log": "run.log",
+      "exit_code": 0,
+      "elapsed_seconds": 13.031009457999971
+    },
+    {
+      "command": [
+        "cargo",
+        "llvm-cov",
+        "report",
+        "--offline",
+        "--locked",
+        "--json",
+        "--output-path",
+        "/tmp/fs-coverage-2026-12-04/core/coverage.json"
+      ],
+      "log": "export-json.log",
+      "exit_code": 0,
+      "elapsed_seconds": 0.2955814580000151
+    },
+    {
+      "command": [
+        "cargo",
+        "llvm-cov",
+        "report",
+        "--offline",
+        "--locked",
+        "--lcov",
+        "--output-path",
+        "/tmp/fs-coverage-2026-12-04/core/coverage.lcov"
+      ],
+      "log": "export-lcov.log",
+      "exit_code": 0,
+      "elapsed_seconds": 0.19269065099979343
+    }
+  ],
+  "finished_utc": "2026-12-03T22:13:59Z",
+  "source_files_unchanged": true
+}

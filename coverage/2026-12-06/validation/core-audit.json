@@ -1,0 +1,114 @@
+{
+  "valid": true,
+  "profiles": {
+    "core": {
+      "valid": true,
+      "target": "/home/vare/Documents/ChatGPT/Fiat-Shamir/post-cache-2026-12-06/coverage-work/targets/core",
+      "mapped_json_lcov_files_checked": 5,
+      "artifact_hashes_checked": 16,
+      "source_files_checked": 25,
+      "mechanism_source_files_checked": 25,
+      "cli_rejections_before_test_execution": 0,
+      "interim_reports_recovered_without_reexecuting_tests": 0,
+      "runtime_tests": {
+        "passed": 222,
+        "failed": 0,
+        "ignored": 0,
+        "measured": 0,
+        "filtered_out": 0,
+        "targets": 14,
+        "benchmark_smoke_cases": 40
+      },
+      "aggregates": {
+        "selected": {
+          "requested_files": [
+            "main.rs",
+            "transcript.rs",
+            "transcript_backend.rs",
+            "weak_bulletproofs.rs",
+            "weak_shnorr.rs"
+          ],
+          "mapped_files": [
+            "main.rs",
+            "transcript.rs",
+            "transcript_backend.rs",
+            "weak_bulletproofs.rs",
+            "weak_shnorr.rs"
+          ],
+          "not_mapped_files": [],
+          "lines": {
+            "count": 3065,
+            "covered": 2726,
+            "uncovered": 339,
+            "percent": 88.93964110929853
+          },
+          "functions": {
+            "count": 393,
+            "covered": 267,
+            "uncovered": 126,
+            "percent": 67.93893129770993
+          },
+          "instantiations": {
+            "count": 1685,
+            "covered": 1314,
+            "uncovered": 371,
+            "percent": 77.98219584569733
+          },
+          "regions": {
+            "count": 7158,
+            "covered": 6155,
+            "uncovered": 1003,
+            "percent": 85.98770606314613
+          }
+        },
+        "core_mechanism": {
+          "requested_files": [
+            "transcript.rs",
+            "transcript_backend.rs"
+          ],
+          "mapped_files": [
+            "transcript.rs",
+            "transcript_backend.rs"
+          ],
+          "not_mapped_files": [],
+          "lines": {
+            "count": 2446,
+            "covered": 2389,
+            "uncovered": 57,
+            "percent": 97.66966475878986
+          },
+          "functions": {
+            "count": 235,
+            "covered": 231,
+            "uncovered": 4,
+            "percent": 98.29787234042553
+          },
+          "instantiations": {
+            "count": 1377,
+            "covered": 1278,
+            "uncovered": 99,
+            "percent": 92.81045751633987
+          },
+          "regions": {
+            "count": 5299,
+            "covered": 5145,
+            "uncovered": 154,
+            "percent": 97.09379128137384
+          }
+        }
+      },
+      "closed_gaps": {
+        "second_lock_error": {
+          "instantiations": 116,
+          "total_hits": 1
+        }
+      }
+    }
+  },
+  "limits": [
+    "line/function/region coverage, not branch or MC/DC",
+    "file totals include native implementation and inline tests",
+    "serial and parallel are repeated executions, not summed unique tests",
+    "injected negative fixtures do not establish newly discovered Plonky3 vulnerabilities"
+  ]
+}

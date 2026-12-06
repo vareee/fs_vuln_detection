@@ -1,0 +1,2 @@
+field,scenario,mode,path,samples,total_samples,percent,process_min_percent,process_max_percent,leaf_without_source
+baby-bear,fibonacci,full,record_origin_inclusive,70,138,50.72463768115942,50.72463768115942,50.72463768115942,4

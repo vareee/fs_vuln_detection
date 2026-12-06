@@ -116,10 +116,14 @@ The retained query challenge can still cover earlier submissions under the
 existing provenance heuristic.
 
 Coverage percentages and performance reports from 2026-12-01 predate these
-changes. They have not been recomputed and must not be used as measurements of
-the expanded PCS path. Quotient/AIR arithmetic, hiding/Circle/STIR backends and
-internal SIMD/FFT/hash/MMCS computations remain outside the added arithmetic
-tracking boundary. This change contains no newly discovered upstream vulnerability.
+changes and remain historical measurements. The separate
+[2026-12-04 coverage report](../../coverage/2026-12-04/README.md) records full
+serial and parallel suites with the expanded PCS path and the later preprocessing
+regressions. The subsequent [post-PCS performance report](PCS_PERFORMANCE.md)
+records time, heap and scaling measurements of this expanded path.
+Quotient/AIR arithmetic, hiding/Circle/STIR backends and internal SIMD/FFT/hash/MMCS
+computations remain outside the added arithmetic tracking boundary. This change
+contains no newly discovered upstream vulnerability.
 
 ## Full-cycle foreign-operand regression
 
@@ -193,10 +197,145 @@ provers, compare commitments and proof bytes, and accept all nine producer/verif
 combinations. This gives 162 proofs and 486 cross-mode checks, in addition to the
 native fixture controls. Opening shapes and actual values are asserted explicitly.
 See [TESTING.md](../../TESTING.md#multi-column-next-row-preprocessing) for commands,
-counts and the exact boundary. Parallel execution, fresh coverage and post-PCS
-performance measurements remain separate tasks.
+counts and the exact boundary. Fresh full-suite LLVM results are recorded in the
+[2026-12-04 coverage report](../../coverage/2026-12-04/README.md). The subsequent
+[post-PCS performance report](PCS_PERFORMANCE.md) measures Fibonacci and the
+one-column current-row preprocessing fixture, not this multicolumn next-row
+fixture. Parallel execution is checked by patch 0014 as described below.
 
 The inspected three-target run passes 54 tests (two existing generators ignored),
 and the new target without inspection passes six. Clippy passes for the new target
 in both builds with the existing lint exception. The 13-patch package reproduces
 1,291 files from a clean pinned checkout, with only three dependency path rebases.
+
+## Parallel compatibility
+
+Patch 0014 validates the current PCS/FRI route in serial and Rayon builds with
+1/2/4-worker pools, including three-column next-row preprocessing at 4096 rows.
+All 99 captured deterministic proof cases and 80 preprocessing commitments per
+run match serial bytes. PoW-nonzero cases retain cross-verification while allowing
+native witness nondeterminism. Tagged PCS reduction and FRI fold loops themselves
+remain sequential. See [PARALLEL.md](PARALLEL.md) for scope and reproduction.
+
+Patch 0015 also updates the uni-STARK and FRI transcript unit tests to retain
+prover/verifier replay checks while allowing different valid witnesses in
+independent parallel runs with nonzero PoW. It changes no protocol computations
+or inspection rules. The [full-suite coverage report](../../coverage/2026-12-04/README.md)
+is separate from patch 0014's recorded 99-proof cross-build artifact comparison.
+
+## Ordinary-library mixed-height validation
+
+The 2026-12-04 full-suite coverage snapshot showed that existing mixed-height
+unit tests exercised `verifier.rs`'s `cfg(test)` merge branch. Patch
+`0016-mixed-height-integration-test.patch` adds the separate integration target
+`fri/tests/mixed_height_inspection.rs`, which links the ordinary `p3-fri` library.
+Its calls reach the `cfg(not(test))` formula
+`previous + beta_pow * incoming` through the public PCS API, without a fault
+hook or a change to protocol calculations.
+
+The inspected prover calls `UnivariateStarkPcs::open_with_inspection`, which
+selects the existing `open_tracked` implementation when PCS input origins are
+supplied. The verifier calls `verify_with_inspection` with its own independently
+created point origins. Both declare and observe the actual public heights and
+input commitment before native zeta sampling. The additional point, when used,
+is derived as zeta plus one with preserved provenance. This exercises the
+PCS-to-FRI history rather than introducing an opaque local-input boundary.
+
+The two Rust tests cover two/three matrices with heights/widths
+`[(16, 2), (8, 3)]` and `[(16, 2), (8, 3), (4, 1)]`, with one/two opening points
+per matrix. BabyBear/quartic, blowup two, binary folds, final polynomial length
+one, two queries and zero PoW keep the four cases deterministic. The log2 LDE heights
+are `[5, 4]` or `[5, 4, 3]`, giving one/two roll-ins within four folding rounds.
+
+For each case, one commitment and its immutable prover data are shared by three
+independent Native/Full/Disabled opening computations. All three verifier modes
+then check each proof with fresh contexts. Each serial or four-worker parallel
+run therefore executes **two tests, 12 PCS opening proofs and 36 cross-mode
+verifications**. Complete current proof fields, multiproof contents, opening
+shapes/values, zeta, challenger state/buffers and the next challenge are compared.
+The comparison is within each build and does not export serialized proof bytes
+for cross-build comparison. No prover tags or computation history are imported
+by a verifier, and no new dependency, runtime API or hook is introduced.
+
+Both targeted builds pass their two tests. The ordinary merge at
+`fri/src/verifier.rs:1490` records **72 hits in each focused LLVM profile**;
+the unit-only branch at lines 1493/1494/1497 is absent from LCOV because it is not
+compiled into this library build. Targeted Clippy checks pass in serial and
+parallel with the existing `nonminimal_bool` exception. All 16 patches reproduce
+1,295 files from the clean pinned base, including `Cargo.lock`, allowing only the
+three intended Cargo dependency path rebases.
+
+[Targeted validation](validation/mixed-height-2026-12-05/summary.json) retains the
+commands, results and focused LLVM evidence.
+[TESTING.md](../../TESTING.md#mixed-height-pcs-through-the-ordinary-library) gives
+reproduction commands. These focused results do not replace the historical
+547-test full-suite runs or their coverage percentages.
+
+The ordinary-library mixed-height gap is closed for these fixtures. The following
+metadata regressions cover the next public-API validation cases. Subsequent
+time/heap/scaling measurements are recorded in [PCS_PERFORMANCE.md](PCS_PERFORMANCE.md);
+these tests do not extend the supported backend or security boundary.
+
+## Invalid metadata at the public PCS boundary
+
+Patch `0017-pcs-metadata-tests.patch` adds `fri/tests/pcs_metadata.rs`. It exercises
+actual native PCS opening proofs and the public inspected opening/verification
+methods with malformed `PcsInputOrigins`. Only metadata containers and positions
+of existing tags change. Native requests, claims, proof and journal records are
+not edited; no runtime method, dependency or fault hook is introduced.
+
+Ten cases cover missing/extra batches; empty/short/extra matrix and point lists;
+and a wrong point tag or reversed distinct point tags. The point cases alter the
+second matrix, so prover validation also exercises rejection after an earlier
+matrix was processed. Both Full and Disabled must return the exact existing
+`TranscriptError::TypeError` nested in the appropriate native PCS error wrapper.
+These checks validate structural correspondence required by the inspected API;
+Disabled still disables the mechanism's security checks.
+
+One commitment contains matrices 16-by-2 and 8-by-3, with two opening points in
+BabyBear/quartic. The fixture uses blowup two, binary folds, final polynomial
+length one, two queries and zero PoW. The two tests generate initial valid native
+proofs and use Native/Full/Disabled verification controls. Each build performs
+**40 required rejections, 22 successful proof generations and 126 successful
+verifications**. Recovered prover results match the original openings, complete
+current proof fields and multiproofs, challenger state/buffers and next sample.
+These are comparisons within a build, without serialized cross-build exports.
+
+Prover metadata errors occur before the native PCS transcript advances. Its
+challenger must remain unchanged, and retrying the same context with correct
+metadata must reproduce the native result. Previously processed matrices may
+have created inspection records; whole-journal atomicity is not asserted.
+Verifier metadata checks occur after complete PCS/FRI replay and native input
+MMCS authentication. On rejection its challenger matches the correct end state,
+not its starting state. Subsequent positive verification controls create fresh
+contexts for every mode, because the failed verifier has already consumed its
+transcript.
+
+Serial and parallel runs each pass **2 tests**; Clippy passes for the new target
+in both configurations. Focused LLVM profiles record prover return counts
+`999: 4`, `1008: 6`, `1017: 10` and verifier return counts `1947: 4`, `1952: 6`,
+`1956: 6`, `1962: 4` in each build. These seven returns had zero hits in the
+2026-12-04 full-suite snapshot with the same source-file hashes. The private
+final-length guard at verifier line 1969 remains unexecuted, as expected.
+
+The focused public cases reach prover error returns 999/1008/1017 in
+`two_adic_pcs.rs` and verifier error returns 1947/1952/1956/1962 in `verifier.rs`.
+Their execution does not establish coverage of every boolean condition. Incorrect
+native `requests.points` cardinality is not separately injected. Private
+`claimed_values` mismatch/count guards cannot be varied independently through
+these public methods: their tags are created from the same claims. The tests
+leave those internal defenses intact and add no hook solely to make them execute.
+Unknown/wrong commitment labels and cross-context substitutions are separate
+cases, outside this metadata-shape matrix.
+
+[Saved validation](validation/pcs-metadata-2026-12-05/summary.json) contains the
+commands, results and focused coverage evidence.
+[TESTING.md](../../TESTING.md#invalid-pcs-provenance-metadata) gives reproduction
+commands. The earlier full-suite and mixed-height coverage reports retain their
+original scope and counts; this is not a refreshed whole-suite percentage.
+
+The tested public metadata-shape gap is closed. The refreshed post-PCS time, heap
+and scaling measurements are recorded in [PCS_PERFORMANCE.md](PCS_PERFORMANCE.md).
+The next performance step is attribution of the measured costs and evaluation
+of targeted optimizations with preserved history and checks. The separate
+ProveKit assessment remains in the later plan.

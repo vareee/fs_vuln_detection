@@ -1,0 +1,42 @@
+[
+  {
+    "crate": "p3-uni-stark",
+    "test": "transcript::tests::inspection_preserves_native_challenges",
+    "exit_code": 101,
+    "log": "/tmp/fs-coverage-2026-12-04/parallel-unit/p3-uni-stark-before.log",
+    "command": [
+      "cargo",
+      "test",
+      "--locked",
+      "--offline",
+      "-p",
+      "p3-uni-stark",
+      "--features",
+      "fs-inspection,test-utils,parallel",
+      "--lib",
+      "transcript::tests::inspection_preserves_native_challenges",
+      "--",
+      "--exact"
+    ]
+  },
+  {
+    "crate": "p3-fri",
+    "test": "transcript::tests::inspection_preserves_fri_rounds_and_queries",
+    "exit_code": 101,
+    "log": "/tmp/fs-coverage-2026-12-04/parallel-unit/p3-fri-before.log",
+    "command": [
+      "cargo",
+      "test",
+      "--locked",
+      "--offline",
+      "-p",
+      "p3-fri",
+      "--features",
+      "fs-inspection,test-utils,parallel",
+      "--lib",
+      "transcript::tests::inspection_preserves_fri_rounds_and_queries",
+      "--",
+      "--exact"
+    ]
+  }
+]

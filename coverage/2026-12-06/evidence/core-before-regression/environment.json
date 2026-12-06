@@ -1,0 +1,73 @@
+{
+  "started_utc": "2026-12-06T19:25:36Z",
+  "root": "/home/vare/projets/nir",
+  "target": "/home/vare/Documents/ChatGPT/Fiat-Shamir/post-cache-2026-12-06/coverage-work/targets/core-initial",
+  "fresh_target": true,
+  "branch_coverage": "not collected",
+  "steps": [
+    {
+      "command": [
+        "cargo",
+        "llvm-cov",
+        "--offline",
+        "--locked",
+        "--no-report",
+        "--all-targets"
+      ],
+      "log": "run.log",
+      "exit_code": 0,
+      "elapsed_seconds": 12.464715629000239,
+      "finished_utc": "2026-12-06T19:25:48Z"
+    },
+    {
+      "command": [
+        "cargo",
+        "llvm-cov",
+        "report",
+        "--offline",
+        "--locked",
+        "--json",
+        "--output-path",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/post-cache-2026-12-06/coverage-work/core-initial/coverage.json",
+        "--fail-under-lines",
+        "75"
+      ],
+      "log": "export-json.log",
+      "exit_code": 0,
+      "elapsed_seconds": 0.3675615170000128,
+      "finished_utc": "2026-12-06T19:26:33Z"
+    },
+    {
+      "command": [
+        "cargo",
+        "llvm-cov",
+        "report",
+        "--offline",
+        "--locked",
+        "--lcov",
+        "--output-path",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/post-cache-2026-12-06/coverage-work/core-initial/coverage.lcov"
+      ],
+      "log": "export-lcov.log",
+      "exit_code": 0,
+      "elapsed_seconds": 0.23429194700020162,
+      "finished_utc": "2026-12-06T19:26:33Z"
+    }
+  ],
+  "environment": {
+    "CARGO_TARGET_DIR": "/home/vare/Documents/ChatGPT/Fiat-Shamir/post-cache-2026-12-06/coverage-work/targets/core-initial",
+    "CARGO_LLVM_COV_TARGET_DIR": "/home/vare/Documents/ChatGPT/Fiat-Shamir/post-cache-2026-12-06/coverage-work/targets/core-initial",
+    "CARGO_BUILD_JOBS": "4",
+    "RUSTFLAGS": null,
+    "CARGO_ENCODED_RUSTFLAGS": null,
+    "FS_INSPECTION_EXPECT_PARALLEL": null,
+    "FS_INSPECTION_LARGE_CASE": null,
+    "RAYON_NUM_THREADS": null
+  },
+  "rustc": "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.95.0\nLLVM version: 22.1.2",
+  "cargo_llvm_cov": "cargo-llvm-cov 0.9.0",
+  "git_head": "5cfccc82ba96d678aabae980b6479ec9dccae76f",
+  "partitioning": "one full core command",
+  "finished_utc": "2026-12-06T19:26:33Z",
+  "source_files_unchanged": true
+}

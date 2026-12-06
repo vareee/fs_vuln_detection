@@ -1,0 +1,11 @@
+setitimer(PROF)=0 errno=0 Success
+signals=49
+timer_create(clock=3)=0 errno=0 Success
+timer_settime=0 errno=0 Success
+signals=49
+timer_create(clock=2)=0 errno=0 Success
+timer_settime=0 errno=0 Success
+signals=49
+timer_create(clock=0)=0 errno=0 Success
+timer_settime=0 errno=0 Success
+signals=200

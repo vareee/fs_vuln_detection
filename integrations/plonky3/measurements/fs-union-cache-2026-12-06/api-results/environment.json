@@ -1,0 +1,2157 @@
+{
+  "started_utc": "2026-12-06T18:23:42Z",
+  "cpu": 0,
+  "cases": [
+    {
+      "fixture": "repeat",
+      "mode": "full"
+    },
+    {
+      "fixture": "repeat",
+      "mode": "disabled"
+    },
+    {
+      "fixture": "unique_identity",
+      "mode": "full"
+    },
+    {
+      "fixture": "unique_identity",
+      "mode": "disabled"
+    },
+    {
+      "fixture": "unique_rounds",
+      "mode": "full"
+    },
+    {
+      "fixture": "unique_rounds",
+      "mode": "disabled"
+    }
+  ],
+  "schedule": [
+    {
+      "fixture": "unique_rounds",
+      "mode": "full",
+      "metric": "time",
+      "batch": 0,
+      "version": "after",
+      "order": 0
+    },
+    {
+      "fixture": "unique_rounds",
+      "mode": "full",
+      "metric": "time",
+      "batch": 0,
+      "version": "before",
+      "order": 1
+    },
+    {
+      "fixture": "repeat",
+      "mode": "disabled",
+      "metric": "time",
+      "batch": 0,
+      "version": "after",
+      "order": 0
+    },
+    {
+      "fixture": "repeat",
+      "mode": "disabled",
+      "metric": "time",
+      "batch": 0,
+      "version": "before",
+      "order": 1
+    },
+    {
+      "fixture": "unique_rounds",
+      "mode": "disabled",
+      "metric": "time",
+      "batch": 0,
+      "version": "before",
+      "order": 0
+    },
+    {
+      "fixture": "unique_rounds",
+      "mode": "disabled",
+      "metric": "time",
+      "batch": 0,
+      "version": "after",
+      "order": 1
+    },
+    {
+      "fixture": "unique_identity",
+      "mode": "full",
+      "metric": "time",
+      "batch": 0,
+      "version": "after",
+      "order": 0
+    },
+    {
+      "fixture": "unique_identity",
+      "mode": "full",
+      "metric": "time",
+      "batch": 0,
+      "version": "before",
+      "order": 1
+    },
+    {
+      "fixture": "unique_identity",
+      "mode": "disabled",
+      "metric": "time",
+      "batch": 0,
+      "version": "after",
+      "order": 0
+    },
+    {
+      "fixture": "unique_identity",
+      "mode": "disabled",
+      "metric": "time",
+      "batch": 0,
+      "version": "before",
+      "order": 1
+    },
+    {
+      "fixture": "repeat",
+      "mode": "full",
+      "metric": "time",
+      "batch": 0,
+      "version": "before",
+      "order": 0
+    },
+    {
+      "fixture": "repeat",
+      "mode": "full",
+      "metric": "time",
+      "batch": 0,
+      "version": "after",
+      "order": 1
+    },
+    {
+      "fixture": "repeat",
+      "mode": "full",
+      "metric": "time",
+      "batch": 1,
+      "version": "after",
+      "order": 0
+    },
+    {
+      "fixture": "repeat",
+      "mode": "full",
+      "metric": "time",
+      "batch": 1,
+      "version": "before",
+      "order": 1
+    },
+    {
+      "fixture": "unique_rounds",
+      "mode": "disabled",
+      "metric": "time",
+      "batch": 1,
+      "version": "after",
+      "order": 0
+    },
+    {
+      "fixture": "unique_rounds",
+      "mode": "disabled",
+      "metric": "time",
+      "batch": 1,
+      "version": "before",
+      "order": 1
+    },
+    {
+      "fixture": "unique_rounds",
+      "mode": "full",
+      "metric": "time",
+      "batch": 1,
+      "version": "before",
+      "order": 0
+    },
+    {
+      "fixture": "unique_rounds",
+      "mode": "full",
+      "metric": "time",
+      "batch": 1,
+      "version": "after",
+      "order": 1
+    },
+    {
+      "fixture": "repeat",
+      "mode": "disabled",
+      "metric": "time",
+      "batch": 1,
+      "version": "before",
+      "order": 0
+    },
+    {
+      "fixture": "repeat",
+      "mode": "disabled",
+      "metric": "time",
+      "batch": 1,
+      "version": "after",
+      "order": 1
+    },
+    {
+      "fixture": "unique_identity",
+      "mode": "full",
+      "metric": "time",
+      "batch": 1,
+      "version": "before",
+      "order": 0
+    },
+    {
+      "fixture": "unique_identity",
+      "mode": "full",
+      "metric": "time",
+      "batch": 1,
+      "version": "after",
+      "order": 1
+    },
+    {
+      "fixture": "unique_identity",
+      "mode": "disabled",
+      "metric": "time",
+      "batch": 1,
+      "version": "before",
+      "order": 0
+    },
+    {
+      "fixture": "unique_identity",
+      "mode": "disabled",
+      "metric": "time",
+      "batch": 1,
+      "version": "after",
+      "order": 1
+    },
+    {
+      "fixture": "unique_identity",
+      "mode": "disabled",
+      "metric": "time",
+      "batch": 2,
+      "version": "after",
+      "order": 0
+    },
+    {
+      "fixture": "unique_identity",
+      "mode": "disabled",
+      "metric": "time",
+      "batch": 2,
+      "version": "before",
+      "order": 1
+    },
+    {
+      "fixture": "repeat",
+      "mode": "full",
+      "metric": "time",
+      "batch": 2,
+      "version": "before",
+      "order": 0
+    },
+    {
+      "fixture": "repeat",
+      "mode": "full",
+      "metric": "time",
+      "batch": 2,
+      "version": "after",
+      "order": 1
+    },
+    {
+      "fixture": "repeat",
+      "mode": "disabled",
+      "metric": "time",
+      "batch": 2,
+      "version": "after",
+      "order": 0
+    },
+    {
+      "fixture": "repeat",
+      "mode": "disabled",
+      "metric": "time",
+      "batch": 2,
+      "version": "before",
+      "order": 1
+    },
+    {
+      "fixture": "unique_identity",
+      "mode": "full",
+      "metric": "time",
+      "batch": 2,
+      "version": "after",
+      "order": 0
+    },
+    {
+      "fixture": "unique_identity",
+      "mode": "full",
+      "metric": "time",
+      "batch": 2,
+      "version": "before",
+      "order": 1
+    },
+    {
+      "fixture": "unique_rounds",
+      "mode": "full",
+      "metric": "time",
+      "batch": 2,
+      "version": "after",
+      "order": 0
+    },
+    {
+      "fixture": "unique_rounds",
+      "mode": "full",
+      "metric": "time",
+      "batch": 2,
+      "version": "before",
+      "order": 1
+    },
+    {
+      "fixture": "unique_rounds",
+      "mode": "disabled",
+      "metric": "time",
+      "batch": 2,
+      "version": "before",
+      "order": 0
+    },
+    {
+      "fixture": "unique_rounds",
+      "mode": "disabled",
+      "metric": "time",
+      "batch": 2,
+      "version": "after",
+      "order": 1
+    },
+    {
+      "fixture": "unique_identity",
+      "mode": "disabled",
+      "metric": "time",
+      "batch": 3,
+      "version": "before",
+      "order": 0
+    },
+    {
+      "fixture": "unique_identity",
+      "mode": "disabled",
+      "metric": "time",
+      "batch": 3,
+      "version": "after",
+      "order": 1
+    },
+    {
+      "fixture": "unique_rounds",
+      "mode": "full",
+      "metric": "time",
+      "batch": 3,
+      "version": "before",
+      "order": 0
+    },
+    {
+      "fixture": "unique_rounds",
+      "mode": "full",
+      "metric": "time",
+      "batch": 3,
+      "version": "after",
+      "order": 1
+    },
+    {
+      "fixture": "unique_identity",
+      "mode": "full",
+      "metric": "time",
+      "batch": 3,
+      "version": "before",
+      "order": 0
+    },
+    {
+      "fixture": "unique_identity",
+      "mode": "full",
+      "metric": "time",
+      "batch": 3,
+      "version": "after",
+      "order": 1
+    },
+    {
+      "fixture": "repeat",
+      "mode": "full",
+      "metric": "time",
+      "batch": 3,
+      "version": "after",
+      "order": 0
+    },
+    {
+      "fixture": "repeat",
+      "mode": "full",
+      "metric": "time",
+      "batch": 3,
+      "version": "before",
+      "order": 1
+    },
+    {
+      "fixture": "unique_rounds",
+      "mode": "disabled",
+      "metric": "time",
+      "batch": 3,
+      "version": "after",
+      "order": 0
+    },
+    {
+      "fixture": "unique_rounds",
+      "mode": "disabled",
+      "metric": "time",
+      "batch": 3,
+      "version": "before",
+      "order": 1
+    },
+    {
+      "fixture": "repeat",
+      "mode": "disabled",
+      "metric": "time",
+      "batch": 3,
+      "version": "before",
+      "order": 0
+    },
+    {
+      "fixture": "repeat",
+      "mode": "disabled",
+      "metric": "time",
+      "batch": 3,
+      "version": "after",
+      "order": 1
+    },
+    {
+      "fixture": "unique_rounds",
+      "mode": "disabled",
+      "metric": "time",
+      "batch": 4,
+      "version": "before",
+      "order": 0
+    },
+    {
+      "fixture": "unique_rounds",
+      "mode": "disabled",
+      "metric": "time",
+      "batch": 4,
+      "version": "after",
+      "order": 1
+    },
+    {
+      "fixture": "repeat",
+      "mode": "full",
+      "metric": "time",
+      "batch": 4,
+      "version": "before",
+      "order": 0
+    },
+    {
+      "fixture": "repeat",
+      "mode": "full",
+      "metric": "time",
+      "batch": 4,
+      "version": "after",
+      "order": 1
+    },
+    {
+      "fixture": "unique_rounds",
+      "mode": "full",
+      "metric": "time",
+      "batch": 4,
+      "version": "after",
+      "order": 0
+    },
+    {
+      "fixture": "unique_rounds",
+      "mode": "full",
+      "metric": "time",
+      "batch": 4,
+      "version": "before",
+      "order": 1
+    },
+    {
+      "fixture": "unique_identity",
+      "mode": "full",
+      "metric": "time",
+      "batch": 4,
+      "version": "after",
+      "order": 0
+    },
+    {
+      "fixture": "unique_identity",
+      "mode": "full",
+      "metric": "time",
+      "batch": 4,
+      "version": "before",
+      "order": 1
+    },
+    {
+      "fixture": "unique_identity",
+      "mode": "disabled",
+      "metric": "time",
+      "batch": 4,
+      "version": "after",
+      "order": 0
+    },
+    {
+      "fixture": "unique_identity",
+      "mode": "disabled",
+      "metric": "time",
+      "batch": 4,
+      "version": "before",
+      "order": 1
+    },
+    {
+      "fixture": "repeat",
+      "mode": "disabled",
+      "metric": "time",
+      "batch": 4,
+      "version": "after",
+      "order": 0
+    },
+    {
+      "fixture": "repeat",
+      "mode": "disabled",
+      "metric": "time",
+      "batch": 4,
+      "version": "before",
+      "order": 1
+    },
+    {
+      "fixture": "unique_identity",
+      "mode": "full",
+      "metric": "time",
+      "batch": 5,
+      "version": "before",
+      "order": 0
+    },
+    {
+      "fixture": "unique_identity",
+      "mode": "full",
+      "metric": "time",
+      "batch": 5,
+      "version": "after",
+      "order": 1
+    },
+    {
+      "fixture": "unique_rounds",
+      "mode": "disabled",
+      "metric": "time",
+      "batch": 5,
+      "version": "after",
+      "order": 0
+    },
+    {
+      "fixture": "unique_rounds",
+      "mode": "disabled",
+      "metric": "time",
+      "batch": 5,
+      "version": "before",
+      "order": 1
+    },
+    {
+      "fixture": "unique_rounds",
+      "mode": "full",
+      "metric": "time",
+      "batch": 5,
+      "version": "before",
+      "order": 0
+    },
+    {
+      "fixture": "unique_rounds",
+      "mode": "full",
+      "metric": "time",
+      "batch": 5,
+      "version": "after",
+      "order": 1
+    },
+    {
+      "fixture": "repeat",
+      "mode": "disabled",
+      "metric": "time",
+      "batch": 5,
+      "version": "before",
+      "order": 0
+    },
+    {
+      "fixture": "repeat",
+      "mode": "disabled",
+      "metric": "time",
+      "batch": 5,
+      "version": "after",
+      "order": 1
+    },
+    {
+      "fixture": "repeat",
+      "mode": "full",
+      "metric": "time",
+      "batch": 5,
+      "version": "after",
+      "order": 0
+    },
+    {
+      "fixture": "repeat",
+      "mode": "full",
+      "metric": "time",
+      "batch": 5,
+      "version": "before",
+      "order": 1
+    },
+    {
+      "fixture": "unique_identity",
+      "mode": "disabled",
+      "metric": "time",
+      "batch": 5,
+      "version": "before",
+      "order": 0
+    },
+    {
+      "fixture": "unique_identity",
+      "mode": "disabled",
+      "metric": "time",
+      "batch": 5,
+      "version": "after",
+      "order": 1
+    },
+    {
+      "fixture": "unique_identity",
+      "mode": "full",
+      "metric": "memory",
+      "batch": 0,
+      "version": "after",
+      "order": 0
+    },
+    {
+      "fixture": "unique_identity",
+      "mode": "full",
+      "metric": "memory",
+      "batch": 0,
+      "version": "before",
+      "order": 1
+    },
+    {
+      "fixture": "repeat",
+      "mode": "full",
+      "metric": "memory",
+      "batch": 0,
+      "version": "before",
+      "order": 0
+    },
+    {
+      "fixture": "repeat",
+      "mode": "full",
+      "metric": "memory",
+      "batch": 0,
+      "version": "after",
+      "order": 1
+    },
+    {
+      "fixture": "unique_identity",
+      "mode": "disabled",
+      "metric": "memory",
+      "batch": 0,
+      "version": "after",
+      "order": 0
+    },
+    {
+      "fixture": "unique_identity",
+      "mode": "disabled",
+      "metric": "memory",
+      "batch": 0,
+      "version": "before",
+      "order": 1
+    },
+    {
+      "fixture": "repeat",
+      "mode": "disabled",
+      "metric": "memory",
+      "batch": 0,
+      "version": "after",
+      "order": 0
+    },
+    {
+      "fixture": "repeat",
+      "mode": "disabled",
+      "metric": "memory",
+      "batch": 0,
+      "version": "before",
+      "order": 1
+    },
+    {
+      "fixture": "unique_rounds",
+      "mode": "disabled",
+      "metric": "memory",
+      "batch": 0,
+      "version": "before",
+      "order": 0
+    },
+    {
+      "fixture": "unique_rounds",
+      "mode": "disabled",
+      "metric": "memory",
+      "batch": 0,
+      "version": "after",
+      "order": 1
+    },
+    {
+      "fixture": "unique_rounds",
+      "mode": "full",
+      "metric": "memory",
+      "batch": 0,
+      "version": "after",
+      "order": 0
+    },
+    {
+      "fixture": "unique_rounds",
+      "mode": "full",
+      "metric": "memory",
+      "batch": 0,
+      "version": "before",
+      "order": 1
+    },
+    {
+      "fixture": "unique_rounds",
+      "mode": "disabled",
+      "metric": "memory",
+      "batch": 1,
+      "version": "after",
+      "order": 0
+    },
+    {
+      "fixture": "unique_rounds",
+      "mode": "disabled",
+      "metric": "memory",
+      "batch": 1,
+      "version": "before",
+      "order": 1
+    },
+    {
+      "fixture": "unique_rounds",
+      "mode": "full",
+      "metric": "memory",
+      "batch": 1,
+      "version": "before",
+      "order": 0
+    },
+    {
+      "fixture": "unique_rounds",
+      "mode": "full",
+      "metric": "memory",
+      "batch": 1,
+      "version": "after",
+      "order": 1
+    },
+    {
+      "fixture": "unique_identity",
+      "mode": "full",
+      "metric": "memory",
+      "batch": 1,
+      "version": "before",
+      "order": 0
+    },
+    {
+      "fixture": "unique_identity",
+      "mode": "full",
+      "metric": "memory",
+      "batch": 1,
+      "version": "after",
+      "order": 1
+    },
+    {
+      "fixture": "repeat",
+      "mode": "full",
+      "metric": "memory",
+      "batch": 1,
+      "version": "after",
+      "order": 0
+    },
+    {
+      "fixture": "repeat",
+      "mode": "full",
+      "metric": "memory",
+      "batch": 1,
+      "version": "before",
+      "order": 1
+    },
+    {
+      "fixture": "unique_identity",
+      "mode": "disabled",
+      "metric": "memory",
+      "batch": 1,
+      "version": "before",
+      "order": 0
+    },
+    {
+      "fixture": "unique_identity",
+      "mode": "disabled",
+      "metric": "memory",
+      "batch": 1,
+      "version": "after",
+      "order": 1
+    },
+    {
+      "fixture": "repeat",
+      "mode": "disabled",
+      "metric": "memory",
+      "batch": 1,
+      "version": "before",
+      "order": 0
+    },
+    {
+      "fixture": "repeat",
+      "mode": "disabled",
+      "metric": "memory",
+      "batch": 1,
+      "version": "after",
+      "order": 1
+    },
+    {
+      "fixture": "unique_identity",
+      "mode": "full",
+      "metric": "memory",
+      "batch": 2,
+      "version": "after",
+      "order": 0
+    },
+    {
+      "fixture": "unique_identity",
+      "mode": "full",
+      "metric": "memory",
+      "batch": 2,
+      "version": "before",
+      "order": 1
+    },
+    {
+      "fixture": "repeat",
+      "mode": "disabled",
+      "metric": "memory",
+      "batch": 2,
+      "version": "after",
+      "order": 0
+    },
+    {
+      "fixture": "repeat",
+      "mode": "disabled",
+      "metric": "memory",
+      "batch": 2,
+      "version": "before",
+      "order": 1
+    },
+    {
+      "fixture": "unique_rounds",
+      "mode": "full",
+      "metric": "memory",
+      "batch": 2,
+      "version": "after",
+      "order": 0
+    },
+    {
+      "fixture": "unique_rounds",
+      "mode": "full",
+      "metric": "memory",
+      "batch": 2,
+      "version": "before",
+      "order": 1
+    },
+    {
+      "fixture": "unique_identity",
+      "mode": "disabled",
+      "metric": "memory",
+      "batch": 2,
+      "version": "after",
+      "order": 0
+    },
+    {
+      "fixture": "unique_identity",
+      "mode": "disabled",
+      "metric": "memory",
+      "batch": 2,
+      "version": "before",
+      "order": 1
+    },
+    {
+      "fixture": "repeat",
+      "mode": "full",
+      "metric": "memory",
+      "batch": 2,
+      "version": "before",
+      "order": 0
+    },
+    {
+      "fixture": "repeat",
+      "mode": "full",
+      "metric": "memory",
+      "batch": 2,
+      "version": "after",
+      "order": 1
+    },
+    {
+      "fixture": "unique_rounds",
+      "mode": "disabled",
+      "metric": "memory",
+      "batch": 2,
+      "version": "before",
+      "order": 0
+    },
+    {
+      "fixture": "unique_rounds",
+      "mode": "disabled",
+      "metric": "memory",
+      "batch": 2,
+      "version": "after",
+      "order": 1
+    }
+  ],
+  "commands": [
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/after/union_api_time",
+      "unique_rounds",
+      "full",
+      "65536",
+      "3",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/before/union_api_time",
+      "unique_rounds",
+      "full",
+      "65536",
+      "3",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/after/union_api_time",
+      "repeat",
+      "disabled",
+      "65536",
+      "3",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/before/union_api_time",
+      "repeat",
+      "disabled",
+      "65536",
+      "3",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/before/union_api_time",
+      "unique_rounds",
+      "disabled",
+      "65536",
+      "3",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/after/union_api_time",
+      "unique_rounds",
+      "disabled",
+      "65536",
+      "3",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/after/union_api_time",
+      "unique_identity",
+      "full",
+      "65536",
+      "3",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/before/union_api_time",
+      "unique_identity",
+      "full",
+      "65536",
+      "3",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/after/union_api_time",
+      "unique_identity",
+      "disabled",
+      "65536",
+      "3",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/before/union_api_time",
+      "unique_identity",
+      "disabled",
+      "65536",
+      "3",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/before/union_api_time",
+      "repeat",
+      "full",
+      "65536",
+      "3",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/after/union_api_time",
+      "repeat",
+      "full",
+      "65536",
+      "3",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/after/union_api_time",
+      "repeat",
+      "full",
+      "65536",
+      "3",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/before/union_api_time",
+      "repeat",
+      "full",
+      "65536",
+      "3",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/after/union_api_time",
+      "unique_rounds",
+      "disabled",
+      "65536",
+      "3",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/before/union_api_time",
+      "unique_rounds",
+      "disabled",
+      "65536",
+      "3",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/before/union_api_time",
+      "unique_rounds",
+      "full",
+      "65536",
+      "3",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/after/union_api_time",
+      "unique_rounds",
+      "full",
+      "65536",
+      "3",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/before/union_api_time",
+      "repeat",
+      "disabled",
+      "65536",
+      "3",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/after/union_api_time",
+      "repeat",
+      "disabled",
+      "65536",
+      "3",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/before/union_api_time",
+      "unique_identity",
+      "full",
+      "65536",
+      "3",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/after/union_api_time",
+      "unique_identity",
+      "full",
+      "65536",
+      "3",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/before/union_api_time",
+      "unique_identity",
+      "disabled",
+      "65536",
+      "3",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/after/union_api_time",
+      "unique_identity",
+      "disabled",
+      "65536",
+      "3",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/after/union_api_time",
+      "unique_identity",
+      "disabled",
+      "65536",
+      "3",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/before/union_api_time",
+      "unique_identity",
+      "disabled",
+      "65536",
+      "3",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/before/union_api_time",
+      "repeat",
+      "full",
+      "65536",
+      "3",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/after/union_api_time",
+      "repeat",
+      "full",
+      "65536",
+      "3",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/after/union_api_time",
+      "repeat",
+      "disabled",
+      "65536",
+      "3",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/before/union_api_time",
+      "repeat",
+      "disabled",
+      "65536",
+      "3",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/after/union_api_time",
+      "unique_identity",
+      "full",
+      "65536",
+      "3",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/before/union_api_time",
+      "unique_identity",
+      "full",
+      "65536",
+      "3",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/after/union_api_time",
+      "unique_rounds",
+      "full",
+      "65536",
+      "3",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/before/union_api_time",
+      "unique_rounds",
+      "full",
+      "65536",
+      "3",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/before/union_api_time",
+      "unique_rounds",
+      "disabled",
+      "65536",
+      "3",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/after/union_api_time",
+      "unique_rounds",
+      "disabled",
+      "65536",
+      "3",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/before/union_api_time",
+      "unique_identity",
+      "disabled",
+      "65536",
+      "3",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/after/union_api_time",
+      "unique_identity",
+      "disabled",
+      "65536",
+      "3",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/before/union_api_time",
+      "unique_rounds",
+      "full",
+      "65536",
+      "3",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/after/union_api_time",
+      "unique_rounds",
+      "full",
+      "65536",
+      "3",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/before/union_api_time",
+      "unique_identity",
+      "full",
+      "65536",
+      "3",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/after/union_api_time",
+      "unique_identity",
+      "full",
+      "65536",
+      "3",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/after/union_api_time",
+      "repeat",
+      "full",
+      "65536",
+      "3",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/before/union_api_time",
+      "repeat",
+      "full",
+      "65536",
+      "3",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/after/union_api_time",
+      "unique_rounds",
+      "disabled",
+      "65536",
+      "3",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/before/union_api_time",
+      "unique_rounds",
+      "disabled",
+      "65536",
+      "3",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/before/union_api_time",
+      "repeat",
+      "disabled",
+      "65536",
+      "3",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/after/union_api_time",
+      "repeat",
+      "disabled",
+      "65536",
+      "3",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/before/union_api_time",
+      "unique_rounds",
+      "disabled",
+      "65536",
+      "3",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/after/union_api_time",
+      "unique_rounds",
+      "disabled",
+      "65536",
+      "3",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/before/union_api_time",
+      "repeat",
+      "full",
+      "65536",
+      "3",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/after/union_api_time",
+      "repeat",
+      "full",
+      "65536",
+      "3",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/after/union_api_time",
+      "unique_rounds",
+      "full",
+      "65536",
+      "3",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/before/union_api_time",
+      "unique_rounds",
+      "full",
+      "65536",
+      "3",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/after/union_api_time",
+      "unique_identity",
+      "full",
+      "65536",
+      "3",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/before/union_api_time",
+      "unique_identity",
+      "full",
+      "65536",
+      "3",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/after/union_api_time",
+      "unique_identity",
+      "disabled",
+      "65536",
+      "3",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/before/union_api_time",
+      "unique_identity",
+      "disabled",
+      "65536",
+      "3",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/after/union_api_time",
+      "repeat",
+      "disabled",
+      "65536",
+      "3",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/before/union_api_time",
+      "repeat",
+      "disabled",
+      "65536",
+      "3",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/before/union_api_time",
+      "unique_identity",
+      "full",
+      "65536",
+      "3",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/after/union_api_time",
+      "unique_identity",
+      "full",
+      "65536",
+      "3",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/after/union_api_time",
+      "unique_rounds",
+      "disabled",
+      "65536",
+      "3",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/before/union_api_time",
+      "unique_rounds",
+      "disabled",
+      "65536",
+      "3",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/before/union_api_time",
+      "unique_rounds",
+      "full",
+      "65536",
+      "3",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/after/union_api_time",
+      "unique_rounds",
+      "full",
+      "65536",
+      "3",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/before/union_api_time",
+      "repeat",
+      "disabled",
+      "65536",
+      "3",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/after/union_api_time",
+      "repeat",
+      "disabled",
+      "65536",
+      "3",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/after/union_api_time",
+      "repeat",
+      "full",
+      "65536",
+      "3",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/before/union_api_time",
+      "repeat",
+      "full",
+      "65536",
+      "3",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/before/union_api_time",
+      "unique_identity",
+      "disabled",
+      "65536",
+      "3",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/after/union_api_time",
+      "unique_identity",
+      "disabled",
+      "65536",
+      "3",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/after/union_api_memory",
+      "unique_identity",
+      "full",
+      "65536",
+      "1",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/before/union_api_memory",
+      "unique_identity",
+      "full",
+      "65536",
+      "1",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/before/union_api_memory",
+      "repeat",
+      "full",
+      "65536",
+      "1",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/after/union_api_memory",
+      "repeat",
+      "full",
+      "65536",
+      "1",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/after/union_api_memory",
+      "unique_identity",
+      "disabled",
+      "65536",
+      "1",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/before/union_api_memory",
+      "unique_identity",
+      "disabled",
+      "65536",
+      "1",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/after/union_api_memory",
+      "repeat",
+      "disabled",
+      "65536",
+      "1",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/before/union_api_memory",
+      "repeat",
+      "disabled",
+      "65536",
+      "1",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/before/union_api_memory",
+      "unique_rounds",
+      "disabled",
+      "65536",
+      "1",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/after/union_api_memory",
+      "unique_rounds",
+      "disabled",
+      "65536",
+      "1",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/after/union_api_memory",
+      "unique_rounds",
+      "full",
+      "65536",
+      "1",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/before/union_api_memory",
+      "unique_rounds",
+      "full",
+      "65536",
+      "1",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/after/union_api_memory",
+      "unique_rounds",
+      "disabled",
+      "65536",
+      "1",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/before/union_api_memory",
+      "unique_rounds",
+      "disabled",
+      "65536",
+      "1",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/before/union_api_memory",
+      "unique_rounds",
+      "full",
+      "65536",
+      "1",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/after/union_api_memory",
+      "unique_rounds",
+      "full",
+      "65536",
+      "1",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/before/union_api_memory",
+      "unique_identity",
+      "full",
+      "65536",
+      "1",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/after/union_api_memory",
+      "unique_identity",
+      "full",
+      "65536",
+      "1",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/after/union_api_memory",
+      "repeat",
+      "full",
+      "65536",
+      "1",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/before/union_api_memory",
+      "repeat",
+      "full",
+      "65536",
+      "1",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/before/union_api_memory",
+      "unique_identity",
+      "disabled",
+      "65536",
+      "1",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/after/union_api_memory",
+      "unique_identity",
+      "disabled",
+      "65536",
+      "1",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/before/union_api_memory",
+      "repeat",
+      "disabled",
+      "65536",
+      "1",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/after/union_api_memory",
+      "repeat",
+      "disabled",
+      "65536",
+      "1",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/after/union_api_memory",
+      "unique_identity",
+      "full",
+      "65536",
+      "1",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/before/union_api_memory",
+      "unique_identity",
+      "full",
+      "65536",
+      "1",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/after/union_api_memory",
+      "repeat",
+      "disabled",
+      "65536",
+      "1",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/before/union_api_memory",
+      "repeat",
+      "disabled",
+      "65536",
+      "1",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/after/union_api_memory",
+      "unique_rounds",
+      "full",
+      "65536",
+      "1",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/before/union_api_memory",
+      "unique_rounds",
+      "full",
+      "65536",
+      "1",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/after/union_api_memory",
+      "unique_identity",
+      "disabled",
+      "65536",
+      "1",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/before/union_api_memory",
+      "unique_identity",
+      "disabled",
+      "65536",
+      "1",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/before/union_api_memory",
+      "repeat",
+      "full",
+      "65536",
+      "1",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/after/union_api_memory",
+      "repeat",
+      "full",
+      "65536",
+      "1",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/before/union_api_memory",
+      "unique_rounds",
+      "disabled",
+      "65536",
+      "1",
+      "3"
+    ],
+    [
+      "taskset",
+      "-c",
+      "0",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/after/union_api_memory",
+      "unique_rounds",
+      "disabled",
+      "65536",
+      "1",
+      "3"
+    ]
+  ],
+  "operations": 65536,
+  "warmup": 3,
+  "samples": 3,
+  "batches": 6,
+  "memory_repeats": 3,
+  "primary_time_metric": "median of six paired process-median(after/before) ratios",
+  "source_sha256": {
+    "examples/union_api_memory.rs": "240f8e02c38b2d849cbaef7eeb8bd643150a1fcc67cb242adc22e49c2571d526",
+    "examples/union_api_time.rs": "22fb886b43cbfec1844a02eca6f70687fd401bd2ec1c602968a9c85a890d8931",
+    "examples/union_api/common.rs": "d644415c3074a92b6bf157e19f2835dcdc8722bd5f8e553b6b2f0bcdbb598c9e",
+    "examples/union_api/memory.rs": "c9589e06c88c7b4b6d6a7701d73966991b933bedb86230d7c5441553060bd13d"
+  },
+  "binary_sha256": {
+    "before_time": "ec25c918c9dd36d3564b558269381954eca35ce9e96721109d0bdd682df60e95",
+    "before_memory": "8e7d7f0a607851f8c2c1088f6319ad4d2a752e9d07cda9205c630f4bfb45af8c",
+    "after_time": "0cbfe1385f3e677cc758504da415bd9d38360570b50a9652e261bae76eab039e",
+    "after_memory": "fa64966fdc4740c10e88adf8f955dfd3e10363a02afd2a67701df9631a60db29"
+  },
+  "build_sha256": {
+    "before": "3e5e131bb8af3057ec17389b24b0d473af5012347468ffb2c0c53107c978c274",
+    "after": "c7d7c3a222dbdc932ae612a585a7d5667ac5cf2484e135b14e5b578d7878fd8a"
+  },
+  "script_sha256": "6f949d381d93802a29e7f285ed303c0c93a823a3e38a31e802d488f72b153376",
+  "limits": [
+    "actual tracked public API loop, not a complete proof",
+    "setup/output vector reservation/validation/teardown excluded",
+    "unique_rounds has 65536 unique allocation identity pairs and 31 semantic pairs across32rounds",
+    "fixed native challenge backend is a deterministic workload fixture, not cryptographic sampling"
+  ],
+  "chunk_runs": [
+    {
+      "start": 0,
+      "stop": 18,
+      "started_utc": "2026-12-06T18:23:42Z",
+      "finished_utc": "2026-12-06T18:24:41Z"
+    },
+    {
+      "start": 18,
+      "stop": 36,
+      "started_utc": "2026-12-06T18:24:52Z",
+      "finished_utc": "2026-12-06T18:25:25Z"
+    },
+    {
+      "start": 36,
+      "stop": 54,
+      "started_utc": "2026-12-06T18:25:28Z",
+      "finished_utc": "2026-12-06T18:26:17Z"
+    },
+    {
+      "start": 54,
+      "stop": 72,
+      "started_utc": "2026-12-06T18:26:23Z",
+      "finished_utc": "2026-12-06T18:26:54Z"
+    },
+    {
+      "start": 72,
+      "stop": 90,
+      "started_utc": "2026-12-06T18:26:57Z",
+      "finished_utc": "2026-12-06T18:27:34Z"
+    },
+    {
+      "start": 90,
+      "stop": 108,
+      "started_utc": "2026-12-06T18:27:34Z",
+      "finished_utc": "2026-12-06T18:27:54Z"
+    }
+  ],
+  "completed_processes": 108,
+  "sample_rows": 252,
+  "finished_utc": "2026-12-06T18:27:54Z",
+  "process_count": 108
+}

@@ -1,0 +1,589 @@
+{
+  "output": "/tmp/fs-pcs-performance-2026-12-05/results/analysis",
+  "validation": {
+    "complete": true,
+    "case_count": 648,
+    "time_samples_per_case": 30,
+    "memory_samples_per_case": 3,
+    "time_samples": 19440,
+    "memory_samples": 1944,
+    "total_raw_samples": 21384,
+    "process_count": 3888,
+    "sweep_cases": {
+      "size_arity": 432,
+      "blowup": 72,
+      "final_poly": 72,
+      "queries": 72
+    },
+    "proof_sizes_match_modes_and_phases": true,
+    "summary_recomputed_from_raw": true,
+    "matched_native_ratios_recomputed": true,
+    "source_hashes_equal_across_sweeps": true
+  },
+  "important_results": [
+    {
+      "mode": "full",
+      "phase": "prove",
+      "case_count": 108,
+      "time_ratio_to_native": {
+        "distribution": {
+          "count": 108,
+          "min": 1.7455095881271627,
+          "median": 2.91434187674183,
+          "max": 4.139207258834766
+        },
+        "min_case": {
+          "field": "goldilocks",
+          "scenario": "preprocessing",
+          "phase": "prove",
+          "mode": "full",
+          "log_height": 14,
+          "max_log_arity": 1,
+          "log_blowup": 2,
+          "log_final_poly_len": 0,
+          "num_queries": 16,
+          "value": 1.7455095881271627,
+          "sweep": "size_arity"
+        },
+        "max_case": {
+          "field": "koala-bear",
+          "scenario": "fibonacci",
+          "phase": "prove",
+          "mode": "full",
+          "log_height": 10,
+          "max_log_arity": 3,
+          "log_blowup": 2,
+          "log_final_poly_len": 0,
+          "num_queries": 16,
+          "value": 4.139207258834766,
+          "sweep": "size_arity"
+        }
+      },
+      "peak_extra_ratio_to_native": {
+        "distribution": {
+          "count": 108,
+          "min": 7.313250355129909,
+          "median": 8.325961874249444,
+          "max": 10.143367688860488
+        },
+        "min_case": {
+          "field": "goldilocks",
+          "scenario": "fibonacci",
+          "phase": "prove",
+          "mode": "full",
+          "log_height": 8,
+          "max_log_arity": 1,
+          "log_blowup": 2,
+          "log_final_poly_len": 0,
+          "num_queries": 16,
+          "value": 7.313250355129909,
+          "sweep": "size_arity"
+        },
+        "max_case": {
+          "field": "baby-bear",
+          "scenario": "preprocessing",
+          "phase": "prove",
+          "mode": "full",
+          "log_height": 12,
+          "max_log_arity": 3,
+          "log_blowup": 2,
+          "log_final_poly_len": 0,
+          "num_queries": 16,
+          "value": 10.143367688860488,
+          "sweep": "size_arity"
+        }
+      },
+      "phase_allocation_calls_ratio_to_native": {
+        "distribution": {
+          "count": 108,
+          "min": 2.4478340451494813,
+          "median": 5.1691357221354615,
+          "max": 8.063143224699829
+        },
+        "min_case": {
+          "field": "koala-bear",
+          "scenario": "preprocessing",
+          "phase": "prove",
+          "mode": "full",
+          "log_height": 8,
+          "max_log_arity": 1,
+          "log_blowup": 2,
+          "log_final_poly_len": 0,
+          "num_queries": 16,
+          "value": 2.4478340451494813,
+          "sweep": "size_arity"
+        },
+        "max_case": {
+          "field": "baby-bear",
+          "scenario": "fibonacci",
+          "phase": "prove",
+          "mode": "full",
+          "log_height": 14,
+          "max_log_arity": 3,
+          "log_blowup": 2,
+          "log_final_poly_len": 0,
+          "num_queries": 16,
+          "value": 8.063143224699829,
+          "sweep": "size_arity"
+        }
+      },
+      "phase_requested_bytes_ratio_to_native": {
+        "distribution": {
+          "count": 108,
+          "min": 6.231220115519168,
+          "median": 7.262888011583621,
+          "max": 8.622490450093965
+        },
+        "min_case": {
+          "field": "goldilocks",
+          "scenario": "fibonacci",
+          "phase": "prove",
+          "mode": "full",
+          "log_height": 8,
+          "max_log_arity": 1,
+          "log_blowup": 2,
+          "log_final_poly_len": 0,
+          "num_queries": 16,
+          "value": 6.231220115519168,
+          "sweep": "size_arity"
+        },
+        "max_case": {
+          "field": "baby-bear",
+          "scenario": "preprocessing",
+          "phase": "prove",
+          "mode": "full",
+          "log_height": 14,
+          "max_log_arity": 3,
+          "log_blowup": 2,
+          "log_final_poly_len": 0,
+          "num_queries": 16,
+          "value": 8.622490450093965,
+          "sweep": "size_arity"
+        }
+      }
+    },
+    {
+      "mode": "full",
+      "phase": "verify",
+      "case_count": 108,
+      "time_ratio_to_native": {
+        "distribution": {
+          "count": 108,
+          "min": 0.6241462628015958,
+          "median": 1.3666908701929033,
+          "max": 2.6086620050147724
+        },
+        "min_case": {
+          "field": "goldilocks",
+          "scenario": "fibonacci",
+          "phase": "verify",
+          "mode": "full",
+          "log_height": 12,
+          "max_log_arity": 1,
+          "log_blowup": 2,
+          "log_final_poly_len": 0,
+          "num_queries": 32,
+          "value": 0.6241462628015958,
+          "sweep": "queries"
+        },
+        "max_case": {
+          "field": "goldilocks",
+          "scenario": "fibonacci",
+          "phase": "verify",
+          "mode": "full",
+          "log_height": 8,
+          "max_log_arity": 3,
+          "log_blowup": 2,
+          "log_final_poly_len": 0,
+          "num_queries": 16,
+          "value": 2.6086620050147724,
+          "sweep": "size_arity"
+        }
+      },
+      "peak_extra_ratio_to_native": {
+        "distribution": {
+          "count": 108,
+          "min": 8.101992218942849,
+          "median": 13.483809898577363,
+          "max": 33.98067908653846
+        },
+        "min_case": {
+          "field": "koala-bear",
+          "scenario": "fibonacci",
+          "phase": "verify",
+          "mode": "full",
+          "log_height": 8,
+          "max_log_arity": 1,
+          "log_blowup": 2,
+          "log_final_poly_len": 0,
+          "num_queries": 16,
+          "value": 8.101992218942849,
+          "sweep": "size_arity"
+        },
+        "max_case": {
+          "field": "goldilocks",
+          "scenario": "preprocessing",
+          "phase": "verify",
+          "mode": "full",
+          "log_height": 14,
+          "max_log_arity": 3,
+          "log_blowup": 2,
+          "log_final_poly_len": 0,
+          "num_queries": 16,
+          "value": 33.98067908653846,
+          "sweep": "size_arity"
+        }
+      },
+      "phase_allocation_calls_ratio_to_native": {
+        "distribution": {
+          "count": 108,
+          "min": 1.5605263157894738,
+          "median": 1.942773148485069,
+          "max": 2.1305855161787366
+        },
+        "min_case": {
+          "field": "goldilocks",
+          "scenario": "preprocessing",
+          "phase": "verify",
+          "mode": "full",
+          "log_height": 14,
+          "max_log_arity": 2,
+          "log_blowup": 2,
+          "log_final_poly_len": 0,
+          "num_queries": 16,
+          "value": 1.5605263157894738,
+          "sweep": "size_arity"
+        },
+        "max_case": {
+          "field": "baby-bear",
+          "scenario": "fibonacci",
+          "phase": "verify",
+          "mode": "full",
+          "log_height": 12,
+          "max_log_arity": 1,
+          "log_blowup": 2,
+          "log_final_poly_len": 0,
+          "num_queries": 32,
+          "value": 2.1305855161787366,
+          "sweep": "queries"
+        }
+      },
+      "phase_requested_bytes_ratio_to_native": {
+        "distribution": {
+          "count": 108,
+          "min": 4.73507800004636,
+          "median": 6.513537071597901,
+          "max": 14.124116024767403
+        },
+        "min_case": {
+          "field": "koala-bear",
+          "scenario": "preprocessing",
+          "phase": "verify",
+          "mode": "full",
+          "log_height": 8,
+          "max_log_arity": 1,
+          "log_blowup": 2,
+          "log_final_poly_len": 0,
+          "num_queries": 16,
+          "value": 4.73507800004636,
+          "sweep": "size_arity"
+        },
+        "max_case": {
+          "field": "goldilocks",
+          "scenario": "fibonacci",
+          "phase": "verify",
+          "mode": "full",
+          "log_height": 8,
+          "max_log_arity": 3,
+          "log_blowup": 2,
+          "log_final_poly_len": 0,
+          "num_queries": 16,
+          "value": 14.124116024767403,
+          "sweep": "size_arity"
+        }
+      }
+    },
+    {
+      "mode": "disabled",
+      "phase": "prove",
+      "case_count": 108,
+      "time_ratio_to_native": {
+        "distribution": {
+          "count": 108,
+          "min": 1.1020647090119442,
+          "median": 1.3080140883530025,
+          "max": 1.5426329247586212
+        },
+        "min_case": {
+          "field": "goldilocks",
+          "scenario": "preprocessing",
+          "phase": "prove",
+          "mode": "disabled",
+          "log_height": 14,
+          "max_log_arity": 1,
+          "log_blowup": 2,
+          "log_final_poly_len": 0,
+          "num_queries": 16,
+          "value": 1.1020647090119442,
+          "sweep": "size_arity"
+        },
+        "max_case": {
+          "field": "koala-bear",
+          "scenario": "fibonacci",
+          "phase": "prove",
+          "mode": "disabled",
+          "log_height": 14,
+          "max_log_arity": 2,
+          "log_blowup": 2,
+          "log_final_poly_len": 0,
+          "num_queries": 16,
+          "value": 1.5426329247586212,
+          "sweep": "size_arity"
+        }
+      },
+      "peak_extra_ratio_to_native": {
+        "distribution": {
+          "count": 108,
+          "min": 1.029419060376048,
+          "median": 1.133435228031014,
+          "max": 1.3850616397381195
+        },
+        "min_case": {
+          "field": "koala-bear",
+          "scenario": "preprocessing",
+          "phase": "prove",
+          "mode": "disabled",
+          "log_height": 8,
+          "max_log_arity": 1,
+          "log_blowup": 2,
+          "log_final_poly_len": 0,
+          "num_queries": 16,
+          "value": 1.029419060376048,
+          "sweep": "size_arity"
+        },
+        "max_case": {
+          "field": "baby-bear",
+          "scenario": "preprocessing",
+          "phase": "prove",
+          "mode": "disabled",
+          "log_height": 12,
+          "max_log_arity": 3,
+          "log_blowup": 2,
+          "log_final_poly_len": 0,
+          "num_queries": 16,
+          "value": 1.3850616397381195,
+          "sweep": "size_arity"
+        }
+      },
+      "phase_allocation_calls_ratio_to_native": {
+        "distribution": {
+          "count": 108,
+          "min": 1.0109507072936939,
+          "median": 1.0381241565452093,
+          "max": 1.1665071770334927
+        },
+        "min_case": {
+          "field": "goldilocks",
+          "scenario": "fibonacci",
+          "phase": "prove",
+          "mode": "disabled",
+          "log_height": 14,
+          "max_log_arity": 1,
+          "log_blowup": 2,
+          "log_final_poly_len": 0,
+          "num_queries": 16,
+          "value": 1.0109507072936939,
+          "sweep": "size_arity"
+        },
+        "max_case": {
+          "field": "goldilocks",
+          "scenario": "preprocessing",
+          "phase": "prove",
+          "mode": "disabled",
+          "log_height": 8,
+          "max_log_arity": 3,
+          "log_blowup": 2,
+          "log_final_poly_len": 0,
+          "num_queries": 16,
+          "value": 1.1665071770334927,
+          "sweep": "size_arity"
+        }
+      },
+      "phase_requested_bytes_ratio_to_native": {
+        "distribution": {
+          "count": 108,
+          "min": 1.4588046385882496,
+          "median": 1.621126336199551,
+          "max": 1.8483341415464813
+        },
+        "min_case": {
+          "field": "goldilocks",
+          "scenario": "fibonacci",
+          "phase": "prove",
+          "mode": "disabled",
+          "log_height": 8,
+          "max_log_arity": 1,
+          "log_blowup": 2,
+          "log_final_poly_len": 0,
+          "num_queries": 16,
+          "value": 1.4588046385882496,
+          "sweep": "size_arity"
+        },
+        "max_case": {
+          "field": "baby-bear",
+          "scenario": "preprocessing",
+          "phase": "prove",
+          "mode": "disabled",
+          "log_height": 14,
+          "max_log_arity": 3,
+          "log_blowup": 2,
+          "log_final_poly_len": 0,
+          "num_queries": 16,
+          "value": 1.8483341415464813,
+          "sweep": "size_arity"
+        }
+      }
+    },
+    {
+      "mode": "disabled",
+      "phase": "verify",
+      "case_count": 108,
+      "time_ratio_to_native": {
+        "distribution": {
+          "count": 108,
+          "min": 0.49726530937856095,
+          "median": 1.0698429789219295,
+          "max": 1.3196607977547026
+        },
+        "min_case": {
+          "field": "goldilocks",
+          "scenario": "fibonacci",
+          "phase": "verify",
+          "mode": "disabled",
+          "log_height": 12,
+          "max_log_arity": 1,
+          "log_blowup": 2,
+          "log_final_poly_len": 0,
+          "num_queries": 32,
+          "value": 0.49726530937856095,
+          "sweep": "queries"
+        },
+        "max_case": {
+          "field": "goldilocks",
+          "scenario": "fibonacci",
+          "phase": "verify",
+          "mode": "disabled",
+          "log_height": 8,
+          "max_log_arity": 3,
+          "log_blowup": 2,
+          "log_final_poly_len": 0,
+          "num_queries": 16,
+          "value": 1.3196607977547026,
+          "sweep": "size_arity"
+        }
+      },
+      "peak_extra_ratio_to_native": {
+        "distribution": {
+          "count": 108,
+          "min": 1.1615716543089827,
+          "median": 1.2266902809313613,
+          "max": 1.4465448625180897
+        },
+        "min_case": {
+          "field": "koala-bear",
+          "scenario": "fibonacci",
+          "phase": "verify",
+          "mode": "disabled",
+          "log_height": 12,
+          "max_log_arity": 1,
+          "log_blowup": 2,
+          "log_final_poly_len": 0,
+          "num_queries": 32,
+          "value": 1.1615716543089827,
+          "sweep": "queries"
+        },
+        "max_case": {
+          "field": "goldilocks",
+          "scenario": "preprocessing",
+          "phase": "verify",
+          "mode": "disabled",
+          "log_height": 12,
+          "max_log_arity": 1,
+          "log_blowup": 2,
+          "log_final_poly_len": 0,
+          "num_queries": 8,
+          "value": 1.4465448625180897,
+          "sweep": "queries"
+        }
+      },
+      "phase_allocation_calls_ratio_to_native": {
+        "distribution": {
+          "count": 108,
+          "min": 1.2763157894736843,
+          "median": 1.395374049894345,
+          "max": 1.4932221063607924
+        },
+        "min_case": {
+          "field": "goldilocks",
+          "scenario": "preprocessing",
+          "phase": "verify",
+          "mode": "disabled",
+          "log_height": 14,
+          "max_log_arity": 2,
+          "log_blowup": 2,
+          "log_final_poly_len": 0,
+          "num_queries": 16,
+          "value": 1.2763157894736843,
+          "sweep": "size_arity"
+        },
+        "max_case": {
+          "field": "baby-bear",
+          "scenario": "fibonacci",
+          "phase": "verify",
+          "mode": "disabled",
+          "log_height": 12,
+          "max_log_arity": 3,
+          "log_blowup": 2,
+          "log_final_poly_len": 0,
+          "num_queries": 16,
+          "value": 1.4932221063607924,
+          "sweep": "size_arity"
+        }
+      },
+      "phase_requested_bytes_ratio_to_native": {
+        "distribution": {
+          "count": 108,
+          "min": 1.395625402077015,
+          "median": 1.5238044478075408,
+          "max": 2.433269717624148
+        },
+        "min_case": {
+          "field": "koala-bear",
+          "scenario": "preprocessing",
+          "phase": "verify",
+          "mode": "disabled",
+          "log_height": 12,
+          "max_log_arity": 1,
+          "log_blowup": 2,
+          "log_final_poly_len": 4,
+          "num_queries": 16,
+          "value": 1.395625402077015,
+          "sweep": "final_poly"
+        },
+        "max_case": {
+          "field": "baby-bear",
+          "scenario": "fibonacci",
+          "phase": "verify",
+          "mode": "disabled",
+          "log_height": 12,
+          "max_log_arity": 3,
+          "log_blowup": 2,
+          "log_final_poly_len": 0,
+          "num_queries": 16,
+          "value": 2.433269717624148,
+          "sweep": "size_arity"
+        }
+      }
+    }
+  ]
+}

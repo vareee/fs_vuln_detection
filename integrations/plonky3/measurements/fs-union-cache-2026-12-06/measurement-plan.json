@@ -1,0 +1,45 @@
+{
+  "primary": "median of six paired process-median after/before ratios per case",
+  "full_prove": {
+    "full_cases": 12,
+    "native_disabled_controls": 4,
+    "fields": [
+      "baby-bear",
+      "goldilocks",
+      "koala-bear"
+    ],
+    "scenarios": [
+      "fibonacci",
+      "preprocessing"
+    ],
+    "log_heights": [
+      12,
+      14
+    ],
+    "batches": 6,
+    "samples_per_process": 10,
+    "warmup": 3,
+    "heap_repeats": 3
+  },
+  "api": {
+    "fixtures": [
+      "repeat",
+      "unique_identity",
+      "unique_rounds"
+    ],
+    "modes": [
+      "full",
+      "disabled"
+    ],
+    "operations": 65536,
+    "batches": 6,
+    "samples_per_process": 3,
+    "warmup": 3,
+    "heap_repeats": 3
+  },
+  "order": "three before-first and three after-first pairs, seeded shuffling",
+  "filtering": "none",
+  "timing_gate": "all builds and correctness tests must finish before starting measurement",
+  "cpu": 0,
+  "heap": "separate counting allocator binary, requested Rust bytes, six metrics"
+}

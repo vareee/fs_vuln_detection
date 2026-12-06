@@ -1,0 +1,150 @@
+{
+  "started_utc": "2026-12-05T22:14:47Z",
+  "command": [
+    "cargo",
+    "bench",
+    "--offline",
+    "--locked",
+    "--target",
+    "x86_64-unknown-linux-gnu",
+    "-p",
+    "p3-uni-stark",
+    "--features",
+    "fs-inspection",
+    "--bench",
+    "inspection_profile",
+    "--bench",
+    "inspection_memory",
+    "--bench",
+    "inspection_cpu",
+    "--no-run",
+    "--message-format=json"
+  ],
+  "cwd": "/home/vare/projets/plonky3-fs-inspection",
+  "environment": {
+    "RUSTFLAGS": "-C target-cpu=native -C debuginfo=2 -C strip=none -C force-frame-pointers=yes -C relocation-model=static",
+    "CARGO_ENCODED_RUSTFLAGS": null,
+    "CARGO_TARGET_DIR": "/tmp/fs-pcs-profile-2026-12-06/target",
+    "CARGO_BUILD_JOBS": "4",
+    "RAYON_NUM_THREADS": "1"
+  },
+  "finished_utc": "2026-12-05T22:16:45Z",
+  "artifacts": {
+    "inspection_cpu": {
+      "reason": "compiler-artifact",
+      "package_id": "path+file:///home/vare/projets/plonky3-fs-inspection/uni-stark#p3-uni-stark@0.8.0",
+      "manifest_path": "/home/vare/projets/plonky3-fs-inspection/uni-stark/Cargo.toml",
+      "target": {
+        "kind": [
+          "bench"
+        ],
+        "crate_types": [
+          "bin"
+        ],
+        "name": "inspection_cpu",
+        "src_path": "/home/vare/projets/plonky3-fs-inspection/uni-stark/benches/inspection_cpu.rs",
+        "edition": "2024",
+        "required-features": [
+          "fs-inspection"
+        ],
+        "doc": false,
+        "doctest": false,
+        "test": false
+      },
+      "profile": {
+        "opt_level": "3",
+        "debuginfo": 0,
+        "debug_assertions": false,
+        "overflow_checks": false,
+        "test": true
+      },
+      "features": [
+        "fs-inspection"
+      ],
+      "filenames": [
+        "/tmp/fs-pcs-profile-2026-12-06/target/x86_64-unknown-linux-gnu/release/deps/inspection_cpu-8d9837141eea7ad0"
+      ],
+      "executable": "/tmp/fs-pcs-profile-2026-12-06/target/x86_64-unknown-linux-gnu/release/deps/inspection_cpu-8d9837141eea7ad0",
+      "fresh": false
+    },
+    "inspection_memory": {
+      "reason": "compiler-artifact",
+      "package_id": "path+file:///home/vare/projets/plonky3-fs-inspection/uni-stark#p3-uni-stark@0.8.0",
+      "manifest_path": "/home/vare/projets/plonky3-fs-inspection/uni-stark/Cargo.toml",
+      "target": {
+        "kind": [
+          "bench"
+        ],
+        "crate_types": [
+          "bin"
+        ],
+        "name": "inspection_memory",
+        "src_path": "/home/vare/projets/plonky3-fs-inspection/uni-stark/benches/inspection_memory.rs",
+        "edition": "2024",
+        "required-features": [
+          "fs-inspection"
+        ],
+        "doc": false,
+        "doctest": false,
+        "test": false
+      },
+      "profile": {
+        "opt_level": "3",
+        "debuginfo": 0,
+        "debug_assertions": false,
+        "overflow_checks": false,
+        "test": true
+      },
+      "features": [
+        "fs-inspection"
+      ],
+      "filenames": [
+        "/tmp/fs-pcs-profile-2026-12-06/target/x86_64-unknown-linux-gnu/release/deps/inspection_memory-e6e8b62fb8df2644"
+      ],
+      "executable": "/tmp/fs-pcs-profile-2026-12-06/target/x86_64-unknown-linux-gnu/release/deps/inspection_memory-e6e8b62fb8df2644",
+      "fresh": false
+    },
+    "inspection_profile": {
+      "reason": "compiler-artifact",
+      "package_id": "path+file:///home/vare/projets/plonky3-fs-inspection/uni-stark#p3-uni-stark@0.8.0",
+      "manifest_path": "/home/vare/projets/plonky3-fs-inspection/uni-stark/Cargo.toml",
+      "target": {
+        "kind": [
+          "bench"
+        ],
+        "crate_types": [
+          "bin"
+        ],
+        "name": "inspection_profile",
+        "src_path": "/home/vare/projets/plonky3-fs-inspection/uni-stark/benches/inspection_profile.rs",
+        "edition": "2024",
+        "required-features": [
+          "fs-inspection"
+        ],
+        "doc": false,
+        "doctest": false,
+        "test": false
+      },
+      "profile": {
+        "opt_level": "3",
+        "debuginfo": 0,
+        "debug_assertions": false,
+        "overflow_checks": false,
+        "test": true
+      },
+      "features": [
+        "fs-inspection"
+      ],
+      "filenames": [
+        "/tmp/fs-pcs-profile-2026-12-06/target/x86_64-unknown-linux-gnu/release/deps/inspection_profile-ae427f8f6f90b4bb"
+      ],
+      "executable": "/tmp/fs-pcs-profile-2026-12-06/target/x86_64-unknown-linux-gnu/release/deps/inspection_profile-ae427f8f6f90b4bb",
+      "fresh": false
+    }
+  },
+  "executable_sha256": {
+    "inspection_cpu": "aec4a44ecf84fe48b86381dedc7a71de505ca3ab08b77a13bab74eacdfea3d63",
+    "inspection_memory": "39a12eab7be4b3933223d29d7de62eba8664e86cff0542b5df8986e0d61a4892",
+    "inspection_profile": "099e9a05f6d9d94152c408a7b6ad1d2f34be0ec66cf14f79e91f2ae16f2c2864"
+  }
+}

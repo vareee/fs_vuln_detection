@@ -1,0 +1,10 @@
+   Compiling p3-fri v0.8.0 (/home/vare/projets/plonky3-fs-inspection/fri)
+   Compiling p3-circle v0.8.0 (/home/vare/projets/plonky3-fs-inspection/circle)
+error[E0425]: cannot find function `current_num_threads` in crate `p3_maybe_rayon`
+  --> fri/tests/mixed_height_inspection.rs:35:36
+   |
+35 |         assert_eq!(p3_maybe_rayon::current_num_threads(), workers);
+   |                                    ^^^^^^^^^^^^^^^^^^^ not found in `p3_maybe_rayon`
+
+For more information about this error, try `rustc --explain E0425`.
+error: could not compile `p3-fri` (test "mixed_height_inspection") due to 1 previous error

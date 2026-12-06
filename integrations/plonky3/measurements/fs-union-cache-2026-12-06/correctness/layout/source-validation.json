@@ -1,0 +1,10 @@
+{
+  "baseline_commit": "5cfccc82ba96d678aabae980b6479ec9dccae76f",
+  "baseline_transcript_sha256": "4314251b5f02cb6a6a77330fbb77efe62d3c68d07a8648caeb1530e8310f132a",
+  "after_transcript_sha256": "ec6453c05b99e2cef71cdd0ea189346fee2516db5a5c91bd412cc64710754a4d",
+  "scripts": {
+    "run_checks.py": "cad9af326f2de4a1b8e8827f4d7c21986ff01e5e1f9a00b1f48b374efebd84ce",
+    "run_layout.py": "d2cde6a5a9aa6cbf174ab53b40358551b9fd9e74c5867cbab8246ca315aa79b0"
+  },
+  "layout_validation_sha256": "89f4325e6e575f31c3740d97b09ddb7457d809acbcb9d395449d20bfa8b88071"
+}

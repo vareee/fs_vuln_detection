@@ -1,0 +1,42 @@
+Experiment: /tmp/fs-pcs-profile-2026-12-06/smoke.er
+*** Collector Error: Initializing clock-profiling failed
+*** Warning: system has variable clock frequency, which may cause variable execution times and inaccurate conversions of cycle counts into time.
+No archive command run
+
+Target command (64-bit): '/tmp/fs-pcs-profile-2026-12-06/target/x86_64-unknown-linux-gnu/release/deps/inspection_cpu-8d9837141eea7ad0 --field baby-bear --scenario fibonacci --mode full --phase prove --log-height 12 --iterations 3 --warmup 3'
+Process pid 5, ppid 2, pgrp 1, sid 1
+Current working directory: /home/vare/Documents/ChatGPT/Fiat-Shamir
+Collector version: `2.44'; experiment version 12.4 (64-bit)
+Host `pc0', OS `Linux 6.12.117+deb13-amd64', page size 4096, architecture `x86_64'
+  16 CPUs, with clocks ranging from 400 to 6800 MHz.; max of 6800 MHz. assumed
+  Memory: 8052422 pages @  4096 = 31454 MB.
+Data collection parameters:
+  Follow descendant processes from: none
+  Pause signal 12
+
+Experiment started Sun Dec  6 01:17:58 2026
+
+Pause: 0.000073939
+Pause (API): 0.000236461
+Resume: 0.360271212
+Pause (API): 0.458127588
+Resume: 0.461057386
+Pause (API): 0.559980537
+Resume: 0.562902806
+Pause (API): 0.660954370
+Experiment Ended: 0.664630151
+Data Collection Duration: 0.294905030
+Experiment(s):
+
+Experiment      :/tmp/fs-pcs-profile-2026-12-06/smoke.er
+  Target        : '/tmp/fs-pcs-profile-2026-12-06/target/x86_64-unknown-linux-gnu/release/deps/inspection_cpu-8d9837141eea7ad0 --field baby-bear --scenario fibonacci --mode full --phase prove --log-height 12 --iterations 3 --warmup 3'
+  Host          : pc0 (x86_64, Linux 6.12.117+deb13-amd64)
+  Start Time    : Sun Dec  6 01:17:58 2026
+  Duration      : 0.665 Seconds
+
+Metrics:
+
+  Experiment Duration (Seconds): [0.665]
+
+Notes: '*' indicates hot metrics, '[X]' indicates currently enabled metrics.
+       The metrics command can be used to change selections. The metric_list command lists all available metrics.

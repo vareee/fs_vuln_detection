@@ -1,0 +1,34 @@
+00200000-00270000 r--p 00000000 00:2a 7010                               /tmp/fs-pcs-profile-2026-12-06/target/x86_64-unknown-linux-gnu/release/deps/inspection_cpu-8d9837141eea7ad0
+00270000-005b4000 r-xp 0006f000 00:2a 7010                               /tmp/fs-pcs-profile-2026-12-06/target/x86_64-unknown-linux-gnu/release/deps/inspection_cpu-8d9837141eea7ad0
+005b4000-005b8000 r--p 003b2000 00:2a 7010                               /tmp/fs-pcs-profile-2026-12-06/target/x86_64-unknown-linux-gnu/release/deps/inspection_cpu-8d9837141eea7ad0
+005b8000-005ba000 rw-p 003b5000 00:2a 7010                               /tmp/fs-pcs-profile-2026-12-06/target/x86_64-unknown-linux-gnu/release/deps/inspection_cpu-8d9837141eea7ad0
+26e00000-308f2000 rw-p 00000000 00:00 0                                  [heap]
+7fd11dbbd000-7fd11fcc0000 rw-p 00000000 00:00 0 
+7fd11fcc0000-7fd11fcc4000 r--p 00000000 103:02 3932165                   /usr/lib/x86_64-linux-gnu/libgcc_s.so.1
+7fd11fcc4000-7fd11fce7000 r-xp 00004000 103:02 3932165                   /usr/lib/x86_64-linux-gnu/libgcc_s.so.1
+7fd11fce7000-7fd11fceb000 r--p 00027000 103:02 3932165                   /usr/lib/x86_64-linux-gnu/libgcc_s.so.1
+7fd11fceb000-7fd11fcec000 r--p 0002b000 103:02 3932165                   /usr/lib/x86_64-linux-gnu/libgcc_s.so.1
+7fd11fcec000-7fd11fced000 rw-p 0002c000 103:02 3932165                   /usr/lib/x86_64-linux-gnu/libgcc_s.so.1
+7fd11fced000-7fd11fd15000 r--p 00000000 103:02 4026466                   /usr/lib/x86_64-linux-gnu/libc.so.6
+7fd11fd15000-7fd11fe78000 r-xp 00028000 103:02 4026466                   /usr/lib/x86_64-linux-gnu/libc.so.6
+7fd11fe78000-7fd11fece000 r--p 0018b000 103:02 4026466                   /usr/lib/x86_64-linux-gnu/libc.so.6
+7fd11fece000-7fd11fed2000 r--p 001e0000 103:02 4026466                   /usr/lib/x86_64-linux-gnu/libc.so.6
+7fd11fed2000-7fd11fed4000 rw-p 001e4000 103:02 4026466                   /usr/lib/x86_64-linux-gnu/libc.so.6
+7fd11fed4000-7fd11fee1000 rw-p 00000000 00:00 0 
+7fd11fefb000-7fd11fefc000 rw-p 00000000 00:00 0 
+7fd11fefc000-7fd11fefd000 rw-p 00000000 00:00 0 
+7fd11ff00000-7fd11ff01000 r--p 00000000 00:2a 7042                       /tmp/fs-pcs-profile-2026-12-06/cpu_sampler.so
+7fd11ff01000-7fd11ff03000 r-xp 00001000 00:2a 7042                       /tmp/fs-pcs-profile-2026-12-06/cpu_sampler.so
+7fd11ff03000-7fd11ff04000 r--p 00003000 00:2a 7042                       /tmp/fs-pcs-profile-2026-12-06/cpu_sampler.so
+7fd11ff04000-7fd11ff05000 r--p 00003000 00:2a 7042                       /tmp/fs-pcs-profile-2026-12-06/cpu_sampler.so
+7fd11ff05000-7fd11ff06000 rw-p 00004000 00:2a 7042                       /tmp/fs-pcs-profile-2026-12-06/cpu_sampler.so
+7fd11ff06000-7fd11ff18000 rw-p 00000000 00:00 0 
+7fd11ff18000-7fd11ff1c000 r--p 00000000 00:00 0                          [vvar]
+7fd11ff1c000-7fd11ff1e000 r-xp 00000000 00:00 0                          [vdso]
+7fd11ff1e000-7fd11ff1f000 r--p 00000000 103:02 4026460                   /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+7fd11ff1f000-7fd11ff47000 r-xp 00001000 103:02 4026460                   /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+7fd11ff47000-7fd11ff52000 r--p 00029000 103:02 4026460                   /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+7fd11ff52000-7fd11ff54000 r--p 00034000 103:02 4026460                   /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+7fd11ff54000-7fd11ff55000 rw-p 00036000 103:02 4026460                   /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+7fd11ff55000-7fd11ff56000 rw-p 00000000 00:00 0 
+7ffc65944000-7ffc65966000 rw-p 00000000 00:00 0                          [stack]

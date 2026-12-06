@@ -1,0 +1,86 @@
+[
+  {
+    "build": "serial",
+    "crate": "p3-uni-stark",
+    "test": "transcript::tests::inspection_preserves_native_challenges",
+    "exit_code": 0,
+    "log": "/tmp/fs-coverage-2026-12-04/parallel-unit/serial-p3-uni-stark.log",
+    "command": [
+      "cargo",
+      "test",
+      "--locked",
+      "--offline",
+      "-p",
+      "p3-uni-stark",
+      "--features",
+      "fs-inspection",
+      "--lib",
+      "transcript::tests::inspection_preserves_native_challenges",
+      "--",
+      "--exact"
+    ]
+  },
+  {
+    "build": "serial",
+    "crate": "p3-fri",
+    "test": "transcript::tests::inspection_preserves_fri_rounds_and_queries",
+    "exit_code": 0,
+    "log": "/tmp/fs-coverage-2026-12-04/parallel-unit/serial-p3-fri.log",
+    "command": [
+      "cargo",
+      "test",
+      "--locked",
+      "--offline",
+      "-p",
+      "p3-fri",
+      "--features",
+      "fs-inspection,test-utils",
+      "--lib",
+      "transcript::tests::inspection_preserves_fri_rounds_and_queries",
+      "--",
+      "--exact"
+    ]
+  },
+  {
+    "build": "parallel",
+    "crate": "p3-uni-stark",
+    "test": "transcript::tests::inspection_preserves_native_challenges",
+    "exit_code": 0,
+    "log": "/tmp/fs-coverage-2026-12-04/parallel-unit/parallel-p3-uni-stark.log",
+    "command": [
+      "cargo",
+      "test",
+      "--locked",
+      "--offline",
+      "-p",
+      "p3-uni-stark",
+      "--features",
+      "fs-inspection,parallel",
+      "--lib",
+      "transcript::tests::inspection_preserves_native_challenges",
+      "--",
+      "--exact"
+    ]
+  },
+  {
+    "build": "parallel",
+    "crate": "p3-fri",
+    "test": "transcript::tests::inspection_preserves_fri_rounds_and_queries",
+    "exit_code": 0,
+    "log": "/tmp/fs-coverage-2026-12-04/parallel-unit/parallel-p3-fri.log",
+    "command": [
+      "cargo",
+      "test",
+      "--locked",
+      "--offline",
+      "-p",
+      "p3-fri",
+      "--features",
+      "fs-inspection,test-utils,parallel",
+      "--lib",
+      "transcript::tests::inspection_preserves_fri_rounds_and_queries",
+      "--",
+      "--exact"
+    ]
+  }
+]

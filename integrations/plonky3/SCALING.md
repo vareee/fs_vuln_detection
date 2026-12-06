@@ -1,5 +1,10 @@
 # Trace size and FRI parameter scaling
 
+This is the historical 2026-12-01 snapshot, before PCS arithmetic tracking.
+The same parameter matrix was remeasured for the expanded PCS path in
+[PCS_PERFORMANCE.md](PCS_PERFORMANCE.md). The numbers, coverage results and
+boundaries below describe the earlier recorded revision.
+
 The existing direct Plonky3 integration was measured in Native, Full and Disabled.
 No mechanism or protocol runtime code was changed for this experiment. The added
 code exposes FRI parameters in the measurement programs and validates/summarizes

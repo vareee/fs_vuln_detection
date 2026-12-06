@@ -1,0 +1,75 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.23s
+     Running tests/fib_air.rs (target/debug/deps/fib_air-6463c574239ecbf8)
+
+running 35 tests
+test circle_nonlinear_transition_extension_constraints ... ok
+test circle_nonlinear_transition_with_hint ... ok
+test circle_nonlinear_transition_without_hint ... ok
+test circle_periodic_products_use_full_trace_degree ... ok
+test fs_inspection_tests::goldilocks::inspection_detects_omitted_prover_inputs ... ok
+test fs_inspection_tests::goldilocks::inspection_detects_omitted_verifier_inputs ... ok
+test fs_inspection_tests::goldilocks::inspection_detects_previous_round_value_in_prover ... ok
+test fs_inspection_tests::goldilocks::inspection_detects_previous_round_value_in_verifier ... ok
+test fs_inspection_tests::goldilocks::inspection_preserves_proof_bytes ... ok
+test fs_inspection_tests::inspection_detects_foreign_pcs_operand ... ok
+test fs_inspection_tests::inspection_detects_omitted_prover_inputs ... ok
+test fs_inspection_tests::inspection_detects_omitted_verifier_inputs ... ok
+test fs_inspection_tests::inspection_detects_previous_round_value_in_prover ... ok
+test fs_inspection_tests::inspection_detects_previous_round_value_in_verifier ... ok
+test fs_inspection_tests::inspection_preserves_fri_parameters ... ok
+test fs_inspection_tests::inspection_preserves_proof_bytes ... ok
+test fs_inspection_tests::koala_bear::inspection_detects_omitted_prover_inputs ... ok
+test fs_inspection_tests::koala_bear::inspection_detects_omitted_verifier_inputs ... ok
+test fs_inspection_tests::koala_bear::inspection_detects_previous_round_value_in_prover ... ok
+test fs_inspection_tests::koala_bear::inspection_detects_previous_round_value_in_verifier ... ok
+test fs_inspection_tests::koala_bear::inspection_preserves_proof_bytes ... ok
+test fs_inspection_tests::unsupported_pcs_does_not_silently_skip_inspection ... ok
+test generate_circle_fixture ... ignored
+test generate_two_adic_fixture ... ignored
+test hiding_budget_failure_is_recoverable ... ok
+test test_degree_bits_below_circle_pcs_minimum_rejected ... ok
+test test_degree_bits_too_large_rejected ... ok
+test test_degree_bits_too_small_for_zk_rejected ... ok
+test test_incorrect_public_value - should panic ... ok
+test test_one_row_trace ... ok
+test test_public_value ... ok
+test test_short_public_values_rejected ... ok
+test test_zk ... ok
+test verify_circle_compat_fixture ... ok
+test verify_two_adic_compat_fixture ... ok
+
+test result: ok. 33 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 6.61s
+
+     Running tests/preprocessed_next_row.rs (target/debug/deps/preprocessed_next_row-9ddd95fdf450b799)
+
+running 9 tests
+test baby_bear::inspection_preserves_preprocessed_next_row ... ok
+test baby_bear::native_preprocessed_next_row ... ok
+test baby_bear::preprocessed_next_row_constraints ... ok
+test goldilocks::inspection_preserves_preprocessed_next_row ... ok
+test goldilocks::native_preprocessed_next_row ... ok
+test goldilocks::preprocessed_next_row_constraints ... ok
+test koala_bear::inspection_preserves_preprocessed_next_row ... ok
+test koala_bear::native_preprocessed_next_row ... ok
+test koala_bear::preprocessed_next_row_constraints ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 40.34s
+
+     Running tests/preprocessed_no_next_row.rs (target/debug/deps/preprocessed_no_next_row-1af56e1dced4bf6d)
+
+running 12 tests
+test fs_inspection_tests::goldilocks::inspection_detects_omitted_preprocessing_in_prover ... ok
+test fs_inspection_tests::goldilocks::inspection_detects_omitted_preprocessing_in_verifier ... ok
+test fs_inspection_tests::goldilocks::inspection_preserves_preprocessed_proof_bytes ... ok
+test fs_inspection_tests::inspection_detects_omitted_preprocessing_in_prover ... ok
+test fs_inspection_tests::inspection_detects_omitted_preprocessing_in_verifier ... ok
+test fs_inspection_tests::inspection_preserves_preprocessed_proof_bytes ... ok
+test fs_inspection_tests::koala_bear::inspection_detects_omitted_preprocessing_in_prover ... ok
+test fs_inspection_tests::koala_bear::inspection_detects_omitted_preprocessing_in_verifier ... ok
+test fs_inspection_tests::koala_bear::inspection_preserves_preprocessed_proof_bytes ... ok
+test test_no_next_row_rejects_present_trace_next ... ok
+test test_preprocessed_no_next_row_air ... ok
+test test_preprocessed_no_next_row_rejects_present_preprocessed_next ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.34s
+

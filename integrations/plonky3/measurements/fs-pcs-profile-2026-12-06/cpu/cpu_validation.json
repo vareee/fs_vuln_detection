@@ -1,0 +1,204 @@
+{
+  "runs": [
+    {
+      "name": "baby-bear-preprocessing-full-1",
+      "samples": 1288,
+      "unknown_leaf": 48,
+      "origin_path_samples": 595,
+      "journal_path_samples": 76,
+      "summary_path_samples": 81,
+      "stop_reasons": {
+        "order": 1261,
+        "bounds": 27
+      }
+    },
+    {
+      "name": "koala-bear-preprocessing-full-1",
+      "samples": 1233,
+      "unknown_leaf": 33,
+      "origin_path_samples": 606,
+      "journal_path_samples": 82,
+      "summary_path_samples": 77,
+      "stop_reasons": {
+        "order": 1210,
+        "bounds": 23
+      }
+    },
+    {
+      "name": "baby-bear-preprocessing-full-0",
+      "samples": 1302,
+      "unknown_leaf": 34,
+      "origin_path_samples": 606,
+      "journal_path_samples": 76,
+      "summary_path_samples": 65,
+      "stop_reasons": {
+        "order": 1279,
+        "bounds": 22,
+        "end": 1
+      }
+    },
+    {
+      "name": "baby-bear-fibonacci-native-1",
+      "samples": 456,
+      "unknown_leaf": 16,
+      "origin_path_samples": 0,
+      "journal_path_samples": 0,
+      "summary_path_samples": 0,
+      "stop_reasons": {
+        "order": 454,
+        "bounds": 1,
+        "end": 1
+      }
+    },
+    {
+      "name": "baby-bear-fibonacci-disabled-1",
+      "samples": 604,
+      "unknown_leaf": 16,
+      "origin_path_samples": 0,
+      "journal_path_samples": 0,
+      "summary_path_samples": 0,
+      "stop_reasons": {
+        "order": 595,
+        "bounds": 8,
+        "end": 1
+      }
+    },
+    {
+      "name": "baby-bear-fibonacci-disabled-0",
+      "samples": 601,
+      "unknown_leaf": 15,
+      "origin_path_samples": 0,
+      "journal_path_samples": 0,
+      "summary_path_samples": 0,
+      "stop_reasons": {
+        "order": 595,
+        "bounds": 6
+      }
+    },
+    {
+      "name": "baby-bear-fibonacci-full-0",
+      "samples": 1376,
+      "unknown_leaf": 27,
+      "origin_path_samples": 683,
+      "journal_path_samples": 85,
+      "summary_path_samples": 93,
+      "stop_reasons": {
+        "order": 1356,
+        "bounds": 20
+      }
+    },
+    {
+      "name": "goldilocks-preprocessing-full-0",
+      "samples": 1953,
+      "unknown_leaf": 31,
+      "origin_path_samples": 668,
+      "journal_path_samples": 87,
+      "summary_path_samples": 74,
+      "stop_reasons": {
+        "order": 1935,
+        "bounds": 17,
+        "end": 1
+      }
+    },
+    {
+      "name": "baby-bear-fibonacci-native-0",
+      "samples": 685,
+      "unknown_leaf": 12,
+      "origin_path_samples": 0,
+      "journal_path_samples": 0,
+      "summary_path_samples": 0,
+      "stop_reasons": {
+        "order": 681,
+        "bounds": 4
+      }
+    },
+    {
+      "name": "goldilocks-preprocessing-full-1",
+      "samples": 1951,
+      "unknown_leaf": 41,
+      "origin_path_samples": 670,
+      "journal_path_samples": 97,
+      "summary_path_samples": 73,
+      "stop_reasons": {
+        "order": 1931,
+        "bounds": 19,
+        "end": 1
+      }
+    },
+    {
+      "name": "baby-bear-fibonacci-full-1",
+      "samples": 1513,
+      "unknown_leaf": 39,
+      "origin_path_samples": 734,
+      "journal_path_samples": 109,
+      "summary_path_samples": 81,
+      "stop_reasons": {
+        "order": 1495,
+        "bounds": 18
+      }
+    },
+    {
+      "name": "koala-bear-preprocessing-full-0",
+      "samples": 1395,
+      "unknown_leaf": 36,
+      "origin_path_samples": 697,
+      "journal_path_samples": 90,
+      "summary_path_samples": 99,
+      "stop_reasons": {
+        "order": 1368,
+        "bounds": 27
+      }
+    },
+    {
+      "name": "goldilocks-fibonacci-full-1",
+      "samples": 2085,
+      "unknown_leaf": 56,
+      "origin_path_samples": 708,
+      "journal_path_samples": 107,
+      "summary_path_samples": 93,
+      "stop_reasons": {
+        "order": 2050,
+        "bounds": 34,
+        "end": 1
+      }
+    },
+    {
+      "name": "koala-bear-fibonacci-full-0",
+      "samples": 1373,
+      "unknown_leaf": 31,
+      "origin_path_samples": 676,
+      "journal_path_samples": 94,
+      "summary_path_samples": 82,
+      "stop_reasons": {
+        "order": 1352,
+        "bounds": 21
+      }
+    },
+    {
+      "name": "koala-bear-fibonacci-full-1",
+      "samples": 1399,
+      "unknown_leaf": 44,
+      "origin_path_samples": 709,
+      "journal_path_samples": 77,
+      "summary_path_samples": 112,
+      "stop_reasons": {
+        "order": 1368,
+        "bounds": 31
+      }
+    },
+    {
+      "name": "goldilocks-fibonacci-full-0",
+      "samples": 2187,
+      "unknown_leaf": 52,
+      "origin_path_samples": 746,
+      "journal_path_samples": 92,
+      "summary_path_samples": 110,
+      "stop_reasons": {
+        "order": 2157,
+        "bounds": 30
+      }
+    }
+  ],
+  "exclusive_counts_reconcile": true,
+  "note": "inclusive percentages overlap; sampled PCs are statistical CPU attribution, not timings"
+}

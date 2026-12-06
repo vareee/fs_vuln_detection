@@ -1,0 +1,2039 @@
+{
+  "valid": true,
+  "binary_check": {
+    "expected_sha256": "2c02ccaf8926b16676ad5178ee195810b0c96056b91acc08c2e3e6ad36063d4d",
+    "status": "not_available",
+    "verification": "skipped"
+  },
+  "manifest_sha256": "4b966c6daebac818aeac38b2dcf02f13a7188b173845116841f6168fad1e0484",
+  "cases": 17,
+  "checks": [
+    "exact source allocation/content mapping",
+    "every slow result exact sorted union",
+    "fresh output allocation identities",
+    "only non-subset slow inputs",
+    "native and disabled zero trace",
+    "repeat identical semantic/allocation structure",
+    "FIFO fixed identity vs output-remapped identity vs semantic simulations"
+  ],
+  "results": [
+    {
+      "name": "00-baby-bear-fibonacci-12-full-r0",
+      "mode": "full",
+      "height": 4096,
+      "merge_calls": 245753,
+      "allocating_unions": 16384,
+      "unique_identity_pairs": 1,
+      "unique_semantic_pairs": 1,
+      "input_round_sets": [
+        [
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "identity_pair_frequency_top": [
+        [
+          [
+            0,
+            1
+          ],
+          16384
+        ]
+      ],
+      "semantic_pair_frequency": [
+        [
+          [
+            0,
+            1
+          ],
+          16384
+        ]
+      ],
+      "cache_simulations": [
+        {
+          "capacity": 1,
+          "key": "identity_fixed",
+          "hits": 16383,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 1,
+          "key": "identity_remapped",
+          "hits": 16383,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 1,
+          "key": "semantic",
+          "hits": 16383,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 4,
+          "key": "identity_fixed",
+          "hits": 16383,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 4,
+          "key": "identity_remapped",
+          "hits": 16383,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 4,
+          "key": "semantic",
+          "hits": 16383,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 16,
+          "key": "identity_fixed",
+          "hits": 16383,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 16,
+          "key": "identity_remapped",
+          "hits": 16383,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 16,
+          "key": "semantic",
+          "hits": 16383,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 64,
+          "key": "identity_fixed",
+          "hits": 16383,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 64,
+          "key": "identity_remapped",
+          "hits": 16383,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 64,
+          "key": "semantic",
+          "hits": 16383,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        }
+      ]
+    },
+    {
+      "name": "01-baby-bear-fibonacci-14-full-r0",
+      "mode": "full",
+      "height": 16384,
+      "merge_calls": 983033,
+      "allocating_unions": 65536,
+      "unique_identity_pairs": 1,
+      "unique_semantic_pairs": 1,
+      "input_round_sets": [
+        [
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "identity_pair_frequency_top": [
+        [
+          [
+            0,
+            1
+          ],
+          65536
+        ]
+      ],
+      "semantic_pair_frequency": [
+        [
+          [
+            0,
+            1
+          ],
+          65536
+        ]
+      ],
+      "cache_simulations": [
+        {
+          "capacity": 1,
+          "key": "identity_fixed",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 1,
+          "key": "identity_remapped",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 1,
+          "key": "semantic",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 4,
+          "key": "identity_fixed",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 4,
+          "key": "identity_remapped",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 4,
+          "key": "semantic",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 16,
+          "key": "identity_fixed",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 16,
+          "key": "identity_remapped",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 16,
+          "key": "semantic",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 64,
+          "key": "identity_fixed",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 64,
+          "key": "identity_remapped",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 64,
+          "key": "semantic",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        }
+      ]
+    },
+    {
+      "name": "02-baby-bear-preprocessing-12-full-r0",
+      "mode": "full",
+      "height": 4096,
+      "merge_calls": 229368,
+      "allocating_unions": 16384,
+      "unique_identity_pairs": 1,
+      "unique_semantic_pairs": 1,
+      "input_round_sets": [
+        [
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "identity_pair_frequency_top": [
+        [
+          [
+            0,
+            1
+          ],
+          16384
+        ]
+      ],
+      "semantic_pair_frequency": [
+        [
+          [
+            0,
+            1
+          ],
+          16384
+        ]
+      ],
+      "cache_simulations": [
+        {
+          "capacity": 1,
+          "key": "identity_fixed",
+          "hits": 16383,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 1,
+          "key": "identity_remapped",
+          "hits": 16383,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 1,
+          "key": "semantic",
+          "hits": 16383,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 4,
+          "key": "identity_fixed",
+          "hits": 16383,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 4,
+          "key": "identity_remapped",
+          "hits": 16383,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 4,
+          "key": "semantic",
+          "hits": 16383,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 16,
+          "key": "identity_fixed",
+          "hits": 16383,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 16,
+          "key": "identity_remapped",
+          "hits": 16383,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 16,
+          "key": "semantic",
+          "hits": 16383,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 64,
+          "key": "identity_fixed",
+          "hits": 16383,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 64,
+          "key": "identity_remapped",
+          "hits": 16383,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 64,
+          "key": "semantic",
+          "hits": 16383,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        }
+      ]
+    },
+    {
+      "name": "03-baby-bear-preprocessing-14-full-r0",
+      "mode": "full",
+      "height": 16384,
+      "merge_calls": 917496,
+      "allocating_unions": 65536,
+      "unique_identity_pairs": 1,
+      "unique_semantic_pairs": 1,
+      "input_round_sets": [
+        [
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "identity_pair_frequency_top": [
+        [
+          [
+            0,
+            1
+          ],
+          65536
+        ]
+      ],
+      "semantic_pair_frequency": [
+        [
+          [
+            0,
+            1
+          ],
+          65536
+        ]
+      ],
+      "cache_simulations": [
+        {
+          "capacity": 1,
+          "key": "identity_fixed",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 1,
+          "key": "identity_remapped",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 1,
+          "key": "semantic",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 4,
+          "key": "identity_fixed",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 4,
+          "key": "identity_remapped",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 4,
+          "key": "semantic",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 16,
+          "key": "identity_fixed",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 16,
+          "key": "identity_remapped",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 16,
+          "key": "semantic",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 64,
+          "key": "identity_fixed",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 64,
+          "key": "identity_remapped",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 64,
+          "key": "semantic",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        }
+      ]
+    },
+    {
+      "name": "04-goldilocks-fibonacci-12-full-r0",
+      "mode": "full",
+      "height": 4096,
+      "merge_calls": 245753,
+      "allocating_unions": 16384,
+      "unique_identity_pairs": 1,
+      "unique_semantic_pairs": 1,
+      "input_round_sets": [
+        [
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "identity_pair_frequency_top": [
+        [
+          [
+            0,
+            1
+          ],
+          16384
+        ]
+      ],
+      "semantic_pair_frequency": [
+        [
+          [
+            0,
+            1
+          ],
+          16384
+        ]
+      ],
+      "cache_simulations": [
+        {
+          "capacity": 1,
+          "key": "identity_fixed",
+          "hits": 16383,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 1,
+          "key": "identity_remapped",
+          "hits": 16383,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 1,
+          "key": "semantic",
+          "hits": 16383,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 4,
+          "key": "identity_fixed",
+          "hits": 16383,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 4,
+          "key": "identity_remapped",
+          "hits": 16383,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 4,
+          "key": "semantic",
+          "hits": 16383,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 16,
+          "key": "identity_fixed",
+          "hits": 16383,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 16,
+          "key": "identity_remapped",
+          "hits": 16383,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 16,
+          "key": "semantic",
+          "hits": 16383,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 64,
+          "key": "identity_fixed",
+          "hits": 16383,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 64,
+          "key": "identity_remapped",
+          "hits": 16383,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 64,
+          "key": "semantic",
+          "hits": 16383,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        }
+      ]
+    },
+    {
+      "name": "05-goldilocks-fibonacci-14-full-r0",
+      "mode": "full",
+      "height": 16384,
+      "merge_calls": 983033,
+      "allocating_unions": 65536,
+      "unique_identity_pairs": 1,
+      "unique_semantic_pairs": 1,
+      "input_round_sets": [
+        [
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "identity_pair_frequency_top": [
+        [
+          [
+            0,
+            1
+          ],
+          65536
+        ]
+      ],
+      "semantic_pair_frequency": [
+        [
+          [
+            0,
+            1
+          ],
+          65536
+        ]
+      ],
+      "cache_simulations": [
+        {
+          "capacity": 1,
+          "key": "identity_fixed",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 1,
+          "key": "identity_remapped",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 1,
+          "key": "semantic",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 4,
+          "key": "identity_fixed",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 4,
+          "key": "identity_remapped",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 4,
+          "key": "semantic",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 16,
+          "key": "identity_fixed",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 16,
+          "key": "identity_remapped",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 16,
+          "key": "semantic",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 64,
+          "key": "identity_fixed",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 64,
+          "key": "identity_remapped",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 64,
+          "key": "semantic",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        }
+      ]
+    },
+    {
+      "name": "06-goldilocks-preprocessing-12-full-r0",
+      "mode": "full",
+      "height": 4096,
+      "merge_calls": 229368,
+      "allocating_unions": 16384,
+      "unique_identity_pairs": 1,
+      "unique_semantic_pairs": 1,
+      "input_round_sets": [
+        [
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "identity_pair_frequency_top": [
+        [
+          [
+            0,
+            1
+          ],
+          16384
+        ]
+      ],
+      "semantic_pair_frequency": [
+        [
+          [
+            0,
+            1
+          ],
+          16384
+        ]
+      ],
+      "cache_simulations": [
+        {
+          "capacity": 1,
+          "key": "identity_fixed",
+          "hits": 16383,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 1,
+          "key": "identity_remapped",
+          "hits": 16383,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 1,
+          "key": "semantic",
+          "hits": 16383,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 4,
+          "key": "identity_fixed",
+          "hits": 16383,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 4,
+          "key": "identity_remapped",
+          "hits": 16383,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 4,
+          "key": "semantic",
+          "hits": 16383,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 16,
+          "key": "identity_fixed",
+          "hits": 16383,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 16,
+          "key": "identity_remapped",
+          "hits": 16383,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 16,
+          "key": "semantic",
+          "hits": 16383,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 64,
+          "key": "identity_fixed",
+          "hits": 16383,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 64,
+          "key": "identity_remapped",
+          "hits": 16383,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 64,
+          "key": "semantic",
+          "hits": 16383,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        }
+      ]
+    },
+    {
+      "name": "07-goldilocks-preprocessing-14-full-r0",
+      "mode": "full",
+      "height": 16384,
+      "merge_calls": 917496,
+      "allocating_unions": 65536,
+      "unique_identity_pairs": 1,
+      "unique_semantic_pairs": 1,
+      "input_round_sets": [
+        [
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "identity_pair_frequency_top": [
+        [
+          [
+            0,
+            1
+          ],
+          65536
+        ]
+      ],
+      "semantic_pair_frequency": [
+        [
+          [
+            0,
+            1
+          ],
+          65536
+        ]
+      ],
+      "cache_simulations": [
+        {
+          "capacity": 1,
+          "key": "identity_fixed",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 1,
+          "key": "identity_remapped",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 1,
+          "key": "semantic",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 4,
+          "key": "identity_fixed",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 4,
+          "key": "identity_remapped",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 4,
+          "key": "semantic",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 16,
+          "key": "identity_fixed",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 16,
+          "key": "identity_remapped",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 16,
+          "key": "semantic",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 64,
+          "key": "identity_fixed",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 64,
+          "key": "identity_remapped",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 64,
+          "key": "semantic",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        }
+      ]
+    },
+    {
+      "name": "08-koala-bear-fibonacci-12-full-r0",
+      "mode": "full",
+      "height": 4096,
+      "merge_calls": 245753,
+      "allocating_unions": 16384,
+      "unique_identity_pairs": 1,
+      "unique_semantic_pairs": 1,
+      "input_round_sets": [
+        [
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "identity_pair_frequency_top": [
+        [
+          [
+            0,
+            1
+          ],
+          16384
+        ]
+      ],
+      "semantic_pair_frequency": [
+        [
+          [
+            0,
+            1
+          ],
+          16384
+        ]
+      ],
+      "cache_simulations": [
+        {
+          "capacity": 1,
+          "key": "identity_fixed",
+          "hits": 16383,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 1,
+          "key": "identity_remapped",
+          "hits": 16383,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 1,
+          "key": "semantic",
+          "hits": 16383,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 4,
+          "key": "identity_fixed",
+          "hits": 16383,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 4,
+          "key": "identity_remapped",
+          "hits": 16383,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 4,
+          "key": "semantic",
+          "hits": 16383,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 16,
+          "key": "identity_fixed",
+          "hits": 16383,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 16,
+          "key": "identity_remapped",
+          "hits": 16383,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 16,
+          "key": "semantic",
+          "hits": 16383,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 64,
+          "key": "identity_fixed",
+          "hits": 16383,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 64,
+          "key": "identity_remapped",
+          "hits": 16383,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 64,
+          "key": "semantic",
+          "hits": 16383,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        }
+      ]
+    },
+    {
+      "name": "09-koala-bear-fibonacci-14-full-r0",
+      "mode": "full",
+      "height": 16384,
+      "merge_calls": 983033,
+      "allocating_unions": 65536,
+      "unique_identity_pairs": 1,
+      "unique_semantic_pairs": 1,
+      "input_round_sets": [
+        [
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "identity_pair_frequency_top": [
+        [
+          [
+            0,
+            1
+          ],
+          65536
+        ]
+      ],
+      "semantic_pair_frequency": [
+        [
+          [
+            0,
+            1
+          ],
+          65536
+        ]
+      ],
+      "cache_simulations": [
+        {
+          "capacity": 1,
+          "key": "identity_fixed",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 1,
+          "key": "identity_remapped",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 1,
+          "key": "semantic",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 4,
+          "key": "identity_fixed",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 4,
+          "key": "identity_remapped",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 4,
+          "key": "semantic",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 16,
+          "key": "identity_fixed",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 16,
+          "key": "identity_remapped",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 16,
+          "key": "semantic",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 64,
+          "key": "identity_fixed",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 64,
+          "key": "identity_remapped",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 64,
+          "key": "semantic",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        }
+      ]
+    },
+    {
+      "name": "10-koala-bear-preprocessing-12-full-r0",
+      "mode": "full",
+      "height": 4096,
+      "merge_calls": 229368,
+      "allocating_unions": 16384,
+      "unique_identity_pairs": 1,
+      "unique_semantic_pairs": 1,
+      "input_round_sets": [
+        [
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "identity_pair_frequency_top": [
+        [
+          [
+            0,
+            1
+          ],
+          16384
+        ]
+      ],
+      "semantic_pair_frequency": [
+        [
+          [
+            0,
+            1
+          ],
+          16384
+        ]
+      ],
+      "cache_simulations": [
+        {
+          "capacity": 1,
+          "key": "identity_fixed",
+          "hits": 16383,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 1,
+          "key": "identity_remapped",
+          "hits": 16383,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 1,
+          "key": "semantic",
+          "hits": 16383,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 4,
+          "key": "identity_fixed",
+          "hits": 16383,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 4,
+          "key": "identity_remapped",
+          "hits": 16383,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 4,
+          "key": "semantic",
+          "hits": 16383,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 16,
+          "key": "identity_fixed",
+          "hits": 16383,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 16,
+          "key": "identity_remapped",
+          "hits": 16383,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 16,
+          "key": "semantic",
+          "hits": 16383,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 64,
+          "key": "identity_fixed",
+          "hits": 16383,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 64,
+          "key": "identity_remapped",
+          "hits": 16383,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 64,
+          "key": "semantic",
+          "hits": 16383,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        }
+      ]
+    },
+    {
+      "name": "11-koala-bear-preprocessing-14-full-r0",
+      "mode": "full",
+      "height": 16384,
+      "merge_calls": 917496,
+      "allocating_unions": 65536,
+      "unique_identity_pairs": 1,
+      "unique_semantic_pairs": 1,
+      "input_round_sets": [
+        [
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "identity_pair_frequency_top": [
+        [
+          [
+            0,
+            1
+          ],
+          65536
+        ]
+      ],
+      "semantic_pair_frequency": [
+        [
+          [
+            0,
+            1
+          ],
+          65536
+        ]
+      ],
+      "cache_simulations": [
+        {
+          "capacity": 1,
+          "key": "identity_fixed",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 1,
+          "key": "identity_remapped",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 1,
+          "key": "semantic",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 4,
+          "key": "identity_fixed",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 4,
+          "key": "identity_remapped",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 4,
+          "key": "semantic",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 16,
+          "key": "identity_fixed",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 16,
+          "key": "identity_remapped",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 16,
+          "key": "semantic",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 64,
+          "key": "identity_fixed",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 64,
+          "key": "identity_remapped",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 64,
+          "key": "semantic",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        }
+      ]
+    },
+    {
+      "name": "12-baby-bear-fibonacci-12-native-r0",
+      "mode": "native",
+      "height": 4096,
+      "merge_calls": 0,
+      "allocating_unions": 0,
+      "unique_identity_pairs": 0,
+      "unique_semantic_pairs": 0,
+      "input_round_sets": [],
+      "identity_pair_frequency_top": [],
+      "semantic_pair_frequency": [],
+      "cache_simulations": [
+        {
+          "capacity": 1,
+          "key": "identity_fixed",
+          "hits": 0,
+          "misses": 0,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 1,
+          "key": "identity_remapped",
+          "hits": 0,
+          "misses": 0,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 1,
+          "key": "semantic",
+          "hits": 0,
+          "misses": 0,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 4,
+          "key": "identity_fixed",
+          "hits": 0,
+          "misses": 0,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 4,
+          "key": "identity_remapped",
+          "hits": 0,
+          "misses": 0,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 4,
+          "key": "semantic",
+          "hits": 0,
+          "misses": 0,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 16,
+          "key": "identity_fixed",
+          "hits": 0,
+          "misses": 0,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 16,
+          "key": "identity_remapped",
+          "hits": 0,
+          "misses": 0,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 16,
+          "key": "semantic",
+          "hits": 0,
+          "misses": 0,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 64,
+          "key": "identity_fixed",
+          "hits": 0,
+          "misses": 0,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 64,
+          "key": "identity_remapped",
+          "hits": 0,
+          "misses": 0,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 64,
+          "key": "semantic",
+          "hits": 0,
+          "misses": 0,
+          "policy": "FIFO/no hit promotion"
+        }
+      ]
+    },
+    {
+      "name": "13-baby-bear-fibonacci-14-native-r0",
+      "mode": "native",
+      "height": 16384,
+      "merge_calls": 0,
+      "allocating_unions": 0,
+      "unique_identity_pairs": 0,
+      "unique_semantic_pairs": 0,
+      "input_round_sets": [],
+      "identity_pair_frequency_top": [],
+      "semantic_pair_frequency": [],
+      "cache_simulations": [
+        {
+          "capacity": 1,
+          "key": "identity_fixed",
+          "hits": 0,
+          "misses": 0,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 1,
+          "key": "identity_remapped",
+          "hits": 0,
+          "misses": 0,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 1,
+          "key": "semantic",
+          "hits": 0,
+          "misses": 0,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 4,
+          "key": "identity_fixed",
+          "hits": 0,
+          "misses": 0,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 4,
+          "key": "identity_remapped",
+          "hits": 0,
+          "misses": 0,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 4,
+          "key": "semantic",
+          "hits": 0,
+          "misses": 0,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 16,
+          "key": "identity_fixed",
+          "hits": 0,
+          "misses": 0,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 16,
+          "key": "identity_remapped",
+          "hits": 0,
+          "misses": 0,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 16,
+          "key": "semantic",
+          "hits": 0,
+          "misses": 0,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 64,
+          "key": "identity_fixed",
+          "hits": 0,
+          "misses": 0,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 64,
+          "key": "identity_remapped",
+          "hits": 0,
+          "misses": 0,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 64,
+          "key": "semantic",
+          "hits": 0,
+          "misses": 0,
+          "policy": "FIFO/no hit promotion"
+        }
+      ]
+    },
+    {
+      "name": "14-baby-bear-fibonacci-12-disabled-r0",
+      "mode": "disabled",
+      "height": 4096,
+      "merge_calls": 0,
+      "allocating_unions": 0,
+      "unique_identity_pairs": 0,
+      "unique_semantic_pairs": 0,
+      "input_round_sets": [],
+      "identity_pair_frequency_top": [],
+      "semantic_pair_frequency": [],
+      "cache_simulations": [
+        {
+          "capacity": 1,
+          "key": "identity_fixed",
+          "hits": 0,
+          "misses": 0,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 1,
+          "key": "identity_remapped",
+          "hits": 0,
+          "misses": 0,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 1,
+          "key": "semantic",
+          "hits": 0,
+          "misses": 0,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 4,
+          "key": "identity_fixed",
+          "hits": 0,
+          "misses": 0,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 4,
+          "key": "identity_remapped",
+          "hits": 0,
+          "misses": 0,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 4,
+          "key": "semantic",
+          "hits": 0,
+          "misses": 0,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 16,
+          "key": "identity_fixed",
+          "hits": 0,
+          "misses": 0,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 16,
+          "key": "identity_remapped",
+          "hits": 0,
+          "misses": 0,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 16,
+          "key": "semantic",
+          "hits": 0,
+          "misses": 0,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 64,
+          "key": "identity_fixed",
+          "hits": 0,
+          "misses": 0,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 64,
+          "key": "identity_remapped",
+          "hits": 0,
+          "misses": 0,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 64,
+          "key": "semantic",
+          "hits": 0,
+          "misses": 0,
+          "policy": "FIFO/no hit promotion"
+        }
+      ]
+    },
+    {
+      "name": "15-baby-bear-fibonacci-14-disabled-r0",
+      "mode": "disabled",
+      "height": 16384,
+      "merge_calls": 0,
+      "allocating_unions": 0,
+      "unique_identity_pairs": 0,
+      "unique_semantic_pairs": 0,
+      "input_round_sets": [],
+      "identity_pair_frequency_top": [],
+      "semantic_pair_frequency": [],
+      "cache_simulations": [
+        {
+          "capacity": 1,
+          "key": "identity_fixed",
+          "hits": 0,
+          "misses": 0,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 1,
+          "key": "identity_remapped",
+          "hits": 0,
+          "misses": 0,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 1,
+          "key": "semantic",
+          "hits": 0,
+          "misses": 0,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 4,
+          "key": "identity_fixed",
+          "hits": 0,
+          "misses": 0,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 4,
+          "key": "identity_remapped",
+          "hits": 0,
+          "misses": 0,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 4,
+          "key": "semantic",
+          "hits": 0,
+          "misses": 0,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 16,
+          "key": "identity_fixed",
+          "hits": 0,
+          "misses": 0,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 16,
+          "key": "identity_remapped",
+          "hits": 0,
+          "misses": 0,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 16,
+          "key": "semantic",
+          "hits": 0,
+          "misses": 0,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 64,
+          "key": "identity_fixed",
+          "hits": 0,
+          "misses": 0,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 64,
+          "key": "identity_remapped",
+          "hits": 0,
+          "misses": 0,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 64,
+          "key": "semantic",
+          "hits": 0,
+          "misses": 0,
+          "policy": "FIFO/no hit promotion"
+        }
+      ]
+    },
+    {
+      "name": "16-baby-bear-fibonacci-14-full-r1",
+      "mode": "full",
+      "height": 16384,
+      "merge_calls": 983033,
+      "allocating_unions": 65536,
+      "unique_identity_pairs": 1,
+      "unique_semantic_pairs": 1,
+      "input_round_sets": [
+        [
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "identity_pair_frequency_top": [
+        [
+          [
+            0,
+            1
+          ],
+          65536
+        ]
+      ],
+      "semantic_pair_frequency": [
+        [
+          [
+            0,
+            1
+          ],
+          65536
+        ]
+      ],
+      "cache_simulations": [
+        {
+          "capacity": 1,
+          "key": "identity_fixed",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 1,
+          "key": "identity_remapped",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 1,
+          "key": "semantic",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 4,
+          "key": "identity_fixed",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 4,
+          "key": "identity_remapped",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 4,
+          "key": "semantic",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 16,
+          "key": "identity_fixed",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 16,
+          "key": "identity_remapped",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 16,
+          "key": "semantic",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 64,
+          "key": "identity_fixed",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 64,
+          "key": "identity_remapped",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        },
+        {
+          "capacity": 64,
+          "key": "semantic",
+          "hits": 65535,
+          "misses": 1,
+          "policy": "FIFO/no hit promotion"
+        }
+      ]
+    }
+  ],
+  "reviewer_script_sha256": "3645c040a6aed926877c521449e2adc06cbfc9e7a763b8d3c7682d45b75592db"
+}

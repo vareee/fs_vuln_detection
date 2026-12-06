@@ -1,5 +1,7 @@
 # Direct Plonky3 integration: allocation and folding diagnosis
 
+The current post-PCS CPU and allocation attribution is in [PCS_PROFILING.md](PCS_PROFILING.md).
+
 This report records the pre-optimization baseline. See
 [OPTIMIZATION.md](OPTIMIZATION.md) for the subsequent constant/label changes and comparison.
 

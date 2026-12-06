@@ -1,0 +1,1206 @@
+{
+  "all_patch_sha256": {
+    "0001-transcript-inspection.patch": "9e0b052b077119a1c4aad475fa50fb4ddf25af9ad4b40c7518a6cb94ce6e4899",
+    "0002-preprocessing-tests.patch": "a7084513c112f1194b6f4f7606eee5a828f36d8bd38123d120b397b5daf1545d",
+    "0003-field-tests.patch": "d9ff5f219c948792c137eb673be7491ae1ad53dffa0de99ec70fcd4ee2462380",
+    "0004-benchmarks.patch": "7a4abc605bf90754b87374dd4bd622ee465165ffdd867a2328f5bd1a5d1f5415",
+    "0005-profiling.patch": "f9eedd4809ca9f7a829aeeacb86faf91fa220d0bca6d9817e38bde5db92b5d98",
+    "0006-arithmetic-constants.patch": "d399a2db537cbbae5c52c0720fd15957ee32b121df66acdaa0453bacdeb64361",
+    "0007-disabled-overhead.patch": "3492dbc774f61db7e0bff3f23898004b53fd6191479a2ad98106396c3445b137",
+    "0008-scaling-measurements.patch": "d0dfd14e6dc8ea954b3d39fa6305e7ea509d1b1edb0ef1bfa422d4c076ede9e1",
+    "0009-mixed-height-inspection-test.patch": "6e020bbf55961af842faafb1846518d17e5a0d788c0207541e5a14a3eadb4412",
+    "0010-mixed-height-fault-test.patch": "73d7b2acf3c60b382a1cf5698304fbe842812bd83e5d2225200a2e69439bc066",
+    "0011-pcs-provenance.patch": "92fd3bbf18fd137f89cc0f0f6f7983ce189076152fb9933b5cd1906cf1111758",
+    "0012-pcs-arithmetic-fault-test.patch": "a44e0df10bc783b263f1a9f60a99bffaffb2f6fa4192bfaa06ad812055bf8155",
+    "0013-preprocessed-next-row-tests.patch": "74a613e4cda071ba227c42f7941ccfd0e715feb4612a3aec9270c8e55ee962a5",
+    "0014-parallel-validation.patch": "9b377c9660093b9be82e1bb2b2ce754e5449e3f500d1ef10e420e032b0c98c20",
+    "0015-parallel-transcript-tests.patch": "eeb3c4719d6b07902d63e8a0577f641352c930cd1a30b19e3a520ac062cac22a",
+    "0016-mixed-height-integration-test.patch": "07738180f4228d5e3527f94dcfb166ef6e3c68f0b716428ce4f02d37789164e4",
+    "0017-pcs-metadata-tests.patch": "ed1f37f19137bcc27554f9d432b326d2115f4a3f6917b03bf0021d9143c930aa",
+    "0018-pcs-profiling.patch": "c21852aedde98a168aeb79c2982afb540c2e2ef9a378290207a78c2b2c5ca61c"
+  },
+  "allowed_dependency_rebases": [
+    "challenger/Cargo.toml",
+    "fri/Cargo.toml",
+    "uni-stark/Cargo.toml"
+  ],
+  "base": "a21e3ed42905040ad49c519e402f018381c12d0c",
+  "canonical_asset_differences": [
+    {
+      "canonical_sha256": "910fbfc530e71bfefcce2fbb3a332040a0f70986fa3b48af31ac3ed509b8f763",
+      "kind": "different_package_asset",
+      "package_path": "integrations/plonky3/JOURNAL_LABELS.md",
+      "path": "uni-stark/JOURNAL_LABELS.md",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": "f6375ca2c87af07015ee391275ec4fb1c96a596a1f6db65f3e0658f8561e7d24"
+    },
+    {
+      "canonical_sha256": "8812d8f47f257dd8a3886e217bcffadf05a0eea5cc94c1679bbd8c11aaf386d6",
+      "kind": "different_package_asset",
+      "package_path": "integrations/plonky3/OWNED_ARITHMETIC.md",
+      "path": "uni-stark/OWNED_ARITHMETIC.md",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": "5464aaf3810a9bb5b4c51e4862f7d32e54690f1ef7dc1e05f22ff26bb94ad7a3"
+    },
+    {
+      "canonical_sha256": "782ba8ff2590e7400be036c313b76351ac5f23757677611c853166bf5854ddf3",
+      "kind": "different_package_asset",
+      "package_path": "integrations/plonky3/PCS_PROFILING.md",
+      "path": "uni-stark/PCS_PROFILING.md",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": "f6a2c49ff4507e154fce629d2c81ba0d10da43c59272d90ffabaecb7dd3c868d"
+    },
+    {
+      "canonical_sha256": "19a85a63b6c1ebe6c9c99b36db87ccb8e44012999f73953639e40a84c4aa58fb",
+      "kind": "different_package_asset",
+      "package_path": "integrations/plonky3/PERFORMANCE.md",
+      "path": "uni-stark/PERFORMANCE.md",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": "3baf4a58d68f6206b1757fb2aa3499fccaf06424713742aff6b55be9a071a3ce"
+    },
+    {
+      "canonical_sha256": "7f27a859aa9e4d1f65a1426d46a4c2c72c520e0b1a39c77ab70334063dcead54",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/ROUND_UNIONS.md",
+      "path": "uni-stark/ROUND_UNIONS.md",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "0c51469ac16a1c96cb018465fe9de2f4fa8dd43c1051ca1485821ce0af87b7c1",
+      "kind": "different_package_asset",
+      "package_path": "integrations/plonky3/SCALING.md",
+      "path": "uni-stark/SCALING.md",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": "6fd948e6ba9cc3d47a9146896f1e9091dad7bced1908776394c2d8eed738ca5a"
+    },
+    {
+      "canonical_sha256": "8e11f7124adf7586b650d926e92986075a6994c7293e900365e85cbba0e9fa88",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/SHA256SUMS",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/SHA256SUMS",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "e3c7770347ff47459d9922f2078fff4a0540df4c385be9bc53f1d6d5df7be49e",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/allocator-check.log",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/allocator-check.log",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "6865fc0b3de0f36145eb3635c1f39eead8247a6be6729332fb6f0d7aa6645a12",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/analysis.log",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/analysis.log",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "b167a50f233b5b0f05efb7f7a7f05d894cf77648ce410714462560fb49414124",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/analysis/analyze_scaling.sha256",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/analysis/analyze_scaling.sha256",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "67e3bd0ab629f94a91c114ef6361ecbdb48f20a66a840e6d9dfd2a509ac8281b",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/analysis/combined_summary.csv",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/analysis/combined_summary.csv",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "f6c9553aadcecbf2a8f3d5c515fb3d5827792abdb49dc07939220cef25d79c25",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/analysis/plots/fibonacci_prove_heap_scaling.pdf",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/analysis/plots/fibonacci_prove_heap_scaling.pdf",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "2c5272c9054ec2e54bcc4281e9ff139373bba3a039085263ccff6b0ea2c9775a",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/analysis/plots/fibonacci_prove_heap_scaling.png",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/analysis/plots/fibonacci_prove_heap_scaling.png",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "848e5a1c0f176b6860fa51936b978630210b0556d5c0ad325ddd13da1c050a7a",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/analysis/plots/fibonacci_prove_time_scaling.pdf",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/analysis/plots/fibonacci_prove_time_scaling.pdf",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "a0bc00e9d042c5532d7960944ea1df7f5c61671c4e57838a1306e0adc63ff759",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/analysis/plots/fibonacci_prove_time_scaling.png",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/analysis/plots/fibonacci_prove_time_scaling.png",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "a41a531be8bbe7c2118d6ad499014eb026408a85635dd5d9015cacf250e82cdf",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/analysis/plots/fibonacci_verify_heap_scaling.pdf",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/analysis/plots/fibonacci_verify_heap_scaling.pdf",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "f9959deaa4f15036635843e5a6200394cc7247e5903d0f320a5f2c36a6072dd1",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/analysis/plots/fibonacci_verify_heap_scaling.png",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/analysis/plots/fibonacci_verify_heap_scaling.png",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "3a3826a8ae4238b7af3c8467a18cd905149442b640440627efc7e44f549a92d8",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/analysis/plots/fibonacci_verify_time_scaling.pdf",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/analysis/plots/fibonacci_verify_time_scaling.pdf",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "e50cc141d5c031635a1349c92db273728674b27d7af188a3401207115a134b5e",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/analysis/plots/fibonacci_verify_time_scaling.png",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/analysis/plots/fibonacci_verify_time_scaling.png",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "3d1a8f46386d1a8608044b225b1342727c6c3f15540bff6e70ce6b1a8b8c2e5d",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/analysis/plots/preprocessing_prove_heap_scaling.pdf",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/analysis/plots/preprocessing_prove_heap_scaling.pdf",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "1ed2c77327d647f7ce5aa6a57a0facf7e276426d9f2c0a0ae08ad513ed7e8166",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/analysis/plots/preprocessing_prove_heap_scaling.png",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/analysis/plots/preprocessing_prove_heap_scaling.png",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "913e63b4b7ce11c9bb4b0f6ee08773bb318baa561a9c2d63b457bf6acba20169",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/analysis/plots/preprocessing_prove_time_scaling.pdf",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/analysis/plots/preprocessing_prove_time_scaling.pdf",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "282ddbc0c9ae5676b907be0d485f1b29be3950a7458abaf3beafdb31ea100be7",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/analysis/plots/preprocessing_prove_time_scaling.png",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/analysis/plots/preprocessing_prove_time_scaling.png",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "e8bf2e79dc8a15d2f54d13db2cebdd95477bf7c034581bd7e924caded4c470cf",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/analysis/plots/preprocessing_verify_heap_scaling.pdf",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/analysis/plots/preprocessing_verify_heap_scaling.pdf",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "068d5e95b24a01ea54f4e40acfecfa1fb7e9a177c485d16b818b1ddf3203ef8c",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/analysis/plots/preprocessing_verify_heap_scaling.png",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/analysis/plots/preprocessing_verify_heap_scaling.png",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "16026a171acbcff036f83f53e44cfad1acc8b3755f0c60ded50d504fdb6c6b78",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/analysis/plots/preprocessing_verify_time_scaling.pdf",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/analysis/plots/preprocessing_verify_time_scaling.pdf",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "2d5bf89f3e6ec4f392580a200ce31b3586cd425890b15274bf1b3140553d6a68",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/analysis/plots/preprocessing_verify_time_scaling.png",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/analysis/plots/preprocessing_verify_time_scaling.png",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "85754347effe8e1a430ec6a973d0c14963c7e85fa3388be50d92912ac13be5d7",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/analysis/summary.json",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/analysis/summary.json",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "26d251d3ba6f1cd38fc6694e174f09e1ec02ab58f462bff3490603332c80d088",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/analyze.py",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/analyze.py",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "d90b5bd1d6c10b33561fe81a32b369b7c6f4d82ec2250bc5c9e3bda05512c5e9",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/analyze_scaling.py",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/analyze_scaling.py",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "86bab8d90758ab608bef56df2c51848b5e1dad7dd447f968c33d18ce091218ba",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/blowup.log",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/blowup.log",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "038e49cac36c1d0d7bb9a8417221e34558d0f7c1654dbe6114b8e2549444b2b4",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/blowup/case_manifest.json",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/blowup/case_manifest.json",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "3e1472901baf5f5febb26a03dc437d80f6b1ca3a4a28f671ee30ee3e2461870a",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/blowup/environment.json",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/blowup/environment.json",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "08d6a1475d12a210847e2b63c951f1dc73f5da4c85519e110d4ab8de038f5a2b",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/blowup/samples.jsonl",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/blowup/samples.jsonl",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "796a1d720a5aa34d18f6528e81e282296c4918fac243a91fc398da8a40a57962",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/blowup/source_sha256.json",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/blowup/source_sha256.json",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "32b5427b58b7e82baf5c683e38b37491bfa741db34ab081b71724156cf4824b9",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/blowup/stderr.log",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/blowup/stderr.log",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "b5fc6548d87737876caacb38d1b22d2708697a64c22e41bd7af3540fba7e13fb",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/blowup/summary.csv",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/blowup/summary.csv",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "48b9c46ed528aa9373f274414cbbcd3643f8f9389350737edcfb3f33bb96f393",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/build-provenance.json",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/build-provenance.json",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "42be924a479b2a9f703e00efac9e1d298cf7cd288779ee8b7c69f28d6218664a",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/build.jsonl",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/build.jsonl",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "e07ed1c4059cd1677bb47f50be13ef43bcc6f946691783614fe02d5968c802b5",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/build.log",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/build.log",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "7dd66ba772ff412592816751af352e8ba30a9face655cf53a64297cc24154266",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/build.py",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/build.py",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "ca06b53a005812fa13006dadb7b07a61e6d8dd5bebfa18e9750edcbd1cecaae6",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/clippy.log",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/clippy.log",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "7032c53a274b5511eb291ba48d841057dbdf4236110bd59b8dddc64a0bc04f97",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/confirm.py",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/confirm.py",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "a4067f808ed6550a692e917e0d52959cc7d0554c05f5d6a52d7b884a3d3b2ac8",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/confirmation.log",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/confirmation.log",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "f8b8d1097c89fa2f400a7a734e4af53641ba98923d6f70433e25b90e5e8fcc6a",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/confirmation/samples.jsonl",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/confirmation/samples.jsonl",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "b351dba767865c57c535fda6bc85c03e1d0da4ce6505c7248eaaef42d2d010a2",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/confirmation/stderr.log",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/confirmation/stderr.log",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "82728bdc1686196de3f6e6002510cf6811267a8891bca85ef9889457bb0d1a08",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/confirmation/summary.json",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/confirmation/summary.json",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "57108879986b3e5a8d780a1af26f8f86b9b4c2614b50140198b7fc4eb40ef6ce",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/final_poly.log",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/final_poly.log",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "3bd2f0c54203abb7f7c06ea593a1306eea2c7789f3a57b55eb7f016c3819a16a",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/final_poly/case_manifest.json",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/final_poly/case_manifest.json",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "3d7b9494e8f967471474eca73afb431c4ef833f9fff6c780d97446b50dfffd7b",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/final_poly/environment.json",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/final_poly/environment.json",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "9981bca0441251bbc2d5adf4364d040fb3dd5f80231d125faaecab590766e441",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/final_poly/samples.jsonl",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/final_poly/samples.jsonl",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "796a1d720a5aa34d18f6528e81e282296c4918fac243a91fc398da8a40a57962",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/final_poly/source_sha256.json",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/final_poly/source_sha256.json",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "3564ce78d0be63c7fcefffb128c5bf9ef973c184c840ab5523d54496f39cd3b4",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/final_poly/stderr.log",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/final_poly/stderr.log",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "365040f805e16a36aceb0f403b038c7b618725fe699c81de2a829f27bc9410aa",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/final_poly/summary.csv",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/final_poly/summary.csv",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "7863451614bc3e03379486328668d4099acd04d0ca13802b8000757dd32c1f10",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/provenance.json",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/provenance.json",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "9695be05f653f135f736a9ed1d20cfd510e414c6373a2a473407fab70e36f019",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/queries.log",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/queries.log",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "e09d42f6bd3fd638a3ffdd71c0ec29969c33aaed6d7c83fe535c54bb50430538",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/queries/case_manifest.json",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/queries/case_manifest.json",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "f282b06b34f8627850da1d5dc9fd9ebc39628c4f4228a40bd3f1c038976660d0",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/queries/environment.json",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/queries/environment.json",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "7b012440e19e0f194f11db3a0b56cb333ad45dea46f643f6a636515748f2d1ce",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/queries/samples.jsonl",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/queries/samples.jsonl",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "796a1d720a5aa34d18f6528e81e282296c4918fac243a91fc398da8a40a57962",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/queries/source_sha256.json",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/queries/source_sha256.json",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "737a002ebaa132688299c7b21084479ae686cdbb3659f13fdb715497c480850e",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/queries/stderr.log",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/queries/stderr.log",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "07bf989019150234eae0ac8b617812dfdd93ec56554458e3c4a98ae5e054c36f",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/queries/summary.csv",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/queries/summary.csv",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "a5270837b154b904a7a5f38cc95bb8c9bff3e4fbbee4c74c52a44b37d3872c60",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/report.py",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/report.py",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "9a7277ed040c1cda4a3d1d56b7dab9cb52907a146f8762d76e49782e9f133e24",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/run-provenance.json",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/run-provenance.json",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "fcf68ce477e4ca065c456e1db7e4b89cb04f8dd2edd4cd4251065c5f4e22feb1",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/run.py",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/run.py",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "f3db81b3e5e246a91f83fe40f18c63c7267d113c6b435ae3f70585b72193ecb0",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/size_arity.log",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/size_arity.log",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "9b43d102bc68d90e341807f5cc12a557f0fd3f618b6d36a3894f3f172e723831",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/size_arity/case_manifest.json",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/size_arity/case_manifest.json",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "4bfbe9c33291e24df03763a3517664ca885088a5c2a7c55688b66896b1c6f921",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/size_arity/environment.json",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/size_arity/environment.json",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "1b2deb3d302e77e09c7bb813e866f6c5e397898a87892750ae410741d2a6fd06",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/size_arity/samples.jsonl",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/size_arity/samples.jsonl",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "796a1d720a5aa34d18f6528e81e282296c4918fac243a91fc398da8a40a57962",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/size_arity/source_sha256.json",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/size_arity/source_sha256.json",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "63abce6fab08092a6dd99cd8f3ba97609901e7de41161eaa80d34d9f8da8abb9",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/size_arity/stderr.log",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/size_arity/stderr.log",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "35aa90216b0711f3932e18b1575e59639073ced60d767578af044ab5dafe538b",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/size_arity/summary.csv",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/size_arity/summary.csv",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "e0c04f4709625e965769e46f44df8675f48e791aa9eae1f2afa4fcc2cbf47303",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/smoke.json",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/smoke.json",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "55b1318d5101f3aab00fd778338700fee11b56304579ef748031dfef54e83812",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/smoke.log",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/smoke.log",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "29743ab3e691a2c00a017a4cd39954e7a061cf8bfcf8cf7ddc0f147d8618cffd",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-pcs-scaling-2026-12-05/source-audit.json",
+      "path": "uni-stark/measurements/fs-pcs-scaling-2026-12-05/source-audit.json",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "be83b9ea60651d8411c768a19491bba6148d65becda95f8f0f5601071d276adb",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-round-union-2026-12-06/README.md",
+      "path": "uni-stark/measurements/fs-round-union-2026-12-06/README.md",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "70f7022c53dc9180fb807efb70b662bb1f2e8fc97797322b1b958919d7f45b32",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-round-union-2026-12-06/SHA256SUMS",
+      "path": "uni-stark/measurements/fs-round-union-2026-12-06/SHA256SUMS",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "d588977056cd2f19febeb545fdd9c479375e502d092ed59d8f9f3f2adae3ca67",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-round-union-2026-12-06/analyze_union_trace.py",
+      "path": "uni-stark/measurements/fs-round-union-2026-12-06/analyze_union_trace.py",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "021e4233ca209a69d5180685074f0bed8c6dbb74cd3e71204e8fffd8539e4ef8",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-round-union-2026-12-06/build_trace.py",
+      "path": "uni-stark/measurements/fs-round-union-2026-12-06/build_trace.py",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "4af758baf5d62cf5ebdebe727411200dc43fabcd8d4212206b30f4969fcf2139",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-round-union-2026-12-06/collect_trace.py",
+      "path": "uni-stark/measurements/fs-round-union-2026-12-06/collect_trace.py",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "8b3d212b6658dd7899affa47a84355e25cf91d6ab9ec53dd89af2b2262274bc5",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-round-union-2026-12-06/core-before.json",
+      "path": "uni-stark/measurements/fs-round-union-2026-12-06/core-before.json",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "80ffb035bb6c4c91ab50988789e864d765ddb90ca3216d87d6a2c20f49a78141",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-round-union-2026-12-06/cost-assessment.md",
+      "path": "uni-stark/measurements/fs-round-union-2026-12-06/cost-assessment.md",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "6efdbadbc9ec0149a8281ca7aae4d20df506dad5710da49f1823b53dcae4e8e8",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-round-union-2026-12-06/cost-review.md",
+      "path": "uni-stark/measurements/fs-round-union-2026-12-06/cost-review.md",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "915135f418dcd4b9a0c633847ce56836147725fefeee91599c2514b3f1d5683e",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-round-union-2026-12-06/design-review.md",
+      "path": "uni-stark/measurements/fs-round-union-2026-12-06/design-review.md",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "68c3821f0b3249050d2fe77f68eaeef4254048839b338c90c9ea89c25f25ebed",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-round-union-2026-12-06/independent-cost-audit.json",
+      "path": "uni-stark/measurements/fs-round-union-2026-12-06/independent-cost-audit.json",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "43777313f4db535a5556a0496b05a2798267dc76bc0cb372e47f7ac4dc217faf",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-round-union-2026-12-06/independent-cost-audit.strict.json",
+      "path": "uni-stark/measurements/fs-round-union-2026-12-06/independent-cost-audit.strict.json",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "b4c888f3111a8ba7e1436f128e761043982e3dd422b33f0f8c900bcce594cafb",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-round-union-2026-12-06/independent-trace-audit.json",
+      "path": "uni-stark/measurements/fs-round-union-2026-12-06/independent-trace-audit.json",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "0cacaca61ef566f9538482a3eab39c5ed6c38ac4732d33db011c2bac2836dbbe",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-round-union-2026-12-06/independent-trace-audit.strict.json",
+      "path": "uni-stark/measurements/fs-round-union-2026-12-06/independent-trace-audit.strict.json",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "4ebb3c667f6943e599591d8e34728c7e968b5f695e2fa795e89db1af25f638eb",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-round-union-2026-12-06/microbench.log",
+      "path": "uni-stark/measurements/fs-round-union-2026-12-06/microbench.log",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "92ceb07e1e13d6c43ea281bd9ec1c85831ae46e38a5ee814b77d4fb19b7c64a7",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-round-union-2026-12-06/microbench/environment.json",
+      "path": "uni-stark/measurements/fs-round-union-2026-12-06/microbench/environment.json",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "cb7b37bbe1d6ef662ca99ebe3421f75795ff5e121149f1253154f9a23c79f7e5",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-round-union-2026-12-06/microbench/samples.jsonl",
+      "path": "uni-stark/measurements/fs-round-union-2026-12-06/microbench/samples.jsonl",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-round-union-2026-12-06/microbench/stderr.log",
+      "path": "uni-stark/measurements/fs-round-union-2026-12-06/microbench/stderr.log",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "a2b2fd28cb09792f9f5a5a5327f1414ac6183c0534b1bf608ee56b07e280e3e0",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-round-union-2026-12-06/microbench/summary.csv",
+      "path": "uni-stark/measurements/fs-round-union-2026-12-06/microbench/summary.csv",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "79dae8492fe8958002ca7f4d2787d27f08ab7927be20aef124696a6db9b20107",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-round-union-2026-12-06/microbench/validation.json",
+      "path": "uni-stark/measurements/fs-round-union-2026-12-06/microbench/validation.json",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "64a986bafc570cc06914ac021fc4979181d11e931e20581d4fdf5cb380c44541",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-round-union-2026-12-06/plonky3-before.json",
+      "path": "uni-stark/measurements/fs-round-union-2026-12-06/plonky3-before.json",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "d754e60f60a1c2a6599bc1dedfd9a0861bfaac87300b907b260125de48d8bcbb",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-round-union-2026-12-06/prepare_trace.py",
+      "path": "uni-stark/measurements/fs-round-union-2026-12-06/prepare_trace.py",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "74d7c87e59151a4064b08f514c97d97235c6f4f4c30000aef45e26b7dfafccd8",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-round-union-2026-12-06/run_union_microbench.original.py",
+      "path": "uni-stark/measurements/fs-round-union-2026-12-06/run_union_microbench.original.py",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "f675f03af4d3d28cf64edc5b96f05e0e075a78e08ca5624267e3325d1008f9e8",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-round-union-2026-12-06/run_union_microbench.py",
+      "path": "uni-stark/measurements/fs-round-union-2026-12-06/run_union_microbench.py",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "f638eae6844db283c4be71071be8029616c7e568fe2ae95b1efbcd25cffe20fa",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-round-union-2026-12-06/simulation.log",
+      "path": "uni-stark/measurements/fs-round-union-2026-12-06/simulation.log",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "83e408676ac17c061c2d84ca570e0be8538c1431c5f57ac0f38d15b5d24e2450",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-round-union-2026-12-06/simulation/cases.json",
+      "path": "uni-stark/measurements/fs-round-union-2026-12-06/simulation/cases.json",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "b966f6783be5294ca3ab48ec0c3763c2796379b8b05446e06b60ea590ed2b57a",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-round-union-2026-12-06/simulation/simulation.csv",
+      "path": "uni-stark/measurements/fs-round-union-2026-12-06/simulation/simulation.csv",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "8948fdb55d8c0bc127ce45a8bcce059a2ca1c95e6011483aa56449562c74b9b4",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-round-union-2026-12-06/simulation/simulation.json",
+      "path": "uni-stark/measurements/fs-round-union-2026-12-06/simulation/simulation.json",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "60b86ad0a07ccf491b4885406a743674733debc27eebb89870160f6b92610c89",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-round-union-2026-12-06/simulation/validation.json",
+      "path": "uni-stark/measurements/fs-round-union-2026-12-06/simulation/validation.json",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "0c43d5a9191cf54d5533b3991911b9f926a6aed60af18a7f14dc5067f0356107",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-round-union-2026-12-06/trace-build-driver.log",
+      "path": "uni-stark/measurements/fs-round-union-2026-12-06/trace-build-driver.log",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "4f30e3caef80e4c325c859685606dcbf0004e23ca99f1892c1fe5b441ef82517",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-round-union-2026-12-06/trace-build-provenance.json",
+      "path": "uni-stark/measurements/fs-round-union-2026-12-06/trace-build-provenance.json",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "051f694d9708921781bf9250b08df3f9b0cf80afeca52dd5b2e1c96d36dcc896",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-round-union-2026-12-06/trace-build.jsonl",
+      "path": "uni-stark/measurements/fs-round-union-2026-12-06/trace-build.jsonl",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "f2c5a5917cd67413457f86d57d402d2191f9e4e002c12b0e3d5733003f202b65",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-round-union-2026-12-06/trace-build.log",
+      "path": "uni-stark/measurements/fs-round-union-2026-12-06/trace-build.log",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "53a3abeb479afef117e71f255d1564099dd1e609ed92325ca35dd9b133e0e7d2",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-round-union-2026-12-06/trace-collection.log",
+      "path": "uni-stark/measurements/fs-round-union-2026-12-06/trace-collection.log",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "e41aff05a49bb193c72f783a42ac10403925979ba7806bf059012814485f1d6d",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-round-union-2026-12-06/trace-instrumentation.patch",
+      "path": "uni-stark/measurements/fs-round-union-2026-12-06/trace-instrumentation.patch",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "4b966c6daebac818aeac38b2dcf02f13a7188b173845116841f6168fad1e0484",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-round-union-2026-12-06/trace-manifest.json",
+      "path": "uni-stark/measurements/fs-round-union-2026-12-06/trace-manifest.json",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "1c64eeb3b27e10229ae8ca13fe9eb037829810ddcf9794b1f3941e45d942db62",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-round-union-2026-12-06/trace-preparation.log",
+      "path": "uni-stark/measurements/fs-round-union-2026-12-06/trace-preparation.log",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "f9fc69903f1de123eb3d7faa531b6f641eea7bbe9b3e05a522ab6ca4a333b6d9",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-round-union-2026-12-06/trace-review.md",
+      "path": "uni-stark/measurements/fs-round-union-2026-12-06/trace-review.md",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "c2fc488473b82556f3fd3cf0ada51bf473c4241e38c6a4cfcb56154e438a995d",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-round-union-2026-12-06/trace-selfcheck-output/allocation_table.csv",
+      "path": "uni-stark/measurements/fs-round-union-2026-12-06/trace-selfcheck-output/allocation_table.csv",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "ed9b04b0c8bee3a378bb29fe1feedf49854d649e0e900fad90b5e122b36271a9",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-round-union-2026-12-06/trace-selfcheck-output/content_table.csv",
+      "path": "uni-stark/measurements/fs-round-union-2026-12-06/trace-selfcheck-output/content_table.csv",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "3bf85f94968b2d9ae2a6994384b0da045144c98dc8e5cc726895cbc1619d333c",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-round-union-2026-12-06/trace-selfcheck-output/counters.csv",
+      "path": "uni-stark/measurements/fs-round-union-2026-12-06/trace-selfcheck-output/counters.csv",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "cc0ee5dcfb6a8fad4784c3bf71db7831cd490ba9ec149722c3789a3e9f562a7e",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-round-union-2026-12-06/trace-selfcheck-output/union_events.csv",
+      "path": "uni-stark/measurements/fs-round-union-2026-12-06/trace-selfcheck-output/union_events.csv",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "430df4adf4bd04468162172207a50979d7874229f234ae4d53f4d8f1c1809787",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-round-union-2026-12-06/trace-selfcheck.log",
+      "path": "uni-stark/measurements/fs-round-union-2026-12-06/trace-selfcheck.log",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "113226684d7cf34d9f06a9edeed540afd6e08dc87cff8e25939ba717e7e7948c",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-round-union-2026-12-06/trace-source-bundle.json",
+      "path": "uni-stark/measurements/fs-round-union-2026-12-06/trace-source-bundle.json",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "557a28804d19280e537ef3696e879e76f51a130683215e79e4514d5182d25410",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-round-union-2026-12-06/trace_sources/core/lib.rs",
+      "path": "uni-stark/measurements/fs-round-union-2026-12-06/trace_sources/core/lib.rs",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "2f42e6e964577e61482e586aa29b8fdab35e2d6bf2eaf06ac63fa43a34f076bd",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-round-union-2026-12-06/trace_sources/core/round_union_probe.rs",
+      "path": "uni-stark/measurements/fs-round-union-2026-12-06/trace_sources/core/round_union_probe.rs",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "1a727a13b453a5f53898c84b0276d5fcb92707dd1c5e737775948ee85d2a70c9",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-round-union-2026-12-06/trace_sources/core/transcript.rs",
+      "path": "uni-stark/measurements/fs-round-union-2026-12-06/trace_sources/core/transcript.rs",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "359809ee1305ce671ea6c6f696f16439a1591ba964182d2e72ef872403c37645",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-round-union-2026-12-06/trace_sources/plonky3/uni-stark/benches/inspection_time.rs",
+      "path": "uni-stark/measurements/fs-round-union-2026-12-06/trace_sources/plonky3/uni-stark/benches/inspection_time.rs",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "7f0df021c67f3a15eb939917c286a19c6630777f386988f0e4ab552b6fb5ad3d",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-round-union-2026-12-06/traces.tar.gz",
+      "path": "uni-stark/measurements/fs-round-union-2026-12-06/traces.tar.gz",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "4314251b5f02cb6a6a77330fbb77efe62d3c68d07a8648caeb1530e8310f132a",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-round-union-2026-12-06/transcript.before.rs",
+      "path": "uni-stark/measurements/fs-round-union-2026-12-06/transcript.before.rs",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "f5413255ae8ad3b486f9b57985876af7bd0d10d42ce3903d3c54dab26b135724",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-round-union-2026-12-06/union_microbench.rs",
+      "path": "uni-stark/measurements/fs-round-union-2026-12-06/union_microbench.rs",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "a3fce79ac80c8f6609be4860046bfa1f6170cd249193b16bcc93d43d60b95e02",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-round-union-2026-12-06/verify_union_cost.py",
+      "path": "uni-stark/measurements/fs-round-union-2026-12-06/verify_union_cost.py",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "5a493366b5856200132511c64b77f7ab577d69da372730fedf4659ce2783eef5",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-round-union-2026-12-06/verify_union_cost.strict.py",
+      "path": "uni-stark/measurements/fs-round-union-2026-12-06/verify_union_cost.strict.py",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "3645c040a6aed926877c521449e2adc06cbfc9e7a763b8d3c7682d45b75592db",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-round-union-2026-12-06/verify_union_trace.py",
+      "path": "uni-stark/measurements/fs-round-union-2026-12-06/verify_union_trace.py",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    },
+    {
+      "canonical_sha256": "067a86a7971675b4681a74c16c9b4a9d23a5048d32a99171af23a3da09a3544e",
+      "kind": "absent_from_working_plonky3",
+      "package_path": "integrations/plonky3/measurements/fs-round-union-2026-12-06/verify_union_trace.strict.py",
+      "path": "uni-stark/measurements/fs-round-union-2026-12-06/verify_union_trace.strict.py",
+      "reproduced_from_canonical_package": true,
+      "working_plonky3_sha256": null
+    }
+  ],
+  "canonical_assets_checked": 568,
+  "cargo_lock_reproduced": true,
+  "exact_files_checked": 1708,
+  "expected_files_checked": 1711,
+  "measurement_assets_checked": 554,
+  "mechanism_runtime_sha256": "4314251b5f02cb6a6a77330fbb77efe62d3c68d07a8648caeb1530e8310f132a",
+  "network_protocols_disabled": true,
+  "no_builds_or_commits": true,
+  "old_patches_unchanged": 18,
+  "original_heads_unchanged": {
+    "core": "5cfccc82ba96d678aabae980b6479ec9dccae76f",
+    "plonky3": "7607d4717ec00d72958a17b8e48ac6482dc5103c"
+  },
+  "original_worktrees_unchanged_during_validation": true,
+  "patches": 18,
+  "prepare_sha256": "46faa383feba9f23adb6ef44f75f16b1abcd6d5b22ed18db5e0ec28520ef4585",
+  "reports": [
+    "PERFORMANCE.md",
+    "PROFILING.md",
+    "OPTIMIZATION.md",
+    "JOURNAL.md",
+    "JOURNAL_SPEED.md",
+    "DISABLED.md",
+    "FULL.md",
+    "SCALING.md",
+    "PCS_PERFORMANCE.md",
+    "PCS_PROFILING.md",
+    "OWNED_ARITHMETIC.md",
+    "JOURNAL_LABELS.md",
+    "ROUND_UNIONS.md"
+  ],
+  "runtime_change_expected": false,
+  "runtime_preservation": {
+    "core": {
+      "all_preexisting_files_checked": 794,
+      "all_working_files_unchanged": false,
+      "changed_existing_documentation": {
+        "README.md": {
+          "before_sha256": "25b3b3bf5a1b9263dbdfebdf1ef49ab969a151064241cac5e85076a716f6a7ff",
+          "current_sha256": "f69466f3f660b0fdfaefc9613ac179c15b523aff5d7b2cdaa54be580476f391a"
+        },
+        "integrations/plonky3/JOURNAL_LABELS.md": {
+          "before_sha256": "f6375ca2c87af07015ee391275ec4fb1c96a596a1f6db65f3e0658f8561e7d24",
+          "current_sha256": "910fbfc530e71bfefcce2fbb3a332040a0f70986fa3b48af31ac3ed509b8f763"
+        },
+        "integrations/plonky3/PCS_PROFILING.md": {
+          "before_sha256": "f6a2c49ff4507e154fce629d2c81ba0d10da43c59272d90ffabaecb7dd3c868d",
+          "current_sha256": "782ba8ff2590e7400be036c313b76351ac5f23757677611c853166bf5854ddf3"
+        },
+        "integrations/plonky3/README.md": {
+          "before_sha256": "e3230b14ace85d2abeb01f56b2c3d0f042851ce03dee777b971f7f0268acef0d",
+          "current_sha256": "cee08e0ce6c0b509332de96a8c8d33657311d543f0eba13fc7210e164eb4f8ab"
+        },
+        "integrations/plonky3/prepare.py": {
+          "before_sha256": "ff587ea500046551737b0669750161add1caa24d1ffb12475a47b6b6c8037681",
+          "current_sha256": "46faa383feba9f23adb6ef44f75f16b1abcd6d5b22ed18db5e0ec28520ef4585"
+        }
+      },
+      "head": "5cfccc82ba96d678aabae980b6479ec9dccae76f",
+      "new_archived_diagnostic_rust": [
+        "integrations/plonky3/measurements/fs-round-union-2026-12-06/trace_sources/core/lib.rs",
+        "integrations/plonky3/measurements/fs-round-union-2026-12-06/trace_sources/core/round_union_probe.rs",
+        "integrations/plonky3/measurements/fs-round-union-2026-12-06/trace_sources/core/transcript.rs",
+        "integrations/plonky3/measurements/fs-round-union-2026-12-06/trace_sources/plonky3/uni-stark/benches/inspection_time.rs",
+        "integrations/plonky3/measurements/fs-round-union-2026-12-06/transcript.before.rs",
+        "integrations/plonky3/measurements/fs-round-union-2026-12-06/union_microbench.rs"
+      ],
+      "new_files": [
+        "integrations/plonky3/ROUND_UNIONS.md",
+        "integrations/plonky3/measurements/fs-round-union-2026-12-06/README.md",
+        "integrations/plonky3/measurements/fs-round-union-2026-12-06/SHA256SUMS",
+        "integrations/plonky3/measurements/fs-round-union-2026-12-06/analyze_union_trace.py",
+        "integrations/plonky3/measurements/fs-round-union-2026-12-06/build_trace.py",
+        "integrations/plonky3/measurements/fs-round-union-2026-12-06/collect_trace.py",
+        "integrations/plonky3/measurements/fs-round-union-2026-12-06/core-before.json",
+        "integrations/plonky3/measurements/fs-round-union-2026-12-06/cost-assessment.md",
+        "integrations/plonky3/measurements/fs-round-union-2026-12-06/cost-review.md",
+        "integrations/plonky3/measurements/fs-round-union-2026-12-06/design-review.md",
+        "integrations/plonky3/measurements/fs-round-union-2026-12-06/independent-cost-audit.json",
+        "integrations/plonky3/measurements/fs-round-union-2026-12-06/independent-cost-audit.strict.json",
+        "integrations/plonky3/measurements/fs-round-union-2026-12-06/independent-trace-audit.json",
+        "integrations/plonky3/measurements/fs-round-union-2026-12-06/independent-trace-audit.strict.json",
+        "integrations/plonky3/measurements/fs-round-union-2026-12-06/microbench.log",
+        "integrations/plonky3/measurements/fs-round-union-2026-12-06/microbench/environment.json",
+        "integrations/plonky3/measurements/fs-round-union-2026-12-06/microbench/samples.jsonl",
+        "integrations/plonky3/measurements/fs-round-union-2026-12-06/microbench/stderr.log",
+        "integrations/plonky3/measurements/fs-round-union-2026-12-06/microbench/summary.csv",
+        "integrations/plonky3/measurements/fs-round-union-2026-12-06/microbench/validation.json",
+        "integrations/plonky3/measurements/fs-round-union-2026-12-06/plonky3-before.json",
+        "integrations/plonky3/measurements/fs-round-union-2026-12-06/prepare_trace.py",
+        "integrations/plonky3/measurements/fs-round-union-2026-12-06/run_union_microbench.original.py",
+        "integrations/plonky3/measurements/fs-round-union-2026-12-06/run_union_microbench.py",
+        "integrations/plonky3/measurements/fs-round-union-2026-12-06/simulation.log",
+        "integrations/plonky3/measurements/fs-round-union-2026-12-06/simulation/cases.json",
+        "integrations/plonky3/measurements/fs-round-union-2026-12-06/simulation/simulation.csv",
+        "integrations/plonky3/measurements/fs-round-union-2026-12-06/simulation/simulation.json",
+        "integrations/plonky3/measurements/fs-round-union-2026-12-06/simulation/validation.json",
+        "integrations/plonky3/measurements/fs-round-union-2026-12-06/trace-build-driver.log",
+        "integrations/plonky3/measurements/fs-round-union-2026-12-06/trace-build-provenance.json",
+        "integrations/plonky3/measurements/fs-round-union-2026-12-06/trace-build.jsonl",
+        "integrations/plonky3/measurements/fs-round-union-2026-12-06/trace-build.log",
+        "integrations/plonky3/measurements/fs-round-union-2026-12-06/trace-collection.log",
+        "integrations/plonky3/measurements/fs-round-union-2026-12-06/trace-instrumentation.patch",
+        "integrations/plonky3/measurements/fs-round-union-2026-12-06/trace-manifest.json",
+        "integrations/plonky3/measurements/fs-round-union-2026-12-06/trace-preparation.log",
+        "integrations/plonky3/measurements/fs-round-union-2026-12-06/trace-review.md",
+        "integrations/plonky3/measurements/fs-round-union-2026-12-06/trace-selfcheck-output/allocation_table.csv",
+        "integrations/plonky3/measurements/fs-round-union-2026-12-06/trace-selfcheck-output/content_table.csv",
+        "integrations/plonky3/measurements/fs-round-union-2026-12-06/trace-selfcheck-output/counters.csv",
+        "integrations/plonky3/measurements/fs-round-union-2026-12-06/trace-selfcheck-output/union_events.csv",
+        "integrations/plonky3/measurements/fs-round-union-2026-12-06/trace-selfcheck.log",
+        "integrations/plonky3/measurements/fs-round-union-2026-12-06/trace-source-bundle.json",
+        "integrations/plonky3/measurements/fs-round-union-2026-12-06/trace_sources/core/lib.rs",
+        "integrations/plonky3/measurements/fs-round-union-2026-12-06/trace_sources/core/round_union_probe.rs",
+        "integrations/plonky3/measurements/fs-round-union-2026-12-06/trace_sources/core/transcript.rs",
+        "integrations/plonky3/measurements/fs-round-union-2026-12-06/trace_sources/plonky3/uni-stark/benches/inspection_time.rs",
+        "integrations/plonky3/measurements/fs-round-union-2026-12-06/traces.tar.gz",
+        "integrations/plonky3/measurements/fs-round-union-2026-12-06/transcript.before.rs",
+        "integrations/plonky3/measurements/fs-round-union-2026-12-06/union_microbench.rs",
+        "integrations/plonky3/measurements/fs-round-union-2026-12-06/verify_union_cost.py",
+        "integrations/plonky3/measurements/fs-round-union-2026-12-06/verify_union_cost.strict.py",
+        "integrations/plonky3/measurements/fs-round-union-2026-12-06/verify_union_trace.py",
+        "integrations/plonky3/measurements/fs-round-union-2026-12-06/verify_union_trace.strict.py"
+      ],
+      "preexisting_files_unchanged": 789,
+      "runtime_rust_manifest_and_lock_files_checked": 25,
+      "runtime_rust_manifest_and_lock_files_unchanged": true
+    },
+    "plonky3": {
+      "all_preexisting_files_checked": 1587,
+      "all_working_files_unchanged": true,
+      "changed_existing_documentation": {},
+      "head": "7607d4717ec00d72958a17b8e48ac6482dc5103c",
+      "new_archived_diagnostic_rust": [],
+      "new_files": [],
+      "preexisting_files_unchanged": 1587,
+      "runtime_rust_manifest_and_lock_files_checked": 1031,
+      "runtime_rust_manifest_and_lock_files_unchanged": true
+    }
+  },
+  "series_sha256": "87a5647cbea8def10868eeddf538fbc276256d4c51756d35a17a018b44be6f7f",
+  "source_repositories_read_only": true,
+  "valid": true,
+  "working_plonky3_entire_inventory_unchanged": true
+}

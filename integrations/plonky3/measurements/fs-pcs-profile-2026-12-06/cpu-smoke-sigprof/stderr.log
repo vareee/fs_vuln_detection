@@ -1,0 +1,2 @@
+["taskset", "-c", "0", "/tmp/fs-pcs-profile-2026-12-06/target/x86_64-unknown-linux-gnu/release/deps/inspection_cpu-8d9837141eea7ad0", "--field", "baby-bear", "--scenario", "fibonacci", "--mode", "full", "--phase", "prove", "--log-height", "14", "--max-log-arity", "1", "--log-blowup", "2", "--log-final-poly-len", "0", "--num-queries", "16", "--iterations", "3", "--warmup", "3"]
+cpu_sampler: cannot create output file (already exists or unavailable)

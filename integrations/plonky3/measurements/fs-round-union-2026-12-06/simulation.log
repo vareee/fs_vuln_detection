@@ -1,0 +1,257 @@
+[
+  {
+    "case": "00-baby-bear-fibonacci-12-full-r0",
+    "slow_merges": 16384,
+    "all_merges": 245753,
+    "unique_content_pairs": 1,
+    "unique_allocation_pairs": 1,
+    "max_input_length_sum": 2,
+    "path_counts": {
+      "empty": 114693,
+      "pointer_equal": 114676,
+      "content_equal": 0,
+      "subset": 0,
+      "allocated": 16384
+    }
+  },
+  {
+    "case": "01-baby-bear-fibonacci-14-full-r0",
+    "slow_merges": 65536,
+    "all_merges": 983033,
+    "unique_content_pairs": 1,
+    "unique_allocation_pairs": 1,
+    "max_input_length_sum": 2,
+    "path_counts": {
+      "empty": 458757,
+      "pointer_equal": 458740,
+      "content_equal": 0,
+      "subset": 0,
+      "allocated": 65536
+    }
+  },
+  {
+    "case": "02-baby-bear-preprocessing-12-full-r0",
+    "slow_merges": 16384,
+    "all_merges": 229368,
+    "unique_content_pairs": 1,
+    "unique_allocation_pairs": 1,
+    "max_input_length_sum": 2,
+    "path_counts": {
+      "empty": 98308,
+      "pointer_equal": 98292,
+      "content_equal": 0,
+      "subset": 16384,
+      "allocated": 16384
+    }
+  },
+  {
+    "case": "03-baby-bear-preprocessing-14-full-r0",
+    "slow_merges": 65536,
+    "all_merges": 917496,
+    "unique_content_pairs": 1,
+    "unique_allocation_pairs": 1,
+    "max_input_length_sum": 2,
+    "path_counts": {
+      "empty": 393220,
+      "pointer_equal": 393204,
+      "content_equal": 0,
+      "subset": 65536,
+      "allocated": 65536
+    }
+  },
+  {
+    "case": "04-goldilocks-fibonacci-12-full-r0",
+    "slow_merges": 16384,
+    "all_merges": 245753,
+    "unique_content_pairs": 1,
+    "unique_allocation_pairs": 1,
+    "max_input_length_sum": 2,
+    "path_counts": {
+      "empty": 114693,
+      "pointer_equal": 114676,
+      "content_equal": 0,
+      "subset": 0,
+      "allocated": 16384
+    }
+  },
+  {
+    "case": "05-goldilocks-fibonacci-14-full-r0",
+    "slow_merges": 65536,
+    "all_merges": 983033,
+    "unique_content_pairs": 1,
+    "unique_allocation_pairs": 1,
+    "max_input_length_sum": 2,
+    "path_counts": {
+      "empty": 458757,
+      "pointer_equal": 458740,
+      "content_equal": 0,
+      "subset": 0,
+      "allocated": 65536
+    }
+  },
+  {
+    "case": "06-goldilocks-preprocessing-12-full-r0",
+    "slow_merges": 16384,
+    "all_merges": 229368,
+    "unique_content_pairs": 1,
+    "unique_allocation_pairs": 1,
+    "max_input_length_sum": 2,
+    "path_counts": {
+      "empty": 98308,
+      "pointer_equal": 98292,
+      "content_equal": 0,
+      "subset": 16384,
+      "allocated": 16384
+    }
+  },
+  {
+    "case": "07-goldilocks-preprocessing-14-full-r0",
+    "slow_merges": 65536,
+    "all_merges": 917496,
+    "unique_content_pairs": 1,
+    "unique_allocation_pairs": 1,
+    "max_input_length_sum": 2,
+    "path_counts": {
+      "empty": 393220,
+      "pointer_equal": 393204,
+      "content_equal": 0,
+      "subset": 65536,
+      "allocated": 65536
+    }
+  },
+  {
+    "case": "08-koala-bear-fibonacci-12-full-r0",
+    "slow_merges": 16384,
+    "all_merges": 245753,
+    "unique_content_pairs": 1,
+    "unique_allocation_pairs": 1,
+    "max_input_length_sum": 2,
+    "path_counts": {
+      "empty": 114693,
+      "pointer_equal": 114676,
+      "content_equal": 0,
+      "subset": 0,
+      "allocated": 16384
+    }
+  },
+  {
+    "case": "09-koala-bear-fibonacci-14-full-r0",
+    "slow_merges": 65536,
+    "all_merges": 983033,
+    "unique_content_pairs": 1,
+    "unique_allocation_pairs": 1,
+    "max_input_length_sum": 2,
+    "path_counts": {
+      "empty": 458757,
+      "pointer_equal": 458740,
+      "content_equal": 0,
+      "subset": 0,
+      "allocated": 65536
+    }
+  },
+  {
+    "case": "10-koala-bear-preprocessing-12-full-r0",
+    "slow_merges": 16384,
+    "all_merges": 229368,
+    "unique_content_pairs": 1,
+    "unique_allocation_pairs": 1,
+    "max_input_length_sum": 2,
+    "path_counts": {
+      "empty": 98308,
+      "pointer_equal": 98292,
+      "content_equal": 0,
+      "subset": 16384,
+      "allocated": 16384
+    }
+  },
+  {
+    "case": "11-koala-bear-preprocessing-14-full-r0",
+    "slow_merges": 65536,
+    "all_merges": 917496,
+    "unique_content_pairs": 1,
+    "unique_allocation_pairs": 1,
+    "max_input_length_sum": 2,
+    "path_counts": {
+      "empty": 393220,
+      "pointer_equal": 393204,
+      "content_equal": 0,
+      "subset": 65536,
+      "allocated": 65536
+    }
+  },
+  {
+    "case": "12-baby-bear-fibonacci-12-native-r0",
+    "slow_merges": 0,
+    "all_merges": 0,
+    "unique_content_pairs": 0,
+    "unique_allocation_pairs": 0,
+    "max_input_length_sum": 0,
+    "path_counts": {
+      "empty": 0,
+      "pointer_equal": 0,
+      "content_equal": 0,
+      "subset": 0,
+      "allocated": 0
+    }
+  },
+  {
+    "case": "13-baby-bear-fibonacci-14-native-r0",
+    "slow_merges": 0,
+    "all_merges": 0,
+    "unique_content_pairs": 0,
+    "unique_allocation_pairs": 0,
+    "max_input_length_sum": 0,
+    "path_counts": {
+      "empty": 0,
+      "pointer_equal": 0,
+      "content_equal": 0,
+      "subset": 0,
+      "allocated": 0
+    }
+  },
+  {
+    "case": "14-baby-bear-fibonacci-12-disabled-r0",
+    "slow_merges": 0,
+    "all_merges": 0,
+    "unique_content_pairs": 0,
+    "unique_allocation_pairs": 0,
+    "max_input_length_sum": 0,
+    "path_counts": {
+      "empty": 0,
+      "pointer_equal": 0,
+      "content_equal": 0,
+      "subset": 0,
+      "allocated": 0
+    }
+  },
+  {
+    "case": "15-baby-bear-fibonacci-14-disabled-r0",
+    "slow_merges": 0,
+    "all_merges": 0,
+    "unique_content_pairs": 0,
+    "unique_allocation_pairs": 0,
+    "max_input_length_sum": 0,
+    "path_counts": {
+      "empty": 0,
+      "pointer_equal": 0,
+      "content_equal": 0,
+      "subset": 0,
+      "allocated": 0
+    }
+  },
+  {
+    "case": "16-baby-bear-fibonacci-14-full-r1",
+    "slow_merges": 65536,
+    "all_merges": 983033,
+    "unique_content_pairs": 1,
+    "unique_allocation_pairs": 1,
+    "max_input_length_sum": 2,
+    "path_counts": {
+      "empty": 458757,
+      "pointer_equal": 458740,
+      "content_equal": 0,
+      "subset": 0,
+      "allocated": 65536
+    }
+  }
+]

@@ -1,0 +1,16 @@
+allocation profile/control 1/16 passed: {'field': 'koala-bear', 'scenario': 'fibonacci', 'mode': 'full', 'log_height': 14}
+allocation profile/control 2/16 passed: {'field': 'baby-bear', 'scenario': 'fibonacci', 'mode': 'native', 'log_height': 14}
+allocation profile/control 3/16 passed: {'field': 'baby-bear', 'scenario': 'fibonacci', 'mode': 'full', 'log_height': 14}
+allocation profile/control 4/16 passed: {'field': 'baby-bear', 'scenario': 'fibonacci', 'mode': 'disabled', 'log_height': 12}
+allocation profile/control 5/16 passed: {'field': 'baby-bear', 'scenario': 'fibonacci', 'mode': 'disabled', 'log_height': 14}
+allocation profile/control 6/16 passed: {'field': 'goldilocks', 'scenario': 'preprocessing', 'mode': 'full', 'log_height': 14}
+allocation profile/control 7/16 passed: {'field': 'baby-bear', 'scenario': 'fibonacci', 'mode': 'full', 'log_height': 12}
+allocation profile/control 8/16 passed: {'field': 'baby-bear', 'scenario': 'preprocessing', 'mode': 'full', 'log_height': 14}
+allocation profile/control 9/16 passed: {'field': 'goldilocks', 'scenario': 'preprocessing', 'mode': 'full', 'log_height': 12}
+allocation profile/control 10/16 passed: {'field': 'koala-bear', 'scenario': 'preprocessing', 'mode': 'full', 'log_height': 14}
+allocation profile/control 11/16 passed: {'field': 'koala-bear', 'scenario': 'fibonacci', 'mode': 'full', 'log_height': 12}
+allocation profile/control 12/16 passed: {'field': 'goldilocks', 'scenario': 'fibonacci', 'mode': 'full', 'log_height': 14}
+allocation profile/control 13/16 passed: {'field': 'koala-bear', 'scenario': 'preprocessing', 'mode': 'full', 'log_height': 12}
+allocation profile/control 14/16 passed: {'field': 'goldilocks', 'scenario': 'fibonacci', 'mode': 'full', 'log_height': 12}
+allocation profile/control 15/16 passed: {'field': 'baby-bear', 'scenario': 'fibonacci', 'mode': 'native', 'log_height': 12}
+allocation profile/control 16/16 passed: {'field': 'baby-bear', 'scenario': 'preprocessing', 'mode': 'full', 'log_height': 12}

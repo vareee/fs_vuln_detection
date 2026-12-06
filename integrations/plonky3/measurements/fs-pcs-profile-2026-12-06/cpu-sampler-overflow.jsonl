@@ -1,0 +1,4 @@
+{"kind":"metadata","sampler":"sigprof-frame-pointer-v1","valid":false,"interval_us":1000,"owner_tid":10,"sample_count":1,"window_count":2,"frame_limit":64,"capacity":1,"buffer_bytes":528,"pending_discarded":1,"foreign_signal":0,"unexpected_signal":0,"overflow":1,"unclosed_window":0,"profiled_cpu_ns":600396584}
+{"kind":"window","window":0,"begin":0,"end":1,"cpu_ns":300264320}
+{"kind":"window","window":1,"begin":1,"end":1,"cpu_ns":300132264}
+{"kind":"sample","window":0,"stop_reason":"order","frames":["0x4012f4","0x401142","0x7efd92facca8"]}

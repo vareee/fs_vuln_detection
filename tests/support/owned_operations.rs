@@ -468,3 +468,26 @@ fn test_owned_native_releases_inspector() {
         }
     }
 }
+
+#[test]
+fn test_native_callback_poisoning() {
+    let transcript = TranscriptInspector::new(b"native-callback-poisoning");
+    let left = transcript.track_constant(7_i64).unwrap();
+    let right = transcript.track_constant(3_i64).unwrap();
+    let before = transcript.inspection.lock().unwrap().clone();
+    let bytes = transcript.transcript_bytes().to_vec();
+    let calls = Cell::new(0);
+    let result = left.zip_map(&right, |a, b| {
+        calls.set(calls.get() + 1);
+        assert!(catch_unwind(AssertUnwindSafe(|| {
+            let _guard = transcript.inspection.lock().unwrap();
+            panic!("poison journal during native callback");
+        })).is_err());
+        a + b
+    });
+    assert_eq!(calls.get(), 1);
+    assert_eq!(result.unwrap_err(), TranscriptError::InspectionStatePoisoned);
+    let journal = transcript.inspection.lock().unwrap_err().into_inner();
+    assert_eq!(*journal, before);
+    assert_eq!(transcript.transcript_bytes(), bytes);
+}

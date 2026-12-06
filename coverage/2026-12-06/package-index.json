@@ -1,0 +1,26 @@
+{
+  "accepted_scopes": [
+    "core",
+    "plonky3-serial",
+    "plonky3-parallel"
+  ],
+  "runtime": "restored no-cache transcript.rs plus accepted label-table and owned Weak-reference optimizations",
+  "runtime_transcript_sha256": "4314251b5f02cb6a6a77330fbb77efe62d3c68d07a8648caeb1530e8310f132a",
+  "expanded_exports": {
+    "note": "coverage.json and coverage.lcov are stored gzip-compressed; per-scope manifests include both compressed hashes and hashes of decompressed bytes",
+    "verify_shell": "gzip -dk coverage.json.gz coverage.lcov.gz && sha256sum -c SHA256SUMS"
+  },
+  "initial_core_evidence": "evidence/core-before-regression is a separate earlier run with 221 runtime tests before adding the second-lock regression. Its profiles are not merged with any accepted scope. The before/after region counters are recorded separately.",
+  "failures_preserved": [
+    "Both P3 scopes contain one rejected CLI attempt before test execution: incompatible --no-report and --no-clean flags",
+    "Serial mul_air tests passed once, but its interim report overlapped the next compilation and failed on a temporary linker object. The original exit1 and recovered metadata are preserved, followed by a successful report-only recovery without rerunning tests"
+  ],
+  "coverage_limitations": [
+    "File-level LLVM coverage includes inline tests and native implementation, not production-only or inspection-only coverage",
+    "Serial and parallel are separate executions, not a sum of unique tests",
+    "Branch and MC/DC coverage were not collected",
+    "N/A means no executable mapping in these selected packages, not 100% coverage"
+  ],
+  "scripts": "run_coverage.py preserves exact tool commands and source fingerprints; its per-scope advisory lock prevents command overlap; finalizer hashes logs only after stdout has closed",
+  "runtime_or_protocol_changes": "Only a generic test of the second journal lock was added; accepted runtime, protocol calculations, and checking rules are unchanged by this coverage refresh"
+}

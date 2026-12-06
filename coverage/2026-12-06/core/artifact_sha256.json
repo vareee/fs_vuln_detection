@@ -1,0 +1,72 @@
+{
+  "algorithm": "sha256",
+  "summarizer_sha256": "4a3e63830ec3c275713ba73d523e80698a35291fd33724adce72486957854bfd",
+  "files": {
+    "clippy.log": {
+      "sha256": "a17c6a0ff5640495122389b813725b3e1de073c7a066867ffea6e78009e90d1a",
+      "bytes": 2446
+    },
+    "coverage.json": {
+      "sha256": "c37f4772020723aac76fad00685d1940dbc3f203032da9a9bff39ee3c0d3cfd1",
+      "bytes": 1830265
+    },
+    "coverage.json.gz": {
+      "sha256": "f2f303c7d6d4f09c0cc707a8f5b33e8099cb402212f5f4f5aa60b71d45104e53",
+      "bytes": 251068
+    },
+    "coverage.lcov": {
+      "sha256": "0e8f472ca3b642bbd2cf07cf864b7ad1cb39dd682d38cbbc4c9e945bdc8ef9e5",
+      "bytes": 528792
+    },
+    "coverage.lcov.gz": {
+      "sha256": "cbc157fe8924738d947fdcd149c61103796db9708d9d902199cffe724d63f530",
+      "bytes": 41023
+    },
+    "doctest.log": {
+      "sha256": "d40eaf729645d6526f7d82a17834ce19339713ee188a9e8f59f34cbafe067b70",
+      "bytes": 3177
+    },
+    "environment.json": {
+      "sha256": "dfd260b153d59bc5996563f00d3bd016e1de7317a6e710a6757c22f6b118d401",
+      "bytes": 3128
+    },
+    "export-json.log": {
+      "sha256": "601046e1aaf0501534c5284e44ad3aa7ed7842a64d15dec093e7d09f30255ffd",
+      "bytes": 126
+    },
+    "export-lcov.log": {
+      "sha256": "4fc9da8ed6bd06424d08d5f73a90fa7c57824bc424c03c4d9ab5e3223289ffb4",
+      "bytes": 126
+    },
+    "missed-lines.txt": {
+      "sha256": "859c3e0c175d773a57ede2cde7f6dbce0d37bcd144b2fdf03a2b81d8f279333e",
+      "bytes": 1605
+    },
+    "run.log": {
+      "sha256": "7359ea8098dcdcb7b3eea90650c5c3202079549c62522e7f2e46c5a829824224",
+      "bytes": 22616
+    },
+    "source_sha256.json": {
+      "sha256": "62f5424d55cdd718fa34b2c12c9dedc1a6bf357da24ee05aa5282c5ad7a3870f",
+      "bytes": 2420
+    },
+    "summary-generation.log": {
+      "sha256": "f4cb3a875926b2b8000c6300bb17a3a79ba58bf95e152fab3081d853e7f9390a",
+      "bytes": 2167
+    },
+    "summary.csv": {
+      "sha256": "21f7ed22a7aa6202235a071eeab37b7f59d9f4e55a25d314ed6a3306d22dadac",
+      "bytes": 1114
+    },
+    "summary.json": {
+      "sha256": "4f69d3a68caa23e9cc7eb56cf7a129b43aa39c75a55c2a690b672a5f610b9f62",
+      "bytes": 11763
+    },
+    "test-targets.json": {
+      "sha256": "dfc458edefc011aede3bb2ba953bd24e711a70fe9d7c4d31fe5022f79de327f8",
+      "bytes": 42616
+    }
+  },
+  "finalizer_sha256": "b372d27807d9116c757a1ed4092ae95e7ee5f7207c1f5668ff78cfc78bcfe60b",
+  "finalization_note": "all streams closed before hashing, including summary-generation.log; also hash the dependency mechanism source manifest when present"
+}

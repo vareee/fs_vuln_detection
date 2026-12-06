@@ -1,0 +1,1011 @@
+diff --git a/uni-stark/Cargo.toml b/uni-stark/Cargo.toml
+--- a/uni-stark/Cargo.toml
++++ b/uni-stark/Cargo.toml
+@@ -71,3 +71,8 @@
+ name = "inspection_profile"
+ harness = false
+ required-features = ["fs-inspection"]
++
++[[bench]]
++name = "inspection_cpu"
++harness = false
++required-features = ["fs-inspection"]
+diff --git a/uni-stark/benches/inspection_cpu.rs b/uni-stark/benches/inspection_cpu.rs
+new file mode 100644
+--- /dev/null
++++ b/uni-stark/benches/inspection_cpu.rs
+@@ -0,0 +1,77 @@
++use std::ffi::{CStr, c_char, c_void};
++use std::sync::OnceLock;
++
++use serde_json::{Value, json};
++
++#[path = "inspection/common.rs"]
++mod common;
++
++#[link(name = "dl")]
++unsafe extern "C" {
++    fn dlsym(handle: *mut c_void, symbol: *const c_char) -> *mut c_void;
++}
++
++type Control = unsafe extern "C" fn();
++
++struct CollectorControls {
++    pause: Control,
++    resume: Control,
++}
++
++static CONTROLS: OnceLock<CollectorControls> = OnceLock::new();
++
++impl CollectorControls {
++    fn load() -> Self {
++        fn resolve(name: &CStr) -> Control {
++            // a null handle is RTLD_DEFAULT on the supported Linux/glibc target
++            let address = unsafe { dlsym(std::ptr::null_mut(), name.as_ptr()) };
++            assert!(
++                !address.is_null(),
++                "CPU collector is missing; preload the diagnostic cpu_sampler library"
++            );
++            // the preloaded collector exports these controls with the void(void) C signature
++            // its library remains loaded for this process's lifetime
++            unsafe { std::mem::transmute::<*mut c_void, Control>(address) }
++        }
++        Self {
++            pause: resolve(c"collector_pause"),
++            resume: resolve(c"collector_resume"),
++        }
++    }
++}
++
++struct CpuProbe;
++
++impl common::Probe for CpuProbe {
++    type State = Control;
++    const KIND: &'static str = "cpu_profile";
++
++    fn start() -> Control {
++        let collector = CONTROLS.get().expect("collector controls were not initialized");
++        // resolve controls before setup so the sampled phase performs no symbol lookup
++        unsafe { (collector.resume)() }
++        collector.pause
++    }
++
++    fn stop(pause: Control) -> Value {
++        // pause before JSON creation, proof comparison, verification or output cleanup
++        unsafe { pause() }
++        json!({ "collector_window_completed": true })
++    }
++}
++
++// the existing harness excludes setup, warmups and external checks from probe windows
++// the diagnostic sampler starts paused before main and checks single-thread ownership
++#[allow(clippy::assertions_on_constants)]
++fn main() {
++    assert!(
++        cfg!(all(target_os = "linux", target_env = "gnu", target_arch = "x86_64")),
++        "CPU profiling requires Linux x86_64 glibc"
++    );
++    assert!(!cfg!(feature = "parallel"), "CPU profiling requires serial execution");
++    assert!(!p3_maybe_rayon::PARALLEL_ENABLED, "CPU profiling requires the serial backend");
++    assert!(!cfg!(debug_assertions), "CPU profiling requires an optimized build");
++    let collector = CONTROLS.get_or_init(CollectorControls::load);
++    unsafe { (collector.pause)() }
++    common::run::<CpuProbe>(&common::Options::parse(30));
++}
+diff --git a/uni-stark/benches/inspection/cpu_sampler.c b/uni-stark/benches/inspection/cpu_sampler.c
+new file mode 100644
+--- /dev/null
++++ b/uni-stark/benches/inspection/cpu_sampler.c
+@@ -0,0 +1,362 @@
++#define _GNU_SOURCE
++#include <dirent.h>
++#include <errno.h>
++#include <fcntl.h>
++#include <limits.h>
++#include <pthread.h>
++#include <signal.h>
++#include <stdatomic.h>
++#include <stdint.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <sys/syscall.h>
++#include <sys/time.h>
++#include <time.h>
++#include <ucontext.h>
++#include <unistd.h>
++
++#if !defined(__linux__) || !defined(__x86_64__) || !defined(__GLIBC__)
++#error "cpu sampler requires Linux GNU x86_64"
++#endif
++#if ATOMIC_INT_LOCK_FREE != 2
++#error "cpu sampler requires lock-free int atomics"
++#endif
++
++/* diagnostic sampling only; elapsed times include sampler overhead */
++enum { FRAME_LIMIT = 64, SAMPLE_LIMIT = 65536, WINDOW_LIMIT = 4096 };
++enum { STOP_END, STOP_BOUNDS, STOP_ORDER, STOP_DEPTH, STOP_STACK };
++struct sample {
++    uintptr_t frames[FRAME_LIMIT];
++    unsigned int depth;
++    unsigned int window;
++    unsigned int stop;
++};
++struct window {
++    unsigned int begin;
++    unsigned int end;
++    uint64_t cpu_ns;
++};
++static struct sample *samples;
++static struct window windows[WINDOW_LIMIT];
++static unsigned int capacity = SAMPLE_LIMIT;
++static unsigned int window_count;
++static unsigned int current_window;
++static atomic_uint sample_count;
++static atomic_int active;
++static atomic_int foreign_signal;
++static atomic_int unexpected_signal;
++static atomic_int overflow;
++static unsigned int pending_discarded;
++static int unclosed_window;
++static int initialized;
++static pid_t owner_tid;
++static uintptr_t stack_low;
++static uintptr_t stack_high;
++static sigset_t prof_set;
++static struct sigaction old_action;
++static FILE *output;
++static const char *output_path;
++static struct timespec window_start;
++
++static void fail(const char *message) {
++    fprintf(stderr, "cpu_sampler: %s\n", message);
++    _exit(97);
++}
++
++static pid_t current_tid(void) {
++    /* avoid a lazy libc symbol resolution from the signal handler */
++    long result;
++    __asm__ volatile("syscall" : "=a"(result) : "a"((long)SYS_gettid)
++                     : "rcx", "r11", "memory");
++    return (pid_t)result;
++}
++
++static void check_owner(void) {
++    if (current_tid() != owner_tid) fail("collector control called by a foreign thread");
++}
++
++static void check_single_thread(void) {
++    DIR *directory = opendir("/proc/self/task");
++    if (!directory) fail("cannot inspect process threads");
++    unsigned int count = 0;
++    struct dirent *entry;
++    errno = 0;
++    while ((entry = readdir(directory))) {
++        if (entry->d_name[0] >= '0' && entry->d_name[0] <= '9') ++count;
++    }
++    int read_error = errno;
++    if (closedir(directory) || read_error) fail("cannot enumerate process threads");
++    if (count != 1) fail("sampling requires exactly one process thread");
++}
++
++static void block_prof(sigset_t *previous) {
++    if (pthread_sigmask(SIG_BLOCK, &prof_set, previous)) fail("cannot block SIGPROF");
++}
++
++static void restore_mask(const sigset_t *previous) {
++    if (pthread_sigmask(SIG_SETMASK, previous, NULL)) fail("cannot restore signal mask");
++}
++
++static uint64_t clock_delta(const struct timespec *start, const struct timespec *end) {
++    int64_t seconds = (int64_t)end->tv_sec - (int64_t)start->tv_sec;
++    int64_t nanos = seconds * INT64_C(1000000000) + end->tv_nsec - start->tv_nsec;
++    if (nanos < 0) fail("owner CPU clock went backwards");
++    return (uint64_t)nanos;
++}
++
++static void sample_handler(int signo, siginfo_t *info, void *context) {
++    int saved_errno = errno;
++    if (current_tid() != owner_tid) {
++        atomic_store_explicit(&foreign_signal, 1, memory_order_relaxed);
++        errno = saved_errno;
++        return;
++    }
++    if (signo != SIGPROF || info->si_code != SI_KERNEL ||
++        !atomic_load_explicit(&active, memory_order_relaxed)) {
++        atomic_store_explicit(&unexpected_signal, 1, memory_order_relaxed);
++        errno = saved_errno;
++        return;
++    }
++    unsigned int index = atomic_load_explicit(&sample_count, memory_order_relaxed);
++    if (index >= capacity) {
++        atomic_store_explicit(&overflow, 1, memory_order_relaxed);
++        errno = saved_errno;
++        return;
++    }
++    ucontext_t *machine = context;
++    uintptr_t sp = (uintptr_t)machine->uc_mcontext.gregs[REG_RSP];
++    uintptr_t fp = (uintptr_t)machine->uc_mcontext.gregs[REG_RBP];
++    struct sample *sample = &samples[index];
++    sample->frames[0] = (uintptr_t)machine->uc_mcontext.gregs[REG_RIP];
++    sample->depth = 1;
++    sample->window = current_window;
++    sample->stop = STOP_END;
++    if (sp < stack_low || sp >= stack_high) {
++        sample->stop = STOP_STACK;
++    } else {
++        while (fp != 0) {
++            if (sample->depth == FRAME_LIMIT) {
++                sample->stop = STOP_DEPTH;
++                break;
++            }
++            if (fp < sp || fp < stack_low || fp > stack_high - 2 * sizeof(uintptr_t) ||
++                fp % _Alignof(uintptr_t) != 0) {
++                sample->stop = STOP_BOUNDS;
++                break;
++            }
++            const volatile uintptr_t *frame = (const volatile uintptr_t *)fp;
++            uintptr_t next = frame[0];
++            uintptr_t return_pc = frame[1];
++            if (return_pc == 0) break;
++            sample->frames[sample->depth++] = return_pc;
++            if (next != 0 && next <= fp) {
++                sample->stop = STOP_ORDER;
++                break;
++            }
++            fp = next;
++        }
++    }
++    atomic_store_explicit(&sample_count, index + 1, memory_order_relaxed);
++    errno = saved_errno;
++}
++
++static void check_ownership(int running) {
++    struct sigaction action;
++    if (sigaction(SIGPROF, NULL, &action)) fail("cannot inspect sampler signal ownership");
++    if (!(action.sa_flags & SA_SIGINFO) || action.sa_sigaction != sample_handler)
++        fail("SIGPROF handler changed during sampling");
++    struct itimerval timer;
++    if (getitimer(ITIMER_PROF, &timer)) fail("cannot inspect sampler timer ownership");
++    if (running) {
++        if (timer.it_interval.tv_sec != 0 || timer.it_interval.tv_usec != 1000)
++            fail("ITIMER_PROF interval changed during sampling");
++    } else if (timer.it_value.tv_sec || timer.it_value.tv_usec ||
++               timer.it_interval.tv_sec || timer.it_interval.tv_usec) {
++        fail("ITIMER_PROF started outside a sampling window");
++    }
++}
++
++static void dump_maps(const char *suffix) {
++    size_t length = strlen(output_path) + strlen(suffix) + 1;
++    char *path = malloc(length);
++    if (!path) fail("cannot allocate maps path");
++    snprintf(path, length, "%s%s", output_path, suffix);
++    int target = open(path, O_WRONLY | O_CREAT | O_EXCL | O_CLOEXEC, 0600);
++    free(path);
++    if (target < 0) fail("cannot create maps file (already exists or unavailable)");
++    int source = open("/proc/self/maps", O_RDONLY | O_CLOEXEC);
++    if (source < 0) fail("cannot read process mappings");
++    char buffer[8192];
++    for (;;) {
++        ssize_t size = read(source, buffer, sizeof(buffer));
++        if (size < 0 && errno == EINTR) continue;
++        if (size < 0) fail("cannot read process mappings");
++        if (size == 0) break;
++        ssize_t written = 0;
++        while (written < size) {
++            ssize_t part = write(target, buffer + written, (size_t)(size - written));
++            if (part < 0 && errno == EINTR) continue;
++            if (part <= 0) fail("cannot write process mappings");
++            written += part;
++        }
++    }
++    if (close(source) || close(target)) fail("cannot close maps file");
++}
++
++void collector_resume(void) {
++    if (!initialized) fail("sampler is not initialized");
++    check_owner();
++    check_single_thread();
++    sigset_t previous;
++    block_prof(&previous);
++    if (sigismember(&previous, SIGPROF)) fail("SIGPROF was blocked before resume");
++    if (atomic_load_explicit(&active, memory_order_relaxed)) fail("nested resume");
++    check_ownership(0);
++    if (window_count == WINDOW_LIMIT) fail("too many profiling windows");
++    sigset_t pending;
++    if (sigpending(&pending)) fail("cannot inspect pending signals");
++    if (sigismember(&pending, SIGPROF)) fail("unexpected pending SIGPROF before resume");
++    if (window_count == 0) dump_maps(".maps.before");
++    current_window = window_count++;
++    windows[current_window].begin = atomic_load_explicit(&sample_count, memory_order_relaxed);
++    if (clock_gettime(CLOCK_THREAD_CPUTIME_ID, &window_start)) fail("cannot read owner CPU clock");
++    struct itimerval timer = { .it_interval = { .tv_sec = 0, .tv_usec = 1000 },
++                              .it_value = { .tv_sec = 0, .tv_usec = 1000 } };
++    atomic_store_explicit(&active, 1, memory_order_relaxed);
++    if (setitimer(ITIMER_PROF, &timer, NULL)) fail("cannot start ITIMER_PROF");
++    restore_mask(&previous);
++}
++
++void collector_pause(void) {
++    if (!initialized) fail("sampler is not initialized");
++    check_owner();
++    sigset_t previous;
++    block_prof(&previous);
++    if (!atomic_load_explicit(&active, memory_order_relaxed)) {
++        restore_mask(&previous);
++        return;
++    }
++    if (sigismember(&previous, SIGPROF)) fail("SIGPROF was blocked before active pause");
++    check_ownership(1);
++    atomic_store_explicit(&active, 0, memory_order_relaxed);
++    struct itimerval timer = {0};
++    if (setitimer(ITIMER_PROF, &timer, NULL)) fail("cannot stop ITIMER_PROF");
++    struct timespec end;
++    if (clock_gettime(CLOCK_THREAD_CPUTIME_ID, &end)) fail("cannot read owner CPU clock");
++    /* no sender remains after disarming; consume pending ticks while blocked */
++    struct timespec no_wait = {0};
++    for (;;) {
++        siginfo_t info;
++        int result = sigtimedwait(&prof_set, &info, &no_wait);
++        if (result == SIGPROF) {
++            if (info.si_code != SI_KERNEL) atomic_store_explicit(&unexpected_signal, 1, memory_order_relaxed);
++            ++pending_discarded;
++            continue;
++        }
++        if (result < 0 && errno == EINTR) continue;
++        if (result < 0 && errno == EAGAIN) break;
++        fail("cannot drain pending SIGPROF");
++    }
++    windows[current_window].end = atomic_load_explicit(&sample_count, memory_order_relaxed);
++    windows[current_window].cpu_ns = clock_delta(&window_start, &end);
++    restore_mask(&previous);
++    check_single_thread();
++}
++
++__attribute__((constructor)) static void initialize_sampler(void) {
++    owner_tid = current_tid();
++    output_path = getenv("FS_CPU_OUTPUT");
++    if (!output_path || !*output_path) fail("FS_CPU_OUTPUT must name a new output file");
++    const char *requested = getenv("FS_CPU_MAX_SAMPLES");
++    if (requested) {
++        char *end;
++        errno = 0;
++        unsigned long parsed = strtoul(requested, &end, 10);
++        if (errno || *end || !*requested || parsed < 1 || parsed > SAMPLE_LIMIT)
++            fail("FS_CPU_MAX_SAMPLES must be between 1 and 65536");
++        capacity = (unsigned int)parsed;
++    }
++    check_single_thread();
++    if (sigemptyset(&prof_set) || sigaddset(&prof_set, SIGPROF)) fail("cannot initialize signal set");
++    sigset_t previous;
++    block_prof(&previous);
++    if (sigismember(&previous, SIGPROF)) fail("SIGPROF is already blocked");
++    sigset_t pending;
++    if (sigpending(&pending) || sigismember(&pending, SIGPROF)) fail("SIGPROF is already pending");
++    struct itimerval timer;
++    if (getitimer(ITIMER_PROF, &timer)) fail("cannot inspect ITIMER_PROF");
++    if (timer.it_value.tv_sec || timer.it_value.tv_usec || timer.it_interval.tv_sec || timer.it_interval.tv_usec)
++        fail("ITIMER_PROF is already owned");
++    if (sigaction(SIGPROF, NULL, &old_action)) fail("cannot inspect SIGPROF handler");
++    if (old_action.sa_handler != SIG_DFL) fail("SIGPROF handler is already owned");
++    pthread_attr_t attributes;
++    void *stack_address;
++    size_t stack_size;
++    if (pthread_getattr_np(pthread_self(), &attributes)) fail("cannot inspect owner stack");
++    int stack_result = pthread_attr_getstack(&attributes, &stack_address, &stack_size);
++    int destroy_result = pthread_attr_destroy(&attributes);
++    if (stack_result || destroy_result) fail("cannot inspect owner stack bounds");
++    stack_low = (uintptr_t)stack_address;
++    if (stack_size < 2 * sizeof(uintptr_t) || stack_low > UINTPTR_MAX - stack_size)
++        fail("invalid owner stack bounds");
++    stack_high = stack_low + stack_size;
++    samples = calloc(capacity, sizeof(*samples));
++    if (!samples) fail("cannot allocate fixed sample buffer");
++    volatile unsigned char *pages = (volatile unsigned char *)samples;
++    size_t bytes = (size_t)capacity * sizeof(*samples);
++    for (size_t offset = 0; offset < bytes; offset += 4096) pages[offset] = 0;
++    pages[bytes - 1] = 0;
++    int fd = open(output_path, O_WRONLY | O_CREAT | O_EXCL | O_CLOEXEC, 0600);
++    if (fd < 0) fail("cannot create output file (already exists or unavailable)");
++    output = fdopen(fd, "w");
++    if (!output) fail("cannot open output stream");
++    struct sigaction action = {0};
++    action.sa_sigaction = sample_handler;
++    action.sa_flags = SA_SIGINFO | SA_RESTART;
++    if (sigemptyset(&action.sa_mask) || sigaction(SIGPROF, &action, NULL)) fail("cannot install SIGPROF handler");
++    initialized = 1;
++    restore_mask(&previous);
++}
++
++__attribute__((destructor)) static void finish_sampler(void) {
++    if (!initialized) return;
++    check_owner();
++    if (atomic_load_explicit(&active, memory_order_relaxed)) {
++        unclosed_window = 1;
++        collector_pause();
++    }
++    sigset_t previous;
++    block_prof(&previous);
++    check_ownership(0);
++    unsigned int count = atomic_load_explicit(&sample_count, memory_order_relaxed);
++    int foreign = atomic_load_explicit(&foreign_signal, memory_order_relaxed);
++    int unexpected = atomic_load_explicit(&unexpected_signal, memory_order_relaxed);
++    int full = atomic_load_explicit(&overflow, memory_order_relaxed);
++    int valid = !foreign && !unexpected && !full && !unclosed_window && count > 0 && window_count > 0;
++    uint64_t cpu_ns = 0;
++    for (unsigned int i = 0; i < window_count; ++i) cpu_ns += windows[i].cpu_ns;
++    fprintf(output, "{\"kind\":\"metadata\",\"sampler\":\"sigprof-frame-pointer-v1\",\"valid\":%s,\"interval_us\":1000,\"owner_tid\":%d,\"sample_count\":%u,\"window_count\":%u,\"frame_limit\":%d,\"capacity\":%u,\"buffer_bytes\":%zu,\"pending_discarded\":%u,\"foreign_signal\":%d,\"unexpected_signal\":%d,\"overflow\":%d,\"unclosed_window\":%d,\"profiled_cpu_ns\":%llu}\n",
++            valid ? "true" : "false", owner_tid, count, window_count, FRAME_LIMIT, capacity,
++            (size_t)capacity * sizeof(*samples), pending_discarded, foreign, unexpected, full,
++            unclosed_window, (unsigned long long)cpu_ns);
++    for (unsigned int i = 0; i < window_count; ++i)
++        fprintf(output, "{\"kind\":\"window\",\"window\":%u,\"begin\":%u,\"end\":%u,\"cpu_ns\":%llu}\n",
++                i, windows[i].begin, windows[i].end, (unsigned long long)windows[i].cpu_ns);
++    const char *stops[] = { "end", "bounds", "order", "depth", "stack" };
++    for (unsigned int i = 0; i < count; ++i) {
++        struct sample *sample = &samples[i];
++        fprintf(output, "{\"kind\":\"sample\",\"window\":%u,\"stop_reason\":\"%s\",\"frames\":[",
++                sample->window, stops[sample->stop]);
++        for (unsigned int frame = 0; frame < sample->depth; ++frame)
++            fprintf(output, "%s\"0x%lx\"", frame ? "," : "", (unsigned long)sample->frames[frame]);
++        fputs("]}\n", output);
++    }
++    if (ferror(output) || fclose(output)) fail("cannot finish sample output");
++    dump_maps(".maps.after");
++    if (sigaction(SIGPROF, &old_action, NULL)) fail("cannot restore SIGPROF handler");
++    initialized = 0;
++    restore_mask(&previous);
++    free(samples);
++    if (!valid) fail("invalid profile; inspect metadata flags");
++}
+diff --git a/uni-stark/benches/inspection/cpu_sampler_selfcheck.c b/uni-stark/benches/inspection/cpu_sampler_selfcheck.c
+new file mode 100644
+--- /dev/null
++++ b/uni-stark/benches/inspection/cpu_sampler_selfcheck.c
+@@ -0,0 +1,70 @@
++#define _GNU_SOURCE
++#include <dlfcn.h>
++#include <pthread.h>
++#include <stdint.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <time.h>
++
++static volatile uint64_t sink;
++static void (*resume_sampling)(void);
++static void (*pause_sampling)(void);
++
++static uint64_t cpu_ns(void) {
++    struct timespec value;
++    if (clock_gettime(CLOCK_THREAD_CPUTIME_ID, &value)) exit(2);
++    return (uint64_t)value.tv_sec * UINT64_C(1000000000) + (uint64_t)value.tv_nsec;
++}
++
++__attribute__((noinline)) static void hot_a(void) {
++    uint64_t value = sink + 17;
++    for (unsigned int i = 0; i < 200000; ++i) value = value * UINT64_C(6364136223846793005) + 1;
++    sink = value;
++}
++
++__attribute__((noinline)) static void hot_b(void) {
++    uint64_t value = sink + 31;
++    for (unsigned int i = 0; i < 200000; ++i) value = value * UINT64_C(2862933555777941757) + 3037000493;
++    sink = value;
++}
++
++__attribute__((noinline)) static void paused_hot(void) {
++    uint64_t value = sink + 47;
++    for (unsigned int i = 0; i < 200000; ++i) value = value * UINT64_C(3202034522624059733) + 77;
++    sink = value;
++}
++
++static void run_for(void (*work)(void), uint64_t duration) {
++    uint64_t start = cpu_ns();
++    do { work(); } while (cpu_ns() - start < duration);
++}
++
++static void *wrong_owner(void *unused) {
++    (void)unused;
++    resume_sampling();
++    return NULL;
++}
++
++int main(int argc, char **argv) {
++    resume_sampling = dlsym(RTLD_DEFAULT, "collector_resume");
++    pause_sampling = dlsym(RTLD_DEFAULT, "collector_pause");
++    if (!resume_sampling || !pause_sampling) return 2;
++    if (argc > 1 && strcmp(argv[1], "wrong-owner") == 0) {
++        pthread_t thread;
++        if (pthread_create(&thread, NULL, wrong_owner, NULL) || pthread_join(thread, NULL)) return 3;
++        return 4;
++    }
++    pause_sampling();
++    run_for(paused_hot, UINT64_C(300000000));
++    resume_sampling();
++    run_for(hot_a, UINT64_C(300000000));
++    pause_sampling();
++    run_for(paused_hot, UINT64_C(600000000));
++    resume_sampling();
++    run_for(hot_b, UINT64_C(300000000));
++    pause_sampling();
++    run_for(paused_hot, UINT64_C(300000000));
++    printf("selfcheck completed: %llu\n", (unsigned long long)sink);
++    return 0;
++}
+diff --git a/uni-stark/scripts/collect_inspection_cpu.py b/uni-stark/scripts/collect_inspection_cpu.py
+new file mode 100644
+--- /dev/null
++++ b/uni-stark/scripts/collect_inspection_cpu.py
+@@ -0,0 +1,100 @@
++#!/usr/bin/env python3
++"""collect serial prove samples with a bounded, phase-controlled diagnostic sampler"""
++
++import argparse
++import hashlib
++import itertools
++import json
++import os
++from pathlib import Path
++import random
++import subprocess
++import time
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('--binary', required=True, type=Path)
++    parser.add_argument('--sampler', required=True, type=Path)
++    parser.add_argument('--output', required=True, type=Path)
++    parser.add_argument('--iterations', type=int, default=30)
++    parser.add_argument('--repeats', type=int, default=2)
++    parser.add_argument('--cpu', type=int, default=0)
++    parser.add_argument('--smoke', action='store_true')
++    args = parser.parse_args()
++    root = args.output.resolve()
++    root.mkdir(exist_ok=False, parents=True)
++    binary = args.binary.resolve()
++    sampler = args.sampler.resolve()
++    cases = [dict(field=f, scenario=s, mode='full') for f, s in itertools.product(
++        ('baby-bear', 'goldilocks', 'koala-bear'), ('fibonacci', 'preprocessing'))]
++    cases += [dict(field='baby-bear', scenario='fibonacci', mode=m) for m in ('native', 'disabled')]
++    if args.smoke:
++        cases = cases[:1]
++    schedule = [dict(case, repeat=repeat) for repeat in range(args.repeats) for case in cases]
++    random.Random(20261206).shuffle(schedule)
++    metadata = dict(started_utc=time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
++        binary=str(binary), binary_sha256=hashlib.sha256(binary.read_bytes()).hexdigest(),
++        sampler=str(sampler), sampler_sha256=hashlib.sha256(sampler.read_bytes()).hexdigest(),
++        iterations=args.iterations, repeats=args.repeats, cpu=args.cpu,
++        kernel=subprocess.check_output(['uname', '-srmo'], text=True),
++        platform=subprocess.check_output(['lscpu'], text=True), runs=[])
++    proof_sizes = {}
++    with (root / 'stderr.log').open('w') as error_log:
++        for number, case in enumerate(schedule, 1):
++            name = '{field}-{scenario}-{mode}-{repeat}'.format(**case)
++            command = ['taskset', '-c', str(args.cpu), 'env', 'LD_PRELOAD=' + str(sampler),
++                'FS_CPU_OUTPUT=' + str(root / (name + '.jsonl')), str(binary),
++                '--field', case['field'], '--scenario', case['scenario'], '--mode', case['mode'],
++                '--phase', 'prove', '--log-height', '14', '--max-log-arity', '1',
++                '--log-blowup', '2', '--log-final-poly-len', '0', '--num-queries', '16',
++                '--iterations', str(args.iterations), '--warmup', '3']
++            environment = os.environ.copy()
++            for key in list(environment):
++                if key.startswith(('FS_CPU_', 'FS_INSPECTION_', 'LLVM_', 'LD_')):
++                    environment.pop(key)
++            environment['RAYON_NUM_THREADS'] = '1'
++            error_log.write(json.dumps(command) + '\n')
++            error_log.flush()
++            with (root / (name + '.windows.jsonl')).open('w') as output:
++                subprocess.run(command, env=environment, stdout=output, stderr=error_log, check=True)
++            rows = [json.loads(line) for line in (root / (name + '.windows.jsonl')).read_text().splitlines()]
++            assert len(rows) == args.iterations
++            for i, row in enumerate(rows):
++                for key, value in dict(field=case['field'], scenario=case['scenario'], mode=case['mode'],
++                        phase='prove', iteration=i, iterations=args.iterations, log_height=14,
++                        max_log_arity=1, log_blowup=2, log_final_poly_len=0, num_queries=16, seed=1,
++                        pow_bits=0, warmup=3, parallel=False, debug_assertions=False,
++                        collector_window_completed=True).items():
++                    assert row[key] == value, (key, row[key], value)
++                key = (case['field'], case['scenario'])
++                assert proof_sizes.setdefault(key, row['proof_bytes']) == row['proof_bytes']
++            raw = [json.loads(line) for line in (root / (name + '.jsonl')).read_text().splitlines()]
++            header = raw[0]
++            windows = [row for row in raw if row['kind'] == 'window']
++            samples = [row for row in raw if row['kind'] == 'sample']
++            assert header['kind'] == 'metadata' and header['valid']
++            assert header['window_count'] == len(windows) == args.iterations
++            assert header['sample_count'] == len(samples) > 0
++            assert all(header[key] == 0 for key in ('overflow', 'foreign_signal', 'unexpected_signal', 'unclosed_window'))
++            cursor = 0
++            for i, window in enumerate(windows):
++                assert window['window'] == i and window['begin'] == cursor
++                cursor = window['end']
++                assert cursor > window['begin'] and cursor <= len(samples)
++                assert all(row['window'] == i for row in samples[window['begin']:cursor])
++                assert window['cpu_ns'] > 0
++            assert cursor == len(samples)
++            assert all(1 <= len(row['frames']) <= header['frame_limit'] for row in samples)
++            assert all(row['stop_reason'] not in ('depth', 'stack') for row in samples)
++            metadata['runs'].append(dict(case, name=name, command=command, metadata=header))
++            (root / 'cpu_environment.json').write_text(json.dumps(metadata, indent=2) + '\n')
++            print(f'{number}/{len(schedule)} {name}: {len(samples)} samples, {len(windows)} prove windows', flush=True)
++    metadata['finished_utc'] = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
++    assert hashlib.sha256(binary.read_bytes()).hexdigest() == metadata['binary_sha256']
++    assert hashlib.sha256(sampler.read_bytes()).hexdigest() == metadata['sampler_sha256']
++    (root / 'cpu_environment.json').write_text(json.dumps(metadata, indent=2) + '\n')
++
++
++if __name__ == '__main__':
++    main()
+diff --git a/uni-stark/scripts/analyze_inspection_cpu.py b/uni-stark/scripts/analyze_inspection_cpu.py
+new file mode 100644
+--- /dev/null
++++ b/uni-stark/scripts/analyze_inspection_cpu.py
+@@ -0,0 +1,203 @@
++#!/usr/bin/env python3
++"""resolve sampled PCs with inline frames and keep self and inclusive costs separate"""
++
++import argparse
++from collections import Counter, defaultdict
++import csv
++import hashlib
++import json
++from pathlib import Path
++import re
++import subprocess
++
++
++def require(condition, message):
++    if not condition:
++        raise RuntimeError(message)
++
++
++def symbolicate(module, addresses):
++    lines = subprocess.check_output(
++        ['addr2line', '-a', '-f', '-i', '-C', '-e', str(module)],
++        input='\n'.join(hex(address) for address in sorted(addresses)) + '\n', text=True
++    ).splitlines()
++    result = {}
++    cursor = 0
++    while cursor < len(lines):
++        require(re.fullmatch(r'0x[0-9a-fA-F]+', lines[cursor]), 'invalid addr2line header')
++        address = int(lines[cursor], 16)
++        cursor += 1
++        frames = []
++        while cursor < len(lines) and not re.fullmatch(r'0x[0-9a-fA-F]+', lines[cursor]):
++            require(cursor + 1 < len(lines), 'incomplete addr2line frame')
++            frames.append({'function': lines[cursor], 'location': lines[cursor + 1]})
++            cursor += 2
++        result[address] = frames
++    require(set(result) == set(addresses), 'incomplete symbol resolution')
++    return result
++
++
++def read_maps(path):
++    result = []
++    for line in path.read_text().splitlines():
++        parts = line.split(maxsplit=5)
++        if len(parts) != 6 or 'x' not in parts[1] or not parts[5].startswith('/'):
++            continue
++        start, end = [int(x, 16) for x in parts[0].split('-')]
++        result.append((start, end, int(parts[2], 16), parts[5]))
++    return result
++
++
++def elf_kind(module):
++    header = subprocess.check_output(['readelf', '-h', module], text=True)
++    match = re.search(r'Type:\s+(\S+)', header)
++    require(match is not None, f'ELF type missing: {module}')
++    loads = []
++    program_headers = subprocess.check_output(['readelf', '-lW', module], text=True)
++    for line in program_headers.splitlines():
++        parts = line.split()
++        if parts and parts[0] == 'LOAD' and 'E' in parts[6:-1]:
++            offset, virtual, size = (int(parts[i], 16) for i in (1, 2, 4))
++            loads.append((offset, virtual, size))
++    return match[1], loads
++
++
++def mapped_address(pc, start, offset, info):
++    kind, loads = info
++    if kind == 'EXEC':
++        return pc
++    require(kind == 'DYN', 'unsupported mapped ELF type')
++    candidates = [(file_offset, virtual) for file_offset, virtual, size in loads
++        if file_offset // 4096 * 4096 <= offset < (file_offset + size + 4095) // 4096 * 4096]
++    require(len(candidates) == 1, 'cannot determine executable LOAD segment')
++    file_offset, virtual = candidates[0]
++    return pc - start + offset + virtual - file_offset
++
++
++def write_csv(path, rows):
++    with path.open('w', newline='') as output:
++        writer = csv.DictWriter(output, fieldnames=list(rows[0]), lineterminator='\n')
++        writer.writeheader()
++        writer.writerows(rows)
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('directory', type=Path)
++    args = parser.parse_args()
++    root = args.directory
++    environment = json.loads((root / 'cpu_environment.json').read_text())
++    runs = environment['runs']
++    require(hashlib.sha256(Path(environment['binary']).read_bytes()).hexdigest() == environment['binary_sha256'], 'CPU binary changed')
++    require(hashlib.sha256(Path(environment['sampler']).read_bytes()).hexdigest() == environment['sampler_sha256'], 'sampler changed')
++    modules = defaultdict(set)
++    converted = {}
++    loaded = {}
++    types = {}
++    for run in runs:
++        name = run['name']
++        raw_path = root / (name + '.jsonl')
++        records = [json.loads(line) for line in raw_path.read_text().splitlines()]
++        samples = [row for row in records if row['kind'] == 'sample']
++        require(bool(samples), f'empty CPU profile: {name}')
++        header = records[0]
++        windows = [row for row in records if row['kind'] == 'window']
++        require(header['kind'] == 'metadata' and header['valid'], 'invalid sampler metadata')
++        require(header == run['metadata'], 'sampler metadata differs from run manifest')
++        require(header['sample_count'] == len(samples), 'sample count mismatch')
++        require(header['window_count'] == len(windows) == environment['iterations'], 'window count mismatch')
++        cursor = 0
++        for i, window in enumerate(windows):
++            require(window['window'] == i and window['begin'] == cursor, 'noncontiguous windows')
++            cursor = window['end']
++            require(window['begin'] < cursor <= len(samples), 'empty or invalid window')
++            require(all(sample['window'] == i for sample in samples[window['begin']:cursor]), 'sample/window mismatch')
++        require(cursor == len(samples), 'unassigned samples')
++        require(not any(header[key] for key in ('overflow', 'foreign_signal', 'unexpected_signal', 'unclosed_window')), 'collector error flag')
++        mappings = read_maps(root / (name + '.jsonl.maps.before'))
++        require(mappings == read_maps(root / (name + '.jsonl.maps.after')), 'executable mappings changed')
++        values = []
++        for sample in samples:
++            frames = []
++            for i, raw in enumerate(sample['frames']):
++                pc = int(raw, 16) - (i != 0)
++                candidates = [m for m in mappings if m[0] <= pc < m[1]]
++                require(len(candidates) <= 1, 'overlapping executable mappings')
++                if candidates:
++                    start, _, offset, module = candidates[0]
++                    if module not in types:
++                        types[module] = elf_kind(module)
++                    address = mapped_address(pc, start, offset, types[module])
++                    modules[module].add(address)
++                    frames.append((module, address))
++                else:
++                    frames.append(('[unmapped]', pc))
++            require(bool(frames), 'sample has no interrupted PC')
++            values.append(frames)
++        converted[name] = values
++        loaded[name] = records
++    symbols = {}
++    module_hashes = {}
++    for module, addresses in modules.items():
++        symbols[module] = symbolicate(module, addresses)
++        for frames in symbols[module].values():
++            for frame in frames:
++                if frame['location'].startswith('??'):
++                    # stripped libraries can report an unrelated nearest exported symbol
++                    frame['symbol_hint'] = frame['function']
++                    frame['function'] = '[unresolved symbol]'
++        module_hashes[module] = hashlib.sha256(Path(module).read_bytes()).hexdigest()
++    (root / 'cpu_symbols.json').write_text(json.dumps({
++        'modules_sha256': module_hashes,
++        'symbols': {m: {hex(a): f for a, f in v.items()} for m, v in symbols.items()}
++    }, indent=2) + '\n')
++    self_rows = []
++    inclusive_rows = []
++    summary = []
++    with (root / 'cpu_resolved.jsonl').open('w') as resolved:
++        for run in runs:
++            name = run['name']
++            self_functions = Counter()
++            inclusive_functions = Counter()
++            self_locations = Counter()
++            no_symbol = 0
++            journal_path = 0
++            origin_path = 0
++            summary_path = 0
++            for physical in converted[name]:
++                frames = []
++                for module, address in physical:
++                    frames.extend(dict(frame, module=module, address=hex(address)) for frame in
++                        symbols.get(module, {}).get(address, [{'function': '??', 'location': '??:0'}]))
++                resolved.write(json.dumps({'run': name, 'frames': frames}, separators=(',', ':')) + '\n')
++                leaf = frames[0]
++                self_functions[(leaf['module'], leaf['function'])] += 1
++                self_locations[(leaf['module'], leaf['function'], leaf['location'])] += 1
++                inclusive_functions.update(set((f['module'], f['function']) for f in frames))
++                no_symbol += leaf['location'].startswith('??')
++                journal_path += any('::OriginJournal::' in f['function'] for f in frames)
++                origin_path += any('record_origin' in f['function'] for f in frames)
++                summary_path += any('ValueOrigin::from_operation' in f['function'] for f in frames)
++            count = len(converted[name])
++            summary.append(dict(name=name, samples=count, unknown_leaf=no_symbol,
++                origin_path_samples=origin_path, journal_path_samples=journal_path,
++                summary_path_samples=summary_path,
++                stop_reasons=dict(Counter(row['stop_reason'] for row in loaded[name] if row['kind'] == 'sample'))))
++            for (module, fn, loc), hits in self_locations.most_common():
++                self_rows.append(dict(run=name, module=module, function=fn, location=loc,
++                    samples=hits, percent=100 * hits / count))
++            for (module, fn), hits in inclusive_functions.most_common():
++                inclusive_rows.append(dict(run=name, module=module, function=fn,
++                    samples=hits, percent=100 * hits / count))
++            require(sum(self_locations.values()) == count, 'exclusive sample accounting mismatch')
++    write_csv(root / 'cpu_self.csv', self_rows)
++    write_csv(root / 'cpu_inclusive.csv', inclusive_rows)
++    (root / 'cpu_validation.json').write_text(json.dumps({'runs': summary,
++        'exclusive_counts_reconcile': True,
++        'note': 'inclusive percentages overlap; sampled PCs are statistical CPU attribution, not timings'
++    }, indent=2) + '\n')
++    print(json.dumps(summary, indent=2))
++
++
++if __name__ == '__main__':
++    main()
+diff --git a/uni-stark/scripts/summarize_inspection_cpu.py b/uni-stark/scripts/summarize_inspection_cpu.py
+new file mode 100644
+--- /dev/null
++++ b/uni-stark/scripts/summarize_inspection_cpu.py
+@@ -0,0 +1,157 @@
++#!/usr/bin/env python3
++"""summarize disjoint first-PC CPU buckets and separate inclusive paths"""
++
++import argparse
++from collections import Counter, defaultdict
++import csv
++import hashlib
++import json
++from pathlib import Path
++
++
++BUCKETS = ('mutex', 'arc_weak', 'other_atomic', 'journal_append', 'origin_summary',
++           'tagged_other', 'native_runtime_other', 'shared_library_or_unmapped')
++
++
++def first_physical(frames):
++    leaf = frames[0]
++    result = []
++    for frame in frames:
++        if (frame['module'], frame['address']) != (leaf['module'], leaf['address']):
++            break
++        result.append(frame)
++    return result
++
++
++def classify(frames, binary):
++    physical = first_physical(frames)
++    if physical[0]['module'] != binary:
++        return 'shared_library_or_unmapped'
++    functions = [frame['function'] for frame in physical]
++    # match actual methods, not a Mutex appearing inside Arc/Weak drop type arguments
++    if any(fn.lstrip('<').startswith(('std::sys::sync::mutex::',
++            'std::sync::poison::mutex::Mutex<', 'std::sync::poison::mutex::MutexGuard<'))
++            for fn in functions):
++        return 'mutex'
++    if any(fn.lstrip('<').startswith(('alloc::sync::Arc<', 'alloc::sync::Weak<'))
++            or fn.startswith(('core::ptr::drop_in_place<alloc::sync::Arc<',
++                'core::ptr::drop_in_place<alloc::sync::Weak<')) for fn in functions):
++        return 'arc_weak'
++    if any(fn.lstrip('<').startswith('core::sync::atomic::') for fn in functions):
++        return 'other_atomic'
++    # inspect inline order so a native callback is not charged to its wrapper
++    for frame in physical:
++        fn = frame['function']
++        if 'OriginJournal::push' in fn or 'OriginJournal::add_chunk' in fn:
++            return 'journal_append'
++        if 'ValueOrigin::' in fn:
++            return 'origin_summary'
++        if 'p3_' in fn or 'fs_vuln_detection::value::' in fn:
++            return 'native_runtime_other'
++        if 'fs_vuln_detection::transcript::TaggedValue' in fn:
++            return 'tagged_other'
++    return 'native_runtime_other'
++
++
++def write_csv(path, rows):
++    with path.open('w', newline='') as output:
++        writer = csv.DictWriter(output, fieldnames=list(rows[0]), lineterminator='\n')
++        writer.writeheader()
++        writer.writerows(rows)
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('directory', type=Path)
++    parser.add_argument('--expected-repeats', type=int, default=2)
++    args = parser.parse_args()
++    root = args.directory
++    environment = json.loads((root / 'cpu_environment.json').read_text())
++    assert 'finished_utc' in environment, 'collection is incomplete'
++    runs = {run['name']: run for run in environment['runs']}
++    binary = environment['binary']
++    per_run = {name: Counter() for name in runs}
++    inclusive = Counter()
++    source_unknown = Counter()
++    prefix_examples = {}
++    with (root / 'cpu_resolved.jsonl').open() as source:
++        for line in source:
++            row = json.loads(line)
++            name = row['run']
++            frames = row['frames']
++            assert name in runs and frames
++            bucket = classify(frames, binary)
++            per_run[name][bucket] += 1
++            inclusive[name] += any('record_origin' in frame['function'] for frame in frames)
++            source_unknown[name] += '??' in frames[0]['location']
++            prefix = first_physical(frames)
++            key = (name, bucket, prefix[0]['address'])
++            if key not in prefix_examples:
++                prefix_examples[key] = dict(run=name, bucket=bucket, inline_frames=prefix)
++    rows = []
++    grouped = defaultdict(list)
++    for name, run in runs.items():
++        total = sum(per_run[name].values())
++        assert total == run['metadata']['sample_count'] > 0
++        grouped[(run['field'], run['scenario'], run['mode'])].append(name)
++        for bucket in BUCKETS:
++            rows.append(dict(run=name, field=run['field'], scenario=run['scenario'],
++                mode=run['mode'], bucket=bucket, samples=per_run[name][bucket],
++                total_samples=total, percent=100 * per_run[name][bucket] / total))
++    aggregate = []
++    paths = []
++    table = ['# CPU sample buckets', '',
++        'percentages use only the interrupted PC and its inline frames; every sample has one bucket',
++        'pooled percentage (minimum–maximum across independent processes), not confidence intervals', '',
++        '| case | samples | mutex | Arc/Weak | other atomic | journal append | origin summary | TaggedValue other | native/runtime other | shared library/unmapped |',
++        '| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |']
++    for case, names in sorted(grouped.items()):
++        assert len(names) == args.expected_repeats, (case, names)
++        total = sum(sum(per_run[name].values()) for name in names)
++        cells = []
++        for bucket in BUCKETS:
++            hits = sum(per_run[name][bucket] for name in names)
++            shares = [100 * per_run[name][bucket] / sum(per_run[name].values()) for name in names]
++            percent = 100 * hits / total
++            aggregate.append(dict(field=case[0], scenario=case[1], mode=case[2], bucket=bucket,
++                processes=len(names), samples=hits, total_samples=total, percent=percent,
++                process_min_percent=min(shares), process_max_percent=max(shares)))
++            cells.append(f'{percent:.2f} ({min(shares):.2f}–{max(shares):.2f})')
++        table.append('| ' + ' / '.join(case) + f' | {total} | ' + ' | '.join(cells) + ' |')
++        shares = [100 * inclusive[name] / sum(per_run[name].values()) for name in names]
++        paths.append(dict(field=case[0], scenario=case[1], mode=case[2],
++            path='record_origin_inclusive', samples=sum(inclusive[name] for name in names),
++            total_samples=total, percent=100 * sum(inclusive[name] for name in names) / total,
++            process_min_percent=min(shares), process_max_percent=max(shares),
++            leaf_without_source=sum(source_unknown[name] for name in names)))
++    write_csv(root / 'cpu_buckets_per_run.csv', rows)
++    write_csv(root / 'cpu_buckets.csv', aggregate)
++    write_csv(root / 'cpu_paths.csv', paths)
++    with (root / 'cpu_bucket_examples.jsonl').open('w') as destination:
++        for example in prefix_examples.values():
++            destination.write(json.dumps(example, separators=(',', ':')) + '\n')
++    table += ['', '## Inclusive record_origin path', '',
++        '| case | samples | percent | process range |', '| --- | ---: | ---: | ---: |']
++    for row in paths:
++        table.append('| ' + ' / '.join(row[k] for k in ('field', 'scenario', 'mode'))
++            + f" | {row['samples']} | {row['percent']:.2f} | {row['process_min_percent']:.2f}–{row['process_max_percent']:.2f} |")
++    table += ['', 'inclusive paths overlap self buckets and include callbacks and descendants; do not sum them',
++        'Arc/Weak and mutex buckets are implementation operations, not automatically inspector-only costs',
++        'shared-library symbols can be nearest exported names without reliable function bounds',
++        'frame-pointer walks can stop at stripped/library frames; inclusive attribution can omit callers',
++        'line attribution is approximate in optimized code; timer samples are not wall-clock timings', '']
++    (root / 'cpu_buckets.md').write_text('\n'.join(table))
++    (root / 'cpu_bucket_validation.json').write_text(json.dumps({
++        'runs': len(runs), 'cases': len(grouped), 'every_sample_classified_once': True,
++        'inputs_sha256': {name: hashlib.sha256((root / name).read_bytes()).hexdigest()
++            for name in ('cpu_environment.json', 'cpu_resolved.jsonl')},
++        'script_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
++        'first_physical_rule': 'same module/address prefix of inline-resolved interrupted PC',
++        'bucket_priority': list(BUCKETS),
++        'native_callback_guard': 'native p3/value inline frame before wrapper prevents wrapper attribution'
++    }, indent=2) + '\n')
++    print('\n'.join(table))
++
++
++if __name__ == '__main__':
++    main()

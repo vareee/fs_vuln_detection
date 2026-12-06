@@ -1,0 +1,195 @@
+diff --git a/fri/tests/mixed_height_inspection.rs b/fri/tests/mixed_height_inspection.rs
+new file mode 100644
+index 00000000..bd608912
+--- /dev/null
++++ b/fri/tests/mixed_height_inspection.rs
+@@ -0,0 +1,189 @@
++#![cfg(feature = "fs-inspection")]
++
++use fs_vuln_detection::{InspectionMode, TaggedValue};
++use p3_baby_bear::{BabyBear, Poseidon2BabyBear};
++use p3_challenger::fs::inspection::InspectionContext;
++use p3_challenger::{CanObserve, DuplexChallenger, FieldChallenger};
++use p3_commit::{ExtensionMmcs, Pcs, PcsInputOrigins, UnivariateStarkPcs};
++use p3_dft::Radix2Dit;
++use p3_field::extension::BinomialExtensionField;
++use p3_field::{Field, PrimeCharacteristicRing};
++use p3_fri::{FriParameters, FriProof, TwoAdicFriPcs};
++use p3_matrix::dense::RowMajorMatrix;
++use p3_merkle_tree::MerkleTreeMmcs;
++use p3_symmetric::{PaddingFreeSponge, TruncatedPermutation};
++use rand::SeedableRng;
++use rand::rngs::SmallRng;
++
++type F = BabyBear;
++type EF = BinomialExtensionField<F, 4>;
++type Perm = Poseidon2BabyBear<16>;
++type MyHash = PaddingFreeSponge<Perm, 16, 8, 8>;
++type MyCompress = TruncatedPermutation<Perm, 2, 8, 16>;
++type ValMmcs =
++    MerkleTreeMmcs<<F as Field>::Packing, <F as Field>::Packing, MyHash, MyCompress, 2, 8>;
++type ChallengeMmcs = ExtensionMmcs<F, EF, ValMmcs>;
++type Challenger = DuplexChallenger<F, Perm, 16, 8>;
++type MyPcs = TwoAdicFriPcs<F, Radix2Dit<F>, ValMmcs, ChallengeMmcs>;
++type MyProof = <MyPcs as Pcs<EF, Challenger>>::Proof;
++
++fn check_inspection_mixed_heights(dimensions: &[(usize, usize)], multiple_points: bool) {
++    // explicit validation runs check the actual backend, including the serial fallback
++    if let Ok(expected) = std::env::var("FS_INSPECTION_EXPECT_PARALLEL") {
++        assert_eq!(expected, if p3_maybe_rayon::PARALLEL_ENABLED { "1" } else { "0" });
++        if let Ok(workers) = std::env::var("RAYON_NUM_THREADS") {
++            assert_eq!(p3_maybe_rayon::prelude::current_num_threads(), workers.parse::<usize>().unwrap());
++        }
++    }
++
++    let mut rng = SmallRng::seed_from_u64(0xF21);
++    let perm = Perm::new_from_rng_128(&mut rng);
++    let val_mmcs = ValMmcs::new(
++        MyHash::new(perm.clone()), MyCompress::new(perm.clone()), 0
++    );
++    let params = FriParameters {
++        log_blowup: 1,
++        log_final_poly_len: 0,
++        max_log_arity: 1,
++        num_queries: 2,
++        batch_proof_of_work_bits: 0,
++        commit_proof_of_work_bits: 0,
++        query_proof_of_work_bits: 0,
++        mmcs: ChallengeMmcs::new(val_mmcs.clone()),
++    };
++    let pcs = MyPcs::new(Radix2Dit::default(), val_mmcs, params);
++    // successive binary folds reach each smaller input's LDE height
++    let heights: Vec<_> = dimensions.iter().map(|&(height, _)| F::from_usize(height)).collect();
++    let traces: Vec<_> = dimensions.iter().map(|&(height, width)| {
++        (
++            <MyPcs as Pcs<EF, Challenger>>::natural_domain_for_degree(&pcs, height),
++            RowMajorMatrix::<F>::rand_nonzero(&mut rng, height, width),
++        )
++    }).collect();
++    let domains: Vec<_> = traces.iter().map(|(domain, _)| *domain).collect();
++    let (commitment, data) = <MyPcs as Pcs<EF, Challenger>>::commit(&pcs, traces).unwrap();
++    let initialize = |mode: Option<InspectionMode>| {
++        let mut challenger = Challenger::new(perm.clone());
++        let mut inspection = mode.map(InspectionContext::new);
++        let mut tagged_zeta = None;
++        let zeta: EF = if let Some(context) = inspection.as_mut() {
++            context.expect_input("pcs/heights");
++            context.observe_message("pcs/heights", heights.clone(), |values| {
++                challenger.observe_slice(values);
++            }).unwrap();
++            context.expect_input("pcs/input_commitment");
++            context.observe_commitment("pcs/input_commitment", commitment.clone(), |value| {
++                challenger.observe(value);
++            }).unwrap();
++            let tagged = context.sample_tagged("pcs/zeta", || challenger.sample_algebra_element()).unwrap();
++            let value = *tagged.value();
++            tagged_zeta = Some(tagged);
++            value
++        } else {
++            challenger.observe_slice(&heights);
++            challenger.observe(&commitment);
++            challenger.sample_algebra_element()
++        };
++        (challenger, inspection, zeta, tagged_zeta)
++    };
++    let point_origins = |zeta: &TaggedValue<EF>| -> PcsInputOrigins<EF> {
++        let mut points = vec![zeta.clone()];
++        if multiple_points {
++            points.push(zeta.map(|value| *value + EF::ONE).unwrap());
++        }
++        vec![("pcs/input_commitment".into(), vec![points; domains.len()])]
++    };
++    // exhaustive destructuring compares every proof field, including native multiproofs
++    let proof_contents = |proof: &MyProof| {
++        let FriProof {
++            batch_pow_witness,
++            commit_phase_commits,
++            commit_pow_witnesses,
++            input_openings,
++            commit_phase_openings,
++            final_poly,
++            query_pow_witness,
++        } = proof;
++        (
++            *batch_pow_witness,
++            commit_phase_commits.clone(),
++            commit_pow_witnesses.clone(),
++            input_openings.iter().map(|opening| {
++                (opening.opened_values.clone(), opening.opening_proof.sibling_hashes.clone())
++            }).collect::<Vec<_>>(),
++            commit_phase_openings.iter().map(|opening| {
++                (opening.sibling_values.clone(), opening.opening_proof.sibling_hashes.clone())
++            }).collect::<Vec<_>>(),
++            final_poly.clone(),
++            *query_pow_witness,
++        )
++    };
++    let modes = [None, Some(InspectionMode::Full), Some(InspectionMode::Disabled)];
++    let mut native = None;
++    for prover_mode in modes {
++        let (mut prover, mut prover_inspection, zeta, prover_zeta) = initialize(prover_mode);
++        let points = if multiple_points { vec![zeta, zeta + EF::ONE] } else { vec![zeta] };
++        let requests = vec![(&data, vec![points.clone(); domains.len()]).into()];
++        let (opened, proof) = match prover_inspection.as_mut() {
++            Some(context) => pcs.open_with_inspection(
++                requests, &mut prover, None, &point_origins(prover_zeta.as_ref().unwrap()), context
++            ).unwrap(),
++            None => pcs.open(requests, &mut prover).unwrap(),
++        };
++        assert_eq!(prover_inspection.as_ref().map(|context| context.mode().unwrap()), prover_mode);
++        assert_eq!(proof.commit_phase_commits.len(), 4);
++        assert_eq!(opened.len(), 1);
++        assert_eq!(opened[0].len(), dimensions.len());
++        for (matrix, &(_, width)) in opened[0].iter().zip(dimensions) {
++            assert_eq!(matrix.len(), points.len());
++            assert!(matrix.iter().all(|values| values.len() == width));
++        }
++        let state = (
++            prover.sponge_state, prover.input_buffer.clone(), prover.output_buffer.clone()
++        );
++        let next: EF = prover.sample_algebra_element();
++        for verifier_mode in modes {
++            // a verifier receives only the proof and claims, never the prover's tagged values
++            let (mut verifier, mut verifier_inspection, verifier_zeta, tagged_zeta) = initialize(verifier_mode);
++            assert_eq!(zeta, verifier_zeta);
++            let claims = vec![(
++                commitment.clone(),
++                domains.iter().zip(&opened[0]).map(|(domain, values)| {
++                    (*domain, points.iter().copied().zip(values.iter().cloned()).collect::<Vec<_>>())
++                }).collect::<Vec<_>>(),
++            ).into()];
++            match verifier_inspection.as_mut() {
++                Some(context) => pcs.verify_with_inspection(
++                    claims, &proof, &mut verifier, None,
++                    &point_origins(tagged_zeta.as_ref().unwrap()), context
++                ).unwrap(),
++                None => pcs.verify(claims, &proof, &mut verifier).unwrap(),
++            }
++            assert_eq!(verifier_inspection.as_ref().map(|context| context.mode().unwrap()), verifier_mode);
++            assert_eq!(state, (
++                verifier.sponge_state, verifier.input_buffer.clone(), verifier.output_buffer.clone()
++            ));
++            assert_eq!(next, verifier.sample_algebra_element::<EF>());
++        }
++        let result = (zeta, opened, proof_contents(&proof), state, next);
++        if let Some(expected) = &native {
++            assert_eq!(&result, expected);
++        } else {
++            native = Some(result);
++        }
++    }
++}
++
++#[test]
++fn test_inspection_mixed_heights() {
++    for dimensions in [&[(16, 2), (8, 3)][..], &[(16, 2), (8, 3), (4, 1)][..]] {
++        check_inspection_mixed_heights(dimensions, false);
++    }
++}
++
++#[test]
++fn test_inspection_mixed_heights_multiple_points() {
++    for dimensions in [&[(16, 2), (8, 3)][..], &[(16, 2), (8, 3), (4, 1)][..]] {
++        check_inspection_mixed_heights(dimensions, true);
++    }
++}

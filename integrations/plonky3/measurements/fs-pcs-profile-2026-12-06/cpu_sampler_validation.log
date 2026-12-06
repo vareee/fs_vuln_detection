@@ -1,0 +1,9 @@
+{"buffer_bytes": 34603008, "capacity": 65536, "foreign_signal": 0, "frame_limit": 64, "interval_us": 1000, "kind": "metadata", "overflow": 0, "owner_tid": 13, "pending_discarded": 0, "profiled_cpu_ns": 600459386, "sample_count": 149, "sampler": "sigprof-frame-pointer-v1", "unclosed_window": 0, "unexpected_signal": 0, "valid": true, "window_count": 2}
+{"begin": 0, "cpu_ns": 300289234, "end": 74, "kind": "window", "window": 0}
+{"begin": 74, "cpu_ns": 300170152, "end": 149, "kind": "window", "window": 1}
+exclusive_symbols {(0, 'hot_a'): 74, (1, 'hot_b'): 74, (1, '??'): 1}
+depths {3: 148, 4: 1}
+stops {'order': 149}
+positive: passed; overflow: exit97/invalid; wrong-owner: exit97
+paused CPU workload: 1200ms; active CPU workloads: 300ms hot_a, 300ms hot_b
+sample shares only; requested 1000us does not equal effective timer resolution

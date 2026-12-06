@@ -11,3 +11,8 @@
 0011-pcs-provenance.patch
 0012-pcs-arithmetic-fault-test.patch
 0013-preprocessed-next-row-tests.patch
+0014-parallel-validation.patch
+0015-parallel-transcript-tests.patch
+0016-mixed-height-integration-test.patch
+0017-pcs-metadata-tests.patch
+0018-pcs-profiling.patch

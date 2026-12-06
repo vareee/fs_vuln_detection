@@ -1,0 +1,208 @@
+{
+  "started_utc": "2026-12-06T18:14:33Z",
+  "command": [
+    "cargo",
+    "bench",
+    "--offline",
+    "--locked",
+    "--target",
+    "x86_64-unknown-linux-gnu",
+    "-p",
+    "p3-uni-stark",
+    "--features",
+    "fs-inspection",
+    "--bench",
+    "inspection_time",
+    "--bench",
+    "inspection_memory",
+    "--no-run",
+    "--message-format=json"
+  ],
+  "cwd": "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/plonky3",
+  "environment": {
+    "RUSTFLAGS": "-C target-cpu=native",
+    "CARGO_ENCODED_RUSTFLAGS": null,
+    "CARGO_TARGET_DIR": "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/target",
+    "CARGO_BUILD_JOBS": "4",
+    "RAYON_NUM_THREADS": "1"
+  },
+  "rustc": "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.95.0\nLLVM version: 22.1.2\n",
+  "kernel": "Linux 6.12.117+deb13-amd64 x86_64 GNU/Linux\n",
+  "lscpu": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           46 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  16\nOn-line CPU(s) list:                     0-15\nVendor ID:                               GenuineIntel\nModel name:                              Intel(R) Core(TM) Ultra 9 285H\nCPU family:                              6\nModel:                                   197\nThread(s) per core:                      1\nCore(s) per socket:                      16\nSocket(s):                               1\nStepping:                                2\nCPU(s) scaling MHz:                      25%\nCPU max MHz:                             6800.0000\nCPU min MHz:                             400.0000\nBogoMIPS:                                7372.80\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid rdseed adx smap clflushopt clwb intel_pt sha_ni xsaveopt xsavec xgetbv1 xsaves split_lock_detect user_shstk avx_vnni lam wbnoinvd dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp hwp_pkg_req hfi vnmi umip pku ospke waitpkg gfni vaes vpclmulqdq rdpid bus_lock_detect movdiri movdir64b fsrm md_clear serialize pconfig arch_lbr ibt flush_l1d arch_capabilities\nVirtualization:                          VT-x\nL1d cache:                               480 KiB (12 instances)\nL1i cache:                               768 KiB (12 instances)\nL2 cache:                                28 MiB (9 instances)\nL3 cache:                                24 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-15\nVulnerability Gather data sampling:      Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS Not affected; BHI BHI_DIS_S\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Mitigation; IBPB before exit to userspace\n",
+  "finished_utc": "2026-12-06T18:15:20Z",
+  "artifacts": {
+    "inspection_time": {
+      "original_executable": "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/target/x86_64-unknown-linux-gnu/release/deps/inspection_time-cf56a7bd5892e4ff",
+      "frozen_executable": "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/after/inspection_time",
+      "sha256": "3fbcb1afdad66732b64025524a5d7a5dd8dae8025b7db6a350204f969d0a88ef",
+      "artifact": {
+        "reason": "compiler-artifact",
+        "package_id": "path+file:///home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/plonky3/uni-stark#p3-uni-stark@0.8.0",
+        "manifest_path": "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/plonky3/uni-stark/Cargo.toml",
+        "target": {
+          "kind": [
+            "bench"
+          ],
+          "crate_types": [
+            "bin"
+          ],
+          "name": "inspection_time",
+          "src_path": "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/plonky3/uni-stark/benches/inspection_time.rs",
+          "edition": "2024",
+          "required-features": [
+            "fs-inspection"
+          ],
+          "doc": false,
+          "doctest": false,
+          "test": false
+        },
+        "profile": {
+          "opt_level": "3",
+          "debuginfo": 0,
+          "debug_assertions": false,
+          "overflow_checks": false,
+          "test": true
+        },
+        "features": [
+          "fs-inspection"
+        ],
+        "filenames": [
+          "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/target/x86_64-unknown-linux-gnu/release/deps/inspection_time-cf56a7bd5892e4ff"
+        ],
+        "executable": "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/target/x86_64-unknown-linux-gnu/release/deps/inspection_time-cf56a7bd5892e4ff",
+        "fresh": false
+      }
+    },
+    "inspection_memory": {
+      "original_executable": "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/target/x86_64-unknown-linux-gnu/release/deps/inspection_memory-edffce656c137210",
+      "frozen_executable": "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/after/inspection_memory",
+      "sha256": "9958bd339b07a907a53fee4f6dda3645a255d462b39c2855867fd0ed5a8e4474",
+      "artifact": {
+        "reason": "compiler-artifact",
+        "package_id": "path+file:///home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/plonky3/uni-stark#p3-uni-stark@0.8.0",
+        "manifest_path": "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/plonky3/uni-stark/Cargo.toml",
+        "target": {
+          "kind": [
+            "bench"
+          ],
+          "crate_types": [
+            "bin"
+          ],
+          "name": "inspection_memory",
+          "src_path": "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/plonky3/uni-stark/benches/inspection_memory.rs",
+          "edition": "2024",
+          "required-features": [
+            "fs-inspection"
+          ],
+          "doc": false,
+          "doctest": false,
+          "test": false
+        },
+        "profile": {
+          "opt_level": "3",
+          "debuginfo": 0,
+          "debug_assertions": false,
+          "overflow_checks": false,
+          "test": true
+        },
+        "features": [
+          "fs-inspection"
+        ],
+        "filenames": [
+          "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/target/x86_64-unknown-linux-gnu/release/deps/inspection_memory-edffce656c137210"
+        ],
+        "executable": "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/target/x86_64-unknown-linux-gnu/release/deps/inspection_memory-edffce656c137210",
+        "fresh": false
+      }
+    },
+    "union_api_time": {
+      "original_executable": "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/target/x86_64-unknown-linux-gnu/release/examples/union_api_time",
+      "frozen_executable": "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/after/union_api_time",
+      "sha256": "0cbfe1385f3e677cc758504da415bd9d38360570b50a9652e261bae76eab039e",
+      "artifact": {
+        "reason": "compiler-artifact",
+        "package_id": "path+file:///home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/core#fs_vuln_detection@0.1.0",
+        "manifest_path": "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/core/Cargo.toml",
+        "target": {
+          "kind": [
+            "example"
+          ],
+          "crate_types": [
+            "bin"
+          ],
+          "name": "union_api_time",
+          "src_path": "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/core/examples/union_api_time.rs",
+          "edition": "2024",
+          "doc": false,
+          "doctest": false,
+          "test": false
+        },
+        "profile": {
+          "opt_level": "3",
+          "debuginfo": 0,
+          "debug_assertions": false,
+          "overflow_checks": false,
+          "test": false
+        },
+        "features": [],
+        "filenames": [
+          "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/target/x86_64-unknown-linux-gnu/release/examples/union_api_time"
+        ],
+        "executable": "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/target/x86_64-unknown-linux-gnu/release/examples/union_api_time",
+        "fresh": false
+      }
+    },
+    "union_api_memory": {
+      "original_executable": "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/target/x86_64-unknown-linux-gnu/release/examples/union_api_memory",
+      "frozen_executable": "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/after/union_api_memory",
+      "sha256": "fa64966fdc4740c10e88adf8f955dfd3e10363a02afd2a67701df9631a60db29",
+      "artifact": {
+        "reason": "compiler-artifact",
+        "package_id": "path+file:///home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/core#fs_vuln_detection@0.1.0",
+        "manifest_path": "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/core/Cargo.toml",
+        "target": {
+          "kind": [
+            "example"
+          ],
+          "crate_types": [
+            "bin"
+          ],
+          "name": "union_api_memory",
+          "src_path": "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/core/examples/union_api_memory.rs",
+          "edition": "2024",
+          "doc": false,
+          "doctest": false,
+          "test": false
+        },
+        "profile": {
+          "opt_level": "3",
+          "debuginfo": 0,
+          "debug_assertions": false,
+          "overflow_checks": false,
+          "test": false
+        },
+        "features": [],
+        "filenames": [
+          "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/target/x86_64-unknown-linux-gnu/release/examples/union_api_memory"
+        ],
+        "executable": "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/target/x86_64-unknown-linux-gnu/release/examples/union_api_memory",
+        "fresh": false
+      }
+    }
+  },
+  "api_command": [
+    "cargo",
+    "build",
+    "--release",
+    "--offline",
+    "--locked",
+    "--target",
+    "x86_64-unknown-linux-gnu",
+    "--example",
+    "union_api_time",
+    "--example",
+    "union_api_memory",
+    "--message-format=json"
+  ],
+  "api_cwd": "/home/vare/Documents/ChatGPT/Fiat-Shamir/union-cache-2026-12-06/core"
+}

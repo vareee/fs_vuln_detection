@@ -244,6 +244,30 @@ impl<T> TaggedValue<T> {
     ) -> Result<(U, usize), TranscriptError> {
         let inspection = self.inspection.upgrade()
             .ok_or(TranscriptError::InspectionUnavailable)?;
+        Self::record_origin_in(&inspection, operation, compute)
+    }
+
+    // borrow a matching owner's journal without extending its lifetime or changing foreign operands
+    #[inline(never)]
+    fn record_origin_with_inspector<B, U>(
+        &self,
+        inspector: &TranscriptInspector<B>,
+        operation: OriginOperation,
+        compute: impl FnOnce() -> Result<U, TranscriptError>
+    ) -> Result<(U, usize), TranscriptError> {
+        if std::ptr::eq(self.inspection.as_ptr(), Arc::as_ptr(&inspector.inspection)) {
+            Self::record_origin_in(&inspector.inspection, operation, compute)
+        } else {
+            self.record_origin(operation, compute)
+        }
+    }
+
+    #[inline(always)]
+    fn record_origin_in<U>(
+        inspection: &Mutex<OriginJournal>,
+        operation: OriginOperation,
+        compute: impl FnOnce() -> Result<U, TranscriptError>
+    ) -> Result<(U, usize), TranscriptError> {
         let origin = {
             let origins = inspection.lock()
                 .map_err(|_| TranscriptError::InspectionStatePoisoned)?;
@@ -268,22 +292,34 @@ impl<T> TaggedValue<T> {
     }
 
     #[inline(always)]
-    fn binary_result<U, V>(
+    fn binary_operation<U>(
         &self,
         other: &TaggedValue<U>,
-        operation: fn(usize, usize) -> OriginOperation,
-        compute: impl FnOnce() -> Result<V, TranscriptError>
-    ) -> Result<(V, Option<usize>), TranscriptError> {
+        operation: fn(usize, usize) -> OriginOperation
+    ) -> Result<Option<OriginOperation>, TranscriptError> {
         self.ensure_same_transcript_id(other)?;
         if self.transcript_id.is_nil() {
-            return Ok((compute()?, None));
+            return Ok(None);
         }
         let left = self.origin_id.ok_or(TranscriptError::InspectionUnavailable)?;
         let right = other.origin_id.ok_or(TranscriptError::InspectionUnavailable)?;
         if !Weak::ptr_eq(&self.inspection, &other.inspection) {
             return Err(TranscriptError::DifferentTranscripts);
         }
-        let (value, origin_id) = self.record_origin(operation(left, right), compute)?;
+        Ok(Some(operation(left, right)))
+    }
+
+    #[inline(always)]
+    fn binary_result<U, V>(
+        &self,
+        other: &TaggedValue<U>,
+        operation: fn(usize, usize) -> OriginOperation,
+        compute: impl FnOnce() -> Result<V, TranscriptError>
+    ) -> Result<(V, Option<usize>), TranscriptError> {
+        let Some(operation) = self.binary_operation(other, operation)? else {
+            return Ok((compute()?, None));
+        };
+        let (value, origin_id) = self.record_origin(operation, compute)?;
         Ok((value, Some(origin_id)))
     }
 
@@ -299,17 +335,16 @@ impl<T> TaggedValue<T> {
     }
 
     #[inline(always)]
-    fn record_ternary<U, V, W>(
+    fn ternary_operation<U, V>(
         &self,
         second: &TaggedValue<U>,
         third: &TaggedValue<V>,
-        operation: fn(usize, usize, usize) -> OriginOperation,
-        compute: impl FnOnce() -> Result<W, TranscriptError>
-    ) -> Result<TaggedValue<W>, TranscriptError> {
+        operation: fn(usize, usize, usize) -> OriginOperation
+    ) -> Result<Option<OriginOperation>, TranscriptError> {
         self.ensure_same_transcript_id(second)?;
         self.ensure_same_transcript_id(third)?;
         if self.transcript_id.is_nil() {
-            return Ok(TaggedValue::new(compute()?, self.transcript_id));
+            return Ok(None);
         }
         let first_id = self.origin_id.ok_or(TranscriptError::InspectionUnavailable)?;
         let second_id = second.origin_id.ok_or(TranscriptError::InspectionUnavailable)?;
@@ -319,7 +354,21 @@ impl<T> TaggedValue<T> {
         {
             return Err(TranscriptError::DifferentTranscripts);
         }
-        let (value, origin_id) = self.record_origin(operation(first_id, second_id, third_id), compute)?;
+        Ok(Some(operation(first_id, second_id, third_id)))
+    }
+
+    #[inline(always)]
+    fn record_ternary<U, V, W>(
+        &self,
+        second: &TaggedValue<U>,
+        third: &TaggedValue<V>,
+        operation: fn(usize, usize, usize) -> OriginOperation,
+        compute: impl FnOnce() -> Result<W, TranscriptError>
+    ) -> Result<TaggedValue<W>, TranscriptError> {
+        let Some(operation) = self.ternary_operation(second, third, operation)? else {
+            return Ok(TaggedValue::new(compute()?, self.transcript_id));
+        };
+        let (value, origin_id) = self.record_origin(operation, compute)?;
         Ok(self.tag_result(value, Some(origin_id)))
     }
 
@@ -493,6 +542,111 @@ impl<T> TaggedValue<T> {
             Ok(operation(&self.value, &other.value))
         })
     }
+    /// apply map using an already borrowed inspector when it owns this value's journal
+    ///
+    /// this is an optional access hint, not a transfer to another transcript
+    /// a different inspector falls back to the value's own context, including lifetime checks
+    /// validation, callback execution outside the lock and append order match map
+    /// the callback has the same explicit-operand contract as map
+    #[inline(always)]
+    pub fn map_with_inspector<B, U>(
+        &self,
+        inspector: &TranscriptInspector<B>,
+        operation: impl FnOnce(&T) -> U
+    ) -> Result<TaggedValue<U>, TranscriptError> {
+        if self.transcript_id.is_nil() {
+            return Ok(TaggedValue::new(operation(&self.value), self.transcript_id));
+        }
+        let operand = self.origin_id.ok_or(TranscriptError::InspectionUnavailable)?;
+        let (value, origin_id) = self.record_origin_with_inspector(
+            inspector, OriginOperation::NativeUnary(operand), || Ok(operation(&self.value))
+        )?;
+        Ok(self.tag_result(value, Some(origin_id)))
+    }
+
+    /// compute sub_mul with the same checks and history, borrowing a matching inspector
+    /// a different inspector is only an unused hint and does not replace operand provenance
+    #[allow(private_bounds)]
+    #[inline(always)]
+    pub fn sub_mul_with_inspector<B, U, V, D, R>(
+        &self,
+        inspector: &TranscriptInspector<B>,
+        other: impl Borrow<TaggedValue<U>>,
+        factor: impl Borrow<TaggedValue<V>>
+    ) -> Result<TaggedValue<R>, TranscriptError>
+    where
+        T: CheckedSub<U, Output = D>,
+        D: CheckedMul<V, Output = R>
+    {
+        let other = other.borrow();
+        let factor = factor.borrow();
+        let compute = || {
+            let difference = self.value.checked_sub(&other.value)?;
+            difference.checked_mul(&factor.value)
+        };
+        let Some(operation) = self.ternary_operation(other, factor, OriginOperation::SubMul)? else {
+            return Ok(TaggedValue::new(compute()?, self.transcript_id));
+        };
+        let (value, origin_id) = self.record_origin_with_inspector(inspector, operation, compute)?;
+        Ok(self.tag_result(value, Some(origin_id)))
+    }
+
+    /// perform add with the same checks, borrowing a matching inspector and consuming the right operand
+    /// only its service link moves into the result, native operands retain their usual clone and drop behavior
+    /// a different inspector falls back to the value's own context
+    #[allow(private_bounds)]
+    #[inline(always)]
+    pub fn add_with_inspector<B, U, R>(
+        &self,
+        inspector: &TranscriptInspector<B>,
+        other: TaggedValue<U>
+    ) -> Result<TaggedValue<R>, TranscriptError>
+    where T: CheckedAdd<U, Output = R> {
+        let (value, origin_id) = match self.binary_operation(&other, OriginOperation::Add)? {
+            Some(operation) => {
+                let (value, id) = self.record_origin_with_inspector(inspector, operation, || {
+                    self.value.checked_add(&other.value)
+                })?;
+                (value, Some(id))
+            }
+            None => (self.value.checked_add(&other.value)?, None)
+        };
+        Ok(TaggedValue {
+            value,
+            transcript_id: self.transcript_id,
+            origin_id,
+            inspection: if origin_id.is_some() { other.inspection } else { Weak::new() }
+        })
+    }
+
+    /// perform mul with the same checks, borrowing a matching inspector and consuming the right operand
+    /// only its service link moves into the result, native operands retain their usual clone and drop behavior
+    /// a different inspector falls back to the value's own context
+    #[allow(private_bounds)]
+    #[inline(always)]
+    pub fn mul_with_inspector<B, U, R>(
+        &self,
+        inspector: &TranscriptInspector<B>,
+        other: TaggedValue<U>
+    ) -> Result<TaggedValue<R>, TranscriptError>
+    where T: CheckedMul<U, Output = R> {
+        let (value, origin_id) = match self.binary_operation(&other, OriginOperation::Mul)? {
+            Some(operation) => {
+                let (value, id) = self.record_origin_with_inspector(inspector, operation, || {
+                    self.value.checked_mul(&other.value)
+                })?;
+                (value, Some(id))
+            }
+            None => (self.value.checked_mul(&other.value)?, None)
+        };
+        Ok(TaggedValue {
+            value,
+            transcript_id: self.transcript_id,
+            origin_id,
+            inspection: if origin_id.is_some() { other.inspection } else { Weak::new() }
+        })
+    }
+
 }
 
 impl TaggedValue {
@@ -1815,6 +1969,10 @@ mod journal_storage_tests;
 #[cfg(test)]
 #[path = "tests/support/origin_identity.rs"]
 mod origin_identity_tests;
+#[cfg(test)]
+#[path = "tests/support/inspector_access.rs"]
+mod inspector_access;
+
 #[cfg(test)]
 #[path = "tests/support/pcs_arithmetic.rs"]
 mod pcs_arithmetic_tests;

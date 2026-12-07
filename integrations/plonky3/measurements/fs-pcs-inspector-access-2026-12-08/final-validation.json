@@ -1,0 +1,67 @@
+{
+  "valid": true,
+  "tests_and_lints": {
+    "core-tests-final.log": {
+      "passed": 234,
+      "failed": 0,
+      "ignored": 0,
+      "sha256": "b27e81254c0486b674f78973256f27afdad2168b7dfd940b88327e71ecf23d0d"
+    },
+    "plonky3-tests-serial.log": {
+      "passed": 550,
+      "failed": 0,
+      "ignored": 7,
+      "sha256": "206fc2673ec4999dbacf18b72211c78d936731839bd32b5348e5a36b15f71e97"
+    },
+    "plonky3-tests-parallel.log": {
+      "passed": 550,
+      "failed": 0,
+      "ignored": 7,
+      "sha256": "d8e93016e65f53e8bde467ebaf572ca115c5b55d1d8453398dbcb26b45af6ed5"
+    },
+    "core-clippy.log": {
+      "passed": true,
+      "sha256": "41b41a860b95bf7228e11bd36bdd9f88433ab2cfa0c4ce3cfa2ea0a8eb16ff51"
+    },
+    "plonky3-clippy-final.log": {
+      "passed": true,
+      "sha256": "d45c4711679edd2ed159baa52cbd71d23ef421ecf2b77136e677fa04b76e5a78"
+    }
+  },
+  "final_measured_builds": {
+    "serial": {
+      "build_metadata_sha256": "44e3dcd814a99e5f22653fe52b1ceaa9ba850011f00a3b6af6318ab0d7a9828a",
+      "matching_sources": 1057,
+      "binaries": {
+        "inspection_time": "1b3cb9dc54d94d7648fd0fed3ab5a9dcfe8bef4292b32dc8dae7959df934170e",
+        "inspection_memory": "eb49acec3fd99962f74e83e42739c958ab869a075700c128c6085f6a7e76730c"
+      }
+    },
+    "parallel": {
+      "build_metadata_sha256": "ab59aa657cdffad3b4b12746bbe63efae342ea0896fafa709468e8a4b02a9cd5",
+      "matching_sources": 1057,
+      "binaries": {
+        "inspection_time": "2b0b1afa0cab360c5769a24c2532f245fb6690904022d946dd69653c05922490",
+        "inspection_memory": "657a4ee19b038e73532e1c0540100c3eb2dd378113a863ced069243304bf9b93"
+      }
+    }
+  },
+  "patch_reproduction": {
+    "valid": true,
+    "patches": 20,
+    "base_revision": "a21e3ed42905040ad49c519e402f018381c12d0c",
+    "matching_rust_and_manifests": 1030,
+    "new_patch_sha256": "0d32d49931628e992ccfb3ac3aec67fa8d14ada560b7a7c2a2c20e9520aee99d"
+  },
+  "independent_measurement_validation_sha256": "1bd815ddac8b279266a2f350cfef5fe483ea7297b28aeb113523036ef0178721",
+  "core_patch_sha256": "8bff854c681b1f00036648fecd8058aec439617a2d1e7ffe97d3f74eef9903e7",
+  "original_files_unchanged_before_installation": true,
+  "method": "final test logs and source/binary hashes; independently recomputed raw main/heap data; twenty-patch reproduction",
+  "limitations": [
+    "serial timing noisy; no uniform serial speed gain established",
+    "combined borrowed-access and inline-entry implementation; not isolated Weak cost",
+    "heap scope BabyBear Fibonacci/current-row preprocessing, 16384 rows; requested Rust heap, not RSS",
+    "coverage percentages not regenerated"
+  ],
+  "core_patch_reproduction_valid": true
+}

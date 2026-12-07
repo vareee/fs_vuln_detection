@@ -1,0 +1,34 @@
+{
+  "serial": {
+    "valid": true,
+    "matched_sources": 1056,
+    "binaries": {
+      "inspection_time": {
+        "source": "/home/vare/Documents/ChatGPT/Fiat-Shamir/parallel-scaling-2026-12-06/targets/serial/x86_64-unknown-linux-gnu/release/deps/inspection_time-4685044b0c5a1d68",
+        "frozen": "/home/vare/Documents/ChatGPT/Fiat-Shamir/parallel-scaling-2026-12-06/builds/serial/final/inspection_time",
+        "sha256": "b08d073300367ce643cdac8bbc4034f507c14b294644b5605bda6ac7729caba6"
+      },
+      "inspection_memory": {
+        "source": "/home/vare/Documents/ChatGPT/Fiat-Shamir/parallel-scaling-2026-12-06/targets/serial/x86_64-unknown-linux-gnu/release/deps/inspection_memory-a786bba5829b88f7",
+        "frozen": "/home/vare/Documents/ChatGPT/Fiat-Shamir/parallel-scaling-2026-12-06/builds/serial/final/inspection_memory",
+        "sha256": "008cdc45b199ca5e85462e7b0596ff00324f7f7430e79633d14e71bddb128698"
+      }
+    }
+  },
+  "parallel": {
+    "valid": true,
+    "matched_sources": 1056,
+    "binaries": {
+      "inspection_time": {
+        "source": "/home/vare/Documents/ChatGPT/Fiat-Shamir/parallel-scaling-2026-12-06/targets/parallel/x86_64-unknown-linux-gnu/release/deps/inspection_time-3845a0ecb0446573",
+        "frozen": "/home/vare/Documents/ChatGPT/Fiat-Shamir/parallel-scaling-2026-12-06/builds/parallel/final/inspection_time",
+        "sha256": "ebb48186979dce6ca93c5536900674bd9792e6f57ad410d60c88b8727083c7b4"
+      },
+      "inspection_memory": {
+        "source": "/home/vare/Documents/ChatGPT/Fiat-Shamir/parallel-scaling-2026-12-06/targets/parallel/x86_64-unknown-linux-gnu/release/deps/inspection_memory-37b363410e5e4843",
+        "frozen": "/home/vare/Documents/ChatGPT/Fiat-Shamir/parallel-scaling-2026-12-06/builds/parallel/final/inspection_memory",
+        "sha256": "c51ddd0c276534a91bc6194f3538ba8a1f3c884c7d79abf8f1aeef64e43024ad"
+      }
+    }
+  }
+}

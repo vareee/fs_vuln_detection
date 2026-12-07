@@ -1173,3 +1173,12 @@ one-column current-row preprocessing are the performance fixtures; next-row
 multicolumn coverage remains in the existing correctness suite. All samples and
 variability are retained; these results neither establish absence of
 vulnerabilities nor refresh correctness/coverage outside the measured paths.
+
+## Borrowed inspector access
+
+`tests/support/inspector_access.rs` compares ordinary and borrowed-owner operations
+for identical values and complete journals, including a chunk boundary, error
+prefixes, foreign/expired contexts, Disabled mode, reentrancy, panic/poisoning and
+native clone/drop order. It also checks temporary strong-reference counts.
+The full core and serial/parallel Plonky3 results are recorded in
+[integrations/plonky3/PCS_INSPECTOR_ACCESS.md](integrations/plonky3/PCS_INSPECTOR_ACCESS.md).

@@ -1,0 +1,11 @@
+    Checking fs_vuln_detection v0.1.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/pcs-inspector-access-2026-12-07/after/nir)
+error[E0774]: `derive` may only be applied to `struct`s, `enum`s and `union`s
+   --> tests/support/inspector_access.rs:291:1
+    |
+291 | #[derive(Debug)]
+    | ^^^^^^^^^^^^^^^^ not applicable here
+292 | type Events = Vec<(&'static str, &'static str, bool)>;
+    | ------------------------------------------------------ not a `struct`, `enum` or `union`
+
+For more information about this error, try `rustc --explain E0774`.
+error: could not compile `fs_vuln_detection` (lib test) due to 1 previous error

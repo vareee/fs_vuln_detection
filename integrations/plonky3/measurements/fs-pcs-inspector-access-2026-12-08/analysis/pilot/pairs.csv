@@ -1,0 +1,5 @@
+backend,field,scenario,mode,repeat,pair,elapsed_ns_before,elapsed_ns_after,elapsed_ns_after_over_before
+parallel,baby-bear,fibonacci,full,1,0,134924542.5,128821966.5,0.9547704525290497
+parallel,baby-bear,fibonacci,full,0,1,134410552.0,124065067.5,0.9230307119042261
+serial,baby-bear,fibonacci,full,0,2,166882216.5,158837783.5,0.9517957445154139
+serial,baby-bear,fibonacci,full,1,3,170279016.0,162083244.5,0.9518685761021781

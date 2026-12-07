@@ -1,0 +1,18 @@
+{"valid": true, "no_overlapping_processes_across_main_and_heap": true, "distinct_proof_shapes": 6, "cross_scope_proofs_match": true}
+[{"backend": "serial", "configurations": 6, "median_reduction_percent": 3.5919491737016864, "min_reduction_percent": -0.3604859160956764, "max_reduction_percent": 6.837008979424497, "all_pairs_faster": 19, "total_pairs": 24}, {"backend": "parallel", "configurations": 6, "median_reduction_percent": 6.717215899911066, "min_reduction_percent": 5.7674526522913165, "max_reduction_percent": 8.125037299706129, "all_pairs_faster": 24, "total_pairs": 24}]
+{'case': ('serial', 'koala-bear', 'preprocessing', 'full'), 'variant': 'after', 'name': '0016', 'pair': 8, 'repeat': 3, 'median_ms': 150.972763, 'min_ms': 148.706891, 'max_ms': 919.914963}
+{'case': ('serial', 'koala-bear', 'preprocessing', 'full'), 'variant': 'before', 'name': '0017', 'pair': 8, 'repeat': 3, 'median_ms': 174.2145085, 'min_ms': 159.336013, 'max_ms': 914.544018}
+{'case': ('serial', 'goldilocks', 'fibonacci', 'full'), 'variant': 'before', 'name': '0024', 'pair': 12, 'repeat': 0, 'median_ms': 299.7424215, 'min_ms': 294.507159, 'max_ms': 306.463001}
+{'case': ('serial', 'goldilocks', 'fibonacci', 'full'), 'variant': 'after', 'name': '0025', 'pair': 12, 'repeat': 0, 'median_ms': 276.7042125, 'min_ms': 270.328783, 'max_ms': 282.933214}
+{'case': ('serial', 'koala-bear', 'preprocessing', 'full'), 'variant': 'before', 'name': '0026', 'pair': 13, 'repeat': 2, 'median_ms': 183.2105615, 'min_ms': 181.218582, 'max_ms': 200.278375}
+{'case': ('serial', 'koala-bear', 'preprocessing', 'full'), 'variant': 'after', 'name': '0027', 'pair': 13, 'repeat': 2, 'median_ms': 250.0703975, 'min_ms': 230.126505, 'max_ms': 269.61674}
+{'case': ('serial', 'goldilocks', 'fibonacci', 'full'), 'variant': 'before', 'name': '0028', 'pair': 14, 'repeat': 2, 'median_ms': 482.1242555, 'min_ms': 476.071198, 'max_ms': 523.507095}
+{'case': ('serial', 'goldilocks', 'fibonacci', 'full'), 'variant': 'after', 'name': '0029', 'pair': 14, 'repeat': 2, 'median_ms': 466.055689, 'min_ms': 454.555363, 'max_ms': 490.087975}
+{'case': ('serial', 'goldilocks', 'fibonacci', 'full'), 'variant': 'after', 'name': '0032', 'pair': 16, 'repeat': 1, 'median_ms': 470.6490225, 'min_ms': 441.413836, 'max_ms': 499.447787}
+{'case': ('serial', 'goldilocks', 'fibonacci', 'full'), 'variant': 'before', 'name': '0033', 'pair': 16, 'repeat': 1, 'median_ms': 305.705771, 'min_ms': 290.541982, 'max_ms': 331.572263}
+{'case': ('serial', 'koala-bear', 'preprocessing', 'full'), 'variant': 'before', 'name': '0084', 'pair': 42, 'repeat': 0, 'median_ms': 160.633668, 'min_ms': 156.640778, 'max_ms': 610.614644}
+{'case': ('serial', 'koala-bear', 'preprocessing', 'full'), 'variant': 'after', 'name': '0085', 'pair': 42, 'repeat': 0, 'median_ms': 153.7638915, 'min_ms': 150.920669, 'max_ms': 1076.074012}
+{'case': ('serial', 'koala-bear', 'preprocessing', 'full'), 'variant': 'after', 'name': '0112', 'pair': 56, 'repeat': 1, 'median_ms': 152.849094, 'min_ms': 151.440088, 'max_ms': 158.069309}
+{'case': ('serial', 'koala-bear', 'preprocessing', 'full'), 'variant': 'before', 'name': '0113', 'pair': 56, 'repeat': 1, 'median_ms': 160.6682815, 'min_ms': 158.905823, 'max_ms': 163.225522}
+{'case': ('serial', 'goldilocks', 'fibonacci', 'full'), 'variant': 'after', 'name': '0126', 'pair': 63, 'repeat': 3, 'median_ms': 252.3644545, 'min_ms': 245.060371, 'max_ms': 1167.370111}
+{'case': ('serial', 'goldilocks', 'fibonacci', 'full'), 'variant': 'before', 'name': '0127', 'pair': 63, 'repeat': 3, 'median_ms': 256.9458185, 'min_ms': 246.286698, 'max_ms': 1161.121573}

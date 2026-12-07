@@ -1,0 +1,10 @@
+   Compiling fs_vuln_detection v0.1.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/pcs-inspector-access-2026-12-07/after/nir)
+   Compiling p3-challenger v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/pcs-inspector-access-2026-12-07/after/plonky3/challenger)
+   Compiling p3-commit v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/pcs-inspector-access-2026-12-07/after/plonky3/commit)
+   Compiling p3-security v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/pcs-inspector-access-2026-12-07/after/plonky3/security)
+   Compiling p3-merkle-tree v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/pcs-inspector-access-2026-12-07/after/plonky3/merkle-tree)
+   Compiling p3-fri v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/pcs-inspector-access-2026-12-07/after/plonky3/fri)
+   Compiling p3-uni-stark v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/pcs-inspector-access-2026-12-07/after/plonky3/uni-stark)
+   Compiling p3-stir v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/pcs-inspector-access-2026-12-07/after/plonky3/stir)
+   Compiling p3-circle v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/pcs-inspector-access-2026-12-07/after/plonky3/circle)
+    Finished `bench` profile [optimized] target(s) in 51.59s

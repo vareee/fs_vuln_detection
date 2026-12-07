@@ -235,6 +235,17 @@ Native value clones, checks, ordered origin edges and inspector lifetime rules
 remain unchanged. See [owned arithmetic measurements](integrations/plonky3/OWNED_ARITHMETIC.md)
 for regression checks and the observed Full proving improvement.
 
+Repeated arithmetic can borrow an inspector that the caller already owns using
+`map_with_inspector`, `sub_mul_with_inspector`, `add_with_inspector` and
+`mul_with_inspector`. These optional methods avoid a temporary strong reference
+when the inspector matches the operand's journal. They keep the same checks,
+ordered history and callback lock boundaries. A different inspector is only an
+unused hint: operations still follow the operands' own provenance and lifetime
+rules. Add/mul consume the right operand and move its service link. Ordinary
+operators and the shape of `TaggedValue` are unchanged. See
+[PCS inspector access](integrations/plonky3/PCS_INSPECTOR_ACCESS.md) for the direct
+integration, regression checks and measurements.
+
 `value.map(|x| ...)` preserves a unary conversion's origin; `left.zip_map(&right,
 |x, y| ...)` checks and records a binary native operation. These closures must
 only use the tracked operands for protocol data: captured extra inputs are not

@@ -1,0 +1,7 @@
+{
+  "valid": true,
+  "patches": 20,
+  "base_revision": "a21e3ed42905040ad49c519e402f018381c12d0c",
+  "matching_rust_and_manifests": 1030,
+  "new_patch_sha256": "0d32d49931628e992ccfb3ac3aec67fa8d14ada560b7a7c2a2c20e9520aee99d"
+}

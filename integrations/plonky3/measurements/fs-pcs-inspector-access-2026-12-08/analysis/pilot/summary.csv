@@ -1,0 +1,3 @@
+backend,field,scenario,mode,pairs,elapsed_ns_before_median,elapsed_ns_after_median,elapsed_ns_paired_ratio_median,elapsed_ns_paired_ratio_min,elapsed_ns_paired_ratio_max
+parallel,baby-bear,fibonacci,full,2,134667547.25,126443517.0,0.9389005822166379,0.9230307119042261,0.9547704525290497
+serial,baby-bear,fibonacci,full,2,168580616.25,160460514.0,0.951832160308796,0.9517957445154139,0.9518685761021781

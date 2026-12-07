@@ -1,0 +1,7 @@
+    Checking fs_vuln_detection v0.1.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/pcs-inspector-access-2026-12-07/after/nir)
+    Checking p3-challenger v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/pcs-inspector-access-2026-12-07/after/plonky3/challenger)
+    Checking p3-commit v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/pcs-inspector-access-2026-12-07/after/plonky3/commit)
+    Checking p3-security v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/pcs-inspector-access-2026-12-07/after/plonky3/security)
+    Checking p3-uni-stark v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/pcs-inspector-access-2026-12-07/after/plonky3/uni-stark)
+    Checking p3-fri v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/pcs-inspector-access-2026-12-07/after/plonky3/fri)
+    Finished `release` profile [optimized] target(s) in 2.01s

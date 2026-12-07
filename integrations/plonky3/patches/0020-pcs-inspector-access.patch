@@ -1,0 +1,40 @@
+diff --git a/challenger/src/fs/inspection.rs b/challenger/src/fs/inspection.rs
+--- a/challenger/src/fs/inspection.rs
++++ b/challenger/src/fs/inspection.rs
+@@ -140,6 +140,11 @@
+     pub fn mode(&self) -> Result<InspectionMode, TranscriptError> {
+         self.inspector.as_ref().map(TranscriptInspector::mode)
+             .ok_or(TranscriptError::InspectionUnavailable)
++    }
++
++    /// borrow the existing inspector for repeated local arithmetic without a new owner or journal
++    pub fn inspector(&self) -> Result<&TranscriptInspector<()>, TranscriptError> {
++        self.inspector.as_ref().ok_or(TranscriptError::InspectionUnavailable)
+     }
+ 
+     /// declare an input from protocol structure before attempting its observation
+diff --git a/fri/src/two_adic_pcs.rs b/fri/src/two_adic_pcs.rs
+--- a/fri/src/two_adic_pcs.rs
++++ b/fri/src/two_adic_pcs.rs
+@@ -1149,15 +1149,16 @@
+                         let rescale = if local_point == 0 { None } else {
+                             Some(alpha.map(|alpha| alpha.exp_u64((local_point * width) as u64))?)
+                         };
++                        let inspector = inspection.inspector()?;
+                         for (row, accumulated) in accumulator.iter_mut().enumerate() {
+-                            let row_value = compressed.map(|values| values[row])?;
++                            let row_value = compressed.map_with_inspector(inspector, |values| values[row])?;
+                             let row_value = match &rescale {
+-                                Some(rescale) => (rescale * row_value)?,
++                                Some(rescale) => rescale.mul_with_inspector(inspector, row_value)?,
+                                 None => row_value,
+                             };
+-                            let inverse = point_data[point_index].map(|(_, inverse, _)| inverse[row])?;
+-                            let contribution = weighted.sub_mul(&row_value, &inverse)?;
+-                            *accumulated = (&*accumulated + contribution)?;
++                            let inverse = point_data[point_index].map_with_inspector(inspector, |(_, inverse, _)| inverse[row])?;
++                            let contribution = weighted.sub_mul_with_inspector(inspector, &row_value, &inverse)?;
++                            *accumulated = accumulated.add_with_inspector(inspector, contribution)?;
+                         }
+                         counts[height] += width;
+                         point_index += 1;

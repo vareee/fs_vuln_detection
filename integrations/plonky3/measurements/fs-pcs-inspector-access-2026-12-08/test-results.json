@@ -1,0 +1,14 @@
+{
+  "core-tests-final.log": {
+    "passed": 234,
+    "ignored": 0
+  },
+  "plonky3-tests-serial.log": {
+    "passed": 550,
+    "ignored": 7
+  },
+  "plonky3-tests-parallel.log": {
+    "passed": 550,
+    "ignored": 7
+  }
+}

@@ -1,0 +1,36 @@
+   Compiling fs_vuln_detection v0.1.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/pcs-inspector-access-2026-12-07/after/nir)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.89s
+     Running unittests lib.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/pcs-inspector-access-2026-12-07/targets/core-tests/debug/deps/fs_vuln_detection-e31018780b5b5d15)
+
+running 9 tests
+
+thread 'transcript::inspector_access::test_inspector_panic' (233) panicked at tests/support/inspector_access.rs:233:65:
+native callback failed
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test transcript::inspector_access::test_inspector_reentrancy ... ok
+test transcript::inspector_access::test_inspector_disabled_fallback ... ok
+
+thread 'transcript::inspector_access::test_inspector_panic' (233) panicked at tests/support/inspector_access.rs:233:65:
+native callback failed
+test transcript::inspector_access::test_inspector_errors ... ok
+
+thread 'transcript::inspector_access::test_inspector_poisoning' (234) panicked at tests/support/inspector_access.rs:250:21:
+poison journal
+
+thread 'transcript::inspector_access::test_inspector_poisoning' (234) panicked at tests/support/inspector_access.rs:250:21:
+poison journal
+
+thread 'transcript::inspector_access::test_inspector_poisoning' (234) panicked at tests/support/inspector_access.rs:250:21:
+poison journal
+
+thread 'transcript::inspector_access::test_inspector_poisoning' (234) panicked at tests/support/inspector_access.rs:250:21:
+poison journal
+test transcript::inspector_access::test_inspector_panic ... ok
+test transcript::inspector_access::test_inspector_error_prefix ... ok
+test transcript::inspector_access::test_inspector_native_evaluation ... ok
+test transcript::inspector_access::test_inspector_poisoning ... ok
+test transcript::inspector_access::test_inspector_release ... ok
+test transcript::inspector_access::test_inspector_history ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 108 filtered out; finished in 0.01s
+

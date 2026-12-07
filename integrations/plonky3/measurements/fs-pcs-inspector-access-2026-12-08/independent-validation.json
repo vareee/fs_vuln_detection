@@ -1,0 +1,1030 @@
+{
+  "valid": true,
+  "scopes": {
+    "main": {
+      "valid": true,
+      "processes": 128,
+      "pairs": 64,
+      "windows": 1024,
+      "cases": 16,
+      "csv_recomputed_independently": true,
+      "fixed_commands_metadata_and_proofs_checked": true,
+      "binary_hashes": {
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/pcs-inspector-access-2026-12-07/builds/before/serial/inspection_time": "b08d073300367ce643cdac8bbc4034f507c14b294644b5605bda6ac7729caba6",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/pcs-inspector-access-2026-12-07/builds/after/serial/inspection_time": "1b3cb9dc54d94d7648fd0fed3ab5a9dcfe8bef4292b32dc8dae7959df934170e",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/pcs-inspector-access-2026-12-07/builds/after/parallel/inspection_time": "2b0b1afa0cab360c5769a24c2532f245fb6690904022d946dd69653c05922490",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/pcs-inspector-access-2026-12-07/builds/before/parallel/inspection_time": "ebb48186979dce6ca93c5536900674bd9792e6f57ad410d60c88b8727083c7b4"
+      },
+      "pair_orders": {
+        "serial/baby-bear/preprocessing/full": {
+          "AB": 2,
+          "BA": 2
+        },
+        "serial/baby-bear/fibonacci/full": {
+          "AB": 2,
+          "BA": 2
+        },
+        "serial/goldilocks/preprocessing/full": {
+          "AB": 2,
+          "BA": 2
+        },
+        "serial/baby-bear/fibonacci/disabled": {
+          "BA": 2,
+          "AB": 2
+        },
+        "serial/baby-bear/fibonacci/native": {
+          "AB": 2,
+          "BA": 2
+        },
+        "parallel/baby-bear/fibonacci/full": {
+          "BA": 2,
+          "AB": 2
+        },
+        "parallel/baby-bear/fibonacci/disabled": {
+          "BA": 2,
+          "AB": 2
+        },
+        "serial/koala-bear/preprocessing/full": {
+          "BA": 2,
+          "AB": 2
+        },
+        "parallel/goldilocks/fibonacci/full": {
+          "AB": 2,
+          "BA": 2
+        },
+        "parallel/koala-bear/preprocessing/full": {
+          "AB": 2,
+          "BA": 2
+        },
+        "parallel/goldilocks/preprocessing/full": {
+          "BA": 2,
+          "AB": 2
+        },
+        "serial/goldilocks/fibonacci/full": {
+          "AB": 2,
+          "BA": 2
+        },
+        "serial/koala-bear/fibonacci/full": {
+          "AB": 2,
+          "BA": 2
+        },
+        "parallel/koala-bear/fibonacci/full": {
+          "BA": 2,
+          "AB": 2
+        },
+        "parallel/baby-bear/preprocessing/full": {
+          "BA": 2,
+          "AB": 2
+        },
+        "parallel/baby-bear/fibonacci/native": {
+          "BA": 2,
+          "AB": 2
+        }
+      },
+      "full_summary": [
+        {
+          "backend": "serial",
+          "configurations": 6,
+          "median_reduction_percent": 3.5919491737016864,
+          "min_reduction_percent": -0.3604859160956764,
+          "max_reduction_percent": 6.837008979424497,
+          "all_pairs_faster": 19,
+          "total_pairs": 24
+        },
+        {
+          "backend": "parallel",
+          "configurations": 6,
+          "median_reduction_percent": 6.717215899911066,
+          "min_reduction_percent": 5.7674526522913165,
+          "max_reduction_percent": 8.125037299706129,
+          "all_pairs_faster": 24,
+          "total_pairs": 24
+        }
+      ],
+      "notable_serial_processes": [
+        {
+          "case": [
+            "serial",
+            "koala-bear",
+            "preprocessing",
+            "full"
+          ],
+          "variant": "after",
+          "name": "0016",
+          "pair": 8,
+          "repeat": 3,
+          "median_ms": 150.972763,
+          "min_ms": 148.706891,
+          "max_ms": 919.914963
+        },
+        {
+          "case": [
+            "serial",
+            "koala-bear",
+            "preprocessing",
+            "full"
+          ],
+          "variant": "before",
+          "name": "0017",
+          "pair": 8,
+          "repeat": 3,
+          "median_ms": 174.2145085,
+          "min_ms": 159.336013,
+          "max_ms": 914.544018
+        },
+        {
+          "case": [
+            "serial",
+            "goldilocks",
+            "fibonacci",
+            "full"
+          ],
+          "variant": "before",
+          "name": "0024",
+          "pair": 12,
+          "repeat": 0,
+          "median_ms": 299.7424215,
+          "min_ms": 294.507159,
+          "max_ms": 306.463001
+        },
+        {
+          "case": [
+            "serial",
+            "goldilocks",
+            "fibonacci",
+            "full"
+          ],
+          "variant": "after",
+          "name": "0025",
+          "pair": 12,
+          "repeat": 0,
+          "median_ms": 276.7042125,
+          "min_ms": 270.328783,
+          "max_ms": 282.933214
+        },
+        {
+          "case": [
+            "serial",
+            "koala-bear",
+            "preprocessing",
+            "full"
+          ],
+          "variant": "before",
+          "name": "0026",
+          "pair": 13,
+          "repeat": 2,
+          "median_ms": 183.2105615,
+          "min_ms": 181.218582,
+          "max_ms": 200.278375
+        },
+        {
+          "case": [
+            "serial",
+            "koala-bear",
+            "preprocessing",
+            "full"
+          ],
+          "variant": "after",
+          "name": "0027",
+          "pair": 13,
+          "repeat": 2,
+          "median_ms": 250.0703975,
+          "min_ms": 230.126505,
+          "max_ms": 269.61674
+        },
+        {
+          "case": [
+            "serial",
+            "goldilocks",
+            "fibonacci",
+            "full"
+          ],
+          "variant": "before",
+          "name": "0028",
+          "pair": 14,
+          "repeat": 2,
+          "median_ms": 482.1242555,
+          "min_ms": 476.071198,
+          "max_ms": 523.507095
+        },
+        {
+          "case": [
+            "serial",
+            "goldilocks",
+            "fibonacci",
+            "full"
+          ],
+          "variant": "after",
+          "name": "0029",
+          "pair": 14,
+          "repeat": 2,
+          "median_ms": 466.055689,
+          "min_ms": 454.555363,
+          "max_ms": 490.087975
+        },
+        {
+          "case": [
+            "serial",
+            "goldilocks",
+            "fibonacci",
+            "full"
+          ],
+          "variant": "after",
+          "name": "0032",
+          "pair": 16,
+          "repeat": 1,
+          "median_ms": 470.6490225,
+          "min_ms": 441.413836,
+          "max_ms": 499.447787
+        },
+        {
+          "case": [
+            "serial",
+            "goldilocks",
+            "fibonacci",
+            "full"
+          ],
+          "variant": "before",
+          "name": "0033",
+          "pair": 16,
+          "repeat": 1,
+          "median_ms": 305.705771,
+          "min_ms": 290.541982,
+          "max_ms": 331.572263
+        },
+        {
+          "case": [
+            "serial",
+            "koala-bear",
+            "preprocessing",
+            "full"
+          ],
+          "variant": "before",
+          "name": "0084",
+          "pair": 42,
+          "repeat": 0,
+          "median_ms": 160.633668,
+          "min_ms": 156.640778,
+          "max_ms": 610.614644
+        },
+        {
+          "case": [
+            "serial",
+            "koala-bear",
+            "preprocessing",
+            "full"
+          ],
+          "variant": "after",
+          "name": "0085",
+          "pair": 42,
+          "repeat": 0,
+          "median_ms": 153.7638915,
+          "min_ms": 150.920669,
+          "max_ms": 1076.074012
+        },
+        {
+          "case": [
+            "serial",
+            "koala-bear",
+            "preprocessing",
+            "full"
+          ],
+          "variant": "after",
+          "name": "0112",
+          "pair": 56,
+          "repeat": 1,
+          "median_ms": 152.849094,
+          "min_ms": 151.440088,
+          "max_ms": 158.069309
+        },
+        {
+          "case": [
+            "serial",
+            "koala-bear",
+            "preprocessing",
+            "full"
+          ],
+          "variant": "before",
+          "name": "0113",
+          "pair": 56,
+          "repeat": 1,
+          "median_ms": 160.6682815,
+          "min_ms": 158.905823,
+          "max_ms": 163.225522
+        },
+        {
+          "case": [
+            "serial",
+            "goldilocks",
+            "fibonacci",
+            "full"
+          ],
+          "variant": "after",
+          "name": "0126",
+          "pair": 63,
+          "repeat": 3,
+          "median_ms": 252.3644545,
+          "min_ms": 245.060371,
+          "max_ms": 1167.370111
+        },
+        {
+          "case": [
+            "serial",
+            "goldilocks",
+            "fibonacci",
+            "full"
+          ],
+          "variant": "before",
+          "name": "0127",
+          "pair": 63,
+          "repeat": 3,
+          "median_ms": 256.9458185,
+          "min_ms": 246.286698,
+          "max_ms": 1161.121573
+        }
+      ],
+      "serial_pairs_over_one": [
+        {
+          "backend": "serial",
+          "field": "baby-bear",
+          "scenario": "preprocessing",
+          "mode": "full",
+          "repeat": 3,
+          "pair": 6,
+          "elapsed_ns_before": 168205696.5,
+          "elapsed_ns_after": 171528520.5,
+          "elapsed_ns_after_over_before": 1.019754527160143
+        },
+        {
+          "backend": "serial",
+          "field": "baby-bear",
+          "scenario": "preprocessing",
+          "mode": "full",
+          "repeat": 1,
+          "pair": 58,
+          "elapsed_ns_before": 165184653.5,
+          "elapsed_ns_after": 168240885.5,
+          "elapsed_ns_after_over_before": 1.0185019124673105
+        },
+        {
+          "backend": "serial",
+          "field": "koala-bear",
+          "scenario": "preprocessing",
+          "mode": "full",
+          "repeat": 2,
+          "pair": 13,
+          "elapsed_ns_before": 183210561.5,
+          "elapsed_ns_after": 250070397.5,
+          "elapsed_ns_after_over_before": 1.364934398173328
+        },
+        {
+          "backend": "serial",
+          "field": "goldilocks",
+          "scenario": "fibonacci",
+          "mode": "full",
+          "repeat": 1,
+          "pair": 16,
+          "elapsed_ns_before": 305705771.0,
+          "elapsed_ns_after": 470649022.5,
+          "elapsed_ns_after_over_before": 1.5395490276825687
+        },
+        {
+          "backend": "serial",
+          "field": "koala-bear",
+          "scenario": "fibonacci",
+          "mode": "full",
+          "repeat": 3,
+          "pair": 34,
+          "elapsed_ns_before": 165190185.5,
+          "elapsed_ns_after": 166398241.0,
+          "elapsed_ns_after_over_before": 1.0073131190956863
+        }
+      ],
+      "processes_with_max_over_twice_median": [
+        {
+          "case": [
+            "serial",
+            "baby-bear",
+            "preprocessing",
+            "full"
+          ],
+          "variant": "after",
+          "name": "0012",
+          "pair": 6,
+          "repeat": 3,
+          "median_ms": 171.5285205,
+          "min_ms": 167.401752,
+          "max_ms": 1084.178607
+        },
+        {
+          "case": [
+            "serial",
+            "baby-bear",
+            "preprocessing",
+            "full"
+          ],
+          "variant": "before",
+          "name": "0013",
+          "pair": 6,
+          "repeat": 3,
+          "median_ms": 168.2056965,
+          "min_ms": 166.37286,
+          "max_ms": 1112.987129
+        },
+        {
+          "case": [
+            "serial",
+            "koala-bear",
+            "preprocessing",
+            "full"
+          ],
+          "variant": "after",
+          "name": "0016",
+          "pair": 8,
+          "repeat": 3,
+          "median_ms": 150.972763,
+          "min_ms": 148.706891,
+          "max_ms": 919.914963
+        },
+        {
+          "case": [
+            "serial",
+            "koala-bear",
+            "preprocessing",
+            "full"
+          ],
+          "variant": "before",
+          "name": "0017",
+          "pair": 8,
+          "repeat": 3,
+          "median_ms": 174.2145085,
+          "min_ms": 159.336013,
+          "max_ms": 914.544018
+        },
+        {
+          "case": [
+            "serial",
+            "koala-bear",
+            "fibonacci",
+            "full"
+          ],
+          "variant": "after",
+          "name": "0039",
+          "pair": 19,
+          "repeat": 0,
+          "median_ms": 159.711961,
+          "min_ms": 155.780208,
+          "max_ms": 915.098707
+        },
+        {
+          "case": [
+            "serial",
+            "baby-bear",
+            "fibonacci",
+            "native"
+          ],
+          "variant": "after",
+          "name": "0040",
+          "pair": 20,
+          "repeat": 1,
+          "median_ms": 69.0114775,
+          "min_ms": 68.472663,
+          "max_ms": 501.934841
+        },
+        {
+          "case": [
+            "serial",
+            "koala-bear",
+            "fibonacci",
+            "full"
+          ],
+          "variant": "before",
+          "name": "0069",
+          "pair": 34,
+          "repeat": 3,
+          "median_ms": 165.1901855,
+          "min_ms": 160.601983,
+          "max_ms": 1047.737035
+        },
+        {
+          "case": [
+            "serial",
+            "baby-bear",
+            "preprocessing",
+            "full"
+          ],
+          "variant": "before",
+          "name": "0072",
+          "pair": 36,
+          "repeat": 0,
+          "median_ms": 171.5112205,
+          "min_ms": 169.748968,
+          "max_ms": 1092.198915
+        },
+        {
+          "case": [
+            "serial",
+            "baby-bear",
+            "preprocessing",
+            "full"
+          ],
+          "variant": "after",
+          "name": "0073",
+          "pair": 36,
+          "repeat": 0,
+          "median_ms": 169.5744825,
+          "min_ms": 167.642339,
+          "max_ms": 1110.602517
+        },
+        {
+          "case": [
+            "serial",
+            "goldilocks",
+            "preprocessing",
+            "full"
+          ],
+          "variant": "after",
+          "name": "0074",
+          "pair": 37,
+          "repeat": 3,
+          "median_ms": 247.286054,
+          "min_ms": 238.058376,
+          "max_ms": 1175.219766
+        },
+        {
+          "case": [
+            "serial",
+            "goldilocks",
+            "preprocessing",
+            "full"
+          ],
+          "variant": "before",
+          "name": "0075",
+          "pair": 37,
+          "repeat": 3,
+          "median_ms": 255.5852715,
+          "min_ms": 243.826387,
+          "max_ms": 1174.494916
+        },
+        {
+          "case": [
+            "serial",
+            "goldilocks",
+            "preprocessing",
+            "full"
+          ],
+          "variant": "after",
+          "name": "0076",
+          "pair": 38,
+          "repeat": 1,
+          "median_ms": 248.65473,
+          "min_ms": 243.520345,
+          "max_ms": 1177.957957
+        },
+        {
+          "case": [
+            "serial",
+            "goldilocks",
+            "preprocessing",
+            "full"
+          ],
+          "variant": "before",
+          "name": "0077",
+          "pair": 38,
+          "repeat": 1,
+          "median_ms": 248.985382,
+          "min_ms": 242.771066,
+          "max_ms": 1009.751586
+        },
+        {
+          "case": [
+            "serial",
+            "baby-bear",
+            "fibonacci",
+            "full"
+          ],
+          "variant": "before",
+          "name": "0080",
+          "pair": 40,
+          "repeat": 0,
+          "median_ms": 175.6036065,
+          "min_ms": 168.781508,
+          "max_ms": 1086.748829
+        },
+        {
+          "case": [
+            "serial",
+            "baby-bear",
+            "fibonacci",
+            "full"
+          ],
+          "variant": "after",
+          "name": "0081",
+          "pair": 40,
+          "repeat": 0,
+          "median_ms": 166.5649675,
+          "min_ms": 162.077924,
+          "max_ms": 640.862005
+        },
+        {
+          "case": [
+            "serial",
+            "koala-bear",
+            "preprocessing",
+            "full"
+          ],
+          "variant": "before",
+          "name": "0084",
+          "pair": 42,
+          "repeat": 0,
+          "median_ms": 160.633668,
+          "min_ms": 156.640778,
+          "max_ms": 610.614644
+        },
+        {
+          "case": [
+            "serial",
+            "koala-bear",
+            "preprocessing",
+            "full"
+          ],
+          "variant": "after",
+          "name": "0085",
+          "pair": 42,
+          "repeat": 0,
+          "median_ms": 153.7638915,
+          "min_ms": 150.920669,
+          "max_ms": 1076.074012
+        },
+        {
+          "case": [
+            "serial",
+            "koala-bear",
+            "fibonacci",
+            "full"
+          ],
+          "variant": "before",
+          "name": "0088",
+          "pair": 44,
+          "repeat": 2,
+          "median_ms": 167.1394065,
+          "min_ms": 159.257697,
+          "max_ms": 1081.757551
+        },
+        {
+          "case": [
+            "serial",
+            "koala-bear",
+            "fibonacci",
+            "full"
+          ],
+          "variant": "after",
+          "name": "0089",
+          "pair": 44,
+          "repeat": 2,
+          "median_ms": 154.629965,
+          "min_ms": 153.094088,
+          "max_ms": 1031.08462
+        },
+        {
+          "case": [
+            "serial",
+            "baby-bear",
+            "fibonacci",
+            "full"
+          ],
+          "variant": "after",
+          "name": "0102",
+          "pair": 51,
+          "repeat": 1,
+          "median_ms": 171.5361895,
+          "min_ms": 165.01291,
+          "max_ms": 868.130644
+        },
+        {
+          "case": [
+            "serial",
+            "baby-bear",
+            "fibonacci",
+            "full"
+          ],
+          "variant": "before",
+          "name": "0103",
+          "pair": 51,
+          "repeat": 1,
+          "median_ms": 175.347287,
+          "min_ms": 174.227253,
+          "max_ms": 1091.669495
+        },
+        {
+          "case": [
+            "serial",
+            "baby-bear",
+            "fibonacci",
+            "disabled"
+          ],
+          "variant": "before",
+          "name": "0106",
+          "pair": 53,
+          "repeat": 2,
+          "median_ms": 81.7767675,
+          "min_ms": 81.407694,
+          "max_ms": 460.284609
+        },
+        {
+          "case": [
+            "parallel",
+            "baby-bear",
+            "fibonacci",
+            "disabled"
+          ],
+          "variant": "after",
+          "name": "0108",
+          "pair": 54,
+          "repeat": 3,
+          "median_ms": 36.826264,
+          "min_ms": 36.26684,
+          "max_ms": 98.277206
+        },
+        {
+          "case": [
+            "serial",
+            "baby-bear",
+            "preprocessing",
+            "full"
+          ],
+          "variant": "after",
+          "name": "0116",
+          "pair": 58,
+          "repeat": 1,
+          "median_ms": 168.2408855,
+          "min_ms": 165.451675,
+          "max_ms": 1082.310551
+        },
+        {
+          "case": [
+            "serial",
+            "baby-bear",
+            "preprocessing",
+            "full"
+          ],
+          "variant": "before",
+          "name": "0117",
+          "pair": 58,
+          "repeat": 1,
+          "median_ms": 165.1846535,
+          "min_ms": 162.014824,
+          "max_ms": 1078.102889
+        },
+        {
+          "case": [
+            "serial",
+            "goldilocks",
+            "fibonacci",
+            "full"
+          ],
+          "variant": "after",
+          "name": "0126",
+          "pair": 63,
+          "repeat": 3,
+          "median_ms": 252.3644545,
+          "min_ms": 245.060371,
+          "max_ms": 1167.370111
+        },
+        {
+          "case": [
+            "serial",
+            "goldilocks",
+            "fibonacci",
+            "full"
+          ],
+          "variant": "before",
+          "name": "0127",
+          "pair": 63,
+          "repeat": 3,
+          "median_ms": 256.9458185,
+          "min_ms": 246.286698,
+          "max_ms": 1161.121573
+        }
+      ]
+    },
+    "heap": {
+      "valid": true,
+      "processes": 24,
+      "pairs": 12,
+      "windows": 24,
+      "cases": 4,
+      "csv_recomputed_independently": true,
+      "fixed_commands_metadata_and_proofs_checked": true,
+      "binary_hashes": {
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/pcs-inspector-access-2026-12-07/builds/after/serial/inspection_memory": "eb49acec3fd99962f74e83e42739c958ab869a075700c128c6085f6a7e76730c",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/pcs-inspector-access-2026-12-07/builds/before/serial/inspection_memory": "008cdc45b199ca5e85462e7b0596ff00324f7f7430e79633d14e71bddb128698",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/pcs-inspector-access-2026-12-07/builds/after/parallel/inspection_memory": "657a4ee19b038e73532e1c0540100c3eb2dd378113a863ced069243304bf9b93",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/pcs-inspector-access-2026-12-07/builds/before/parallel/inspection_memory": "c51ddd0c276534a91bc6194f3538ba8a1f3c884c7d79abf8f1aeef64e43024ad"
+      },
+      "pair_orders": {
+        "serial/baby-bear/preprocessing/full": {
+          "BA": 1,
+          "AB": 2
+        },
+        "parallel/baby-bear/preprocessing/full": {
+          "BA": 1,
+          "AB": 2
+        },
+        "parallel/baby-bear/fibonacci/full": {
+          "AB": 2,
+          "BA": 1
+        },
+        "serial/baby-bear/fibonacci/full": {
+          "AB": 2,
+          "BA": 1
+        }
+      },
+      "all_pair_peak_extra_bytes_equal": true,
+      "all_serial_allocation_metrics_equal": true
+    }
+  },
+  "no_overlapping_processes_across_main_and_heap": true,
+  "distinct_proof_shapes": 6,
+  "cross_scope_proofs_match": true,
+  "proofs": {
+    "baby-bear/preprocessing": [
+      50939,
+      "fdd0d93abc9e1c850e610ac699df76f166bc909029212e4252786b9a29266a93"
+    ],
+    "baby-bear/fibonacci": [
+      43223,
+      "5f4143e7c2723266928f9e62cccfaf30c8267c2dd50be7eee9eb60a5f3a5c451"
+    ],
+    "goldilocks/preprocessing": [
+      53823,
+      "2390395e82ab7c73d127903844d02a60d85771b26821db68f4843311ad26e638"
+    ],
+    "koala-bear/preprocessing": [
+      53211,
+      "0a9b4199bb23e0d2a8594a18cca86edc58a501545bbefc706f9db3c79ef6ca29"
+    ],
+    "goldilocks/fibonacci": [
+      47964,
+      "d99af93cdcda4169117b89585a9d435e85ca75d5f3571f34f2ff03c4925f7e73"
+    ],
+    "koala-bear/fibonacci": [
+      45464,
+      "06114d00020b9573464b1b7afe292672989d4e706aa492ccd0dcc90e9dbb096e"
+    ]
+  },
+  "raw_stdout_sha256": {
+    "data/main/0000.jsonl": "b2eec4666f92594ed183c5bcc7206d7ba70681d92234dff5ba0c8f03c0ec8737",
+    "data/main/0001.jsonl": "29aa3ab52671184c2bbd4b878c59e88572a51d8cde32c4561b09b16d637b7a91",
+    "data/main/0002.jsonl": "76597eff78018c3c7b759c980125f5a5bd2c124405b4d37446c1ac23dddc54bd",
+    "data/main/0003.jsonl": "7e21ce4cff5a8654ac9131b1260d5559b1b2b3cacd71c0f18ef9f8e9af59099e",
+    "data/main/0004.jsonl": "6c490dd2ed5c838ca891058bf580be543db7a896aec19b64fdd9d501204b9726",
+    "data/main/0005.jsonl": "24cc8d205f4d2151d6aab92f2467c5d262f7f89b8919de8fb475e76d4dd42482",
+    "data/main/0006.jsonl": "f09649a633217e83641b6f484f705dba3b93183a0321305abe89f5cefb44eaa2",
+    "data/main/0007.jsonl": "c5bf6e45e9ae661fbea33539d91dd3ff047f4818c2e783eada361c9ea419f4bd",
+    "data/main/0008.jsonl": "3e160f581ebd7b4c916bef978bb9f834a402db0b21b9311e1356bc124d73d2eb",
+    "data/main/0009.jsonl": "7f87f48c08312dda653d7c3655e430d1b204dd3a174988da1a7356b4633808e3",
+    "data/main/0010.jsonl": "c62294ae4fba4be013b5d8f0172ec0341b2fcb2d1604ac27e67ae638f724056f",
+    "data/main/0011.jsonl": "d0886fad9b456332e4c78366feb05984b81949be61b2a2302827c22202697fe3",
+    "data/main/0012.jsonl": "d7abdee79967c7820c3c2b473544d1c88dc3d7489032371d9776c5541d71d6e3",
+    "data/main/0013.jsonl": "bffd834f59e4b20d3a5e5bfd21017be4a9713631b3595581fcf029ccfd1397d1",
+    "data/main/0014.jsonl": "c9a8b98836b9ffc42c493989ab156914c8bff4e01b7e66a47736c06d43ef44c5",
+    "data/main/0015.jsonl": "be7ec813143d518e3f05980c93fe1a5e11e13753d7d09ec6f07c28743b00cb6f",
+    "data/main/0016.jsonl": "69975ec08b455aa0e26b7363078878b08276fb94e9122e8296db6a0dd13a8156",
+    "data/main/0017.jsonl": "b54fc51c18e5127c21f0a2995c0500c3d290e9102072491f89c36e4c0e3c3240",
+    "data/main/0018.jsonl": "77c60df0dc4250b086252b930b81a3f7c6f5fa8d29f506c482cbfa0953639937",
+    "data/main/0019.jsonl": "e94f0df44895fb1a7bbbca5fce351441502b8f3793806c987f87a52c3bb2981f",
+    "data/main/0020.jsonl": "decbd3e907f542c71ca9117e136ed057524468b9d9c1589993a3e6f7482855ec",
+    "data/main/0021.jsonl": "b866711d38bbdd5549952e2ed6efb71db7fc2a89b426970af5f369080de1815f",
+    "data/main/0022.jsonl": "a14867abf534cefd06b7ef92315524ebbaa10b9b596173d9d02c6552e0d07afc",
+    "data/main/0023.jsonl": "0c283fc7d18728699067d0f2561798210fc254f6bae1dfd8a7bcc144faa24ede",
+    "data/main/0024.jsonl": "e25fc505c69728134a6e90bc453f1da0cd0ee1a122f44715ff68a1d156c257c8",
+    "data/main/0025.jsonl": "78711e2d5461ccb5c18c3e1958e48423883c9c22764b866801d91dbbd40db111",
+    "data/main/0026.jsonl": "ded84659868d4a952ceb297a530378c42ee42784cd5d2a9b61a2ddae09279713",
+    "data/main/0027.jsonl": "14b591223b5cd8dab10aeb7d0b3788ba61044235651dc0918ff12e6078d8983f",
+    "data/main/0028.jsonl": "558dfaa43cf317b0acbccfb160230b160ce4f1ff4af905068ed1d6e36e6106f8",
+    "data/main/0029.jsonl": "b03ac6127f384198a92447c0181483b780819ad2240992f9e8bd8d7240074dc5",
+    "data/main/0030.jsonl": "21ed3c9b916d02b8e4423e1fe7a92ce49fc2c523465c4ab68058011a24f64779",
+    "data/main/0031.jsonl": "13208e97f2a16840086a44d084a70991ad019e8d1c52460d70ba0dadd64e2510",
+    "data/main/0032.jsonl": "8686e09d1f1b549aaea4bf9875194a2b627aabb036a66c83042552def4c88e73",
+    "data/main/0033.jsonl": "ea3b326141be6d341cd89d3a763691e21c44a5d10158350a4f2c7d9070e8a0f3",
+    "data/main/0034.jsonl": "b1b4c434d5fe546118e7038b6d434e7dd568d99c1d83815be8acb92760ae725f",
+    "data/main/0035.jsonl": "f890a831d50a33b614231f8395c25ea34225d65695b4fc513edc48e42a2cf3ca",
+    "data/main/0036.jsonl": "3eaa8ddab1dc126d7c46f2be87e427ee0a9d838111dd2a6bbfcf709e30481404",
+    "data/main/0037.jsonl": "de35d2980727a340d0713cedc06249618315263f29959b7aac535b2d875bab6d",
+    "data/main/0038.jsonl": "03c944b003dbd969630e504da966a6aa5a91c07d3ed84bc70b04b44c274be981",
+    "data/main/0039.jsonl": "e50339866463b90f687a24a38921c60147f52aac6bd795d87c532b7d89977bde",
+    "data/main/0040.jsonl": "61d8285e9be1c60feda3d9d8db025f35fe0dc44d44b127a1c8722d9ac4a31368",
+    "data/main/0041.jsonl": "f039be8091da1794e885ef57bddb5d440c60d3dabb5f1a7705c71351eb3470d4",
+    "data/main/0042.jsonl": "5b631c413a7ab27797d6cc6ca981c624144c2a68be5625ba1b563fc78fa81cc8",
+    "data/main/0043.jsonl": "2c0952e0ee360ddaa30e1dbc9717dfbbd97b40697ec20c06404ef06e6109fe81",
+    "data/main/0044.jsonl": "57bebc6099336fc8a61a16e071c9f3ad09e64a24f10313e9f30ae58a639f7f5b",
+    "data/main/0045.jsonl": "fd0347e4233a46ba8d7ed9b2be565b146d288c49b933a040fa3cc50221cd4b1f",
+    "data/main/0046.jsonl": "f46d2bfdc82119f6ba365b031aabafc6eaccfe27d8e353b7b6285db690303e8a",
+    "data/main/0047.jsonl": "e43ae87b24b479ad707dc59f68fcf6b39e5fcb68844216266a5f6158d6d6cebd",
+    "data/main/0048.jsonl": "1796b43bda70276832f18256b5e64ee7c01004b7096e1c180153fbb08f147d17",
+    "data/main/0049.jsonl": "612dd6bacb5f847ea2e9baf9dbc5902f5a5f85fc795a915af69f810d9e7431df",
+    "data/main/0050.jsonl": "f4247746ebb0e6dce5292722e5eb9c2afea936c9c6fda6ac4793972df3887375",
+    "data/main/0051.jsonl": "3dd7ea9ba6b52380df1039f81b43272ffb30deb936edeaaa606e467786048ccf",
+    "data/main/0052.jsonl": "2c521da4052db10468c877f8a652e87ab9641c106325c171f6510fd6b2c18eae",
+    "data/main/0053.jsonl": "617ffd4f3fe8cb334c666345b2473f2ade389921633b20c465626c5bc4642f7e",
+    "data/main/0054.jsonl": "9940c781186b1a38444f69051f063953d76534c40535905d40d7d9ed4e5980c8",
+    "data/main/0055.jsonl": "fcb2cb722394685c82d2b236c18eb98780f49acaadd16dd9cdf95db95575a828",
+    "data/main/0056.jsonl": "9396a907c6728d18cd02f60ee576988f149d2acd80d763548d3c479dbce79da1",
+    "data/main/0057.jsonl": "05b69acd1afd477a5f33cfc516cf092de6792ddd1977d404d31381237639f408",
+    "data/main/0058.jsonl": "72753933a5fd002e406ac6a002ee77e0156434f87cfb54d27ed8c191fbba66c4",
+    "data/main/0059.jsonl": "91391bfca88b33b7efdbf34787372acef77cad664aaab7f45f4c9654d40854d8",
+    "data/main/0060.jsonl": "224b5ee849ce99c773e93d1fb212265e3076ec2f95a98afc8410d7ac406a4ea2",
+    "data/main/0061.jsonl": "b54864adfdf28bca4f534c316807477050e2d8b6c9f1fbb20f093108f4f50100",
+    "data/main/0062.jsonl": "6c18acfc86bf20dcdeafd0f1f075140c336f5d5d4dfcf195c4dbd82f323bff82",
+    "data/main/0063.jsonl": "4598a569a1cf9f2b2d2eabe70ffccf790a6ec10191359c7efffda951dd97bea3",
+    "data/main/0064.jsonl": "a091485b5a426ae5e14a3e322871c7d81f50ddc6e6f8b67a0dd753640609adb1",
+    "data/main/0065.jsonl": "352daac25c56dfeee46f406eb7d4e41f10a15815087466f84a818afa9b01e64c",
+    "data/main/0066.jsonl": "6142a23224b592c87ca2f289972dd5e54b9b681b95aef395c016baaabda063b7",
+    "data/main/0067.jsonl": "3239a234866023f69f927a409e87d1f3771086a91b2273b2624f714a74568285",
+    "data/main/0068.jsonl": "691157f0a7bcc00ee4e364366ef88cdbdc2f2dd27da67c3db6c89d2cb14654bc",
+    "data/main/0069.jsonl": "93488185a6bc038d7cc153c639f102586bd8256e74e7a6ff9d41152f524dd941",
+    "data/main/0070.jsonl": "73995072a7f99997b6bf9b9dc91730d82e7e5bc67be01f25832462328adc0760",
+    "data/main/0071.jsonl": "b47a872e50fcbd3e7da06ab70c90c649b30b4c07bb26144a539dbebf26bbf8b3",
+    "data/main/0072.jsonl": "6eeceb820855a5357d156734472c09003bbab91fd0f89c82ea3240e8d5fda530",
+    "data/main/0073.jsonl": "c171f4394ad2157c551ab34b7bd6a8d73ffe7da147ca5b2efe5f22b28858a7f2",
+    "data/main/0074.jsonl": "5af62707bb1ef928a073966752ea1b66c49d2d40e5bad3dc03865af8efee22ce",
+    "data/main/0075.jsonl": "3e29e7206f94fbb99bfea509f5805c022357c363e1b3f3ca90dd910daa97074f",
+    "data/main/0076.jsonl": "3ddf1d28491124e4d21ddd0eee9abff499f80300fa4dc9242f1ab194579bbf80",
+    "data/main/0077.jsonl": "0deb22cacea195474f902b96b4e3e401ef6fe8890727a38c8d10abddf6433e95",
+    "data/main/0078.jsonl": "3ab36278d0325d5bac4d2a1a3f36dbcefc7d946f4eb8c197d872b8a30a854cf1",
+    "data/main/0079.jsonl": "079f1f7f36fcf2a9ca759465a81db13e59543fa7b47567ce6736f66c65abd6c3",
+    "data/main/0080.jsonl": "a1d8e337f95d5a9739e6608567ba82b11f77b0d157c0e0337828995e24ea2197",
+    "data/main/0081.jsonl": "cf2b29c372ad82af03bf461454675aa474cedfca1c611cfbe879ce1b123728e4",
+    "data/main/0082.jsonl": "2963d324f4db29bee7bd5b8ab721742db5c3dd105c757f79af3cbcb5aebfa237",
+    "data/main/0083.jsonl": "949687567c116715303e8701fab920586e0b4999180d630e524c246f5c6583be",
+    "data/main/0084.jsonl": "97d6c1c805b7327166b74855bf10ddaf1cc9f3c998d414d19c751d41a90c03b2",
+    "data/main/0085.jsonl": "b8d46e418c7aba60e8d2d90e5fda045ff607b7549f226c838bcccb782241c532",
+    "data/main/0086.jsonl": "e7e41e3af497af7173e52ba614c5ae92a3776240cd16907afa9116cff3d056a8",
+    "data/main/0087.jsonl": "f9a3f21281ab571d8669a70f1c4ceb7644a88c91e86415978cdb6561c35b9861",
+    "data/main/0088.jsonl": "a7d0f3d5e5efd6477fd307177edb976e8ea3629eab6451e1b50030c6db24988d",
+    "data/main/0089.jsonl": "42262a4057748eb80d372d4113ad31f123cf2210ca9af056de6bf537e81ec438",
+    "data/main/0090.jsonl": "d2045fa7806c6e2cbde7b6b0e889b65ee34993a12f9d5c841e9769c561ddbb92",
+    "data/main/0091.jsonl": "a2eb17c7e893e8596232aba582e13ec533fdf50f76b1d0ba1fa3b59343f2b276",
+    "data/main/0092.jsonl": "74212079e8e2f2834e2429225c1bdbb189822476a7da71b36db353e11d2edc13",
+    "data/main/0093.jsonl": "f89c6c4eed0b10c2ebfbf899f684f6188bbbb82d7e7f23208440bf10cc19e2c1",
+    "data/main/0094.jsonl": "3fe0506a907eca3f8172a196d0bae081a09987db9f5d39a9490a39323acb1a79",
+    "data/main/0095.jsonl": "9e389748c0985ce9ad8ab9dd849c2bfb8b7c9123d43d3823e735e3079f52e7ab",
+    "data/main/0096.jsonl": "4e77af1e5b1b671b2b331146b83caebee26895cee200018c89243d76c526e590",
+    "data/main/0097.jsonl": "037308dab39d9722109d53726c28c4c053856cba963fdf01203211741612534b",
+    "data/main/0098.jsonl": "e862077a79d41843146602f50b23eba6820ac8d92e5e544e03a875061caeb404",
+    "data/main/0099.jsonl": "9cbf5bf53a072bd192ee55c27c9b2c8ead9ea01d3babbc3ff8c133f25cc9be26",
+    "data/main/0100.jsonl": "dc8df4b62eb8e7f383b362dfeabe643daa31e9e0e0a94cc9373563a6e1689e41",
+    "data/main/0101.jsonl": "cb38489877fbab5f94ef2dde25296a03c5fa8ac186b3af6042eff795b51e3968",
+    "data/main/0102.jsonl": "db68c0e47e649df754e1ac9fdb02129538e9d62c41cae7b85c21ed67c3bee65a",
+    "data/main/0103.jsonl": "033b402e26e97641dc126fc6372f22b997d764498450ffb9cd8ff52ed6c223e1",
+    "data/main/0104.jsonl": "c428e5f18a64e40d401526844c89d1c8a24947550d90f30383fdc0c3db3633ad",
+    "data/main/0105.jsonl": "50e795904fb5cb55821a6dab254a495344fc9828f35cfe8d90622faeb3432fc0",
+    "data/main/0106.jsonl": "7a003578e2a98d1a41693c912e3f3e80d35042352b6fdfb292e84e8db89a17fd",
+    "data/main/0107.jsonl": "a4e2aa7fe3650c21d5f27b1883ee66f5d9ee10202a4c6c7d643ea2c610ff3df0",
+    "data/main/0108.jsonl": "51cb69355851a5c6710a00ee673a3fa57d644438d7d5f8645f037e71ba3cf9cc",
+    "data/main/0109.jsonl": "3bd4209c626cd73edc2061e610ba903499f8543448a3e8ca98e90bb766a12119",
+    "data/main/0110.jsonl": "2780de016216c7b98e89a58ec4646e3453a8231e6f0b3e246499c2c4af8ca1ee",
+    "data/main/0111.jsonl": "021dca19cd4653c51e153813f5b8968ea03a6225c3c61a049debda8c515d1679",
+    "data/main/0112.jsonl": "02c25d903f51037f47bacae1912fcc7c049fd993e439d86513447b089d609a88",
+    "data/main/0113.jsonl": "54626d3a2680d9ea6f1d77fef3da74208f272fe9f444d6f1ade444231b60e493",
+    "data/main/0114.jsonl": "e97088f97a2d1a0d225836e966e41911305277ab50caec80a639fe793e09d9fb",
+    "data/main/0115.jsonl": "15b33cefeea9ab6bbfdae384749402b165e740becf0f5d491e0ace8ceec6787f",
+    "data/main/0116.jsonl": "06d54115c10570399cd2ac258ed8820534d1b68b2efe98bfdd9ea179e804f212",
+    "data/main/0117.jsonl": "f1f7d4028e8f6812f31b01a48947d1a9597282c515751437b87bcdf349716d46",
+    "data/main/0118.jsonl": "d8a5503cb418b3f425b1c8c1b0a45149c5a9c6670d8aa65c6d009db3ac6b8bed",
+    "data/main/0119.jsonl": "48d9978cf5e1199f51797dff298f91feb2052a9315b49bfc23a51e0071d8df0a",
+    "data/main/0120.jsonl": "266635305df9b572eb175b382e521c3a77e5ccdf726d1b049a985102e35d659d",
+    "data/main/0121.jsonl": "26d5985fe1797866dc904188d1e7ee21b8a02172accf729913c56919205e470e",
+    "data/main/0122.jsonl": "79f3e795c916478999478fbb1b5d2c3060771e3441ec2696facbc0e6f891cbbe",
+    "data/main/0123.jsonl": "2b7d85e36d32007b626683f9803f575b161155973ac8ba43dd6bc7797a1361bb",
+    "data/main/0124.jsonl": "af6ce51041f110e3432b20b8cfc79438ac1b9410b1db636cb6a9da594f7b0e72",
+    "data/main/0125.jsonl": "21496695c0b756b85b77b10d57b41aa8e4f48548f06265114fa28bc4b9d2ae9b",
+    "data/main/0126.jsonl": "5bdd828675801e1448d5649c9b7ba764fe5478768106e8a8a0259d43f4284076",
+    "data/main/0127.jsonl": "bde35e41880d18783613a15e5bdc8ac00ffb94f215334db36926c7ebdd9e0133",
+    "data/heap/0000.jsonl": "fb2ddcb93f0fe0570b101ac4f4048123da6d8bc23bd0d279bb61d5eb73f038a1",
+    "data/heap/0001.jsonl": "fb2ddcb93f0fe0570b101ac4f4048123da6d8bc23bd0d279bb61d5eb73f038a1",
+    "data/heap/0002.jsonl": "d9728ec387664b203b59badd31e96753c06cd1657bf0f75e772e5c58c6ebdf2c",
+    "data/heap/0003.jsonl": "b226e780c7460ded2edc5616be2194ef80522df089cbfb7f99956805bf6535a9",
+    "data/heap/0004.jsonl": "fcff91986f7983e530cb06f9e15acba446937dad6966cdd11cb21c5240ee21e4",
+    "data/heap/0005.jsonl": "86ad89132dca2a5a69247c53ef6b7f9ea9985e6ab4620875d330d4825e513337",
+    "data/heap/0006.jsonl": "a8294be417f0df2e308fbbddcb4472026b16bf970f0d15878c487760ffffcc04",
+    "data/heap/0007.jsonl": "3df35f57c44de5fc8bc8c6b86ccd08fa8e402e47c61055975e82e01ebe884e5c",
+    "data/heap/0008.jsonl": "bb357aee4f957cf2caad6c0f7a66e3ddb532ce76a519ca2ebb70615b7ffb8a2c",
+    "data/heap/0009.jsonl": "bb357aee4f957cf2caad6c0f7a66e3ddb532ce76a519ca2ebb70615b7ffb8a2c",
+    "data/heap/0010.jsonl": "fb2ddcb93f0fe0570b101ac4f4048123da6d8bc23bd0d279bb61d5eb73f038a1",
+    "data/heap/0011.jsonl": "fb2ddcb93f0fe0570b101ac4f4048123da6d8bc23bd0d279bb61d5eb73f038a1",
+    "data/heap/0012.jsonl": "fb2ddcb93f0fe0570b101ac4f4048123da6d8bc23bd0d279bb61d5eb73f038a1",
+    "data/heap/0013.jsonl": "fb2ddcb93f0fe0570b101ac4f4048123da6d8bc23bd0d279bb61d5eb73f038a1",
+    "data/heap/0014.jsonl": "4e0b2faff63a4119e0f6348dac784d4969f21fa9fd930a85eeea644492ea444f",
+    "data/heap/0015.jsonl": "29ce18d3781574aab85dec875058c97d59948a12618cadc3334fd47873f0d84f",
+    "data/heap/0016.jsonl": "16101f2f8bfee803c2be7a07feb32a74fab1d53f3779769d6b9a8ec07009a1a7",
+    "data/heap/0017.jsonl": "d50950ca91f74c06b588b20b621d6166328c9d64fb44aaf981fdb6a5e252c3e2",
+    "data/heap/0018.jsonl": "861deab64cfe536f2c29d01c231b4846393785450c0c20badfa62f46d073ab59",
+    "data/heap/0019.jsonl": "bd5f4d351b07f47ec331dabbf6e06999324e65d36b93990a7ff245e85a814243",
+    "data/heap/0020.jsonl": "bb357aee4f957cf2caad6c0f7a66e3ddb532ce76a519ca2ebb70615b7ffb8a2c",
+    "data/heap/0021.jsonl": "bb357aee4f957cf2caad6c0f7a66e3ddb532ce76a519ca2ebb70615b7ffb8a2c",
+    "data/heap/0022.jsonl": "bb357aee4f957cf2caad6c0f7a66e3ddb532ce76a519ca2ebb70615b7ffb8a2c",
+    "data/heap/0023.jsonl": "bb357aee4f957cf2caad6c0f7a66e3ddb532ce76a519ca2ebb70615b7ffb8a2c"
+  }
+}

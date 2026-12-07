@@ -20,12 +20,13 @@ measurement harness and recorded results.
 
 ## Package contents
 
-- `patches/`: nineteen ordered source patches
+- `patches/`: twenty ordered source patches
 - `prepare.py`: applies the series to an existing clean checkout at the pinned revision
 - `Cargo.lock.snapshot`: the saved workspace lockfile used with the integration
 - [PERFORMANCE.md](PERFORMANCE.md): measurement scope, method, results and reproduction commands
 - [PARALLEL_PERFORMANCE.md](PARALLEL_PERFORMANCE.md): current Native/Full/Disabled time and heap scaling in serial and four-worker parallel builds
 - [PCS_PERFORMANCE.md](PCS_PERFORMANCE.md): historical serial measurements after adding PCS arithmetic tracking
+- [PCS_INSPECTOR_ACCESS.md](PCS_INSPECTOR_ACCESS.md): borrowed inspector access in PCS with preserved history and paired Full prove measurements
 - [PCS_PROFILING.md](PCS_PROFILING.md): current Full proving CPU samples, allocation attribution and next optimization proposals
 - [OWNED_ARITHMETIC.md](OWNED_ARITHMETIC.md): consumed-operand Weak transfer, regression checks and balanced Full prove comparison
 - [JOURNAL_LABELS.md](JOURNAL_LABELS.md): registration label table, exact diagnostics and measured journal memory/prove-time effects
@@ -67,6 +68,7 @@ The patches are separated by functionality:
 17. public PCS metadata-shape rejection and recovery regressions in Full and Disabled
 18. phase-controlled serial CPU sampling, sampler self-check and analysis tools (diagnostics only)
 19. warmed parallel time/heap probes, proof fingerprints, allocator self-checks and validated resumable collection (diagnostics only)
+20. borrowed inspector access in the PCS reduction, retaining checks, operation order and native arithmetic
 
 The [metadata validation](validation/pcs-metadata-2026-12-05/summary.json)
 records the earlier 17-patch reproduction of 1,296 files, including `Cargo.lock`,
@@ -74,7 +76,8 @@ with only three intended Cargo dependency path rebases. It retains serial/parall
 results and focused LLVM evidence. The package was subsequently rechecked with
 the new performance report and dataset; see the
 [post-PCS package validation](validation/pcs-performance-package-2026-12-05/summary.json).
-The runtime source changes remain those of the first 17 patches. Patch 18 adds
+Patches 1–17 contain the preceding runtime integration; patch 20 adds the PCS
+inspector-access optimization. Patch 18 adds
 diagnostics only; its full reproduction is recorded in
 [post-PCS profiling package validation](validation/pcs-profile-package-2026-12-06/summary.json).
 
@@ -353,3 +356,7 @@ patch series and protocol computations. The
 [label-package validation](validation/journal-labels-package-2026-12-06/summary.json)
 records a fresh reproduction of the existing series and preservation of earlier
 working-tree files; measurements use the accepted local mechanism dependency.
+
+The [PCS inspector-access validation](validation/pcs-inspector-access-2026-12-08/summary.json)
+records the twenty-patch reproduction and the final correctness and measurement
+checks for the borrowed-owner optimization. Earlier measurement datasets remain unchanged.

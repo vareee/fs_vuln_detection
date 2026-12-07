@@ -1,0 +1,10 @@
+{
+  "valid": true,
+  "processes": 24,
+  "pairs": 12,
+  "windows": 24,
+  "proof_shapes": 2,
+  "no_overlapping_processes": true,
+  "proofs_match_both_variants_modes_backends": true,
+  "manifest_sha256": "26b3a73cdcc3d9d43ec2ea4823474a4a2ae75a3a2067b2a44a1f21f937b037cc"
+}

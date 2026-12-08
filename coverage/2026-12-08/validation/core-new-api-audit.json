@@ -1,0 +1,3718 @@
+{
+  "audit": "independent source + raw LLVM JSON/LCOV review of PCS 0020 / FRI 0021 inspector-access APIs",
+  "date": "2026-12-08",
+  "repo_edited": false,
+  "tests_or_builds_run_by_auditor": false,
+  "inputs_sha256": {
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/coverage-inspector-access-2026-12-08/core/coverage.json": "e68514a79877d1ef1be439cc0e5a2106d8d471a237c5c4cb51f62b6d340c4de6",
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/coverage-inspector-access-2026-12-08/core/coverage.lcov": "f8cd99c3a231cd1eb628048143662a446cd6ae30c887fffcac4246f621ad6296",
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/coverage-inspector-access-2026-12-08/core/run.log": "3d6fb5f70365d33bbff8d1592ddfaa11f2ca8d6ba92253d738d01d35919ddefc",
+    "/home/vare/projets/nir/transcript.rs": "c3b32ffb48edcdf8dc4e12ed5cd14fda3547618a192bf77f840bd9dcb950e7ee",
+    "/home/vare/projets/nir/tests/support/inspector_access.rs": "ce3b5b7671d8cfc10e667ec108ce2c08c9dcc184cef49efdebe1868f697b9178",
+    "/home/vare/projets/nir/tests/support/fri_inspector_access.rs": "f829e669b5f7887eb3ea980f98522c3a9e47e47a5d395b83313c7bc610d4cc9c"
+  },
+  "conclusion": {
+    "material_new_behavioral_gaps_found": false,
+    "required_new_tests": [],
+    "scope": "new access-hint methods, dispatch ownership, shared validation/recording and regression tests; not a proof over all possible Rust types or concurrent interleavings"
+  },
+  "metrics_caveats": [
+    "region counts below sum physical source spans across monomorphizations and are audit evidence, not a branch percentage",
+    "LLVM branches and MC/DC were not collected",
+    "zero-count instantiations and individual error regions do not by themselves imply missing behavior; baseline/optimized runtime selections can emit unused closure monomorphizations",
+    "core file summary includes inline test code; integration-test source files are excluded from this default report"
+  ],
+  "raw_branch_count": 0,
+  "raw_mcdc_count": 0,
+  "methods": [
+    {
+      "name": "record_origin_with_inspector",
+      "source_line": 252,
+      "instantiations": 61,
+      "instantiations_called": 60,
+      "summed_entry_count": 602,
+      "unique_mapped_regions": 15,
+      "zero_hit_aggregate_regions": [],
+      "regions": [
+        {
+          "range": [
+            252,
+            5,
+            257,
+            45
+          ],
+          "kind": 0,
+          "summed_count": 602
+        },
+        {
+          "range": [
+            258,
+            12,
+            258,
+            24
+          ],
+          "kind": 0,
+          "summed_count": 602
+        },
+        {
+          "range": [
+            258,
+            25,
+            258,
+            40
+          ],
+          "kind": 0,
+          "summed_count": 602
+        },
+        {
+          "range": [
+            258,
+            41,
+            258,
+            47
+          ],
+          "kind": 0,
+          "summed_count": 602
+        },
+        {
+          "range": [
+            258,
+            51,
+            258,
+            62
+          ],
+          "kind": 0,
+          "summed_count": 602
+        },
+        {
+          "range": [
+            258,
+            63,
+            258,
+            84
+          ],
+          "kind": 0,
+          "summed_count": 602
+        },
+        {
+          "range": [
+            259,
+            13,
+            259,
+            35
+          ],
+          "kind": 0,
+          "summed_count": 337
+        },
+        {
+          "range": [
+            259,
+            36,
+            259,
+            57
+          ],
+          "kind": 0,
+          "summed_count": 337
+        },
+        {
+          "range": [
+            259,
+            59,
+            259,
+            68
+          ],
+          "kind": 0,
+          "summed_count": 337
+        },
+        {
+          "range": [
+            259,
+            70,
+            259,
+            77
+          ],
+          "kind": 0,
+          "summed_count": 337
+        },
+        {
+          "range": [
+            261,
+            13,
+            261,
+            17
+          ],
+          "kind": 0,
+          "summed_count": 265
+        },
+        {
+          "range": [
+            261,
+            18,
+            261,
+            31
+          ],
+          "kind": 0,
+          "summed_count": 265
+        },
+        {
+          "range": [
+            261,
+            32,
+            261,
+            41
+          ],
+          "kind": 0,
+          "summed_count": 265
+        },
+        {
+          "range": [
+            261,
+            43,
+            261,
+            50
+          ],
+          "kind": 0,
+          "summed_count": 265
+        },
+        {
+          "range": [
+            263,
+            5,
+            263,
+            6
+          ],
+          "kind": 0,
+          "summed_count": 602
+        }
+      ]
+    },
+    {
+      "name": "record_origin_in",
+      "source_line": 266,
+      "instantiations": 217,
+      "instantiations_called": 196,
+      "summed_entry_count": 31282,
+      "unique_mapped_regions": 24,
+      "zero_hit_aggregate_regions": [],
+      "regions": [
+        {
+          "range": [
+            266,
+            5,
+            270,
+            45
+          ],
+          "kind": 0,
+          "summed_count": 31282
+        },
+        {
+          "range": [
+            271,
+            13,
+            271,
+            19
+          ],
+          "kind": 0,
+          "summed_count": 30903
+        },
+        {
+          "range": [
+            272,
+            17,
+            272,
+            24
+          ],
+          "kind": 0,
+          "summed_count": 31254
+        },
+        {
+          "range": [
+            272,
+            27,
+            272,
+            37
+          ],
+          "kind": 0,
+          "summed_count": 31282
+        },
+        {
+          "range": [
+            272,
+            38,
+            272,
+            42
+          ],
+          "kind": 0,
+          "summed_count": 31282
+        },
+        {
+          "range": [
+            273,
+            18,
+            273,
+            25
+          ],
+          "kind": 0,
+          "summed_count": 31282
+        },
+        {
+          "range": [
+            273,
+            71,
+            273,
+            72
+          ],
+          "kind": 0,
+          "summed_count": 28
+        },
+        {
+          "range": [
+            274,
+            13,
+            274,
+            40
+          ],
+          "kind": 0,
+          "summed_count": 31254
+        },
+        {
+          "range": [
+            274,
+            41,
+            274,
+            50
+          ],
+          "kind": 0,
+          "summed_count": 31254
+        },
+        {
+          "range": [
+            274,
+            52,
+            274,
+            60
+          ],
+          "kind": 0,
+          "summed_count": 31254
+        },
+        {
+          "range": [
+            274,
+            61,
+            274,
+            62
+          ],
+          "kind": 0,
+          "summed_count": 351
+        },
+        {
+          "range": [
+            277,
+            13,
+            277,
+            18
+          ],
+          "kind": 0,
+          "summed_count": 30871
+        },
+        {
+          "range": [
+            277,
+            21,
+            277,
+            30
+          ],
+          "kind": 0,
+          "summed_count": 30903
+        },
+        {
+          "range": [
+            277,
+            30,
+            277,
+            31
+          ],
+          "kind": 0,
+          "summed_count": 32
+        },
+        {
+          "range": [
+            278,
+            13,
+            278,
+            24
+          ],
+          "kind": 0,
+          "summed_count": 30844
+        },
+        {
+          "range": [
+            278,
+            27,
+            278,
+            37
+          ],
+          "kind": 0,
+          "summed_count": 30871
+        },
+        {
+          "range": [
+            278,
+            38,
+            278,
+            42
+          ],
+          "kind": 0,
+          "summed_count": 30871
+        },
+        {
+          "range": [
+            279,
+            14,
+            279,
+            21
+          ],
+          "kind": 0,
+          "summed_count": 30871
+        },
+        {
+          "range": [
+            279,
+            67,
+            279,
+            68
+          ],
+          "kind": 0,
+          "summed_count": 27
+        },
+        {
+          "range": [
+            280,
+            13,
+            280,
+            22
+          ],
+          "kind": 0,
+          "summed_count": 30844
+        },
+        {
+          "range": [
+            280,
+            25,
+            280,
+            32
+          ],
+          "kind": 0,
+          "summed_count": 30844
+        },
+        {
+          "range": [
+            280,
+            25,
+            280,
+            45
+          ],
+          "kind": 0,
+          "summed_count": 30844
+        },
+        {
+          "range": [
+            281,
+            9,
+            281,
+            31
+          ],
+          "kind": 0,
+          "summed_count": 30844
+        },
+        {
+          "range": [
+            282,
+            5,
+            282,
+            6
+          ],
+          "kind": 0,
+          "summed_count": 31282
+        }
+      ]
+    },
+    {
+      "name": "binary_result_with_inspector",
+      "source_line": 327,
+      "instantiations": 36,
+      "instantiations_called": 36,
+      "summed_entry_count": 550,
+      "unique_mapped_regions": 20,
+      "zero_hit_aggregate_regions": [],
+      "regions": [
+        {
+          "range": [
+            327,
+            5,
+            333,
+            53
+          ],
+          "kind": 0,
+          "summed_count": 550
+        },
+        {
+          "range": [
+            334,
+            18,
+            334,
+            27
+          ],
+          "kind": 0,
+          "summed_count": 289
+        },
+        {
+          "range": [
+            334,
+            31,
+            334,
+            35
+          ],
+          "kind": 0,
+          "summed_count": 550
+        },
+        {
+          "range": [
+            334,
+            36,
+            334,
+            52
+          ],
+          "kind": 0,
+          "summed_count": 550
+        },
+        {
+          "range": [
+            334,
+            53,
+            334,
+            58
+          ],
+          "kind": 0,
+          "summed_count": 550
+        },
+        {
+          "range": [
+            334,
+            60,
+            334,
+            69
+          ],
+          "kind": 0,
+          "summed_count": 550
+        },
+        {
+          "range": [
+            334,
+            70,
+            334,
+            71
+          ],
+          "kind": 0,
+          "summed_count": 10
+        },
+        {
+          "range": [
+            335,
+            24,
+            335,
+            33
+          ],
+          "kind": 0,
+          "summed_count": 251
+        },
+        {
+          "range": [
+            335,
+            33,
+            335,
+            34
+          ],
+          "kind": 0,
+          "summed_count": 9
+        },
+        {
+          "range": [
+            335,
+            36,
+            335,
+            40
+          ],
+          "kind": 0,
+          "summed_count": 242
+        },
+        {
+          "range": [
+            337,
+            14,
+            337,
+            19
+          ],
+          "kind": 0,
+          "summed_count": 248
+        },
+        {
+          "range": [
+            337,
+            21,
+            337,
+            30
+          ],
+          "kind": 0,
+          "summed_count": 248
+        },
+        {
+          "range": [
+            337,
+            34,
+            337,
+            38
+          ],
+          "kind": 0,
+          "summed_count": 289
+        },
+        {
+          "range": [
+            337,
+            39,
+            337,
+            67
+          ],
+          "kind": 0,
+          "summed_count": 289
+        },
+        {
+          "range": [
+            337,
+            68,
+            337,
+            77
+          ],
+          "kind": 0,
+          "summed_count": 289
+        },
+        {
+          "range": [
+            337,
+            79,
+            337,
+            88
+          ],
+          "kind": 0,
+          "summed_count": 289
+        },
+        {
+          "range": [
+            337,
+            90,
+            337,
+            97
+          ],
+          "kind": 0,
+          "summed_count": 289
+        },
+        {
+          "range": [
+            337,
+            98,
+            337,
+            99
+          ],
+          "kind": 0,
+          "summed_count": 41
+        },
+        {
+          "range": [
+            338,
+            9,
+            338,
+            37
+          ],
+          "kind": 0,
+          "summed_count": 248
+        },
+        {
+          "range": [
+            339,
+            5,
+            339,
+            6
+          ],
+          "kind": 0,
+          "summed_count": 550
+        }
+      ]
+    },
+    {
+      "name": "map_with_inspector",
+      "source_line": 567,
+      "instantiations": 19,
+      "instantiations_called": 18,
+      "summed_entry_count": 301,
+      "unique_mapped_regions": 22,
+      "zero_hit_aggregate_regions": [],
+      "regions": [
+        {
+          "range": [
+            567,
+            5,
+            571,
+            49
+          ],
+          "kind": 0,
+          "summed_count": 301
+        },
+        {
+          "range": [
+            572,
+            12,
+            572,
+            30
+          ],
+          "kind": 0,
+          "summed_count": 301
+        },
+        {
+          "range": [
+            572,
+            31,
+            572,
+            37
+          ],
+          "kind": 0,
+          "summed_count": 301
+        },
+        {
+          "range": [
+            573,
+            20,
+            573,
+            84
+          ],
+          "kind": 0,
+          "summed_count": 137
+        },
+        {
+          "range": [
+            573,
+            23,
+            573,
+            39
+          ],
+          "kind": 0,
+          "summed_count": 137
+        },
+        {
+          "range": [
+            574,
+            9,
+            574,
+            10
+          ],
+          "kind": 0,
+          "summed_count": 164
+        },
+        {
+          "range": [
+            575,
+            13,
+            575,
+            20
+          ],
+          "kind": 0,
+          "summed_count": 163
+        },
+        {
+          "range": [
+            575,
+            23,
+            575,
+            37
+          ],
+          "kind": 0,
+          "summed_count": 164
+        },
+        {
+          "range": [
+            575,
+            38,
+            575,
+            43
+          ],
+          "kind": 0,
+          "summed_count": 164
+        },
+        {
+          "range": [
+            575,
+            44,
+            575,
+            82
+          ],
+          "kind": 0,
+          "summed_count": 164
+        },
+        {
+          "range": [
+            575,
+            83,
+            575,
+            84
+          ],
+          "kind": 0,
+          "summed_count": 1
+        },
+        {
+          "range": [
+            576,
+            14,
+            576,
+            19
+          ],
+          "kind": 0,
+          "summed_count": 157
+        },
+        {
+          "range": [
+            576,
+            21,
+            576,
+            30
+          ],
+          "kind": 0,
+          "summed_count": 157
+        },
+        {
+          "range": [
+            576,
+            34,
+            576,
+            38
+          ],
+          "kind": 0,
+          "summed_count": 163
+        },
+        {
+          "range": [
+            576,
+            39,
+            576,
+            67
+          ],
+          "kind": 0,
+          "summed_count": 163
+        },
+        {
+          "range": [
+            577,
+            13,
+            577,
+            22
+          ],
+          "kind": 0,
+          "summed_count": 163
+        },
+        {
+          "range": [
+            577,
+            24,
+            577,
+            61
+          ],
+          "kind": 0,
+          "summed_count": 163
+        },
+        {
+          "range": [
+            578,
+            10,
+            578,
+            11
+          ],
+          "kind": 0,
+          "summed_count": 6
+        },
+        {
+          "range": [
+            579,
+            9,
+            579,
+            52
+          ],
+          "kind": 0,
+          "summed_count": 157
+        },
+        {
+          "range": [
+            579,
+            12,
+            579,
+            16
+          ],
+          "kind": 0,
+          "summed_count": 157
+        },
+        {
+          "range": [
+            579,
+            17,
+            579,
+            27
+          ],
+          "kind": 0,
+          "summed_count": 157
+        },
+        {
+          "range": [
+            580,
+            5,
+            580,
+            6
+          ],
+          "kind": 0,
+          "summed_count": 301
+        }
+      ]
+    },
+    {
+      "name": "sub_mul_with_inspector",
+      "source_line": 586,
+      "instantiations": 2,
+      "instantiations_called": 2,
+      "summed_entry_count": 119,
+      "unique_mapped_regions": 31,
+      "zero_hit_aggregate_regions": [
+        [
+          603,
+          49,
+          603,
+          50
+        ]
+      ],
+      "regions": [
+        {
+          "range": [
+            586,
+            5,
+            594,
+            37
+          ],
+          "kind": 0,
+          "summed_count": 119
+        },
+        {
+          "range": [
+            596,
+            13,
+            596,
+            18
+          ],
+          "kind": 0,
+          "summed_count": 119
+        },
+        {
+          "range": [
+            596,
+            21,
+            596,
+            26
+          ],
+          "kind": 0,
+          "summed_count": 119
+        },
+        {
+          "range": [
+            596,
+            27,
+            596,
+            33
+          ],
+          "kind": 0,
+          "summed_count": 119
+        },
+        {
+          "range": [
+            597,
+            13,
+            597,
+            19
+          ],
+          "kind": 0,
+          "summed_count": 119
+        },
+        {
+          "range": [
+            597,
+            22,
+            597,
+            28
+          ],
+          "kind": 0,
+          "summed_count": 119
+        },
+        {
+          "range": [
+            597,
+            29,
+            597,
+            35
+          ],
+          "kind": 0,
+          "summed_count": 119
+        },
+        {
+          "range": [
+            598,
+            13,
+            598,
+            20
+          ],
+          "kind": 0,
+          "summed_count": 119
+        },
+        {
+          "range": [
+            602,
+            18,
+            602,
+            27
+          ],
+          "kind": 0,
+          "summed_count": 55
+        },
+        {
+          "range": [
+            602,
+            31,
+            602,
+            35
+          ],
+          "kind": 0,
+          "summed_count": 119
+        },
+        {
+          "range": [
+            602,
+            36,
+            602,
+            53
+          ],
+          "kind": 0,
+          "summed_count": 119
+        },
+        {
+          "range": [
+            602,
+            54,
+            602,
+            59
+          ],
+          "kind": 0,
+          "summed_count": 119
+        },
+        {
+          "range": [
+            602,
+            61,
+            602,
+            67
+          ],
+          "kind": 0,
+          "summed_count": 119
+        },
+        {
+          "range": [
+            602,
+            69,
+            602,
+            92
+          ],
+          "kind": 0,
+          "summed_count": 119
+        },
+        {
+          "range": [
+            602,
+            93,
+            602,
+            94
+          ],
+          "kind": 0,
+          "summed_count": 15
+        },
+        {
+          "range": [
+            603,
+            23,
+            603,
+            39
+          ],
+          "kind": 0,
+          "summed_count": 49
+        },
+        {
+          "range": [
+            603,
+            40,
+            603,
+            49
+          ],
+          "kind": 0,
+          "summed_count": 49
+        },
+        {
+          "range": [
+            603,
+            49,
+            603,
+            50
+          ],
+          "kind": 0,
+          "summed_count": 0
+        },
+        {
+          "range": [
+            603,
+            52,
+            603,
+            70
+          ],
+          "kind": 0,
+          "summed_count": 49
+        },
+        {
+          "range": [
+            605,
+            14,
+            605,
+            19
+          ],
+          "kind": 0,
+          "summed_count": 49
+        },
+        {
+          "range": [
+            605,
+            21,
+            605,
+            30
+          ],
+          "kind": 0,
+          "summed_count": 49
+        },
+        {
+          "range": [
+            605,
+            34,
+            605,
+            38
+          ],
+          "kind": 0,
+          "summed_count": 55
+        },
+        {
+          "range": [
+            605,
+            39,
+            605,
+            67
+          ],
+          "kind": 0,
+          "summed_count": 55
+        },
+        {
+          "range": [
+            605,
+            68,
+            605,
+            77
+          ],
+          "kind": 0,
+          "summed_count": 55
+        },
+        {
+          "range": [
+            605,
+            79,
+            605,
+            88
+          ],
+          "kind": 0,
+          "summed_count": 55
+        },
+        {
+          "range": [
+            605,
+            90,
+            605,
+            97
+          ],
+          "kind": 0,
+          "summed_count": 55
+        },
+        {
+          "range": [
+            605,
+            98,
+            605,
+            99
+          ],
+          "kind": 0,
+          "summed_count": 6
+        },
+        {
+          "range": [
+            606,
+            9,
+            606,
+            52
+          ],
+          "kind": 0,
+          "summed_count": 49
+        },
+        {
+          "range": [
+            606,
+            12,
+            606,
+            16
+          ],
+          "kind": 0,
+          "summed_count": 49
+        },
+        {
+          "range": [
+            606,
+            17,
+            606,
+            27
+          ],
+          "kind": 0,
+          "summed_count": 49
+        },
+        {
+          "range": [
+            607,
+            5,
+            607,
+            6
+          ],
+          "kind": 0,
+          "summed_count": 119
+        }
+      ]
+    },
+    {
+      "name": "add_with_inspector",
+      "source_line": 614,
+      "instantiations": 2,
+      "instantiations_called": 2,
+      "summed_entry_count": 116,
+      "unique_mapped_regions": 30,
+      "zero_hit_aggregate_regions": [
+        [
+          627,
+          58,
+          627,
+          59
+        ]
+      ],
+      "regions": [
+        {
+          "range": [
+            614,
+            5,
+            619,
+            39
+          ],
+          "kind": 0,
+          "summed_count": 116
+        },
+        {
+          "range": [
+            620,
+            14,
+            620,
+            19
+          ],
+          "kind": 0,
+          "summed_count": 100
+        },
+        {
+          "range": [
+            620,
+            21,
+            620,
+            30
+          ],
+          "kind": 0,
+          "summed_count": 100
+        },
+        {
+          "range": [
+            620,
+            40,
+            620,
+            44
+          ],
+          "kind": 0,
+          "summed_count": 116
+        },
+        {
+          "range": [
+            620,
+            45,
+            620,
+            61
+          ],
+          "kind": 0,
+          "summed_count": 116
+        },
+        {
+          "range": [
+            620,
+            62,
+            620,
+            68
+          ],
+          "kind": 0,
+          "summed_count": 116
+        },
+        {
+          "range": [
+            620,
+            70,
+            620,
+            90
+          ],
+          "kind": 0,
+          "summed_count": 116
+        },
+        {
+          "range": [
+            620,
+            91,
+            620,
+            92
+          ],
+          "kind": 0,
+          "summed_count": 9
+        },
+        {
+          "range": [
+            621,
+            18,
+            621,
+            27
+          ],
+          "kind": 0,
+          "summed_count": 56
+        },
+        {
+          "range": [
+            622,
+            22,
+            622,
+            27
+          ],
+          "kind": 0,
+          "summed_count": 49
+        },
+        {
+          "range": [
+            622,
+            29,
+            622,
+            31
+          ],
+          "kind": 0,
+          "summed_count": 49
+        },
+        {
+          "range": [
+            622,
+            35,
+            622,
+            39
+          ],
+          "kind": 0,
+          "summed_count": 56
+        },
+        {
+          "range": [
+            622,
+            40,
+            622,
+            68
+          ],
+          "kind": 0,
+          "summed_count": 56
+        },
+        {
+          "range": [
+            622,
+            69,
+            622,
+            78
+          ],
+          "kind": 0,
+          "summed_count": 56
+        },
+        {
+          "range": [
+            622,
+            80,
+            622,
+            89
+          ],
+          "kind": 0,
+          "summed_count": 56
+        },
+        {
+          "range": [
+            624,
+            19,
+            624,
+            20
+          ],
+          "kind": 0,
+          "summed_count": 7
+        },
+        {
+          "range": [
+            625,
+            17,
+            625,
+            34
+          ],
+          "kind": 0,
+          "summed_count": 49
+        },
+        {
+          "range": [
+            627,
+            22,
+            627,
+            32
+          ],
+          "kind": 0,
+          "summed_count": 51
+        },
+        {
+          "range": [
+            627,
+            33,
+            627,
+            44
+          ],
+          "kind": 0,
+          "summed_count": 51
+        },
+        {
+          "range": [
+            627,
+            45,
+            627,
+            57
+          ],
+          "kind": 0,
+          "summed_count": 51
+        },
+        {
+          "range": [
+            627,
+            58,
+            627,
+            59
+          ],
+          "kind": 0,
+          "summed_count": 0
+        },
+        {
+          "range": [
+            627,
+            61,
+            627,
+            65
+          ],
+          "kind": 0,
+          "summed_count": 51
+        },
+        {
+          "range": [
+            630,
+            13,
+            630,
+            18
+          ],
+          "kind": 0,
+          "summed_count": 100
+        },
+        {
+          "range": [
+            631,
+            28,
+            631,
+            46
+          ],
+          "kind": 0,
+          "summed_count": 100
+        },
+        {
+          "range": [
+            632,
+            13,
+            632,
+            22
+          ],
+          "kind": 0,
+          "summed_count": 100
+        },
+        {
+          "range": [
+            633,
+            28,
+            633,
+            37
+          ],
+          "kind": 0,
+          "summed_count": 100
+        },
+        {
+          "range": [
+            633,
+            38,
+            633,
+            45
+          ],
+          "kind": 0,
+          "summed_count": 100
+        },
+        {
+          "range": [
+            633,
+            50,
+            633,
+            66
+          ],
+          "kind": 0,
+          "summed_count": 49
+        },
+        {
+          "range": [
+            633,
+            76,
+            633,
+            85
+          ],
+          "kind": 0,
+          "summed_count": 51
+        },
+        {
+          "range": [
+            635,
+            5,
+            635,
+            6
+          ],
+          "kind": 0,
+          "summed_count": 116
+        }
+      ]
+    },
+    {
+      "name": "mul_with_inspector",
+      "source_line": 642,
+      "instantiations": 2,
+      "instantiations_called": 2,
+      "summed_entry_count": 83,
+      "unique_mapped_regions": 30,
+      "zero_hit_aggregate_regions": [
+        [
+          655,
+          58,
+          655,
+          59
+        ]
+      ],
+      "regions": [
+        {
+          "range": [
+            642,
+            5,
+            647,
+            39
+          ],
+          "kind": 0,
+          "summed_count": 83
+        },
+        {
+          "range": [
+            648,
+            14,
+            648,
+            19
+          ],
+          "kind": 0,
+          "summed_count": 70
+        },
+        {
+          "range": [
+            648,
+            21,
+            648,
+            30
+          ],
+          "kind": 0,
+          "summed_count": 70
+        },
+        {
+          "range": [
+            648,
+            40,
+            648,
+            44
+          ],
+          "kind": 0,
+          "summed_count": 83
+        },
+        {
+          "range": [
+            648,
+            45,
+            648,
+            61
+          ],
+          "kind": 0,
+          "summed_count": 83
+        },
+        {
+          "range": [
+            648,
+            62,
+            648,
+            68
+          ],
+          "kind": 0,
+          "summed_count": 83
+        },
+        {
+          "range": [
+            648,
+            70,
+            648,
+            90
+          ],
+          "kind": 0,
+          "summed_count": 83
+        },
+        {
+          "range": [
+            648,
+            91,
+            648,
+            92
+          ],
+          "kind": 0,
+          "summed_count": 9
+        },
+        {
+          "range": [
+            649,
+            18,
+            649,
+            27
+          ],
+          "kind": 0,
+          "summed_count": 39
+        },
+        {
+          "range": [
+            650,
+            22,
+            650,
+            27
+          ],
+          "kind": 0,
+          "summed_count": 35
+        },
+        {
+          "range": [
+            650,
+            29,
+            650,
+            31
+          ],
+          "kind": 0,
+          "summed_count": 35
+        },
+        {
+          "range": [
+            650,
+            35,
+            650,
+            39
+          ],
+          "kind": 0,
+          "summed_count": 39
+        },
+        {
+          "range": [
+            650,
+            40,
+            650,
+            68
+          ],
+          "kind": 0,
+          "summed_count": 39
+        },
+        {
+          "range": [
+            650,
+            69,
+            650,
+            78
+          ],
+          "kind": 0,
+          "summed_count": 39
+        },
+        {
+          "range": [
+            650,
+            80,
+            650,
+            89
+          ],
+          "kind": 0,
+          "summed_count": 39
+        },
+        {
+          "range": [
+            652,
+            19,
+            652,
+            20
+          ],
+          "kind": 0,
+          "summed_count": 4
+        },
+        {
+          "range": [
+            653,
+            17,
+            653,
+            34
+          ],
+          "kind": 0,
+          "summed_count": 35
+        },
+        {
+          "range": [
+            655,
+            22,
+            655,
+            32
+          ],
+          "kind": 0,
+          "summed_count": 35
+        },
+        {
+          "range": [
+            655,
+            33,
+            655,
+            44
+          ],
+          "kind": 0,
+          "summed_count": 35
+        },
+        {
+          "range": [
+            655,
+            45,
+            655,
+            57
+          ],
+          "kind": 0,
+          "summed_count": 35
+        },
+        {
+          "range": [
+            655,
+            58,
+            655,
+            59
+          ],
+          "kind": 0,
+          "summed_count": 0
+        },
+        {
+          "range": [
+            655,
+            61,
+            655,
+            65
+          ],
+          "kind": 0,
+          "summed_count": 35
+        },
+        {
+          "range": [
+            658,
+            13,
+            658,
+            18
+          ],
+          "kind": 0,
+          "summed_count": 70
+        },
+        {
+          "range": [
+            659,
+            28,
+            659,
+            46
+          ],
+          "kind": 0,
+          "summed_count": 70
+        },
+        {
+          "range": [
+            660,
+            13,
+            660,
+            22
+          ],
+          "kind": 0,
+          "summed_count": 70
+        },
+        {
+          "range": [
+            661,
+            28,
+            661,
+            37
+          ],
+          "kind": 0,
+          "summed_count": 70
+        },
+        {
+          "range": [
+            661,
+            38,
+            661,
+            45
+          ],
+          "kind": 0,
+          "summed_count": 70
+        },
+        {
+          "range": [
+            661,
+            50,
+            661,
+            66
+          ],
+          "kind": 0,
+          "summed_count": 35
+        },
+        {
+          "range": [
+            661,
+            76,
+            661,
+            85
+          ],
+          "kind": 0,
+          "summed_count": 35
+        },
+        {
+          "range": [
+            663,
+            5,
+            663,
+            6
+          ],
+          "kind": 0,
+          "summed_count": 83
+        }
+      ]
+    },
+    {
+      "name": "add_values",
+      "source_line": 1403,
+      "instantiations": 12,
+      "instantiations_called": 12,
+      "summed_entry_count": 206,
+      "unique_mapped_regions": 6,
+      "zero_hit_aggregate_regions": [],
+      "regions": [
+        {
+          "range": [
+            1403,
+            5,
+            1408,
+            41
+          ],
+          "kind": 0,
+          "summed_count": 206
+        },
+        {
+          "range": [
+            1409,
+            9,
+            1409,
+            28
+          ],
+          "kind": 0,
+          "summed_count": 206
+        },
+        {
+          "range": [
+            1409,
+            29,
+            1409,
+            33
+          ],
+          "kind": 0,
+          "summed_count": 206
+        },
+        {
+          "range": [
+            1409,
+            35,
+            1409,
+            39
+          ],
+          "kind": 0,
+          "summed_count": 206
+        },
+        {
+          "range": [
+            1409,
+            41,
+            1409,
+            46
+          ],
+          "kind": 0,
+          "summed_count": 206
+        },
+        {
+          "range": [
+            1410,
+            5,
+            1410,
+            6
+          ],
+          "kind": 0,
+          "summed_count": 206
+        }
+      ],
+      "instantiation_detail": [
+        {
+          "symbol": "<fs_vuln_detection[bb6e06d6720ef495]::transcript::TranscriptInspector>::add_values::<fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<i64>, fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<i64>, i64>",
+          "entry_count": 62,
+          "zero_regions": 0
+        },
+        {
+          "symbol": "<fs_vuln_detection[bb6e06d6720ef495]::transcript::TranscriptInspector>::add_values::<fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<i64>, &fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<i64>, i64>",
+          "entry_count": 2,
+          "zero_regions": 0
+        },
+        {
+          "symbol": "<fs_vuln_detection[bb6e06d6720ef495]::transcript::TranscriptInspector>::add_values::<fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue, fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue, fs_vuln_detection[bb6e06d6720ef495]::transcript::Value>",
+          "entry_count": 6,
+          "zero_regions": 0
+        },
+        {
+          "symbol": "<fs_vuln_detection[bb6e06d6720ef495]::transcript::TranscriptInspector>::add_values::<fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue, &fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue, fs_vuln_detection[bb6e06d6720ef495]::transcript::Value>",
+          "entry_count": 4,
+          "zero_regions": 0
+        },
+        {
+          "symbol": "<fs_vuln_detection[bb6e06d6720ef495]::transcript::TranscriptInspector>::add_values::<&fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<i64>, &fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<i64>, i64>",
+          "entry_count": 80,
+          "zero_regions": 0
+        },
+        {
+          "symbol": "<fs_vuln_detection[bb6e06d6720ef495]::transcript::TranscriptInspector>::add_values::<&fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<i64>, fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<i64>, i64>",
+          "entry_count": 2,
+          "zero_regions": 0
+        },
+        {
+          "symbol": "<fs_vuln_detection[bb6e06d6720ef495]::transcript::TranscriptInspector>::add_values::<&fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue, &fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue, fs_vuln_detection[bb6e06d6720ef495]::transcript::Value>",
+          "entry_count": 6,
+          "zero_regions": 0
+        },
+        {
+          "symbol": "<fs_vuln_detection[bb6e06d6720ef495]::transcript::TranscriptInspector>::add_values::<&fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue, fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue, fs_vuln_detection[bb6e06d6720ef495]::transcript::Value>",
+          "entry_count": 4,
+          "zero_regions": 0
+        },
+        {
+          "symbol": "<fs_vuln_detection[bb6e06d6720ef495]::transcript::TranscriptInspector>::add_values::<fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<fs_vuln_detection[bb6e06d6720ef495]::transcript::fri_inspector_access::Probe>, fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<fs_vuln_detection[bb6e06d6720ef495]::transcript::fri_inspector_access::Probe>, i64>",
+          "entry_count": 10,
+          "zero_regions": 0
+        },
+        {
+          "symbol": "<fs_vuln_detection[bb6e06d6720ef495]::transcript::TranscriptInspector>::add_values::<fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<fs_vuln_detection[bb6e06d6720ef495]::transcript::fri_inspector_access::Probe>, &fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<fs_vuln_detection[bb6e06d6720ef495]::transcript::fri_inspector_access::Probe>, i64>",
+          "entry_count": 10,
+          "zero_regions": 0
+        },
+        {
+          "symbol": "<fs_vuln_detection[bb6e06d6720ef495]::transcript::TranscriptInspector>::add_values::<&fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<fs_vuln_detection[bb6e06d6720ef495]::transcript::fri_inspector_access::Probe>, &fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<fs_vuln_detection[bb6e06d6720ef495]::transcript::fri_inspector_access::Probe>, i64>",
+          "entry_count": 10,
+          "zero_regions": 0
+        },
+        {
+          "symbol": "<fs_vuln_detection[bb6e06d6720ef495]::transcript::TranscriptInspector>::add_values::<&fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<fs_vuln_detection[bb6e06d6720ef495]::transcript::fri_inspector_access::Probe>, fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<fs_vuln_detection[bb6e06d6720ef495]::transcript::fri_inspector_access::Probe>, i64>",
+          "entry_count": 10,
+          "zero_regions": 0
+        }
+      ]
+    },
+    {
+      "name": "sub_values",
+      "source_line": 1416,
+      "instantiations": 12,
+      "instantiations_called": 12,
+      "summed_entry_count": 138,
+      "unique_mapped_regions": 6,
+      "zero_hit_aggregate_regions": [],
+      "regions": [
+        {
+          "range": [
+            1416,
+            5,
+            1421,
+            41
+          ],
+          "kind": 0,
+          "summed_count": 138
+        },
+        {
+          "range": [
+            1422,
+            9,
+            1422,
+            28
+          ],
+          "kind": 0,
+          "summed_count": 138
+        },
+        {
+          "range": [
+            1422,
+            29,
+            1422,
+            33
+          ],
+          "kind": 0,
+          "summed_count": 138
+        },
+        {
+          "range": [
+            1422,
+            35,
+            1422,
+            39
+          ],
+          "kind": 0,
+          "summed_count": 138
+        },
+        {
+          "range": [
+            1422,
+            41,
+            1422,
+            46
+          ],
+          "kind": 0,
+          "summed_count": 138
+        },
+        {
+          "range": [
+            1423,
+            5,
+            1423,
+            6
+          ],
+          "kind": 0,
+          "summed_count": 138
+        }
+      ],
+      "instantiation_detail": [
+        {
+          "symbol": "<fs_vuln_detection[bb6e06d6720ef495]::transcript::TranscriptInspector>::sub_values::<fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<i64>, fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<i64>, i64>",
+          "entry_count": 2,
+          "zero_regions": 0
+        },
+        {
+          "symbol": "<fs_vuln_detection[bb6e06d6720ef495]::transcript::TranscriptInspector>::sub_values::<fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<i64>, &fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<i64>, i64>",
+          "entry_count": 2,
+          "zero_regions": 0
+        },
+        {
+          "symbol": "<fs_vuln_detection[bb6e06d6720ef495]::transcript::TranscriptInspector>::sub_values::<fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue, fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue, fs_vuln_detection[bb6e06d6720ef495]::transcript::Value>",
+          "entry_count": 4,
+          "zero_regions": 0
+        },
+        {
+          "symbol": "<fs_vuln_detection[bb6e06d6720ef495]::transcript::TranscriptInspector>::sub_values::<fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue, &fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue, fs_vuln_detection[bb6e06d6720ef495]::transcript::Value>",
+          "entry_count": 4,
+          "zero_regions": 0
+        },
+        {
+          "symbol": "<fs_vuln_detection[bb6e06d6720ef495]::transcript::TranscriptInspector>::sub_values::<&fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<i64>, &fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<i64>, i64>",
+          "entry_count": 74,
+          "zero_regions": 0
+        },
+        {
+          "symbol": "<fs_vuln_detection[bb6e06d6720ef495]::transcript::TranscriptInspector>::sub_values::<&fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<i64>, fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<i64>, i64>",
+          "entry_count": 2,
+          "zero_regions": 0
+        },
+        {
+          "symbol": "<fs_vuln_detection[bb6e06d6720ef495]::transcript::TranscriptInspector>::sub_values::<&fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue, &fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue, fs_vuln_detection[bb6e06d6720ef495]::transcript::Value>",
+          "entry_count": 6,
+          "zero_regions": 0
+        },
+        {
+          "symbol": "<fs_vuln_detection[bb6e06d6720ef495]::transcript::TranscriptInspector>::sub_values::<&fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue, fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue, fs_vuln_detection[bb6e06d6720ef495]::transcript::Value>",
+          "entry_count": 4,
+          "zero_regions": 0
+        },
+        {
+          "symbol": "<fs_vuln_detection[bb6e06d6720ef495]::transcript::TranscriptInspector>::sub_values::<fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<fs_vuln_detection[bb6e06d6720ef495]::transcript::fri_inspector_access::Probe>, fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<fs_vuln_detection[bb6e06d6720ef495]::transcript::fri_inspector_access::Probe>, i64>",
+          "entry_count": 10,
+          "zero_regions": 0
+        },
+        {
+          "symbol": "<fs_vuln_detection[bb6e06d6720ef495]::transcript::TranscriptInspector>::sub_values::<fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<fs_vuln_detection[bb6e06d6720ef495]::transcript::fri_inspector_access::Probe>, &fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<fs_vuln_detection[bb6e06d6720ef495]::transcript::fri_inspector_access::Probe>, i64>",
+          "entry_count": 10,
+          "zero_regions": 0
+        },
+        {
+          "symbol": "<fs_vuln_detection[bb6e06d6720ef495]::transcript::TranscriptInspector>::sub_values::<&fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<fs_vuln_detection[bb6e06d6720ef495]::transcript::fri_inspector_access::Probe>, &fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<fs_vuln_detection[bb6e06d6720ef495]::transcript::fri_inspector_access::Probe>, i64>",
+          "entry_count": 10,
+          "zero_regions": 0
+        },
+        {
+          "symbol": "<fs_vuln_detection[bb6e06d6720ef495]::transcript::TranscriptInspector>::sub_values::<&fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<fs_vuln_detection[bb6e06d6720ef495]::transcript::fri_inspector_access::Probe>, fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<fs_vuln_detection[bb6e06d6720ef495]::transcript::fri_inspector_access::Probe>, i64>",
+          "entry_count": 10,
+          "zero_regions": 0
+        }
+      ]
+    },
+    {
+      "name": "mul_values",
+      "source_line": 1429,
+      "instantiations": 12,
+      "instantiations_called": 12,
+      "summed_entry_count": 206,
+      "unique_mapped_regions": 6,
+      "zero_hit_aggregate_regions": [],
+      "regions": [
+        {
+          "range": [
+            1429,
+            5,
+            1434,
+            41
+          ],
+          "kind": 0,
+          "summed_count": 206
+        },
+        {
+          "range": [
+            1435,
+            9,
+            1435,
+            28
+          ],
+          "kind": 0,
+          "summed_count": 206
+        },
+        {
+          "range": [
+            1435,
+            29,
+            1435,
+            33
+          ],
+          "kind": 0,
+          "summed_count": 206
+        },
+        {
+          "range": [
+            1435,
+            35,
+            1435,
+            39
+          ],
+          "kind": 0,
+          "summed_count": 206
+        },
+        {
+          "range": [
+            1435,
+            41,
+            1435,
+            46
+          ],
+          "kind": 0,
+          "summed_count": 206
+        },
+        {
+          "range": [
+            1436,
+            5,
+            1436,
+            6
+          ],
+          "kind": 0,
+          "summed_count": 206
+        }
+      ],
+      "instantiation_detail": [
+        {
+          "symbol": "<fs_vuln_detection[bb6e06d6720ef495]::transcript::TranscriptInspector>::mul_values::<fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<i64>, fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<i64>, i64>",
+          "entry_count": 2,
+          "zero_regions": 0
+        },
+        {
+          "symbol": "<fs_vuln_detection[bb6e06d6720ef495]::transcript::TranscriptInspector>::mul_values::<fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<i64>, &fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<i64>, i64>",
+          "entry_count": 140,
+          "zero_regions": 0
+        },
+        {
+          "symbol": "<fs_vuln_detection[bb6e06d6720ef495]::transcript::TranscriptInspector>::mul_values::<fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue, fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue, fs_vuln_detection[bb6e06d6720ef495]::transcript::Value>",
+          "entry_count": 4,
+          "zero_regions": 0
+        },
+        {
+          "symbol": "<fs_vuln_detection[bb6e06d6720ef495]::transcript::TranscriptInspector>::mul_values::<fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue, &fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue, fs_vuln_detection[bb6e06d6720ef495]::transcript::Value>",
+          "entry_count": 8,
+          "zero_regions": 0
+        },
+        {
+          "symbol": "<fs_vuln_detection[bb6e06d6720ef495]::transcript::TranscriptInspector>::mul_values::<&fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<i64>, &fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<i64>, i64>",
+          "entry_count": 2,
+          "zero_regions": 0
+        },
+        {
+          "symbol": "<fs_vuln_detection[bb6e06d6720ef495]::transcript::TranscriptInspector>::mul_values::<&fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<i64>, fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<i64>, i64>",
+          "entry_count": 2,
+          "zero_regions": 0
+        },
+        {
+          "symbol": "<fs_vuln_detection[bb6e06d6720ef495]::transcript::TranscriptInspector>::mul_values::<&fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue, &fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue, fs_vuln_detection[bb6e06d6720ef495]::transcript::Value>",
+          "entry_count": 4,
+          "zero_regions": 0
+        },
+        {
+          "symbol": "<fs_vuln_detection[bb6e06d6720ef495]::transcript::TranscriptInspector>::mul_values::<&fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue, fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue, fs_vuln_detection[bb6e06d6720ef495]::transcript::Value>",
+          "entry_count": 4,
+          "zero_regions": 0
+        },
+        {
+          "symbol": "<fs_vuln_detection[bb6e06d6720ef495]::transcript::TranscriptInspector>::mul_values::<fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<fs_vuln_detection[bb6e06d6720ef495]::transcript::fri_inspector_access::Probe>, fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<fs_vuln_detection[bb6e06d6720ef495]::transcript::fri_inspector_access::Probe>, i64>",
+          "entry_count": 10,
+          "zero_regions": 0
+        },
+        {
+          "symbol": "<fs_vuln_detection[bb6e06d6720ef495]::transcript::TranscriptInspector>::mul_values::<fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<fs_vuln_detection[bb6e06d6720ef495]::transcript::fri_inspector_access::Probe>, &fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<fs_vuln_detection[bb6e06d6720ef495]::transcript::fri_inspector_access::Probe>, i64>",
+          "entry_count": 10,
+          "zero_regions": 0
+        },
+        {
+          "symbol": "<fs_vuln_detection[bb6e06d6720ef495]::transcript::TranscriptInspector>::mul_values::<&fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<fs_vuln_detection[bb6e06d6720ef495]::transcript::fri_inspector_access::Probe>, &fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<fs_vuln_detection[bb6e06d6720ef495]::transcript::fri_inspector_access::Probe>, i64>",
+          "entry_count": 10,
+          "zero_regions": 0
+        },
+        {
+          "symbol": "<fs_vuln_detection[bb6e06d6720ef495]::transcript::TranscriptInspector>::mul_values::<&fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<fs_vuln_detection[bb6e06d6720ef495]::transcript::fri_inspector_access::Probe>, fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<fs_vuln_detection[bb6e06d6720ef495]::transcript::fri_inspector_access::Probe>, i64>",
+          "entry_count": 10,
+          "zero_regions": 0
+        }
+      ]
+    },
+    {
+      "name": "dispatch legacy owned left",
+      "source_line": 950,
+      "instantiations": 6,
+      "instantiations_called": 6,
+      "summed_entry_count": 30,
+      "unique_mapped_regions": 20,
+      "zero_hit_aggregate_regions": [],
+      "regions": [
+        {
+          "range": [
+            950,
+            13,
+            954,
+            54
+          ],
+          "kind": 0,
+          "summed_count": 30
+        },
+        {
+          "range": [
+            955,
+            22,
+            955,
+            27
+          ],
+          "kind": 0,
+          "summed_count": 20
+        },
+        {
+          "range": [
+            955,
+            29,
+            955,
+            38
+          ],
+          "kind": 0,
+          "summed_count": 20
+        },
+        {
+          "range": [
+            956,
+            25,
+            956,
+            30
+          ],
+          "kind": 0,
+          "summed_count": 30
+        },
+        {
+          "range": [
+            956,
+            33,
+            956,
+            38
+          ],
+          "kind": 0,
+          "summed_count": 30
+        },
+        {
+          "range": [
+            956,
+            39,
+            956,
+            45
+          ],
+          "kind": 0,
+          "summed_count": 30
+        },
+        {
+          "range": [
+            957,
+            21,
+            957,
+            25
+          ],
+          "kind": 0,
+          "summed_count": 30
+        },
+        {
+          "range": [
+            957,
+            26,
+            957,
+            54
+          ],
+          "kind": 0,
+          "summed_count": 30
+        },
+        {
+          "range": [
+            957,
+            55,
+            957,
+            64
+          ],
+          "kind": 0,
+          "summed_count": 30
+        },
+        {
+          "range": [
+            957,
+            66,
+            957,
+            71
+          ],
+          "kind": 0,
+          "summed_count": 30
+        },
+        {
+          "range": [
+            957,
+            73,
+            957,
+            99
+          ],
+          "kind": 0,
+          "summed_count": 30
+        },
+        {
+          "range": [
+            959,
+            23,
+            959,
+            24
+          ],
+          "kind": 0,
+          "summed_count": 10
+        },
+        {
+          "range": [
+            962,
+            21,
+            962,
+            26
+          ],
+          "kind": 0,
+          "summed_count": 20
+        },
+        {
+          "range": [
+            963,
+            36,
+            963,
+            54
+          ],
+          "kind": 0,
+          "summed_count": 20
+        },
+        {
+          "range": [
+            964,
+            21,
+            964,
+            30
+          ],
+          "kind": 0,
+          "summed_count": 20
+        },
+        {
+          "range": [
+            965,
+            36,
+            965,
+            45
+          ],
+          "kind": 0,
+          "summed_count": 20
+        },
+        {
+          "range": [
+            965,
+            46,
+            965,
+            53
+          ],
+          "kind": 0,
+          "summed_count": 20
+        },
+        {
+          "range": [
+            965,
+            58,
+            965,
+            73
+          ],
+          "kind": 0,
+          "summed_count": 10
+        },
+        {
+          "range": [
+            965,
+            83,
+            965,
+            92
+          ],
+          "kind": 0,
+          "summed_count": 10
+        },
+        {
+          "range": [
+            967,
+            13,
+            967,
+            14
+          ],
+          "kind": 0,
+          "summed_count": 30
+        }
+      ],
+      "instantiation_detail": [
+        {
+          "symbol": "<fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue as fs_vuln_detection[bb6e06d6720ef495]::transcript::InspectorAdd<&fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue>>::apply::<fs_vuln_detection[bb6e06d6720ef495]::transcript_backend::ScalarTranscript>",
+          "entry_count": 4,
+          "zero_regions": 0
+        },
+        {
+          "symbol": "<fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue as fs_vuln_detection[bb6e06d6720ef495]::transcript::InspectorAdd>::apply::<fs_vuln_detection[bb6e06d6720ef495]::transcript_backend::ScalarTranscript>",
+          "entry_count": 6,
+          "zero_regions": 0
+        },
+        {
+          "symbol": "<fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue as fs_vuln_detection[bb6e06d6720ef495]::transcript::InspectorSub<&fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue>>::apply::<fs_vuln_detection[bb6e06d6720ef495]::transcript_backend::ScalarTranscript>",
+          "entry_count": 4,
+          "zero_regions": 0
+        },
+        {
+          "symbol": "<fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue as fs_vuln_detection[bb6e06d6720ef495]::transcript::InspectorSub>::apply::<fs_vuln_detection[bb6e06d6720ef495]::transcript_backend::ScalarTranscript>",
+          "entry_count": 4,
+          "zero_regions": 0
+        },
+        {
+          "symbol": "<fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue as fs_vuln_detection[bb6e06d6720ef495]::transcript::InspectorMul<&fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue>>::apply::<fs_vuln_detection[bb6e06d6720ef495]::transcript_backend::ScalarTranscript>",
+          "entry_count": 8,
+          "zero_regions": 1
+        },
+        {
+          "symbol": "<fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue as fs_vuln_detection[bb6e06d6720ef495]::transcript::InspectorMul>::apply::<fs_vuln_detection[bb6e06d6720ef495]::transcript_backend::ScalarTranscript>",
+          "entry_count": 4,
+          "zero_regions": 1
+        }
+      ]
+    },
+    {
+      "name": "dispatch legacy borrowed left",
+      "source_line": 974,
+      "instantiations": 6,
+      "instantiations_called": 6,
+      "summed_entry_count": 28,
+      "unique_mapped_regions": 16,
+      "zero_hit_aggregate_regions": [],
+      "regions": [
+        {
+          "range": [
+            974,
+            13,
+            978,
+            54
+          ],
+          "kind": 0,
+          "summed_count": 28
+        },
+        {
+          "range": [
+            979,
+            21,
+            979,
+            26
+          ],
+          "kind": 0,
+          "summed_count": 28
+        },
+        {
+          "range": [
+            979,
+            29,
+            979,
+            34
+          ],
+          "kind": 0,
+          "summed_count": 28
+        },
+        {
+          "range": [
+            979,
+            35,
+            979,
+            41
+          ],
+          "kind": 0,
+          "summed_count": 28
+        },
+        {
+          "range": [
+            980,
+            22,
+            980,
+            27
+          ],
+          "kind": 0,
+          "summed_count": 20
+        },
+        {
+          "range": [
+            980,
+            29,
+            980,
+            38
+          ],
+          "kind": 0,
+          "summed_count": 20
+        },
+        {
+          "range": [
+            980,
+            42,
+            980,
+            46
+          ],
+          "kind": 0,
+          "summed_count": 28
+        },
+        {
+          "range": [
+            980,
+            47,
+            980,
+            75
+          ],
+          "kind": 0,
+          "summed_count": 28
+        },
+        {
+          "range": [
+            981,
+            21,
+            981,
+            30
+          ],
+          "kind": 0,
+          "summed_count": 28
+        },
+        {
+          "range": [
+            981,
+            32,
+            981,
+            37
+          ],
+          "kind": 0,
+          "summed_count": 28
+        },
+        {
+          "range": [
+            981,
+            39,
+            981,
+            65
+          ],
+          "kind": 0,
+          "summed_count": 28
+        },
+        {
+          "range": [
+            984,
+            18,
+            984,
+            19
+          ],
+          "kind": 0,
+          "summed_count": 8
+        },
+        {
+          "range": [
+            985,
+            17,
+            985,
+            54
+          ],
+          "kind": 0,
+          "summed_count": 20
+        },
+        {
+          "range": [
+            985,
+            20,
+            985,
+            24
+          ],
+          "kind": 0,
+          "summed_count": 20
+        },
+        {
+          "range": [
+            985,
+            25,
+            985,
+            35
+          ],
+          "kind": 0,
+          "summed_count": 20
+        },
+        {
+          "range": [
+            986,
+            13,
+            986,
+            14
+          ],
+          "kind": 0,
+          "summed_count": 28
+        }
+      ],
+      "instantiation_detail": [
+        {
+          "symbol": "<&fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue as fs_vuln_detection[bb6e06d6720ef495]::transcript::InspectorAdd<fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue>>::apply::<fs_vuln_detection[bb6e06d6720ef495]::transcript_backend::ScalarTranscript>",
+          "entry_count": 4,
+          "zero_regions": 0
+        },
+        {
+          "symbol": "<&fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue as fs_vuln_detection[bb6e06d6720ef495]::transcript::InspectorAdd>::apply::<fs_vuln_detection[bb6e06d6720ef495]::transcript_backend::ScalarTranscript>",
+          "entry_count": 6,
+          "zero_regions": 0
+        },
+        {
+          "symbol": "<&fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue as fs_vuln_detection[bb6e06d6720ef495]::transcript::InspectorSub<fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue>>::apply::<fs_vuln_detection[bb6e06d6720ef495]::transcript_backend::ScalarTranscript>",
+          "entry_count": 4,
+          "zero_regions": 0
+        },
+        {
+          "symbol": "<&fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue as fs_vuln_detection[bb6e06d6720ef495]::transcript::InspectorSub>::apply::<fs_vuln_detection[bb6e06d6720ef495]::transcript_backend::ScalarTranscript>",
+          "entry_count": 6,
+          "zero_regions": 0
+        },
+        {
+          "symbol": "<&fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue as fs_vuln_detection[bb6e06d6720ef495]::transcript::InspectorMul<fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue>>::apply::<fs_vuln_detection[bb6e06d6720ef495]::transcript_backend::ScalarTranscript>",
+          "entry_count": 4,
+          "zero_regions": 1
+        },
+        {
+          "symbol": "<&fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue as fs_vuln_detection[bb6e06d6720ef495]::transcript::InspectorMul>::apply::<fs_vuln_detection[bb6e06d6720ef495]::transcript_backend::ScalarTranscript>",
+          "entry_count": 4,
+          "zero_regions": 1
+        }
+      ]
+    },
+    {
+      "name": "dispatch native owned/owned",
+      "source_line": 994,
+      "instantiations": 6,
+      "instantiations_called": 6,
+      "summed_entry_count": 96,
+      "unique_mapped_regions": 17,
+      "zero_hit_aggregate_regions": [],
+      "regions": [
+        {
+          "range": [
+            994,
+            13,
+            998,
+            68
+          ],
+          "kind": 0,
+          "summed_count": 96
+        },
+        {
+          "range": [
+            999,
+            22,
+            999,
+            27
+          ],
+          "kind": 0,
+          "summed_count": 90
+        },
+        {
+          "range": [
+            999,
+            29,
+            999,
+            38
+          ],
+          "kind": 0,
+          "summed_count": 90
+        },
+        {
+          "range": [
+            999,
+            42,
+            999,
+            46
+          ],
+          "kind": 0,
+          "summed_count": 96
+        },
+        {
+          "range": [
+            999,
+            47,
+            999,
+            75
+          ],
+          "kind": 0,
+          "summed_count": 96
+        },
+        {
+          "range": [
+            999,
+            76,
+            999,
+            85
+          ],
+          "kind": 0,
+          "summed_count": 96
+        },
+        {
+          "range": [
+            999,
+            87,
+            999,
+            93
+          ],
+          "kind": 0,
+          "summed_count": 96
+        },
+        {
+          "range": [
+            999,
+            95,
+            999,
+            121
+          ],
+          "kind": 0,
+          "summed_count": 96
+        },
+        {
+          "range": [
+            1001,
+            19,
+            1001,
+            20
+          ],
+          "kind": 0,
+          "summed_count": 6
+        },
+        {
+          "range": [
+            1003,
+            21,
+            1003,
+            26
+          ],
+          "kind": 0,
+          "summed_count": 90
+        },
+        {
+          "range": [
+            1004,
+            36,
+            1004,
+            54
+          ],
+          "kind": 0,
+          "summed_count": 90
+        },
+        {
+          "range": [
+            1005,
+            21,
+            1005,
+            30
+          ],
+          "kind": 0,
+          "summed_count": 90
+        },
+        {
+          "range": [
+            1006,
+            36,
+            1006,
+            45
+          ],
+          "kind": 0,
+          "summed_count": 90
+        },
+        {
+          "range": [
+            1006,
+            46,
+            1006,
+            53
+          ],
+          "kind": 0,
+          "summed_count": 90
+        },
+        {
+          "range": [
+            1006,
+            58,
+            1006,
+            73
+          ],
+          "kind": 0,
+          "summed_count": 39
+        },
+        {
+          "range": [
+            1006,
+            83,
+            1006,
+            92
+          ],
+          "kind": 0,
+          "summed_count": 51
+        },
+        {
+          "range": [
+            1008,
+            13,
+            1008,
+            14
+          ],
+          "kind": 0,
+          "summed_count": 96
+        }
+      ],
+      "instantiation_detail": [
+        {
+          "symbol": "<fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<i64> as fs_vuln_detection[bb6e06d6720ef495]::transcript::InspectorAdd>::apply::<fs_vuln_detection[bb6e06d6720ef495]::transcript_backend::ScalarTranscript>",
+          "entry_count": 62,
+          "zero_regions": 0
+        },
+        {
+          "symbol": "<fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<i64> as fs_vuln_detection[bb6e06d6720ef495]::transcript::InspectorSub>::apply::<fs_vuln_detection[bb6e06d6720ef495]::transcript_backend::ScalarTranscript>",
+          "entry_count": 2,
+          "zero_regions": 1
+        },
+        {
+          "symbol": "<fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<i64> as fs_vuln_detection[bb6e06d6720ef495]::transcript::InspectorMul>::apply::<fs_vuln_detection[bb6e06d6720ef495]::transcript_backend::ScalarTranscript>",
+          "entry_count": 2,
+          "zero_regions": 1
+        },
+        {
+          "symbol": "<fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<fs_vuln_detection[bb6e06d6720ef495]::transcript::fri_inspector_access::Probe> as fs_vuln_detection[bb6e06d6720ef495]::transcript::InspectorAdd>::apply::<fs_vuln_detection[bb6e06d6720ef495]::transcript_backend::ScalarTranscript>",
+          "entry_count": 10,
+          "zero_regions": 0
+        },
+        {
+          "symbol": "<fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<fs_vuln_detection[bb6e06d6720ef495]::transcript::fri_inspector_access::Probe> as fs_vuln_detection[bb6e06d6720ef495]::transcript::InspectorSub>::apply::<fs_vuln_detection[bb6e06d6720ef495]::transcript_backend::ScalarTranscript>",
+          "entry_count": 10,
+          "zero_regions": 0
+        },
+        {
+          "symbol": "<fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<fs_vuln_detection[bb6e06d6720ef495]::transcript::fri_inspector_access::Probe> as fs_vuln_detection[bb6e06d6720ef495]::transcript::InspectorMul>::apply::<fs_vuln_detection[bb6e06d6720ef495]::transcript_backend::ScalarTranscript>",
+          "entry_count": 10,
+          "zero_regions": 0
+        }
+      ]
+    },
+    {
+      "name": "dispatch native owned/borrowed",
+      "source_line": 1016,
+      "instantiations": 6,
+      "instantiations_called": 6,
+      "summed_entry_count": 174,
+      "unique_mapped_regions": 17,
+      "zero_hit_aggregate_regions": [],
+      "regions": [
+        {
+          "range": [
+            1016,
+            13,
+            1020,
+            68
+          ],
+          "kind": 0,
+          "summed_count": 174
+        },
+        {
+          "range": [
+            1021,
+            22,
+            1021,
+            27
+          ],
+          "kind": 0,
+          "summed_count": 156
+        },
+        {
+          "range": [
+            1021,
+            29,
+            1021,
+            38
+          ],
+          "kind": 0,
+          "summed_count": 156
+        },
+        {
+          "range": [
+            1021,
+            42,
+            1021,
+            46
+          ],
+          "kind": 0,
+          "summed_count": 174
+        },
+        {
+          "range": [
+            1021,
+            47,
+            1021,
+            75
+          ],
+          "kind": 0,
+          "summed_count": 174
+        },
+        {
+          "range": [
+            1021,
+            76,
+            1021,
+            85
+          ],
+          "kind": 0,
+          "summed_count": 174
+        },
+        {
+          "range": [
+            1021,
+            87,
+            1021,
+            92
+          ],
+          "kind": 0,
+          "summed_count": 174
+        },
+        {
+          "range": [
+            1021,
+            94,
+            1021,
+            120
+          ],
+          "kind": 0,
+          "summed_count": 174
+        },
+        {
+          "range": [
+            1023,
+            19,
+            1023,
+            20
+          ],
+          "kind": 0,
+          "summed_count": 18
+        },
+        {
+          "range": [
+            1025,
+            21,
+            1025,
+            26
+          ],
+          "kind": 0,
+          "summed_count": 156
+        },
+        {
+          "range": [
+            1026,
+            36,
+            1026,
+            54
+          ],
+          "kind": 0,
+          "summed_count": 156
+        },
+        {
+          "range": [
+            1027,
+            21,
+            1027,
+            30
+          ],
+          "kind": 0,
+          "summed_count": 156
+        },
+        {
+          "range": [
+            1028,
+            36,
+            1028,
+            45
+          ],
+          "kind": 0,
+          "summed_count": 156
+        },
+        {
+          "range": [
+            1028,
+            46,
+            1028,
+            53
+          ],
+          "kind": 0,
+          "summed_count": 156
+        },
+        {
+          "range": [
+            1028,
+            58,
+            1028,
+            73
+          ],
+          "kind": 0,
+          "summed_count": 75
+        },
+        {
+          "range": [
+            1028,
+            83,
+            1028,
+            92
+          ],
+          "kind": 0,
+          "summed_count": 81
+        },
+        {
+          "range": [
+            1030,
+            13,
+            1030,
+            14
+          ],
+          "kind": 0,
+          "summed_count": 174
+        }
+      ],
+      "instantiation_detail": [
+        {
+          "symbol": "<fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<i64> as fs_vuln_detection[bb6e06d6720ef495]::transcript::InspectorAdd<&fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<i64>>>::apply::<fs_vuln_detection[bb6e06d6720ef495]::transcript_backend::ScalarTranscript>",
+          "entry_count": 2,
+          "zero_regions": 1
+        },
+        {
+          "symbol": "<fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<i64> as fs_vuln_detection[bb6e06d6720ef495]::transcript::InspectorSub<&fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<i64>>>::apply::<fs_vuln_detection[bb6e06d6720ef495]::transcript_backend::ScalarTranscript>",
+          "entry_count": 2,
+          "zero_regions": 1
+        },
+        {
+          "symbol": "<fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<i64> as fs_vuln_detection[bb6e06d6720ef495]::transcript::InspectorMul<&fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<i64>>>::apply::<fs_vuln_detection[bb6e06d6720ef495]::transcript_backend::ScalarTranscript>",
+          "entry_count": 140,
+          "zero_regions": 0
+        },
+        {
+          "symbol": "<fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<fs_vuln_detection[bb6e06d6720ef495]::transcript::fri_inspector_access::Probe> as fs_vuln_detection[bb6e06d6720ef495]::transcript::InspectorAdd<&fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<fs_vuln_detection[bb6e06d6720ef495]::transcript::fri_inspector_access::Probe>>>::apply::<fs_vuln_detection[bb6e06d6720ef495]::transcript_backend::ScalarTranscript>",
+          "entry_count": 10,
+          "zero_regions": 0
+        },
+        {
+          "symbol": "<fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<fs_vuln_detection[bb6e06d6720ef495]::transcript::fri_inspector_access::Probe> as fs_vuln_detection[bb6e06d6720ef495]::transcript::InspectorSub<&fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<fs_vuln_detection[bb6e06d6720ef495]::transcript::fri_inspector_access::Probe>>>::apply::<fs_vuln_detection[bb6e06d6720ef495]::transcript_backend::ScalarTranscript>",
+          "entry_count": 10,
+          "zero_regions": 0
+        },
+        {
+          "symbol": "<fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<fs_vuln_detection[bb6e06d6720ef495]::transcript::fri_inspector_access::Probe> as fs_vuln_detection[bb6e06d6720ef495]::transcript::InspectorMul<&fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<fs_vuln_detection[bb6e06d6720ef495]::transcript::fri_inspector_access::Probe>>>::apply::<fs_vuln_detection[bb6e06d6720ef495]::transcript_backend::ScalarTranscript>",
+          "entry_count": 10,
+          "zero_regions": 0
+        }
+      ]
+    },
+    {
+      "name": "dispatch native borrowed/owned",
+      "source_line": 1038,
+      "instantiations": 6,
+      "instantiations_called": 6,
+      "summed_entry_count": 36,
+      "unique_mapped_regions": 17,
+      "zero_hit_aggregate_regions": [],
+      "regions": [
+        {
+          "range": [
+            1038,
+            13,
+            1042,
+            68
+          ],
+          "kind": 0,
+          "summed_count": 36
+        },
+        {
+          "range": [
+            1043,
+            22,
+            1043,
+            27
+          ],
+          "kind": 0,
+          "summed_count": 30
+        },
+        {
+          "range": [
+            1043,
+            29,
+            1043,
+            38
+          ],
+          "kind": 0,
+          "summed_count": 30
+        },
+        {
+          "range": [
+            1043,
+            42,
+            1043,
+            46
+          ],
+          "kind": 0,
+          "summed_count": 36
+        },
+        {
+          "range": [
+            1043,
+            47,
+            1043,
+            75
+          ],
+          "kind": 0,
+          "summed_count": 36
+        },
+        {
+          "range": [
+            1043,
+            76,
+            1043,
+            85
+          ],
+          "kind": 0,
+          "summed_count": 36
+        },
+        {
+          "range": [
+            1043,
+            87,
+            1043,
+            93
+          ],
+          "kind": 0,
+          "summed_count": 36
+        },
+        {
+          "range": [
+            1043,
+            95,
+            1043,
+            121
+          ],
+          "kind": 0,
+          "summed_count": 36
+        },
+        {
+          "range": [
+            1045,
+            19,
+            1045,
+            20
+          ],
+          "kind": 0,
+          "summed_count": 6
+        },
+        {
+          "range": [
+            1047,
+            21,
+            1047,
+            26
+          ],
+          "kind": 0,
+          "summed_count": 30
+        },
+        {
+          "range": [
+            1048,
+            36,
+            1048,
+            54
+          ],
+          "kind": 0,
+          "summed_count": 30
+        },
+        {
+          "range": [
+            1049,
+            21,
+            1049,
+            30
+          ],
+          "kind": 0,
+          "summed_count": 30
+        },
+        {
+          "range": [
+            1050,
+            36,
+            1050,
+            45
+          ],
+          "kind": 0,
+          "summed_count": 30
+        },
+        {
+          "range": [
+            1050,
+            46,
+            1050,
+            53
+          ],
+          "kind": 0,
+          "summed_count": 30
+        },
+        {
+          "range": [
+            1050,
+            58,
+            1050,
+            74
+          ],
+          "kind": 0,
+          "summed_count": 9
+        },
+        {
+          "range": [
+            1050,
+            84,
+            1050,
+            93
+          ],
+          "kind": 0,
+          "summed_count": 21
+        },
+        {
+          "range": [
+            1052,
+            13,
+            1052,
+            14
+          ],
+          "kind": 0,
+          "summed_count": 36
+        }
+      ],
+      "instantiation_detail": [
+        {
+          "symbol": "<&fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<i64> as fs_vuln_detection[bb6e06d6720ef495]::transcript::InspectorAdd<fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<i64>>>::apply::<fs_vuln_detection[bb6e06d6720ef495]::transcript_backend::ScalarTranscript>",
+          "entry_count": 2,
+          "zero_regions": 1
+        },
+        {
+          "symbol": "<&fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<i64> as fs_vuln_detection[bb6e06d6720ef495]::transcript::InspectorSub<fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<i64>>>::apply::<fs_vuln_detection[bb6e06d6720ef495]::transcript_backend::ScalarTranscript>",
+          "entry_count": 2,
+          "zero_regions": 1
+        },
+        {
+          "symbol": "<&fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<i64> as fs_vuln_detection[bb6e06d6720ef495]::transcript::InspectorMul<fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<i64>>>::apply::<fs_vuln_detection[bb6e06d6720ef495]::transcript_backend::ScalarTranscript>",
+          "entry_count": 2,
+          "zero_regions": 1
+        },
+        {
+          "symbol": "<&fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<fs_vuln_detection[bb6e06d6720ef495]::transcript::fri_inspector_access::Probe> as fs_vuln_detection[bb6e06d6720ef495]::transcript::InspectorAdd<fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<fs_vuln_detection[bb6e06d6720ef495]::transcript::fri_inspector_access::Probe>>>::apply::<fs_vuln_detection[bb6e06d6720ef495]::transcript_backend::ScalarTranscript>",
+          "entry_count": 10,
+          "zero_regions": 0
+        },
+        {
+          "symbol": "<&fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<fs_vuln_detection[bb6e06d6720ef495]::transcript::fri_inspector_access::Probe> as fs_vuln_detection[bb6e06d6720ef495]::transcript::InspectorSub<fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<fs_vuln_detection[bb6e06d6720ef495]::transcript::fri_inspector_access::Probe>>>::apply::<fs_vuln_detection[bb6e06d6720ef495]::transcript_backend::ScalarTranscript>",
+          "entry_count": 10,
+          "zero_regions": 0
+        },
+        {
+          "symbol": "<&fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<fs_vuln_detection[bb6e06d6720ef495]::transcript::fri_inspector_access::Probe> as fs_vuln_detection[bb6e06d6720ef495]::transcript::InspectorMul<fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<fs_vuln_detection[bb6e06d6720ef495]::transcript::fri_inspector_access::Probe>>>::apply::<fs_vuln_detection[bb6e06d6720ef495]::transcript_backend::ScalarTranscript>",
+          "entry_count": 10,
+          "zero_regions": 0
+        }
+      ]
+    },
+    {
+      "name": "dispatch native borrowed/borrowed",
+      "source_line": 1060,
+      "instantiations": 6,
+      "instantiations_called": 6,
+      "summed_entry_count": 186,
+      "unique_mapped_regions": 13,
+      "zero_hit_aggregate_regions": [],
+      "regions": [
+        {
+          "range": [
+            1060,
+            13,
+            1064,
+            68
+          ],
+          "kind": 0,
+          "summed_count": 186
+        },
+        {
+          "range": [
+            1065,
+            22,
+            1065,
+            27
+          ],
+          "kind": 0,
+          "summed_count": 174
+        },
+        {
+          "range": [
+            1065,
+            29,
+            1065,
+            38
+          ],
+          "kind": 0,
+          "summed_count": 174
+        },
+        {
+          "range": [
+            1065,
+            42,
+            1065,
+            46
+          ],
+          "kind": 0,
+          "summed_count": 186
+        },
+        {
+          "range": [
+            1065,
+            47,
+            1065,
+            75
+          ],
+          "kind": 0,
+          "summed_count": 186
+        },
+        {
+          "range": [
+            1065,
+            76,
+            1065,
+            85
+          ],
+          "kind": 0,
+          "summed_count": 186
+        },
+        {
+          "range": [
+            1065,
+            87,
+            1065,
+            92
+          ],
+          "kind": 0,
+          "summed_count": 186
+        },
+        {
+          "range": [
+            1065,
+            94,
+            1065,
+            120
+          ],
+          "kind": 0,
+          "summed_count": 186
+        },
+        {
+          "range": [
+            1067,
+            19,
+            1067,
+            20
+          ],
+          "kind": 0,
+          "summed_count": 12
+        },
+        {
+          "range": [
+            1068,
+            17,
+            1068,
+            54
+          ],
+          "kind": 0,
+          "summed_count": 174
+        },
+        {
+          "range": [
+            1068,
+            20,
+            1068,
+            24
+          ],
+          "kind": 0,
+          "summed_count": 174
+        },
+        {
+          "range": [
+            1068,
+            25,
+            1068,
+            35
+          ],
+          "kind": 0,
+          "summed_count": 174
+        },
+        {
+          "range": [
+            1069,
+            13,
+            1069,
+            14
+          ],
+          "kind": 0,
+          "summed_count": 186
+        }
+      ],
+      "instantiation_detail": [
+        {
+          "symbol": "<&fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<i64> as fs_vuln_detection[bb6e06d6720ef495]::transcript::InspectorAdd>::apply::<fs_vuln_detection[bb6e06d6720ef495]::transcript_backend::ScalarTranscript>",
+          "entry_count": 80,
+          "zero_regions": 0
+        },
+        {
+          "symbol": "<&fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<i64> as fs_vuln_detection[bb6e06d6720ef495]::transcript::InspectorSub>::apply::<fs_vuln_detection[bb6e06d6720ef495]::transcript_backend::ScalarTranscript>",
+          "entry_count": 74,
+          "zero_regions": 0
+        },
+        {
+          "symbol": "<&fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<i64> as fs_vuln_detection[bb6e06d6720ef495]::transcript::InspectorMul>::apply::<fs_vuln_detection[bb6e06d6720ef495]::transcript_backend::ScalarTranscript>",
+          "entry_count": 2,
+          "zero_regions": 0
+        },
+        {
+          "symbol": "<&fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<fs_vuln_detection[bb6e06d6720ef495]::transcript::fri_inspector_access::Probe> as fs_vuln_detection[bb6e06d6720ef495]::transcript::InspectorAdd>::apply::<fs_vuln_detection[bb6e06d6720ef495]::transcript_backend::ScalarTranscript>",
+          "entry_count": 10,
+          "zero_regions": 0
+        },
+        {
+          "symbol": "<&fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<fs_vuln_detection[bb6e06d6720ef495]::transcript::fri_inspector_access::Probe> as fs_vuln_detection[bb6e06d6720ef495]::transcript::InspectorSub>::apply::<fs_vuln_detection[bb6e06d6720ef495]::transcript_backend::ScalarTranscript>",
+          "entry_count": 10,
+          "zero_regions": 0
+        },
+        {
+          "symbol": "<&fs_vuln_detection[bb6e06d6720ef495]::transcript::TaggedValue<fs_vuln_detection[bb6e06d6720ef495]::transcript::fri_inspector_access::Probe> as fs_vuln_detection[bb6e06d6720ef495]::transcript::InspectorMul>::apply::<fs_vuln_detection[bb6e06d6720ef495]::transcript_backend::ScalarTranscript>",
+          "entry_count": 10,
+          "zero_regions": 0
+        }
+      ]
+    }
+  ],
+  "lcov_selected_line_hits": {
+    "259": 337,
+    "261": 265,
+    "273": 31282,
+    "274": 31254,
+    "277": 30903,
+    "279": 30871,
+    "280": 30844,
+    "334": 550,
+    "335": 251,
+    "337": 289,
+    "573": 137,
+    "575": 164,
+    "578": 6,
+    "603": 49,
+    "605": 55,
+    "627": 51,
+    "655": 35,
+    "950": 30,
+    "974": 28,
+    "994": 96,
+    "1016": 174,
+    "1038": 36,
+    "1060": 186,
+    "1403": 206,
+    "1416": 138,
+    "1429": 206
+  },
+  "regression_tests": [
+    {
+      "source": "/home/vare/projets/nir/tests/support/inspector_access.rs",
+      "line": 112,
+      "test": "test_inspector_history",
+      "passed_in_core_run": true
+    },
+    {
+      "source": "/home/vare/projets/nir/tests/support/inspector_access.rs",
+      "line": 121,
+      "test": "test_inspector_errors",
+      "passed_in_core_run": true
+    },
+    {
+      "source": "/home/vare/projets/nir/tests/support/inspector_access.rs",
+      "line": 164,
+      "test": "test_inspector_error_prefix",
+      "passed_in_core_run": true
+    },
+    {
+      "source": "/home/vare/projets/nir/tests/support/inspector_access.rs",
+      "line": 179,
+      "test": "test_inspector_disabled_fallback",
+      "passed_in_core_run": true
+    },
+    {
+      "source": "/home/vare/projets/nir/tests/support/inspector_access.rs",
+      "line": 209,
+      "test": "test_inspector_reentrancy",
+      "passed_in_core_run": true
+    },
+    {
+      "source": "/home/vare/projets/nir/tests/support/inspector_access.rs",
+      "line": 230,
+      "test": "test_inspector_panic",
+      "passed_in_core_run": true
+    },
+    {
+      "source": "/home/vare/projets/nir/tests/support/inspector_access.rs",
+      "line": 244,
+      "test": "test_inspector_poisoning",
+      "passed_in_core_run": true
+    },
+    {
+      "source": "/home/vare/projets/nir/tests/support/inspector_access.rs",
+      "line": 275,
+      "test": "test_inspector_release",
+      "passed_in_core_run": true
+    },
+    {
+      "source": "/home/vare/projets/nir/tests/support/inspector_access.rs",
+      "line": 341,
+      "test": "test_inspector_native_evaluation",
+      "passed_in_core_run": true
+    },
+    {
+      "source": "/home/vare/projets/nir/tests/support/fri_inspector_access.rs",
+      "line": 57,
+      "test": "test_fri_inspector_history",
+      "passed_in_core_run": true
+    },
+    {
+      "source": "/home/vare/projets/nir/tests/support/fri_inspector_access.rs",
+      "line": 118,
+      "test": "test_fri_inspector_error_prefix",
+      "passed_in_core_run": true
+    },
+    {
+      "source": "/home/vare/projets/nir/tests/support/fri_inspector_access.rs",
+      "line": 292,
+      "test": "test_fri_inspector_native_ownership",
+      "passed_in_core_run": true
+    },
+    {
+      "source": "/home/vare/projets/nir/tests/support/fri_inspector_access.rs",
+      "line": 306,
+      "test": "test_fri_inspector_native_callbacks",
+      "passed_in_core_run": true
+    },
+    {
+      "source": "/home/vare/projets/nir/tests/support/fri_inspector_access.rs",
+      "line": 320,
+      "test": "test_fri_inspector_legacy_ownership",
+      "passed_in_core_run": true
+    },
+    {
+      "source": "/home/vare/projets/nir/tests/support/fri_inspector_access.rs",
+      "line": 345,
+      "test": "test_fri_inspector_lifetime",
+      "passed_in_core_run": true
+    },
+    {
+      "source": "/home/vare/projets/nir/tests/support/fri_inspector_access.rs",
+      "line": 372,
+      "test": "test_fri_inspector_final_error",
+      "passed_in_core_run": true
+    }
+  ],
+  "behavioral_evidence": [
+    {
+      "behavior": "same owner borrowed directly; unrelated hint falls back to original owner without changing journal or lifetime",
+      "raw_regions": {
+        "matching_259": 337,
+        "fallback_261": 265
+      },
+      "tests": [
+        "test_inspector_history",
+        "test_inspector_disabled_fallback",
+        "test_inspector_release",
+        "test_fri_inspector_history",
+        "test_fri_inspector_native_ownership",
+        "test_fri_inspector_lifetime"
+      ]
+    },
+    {
+      "behavior": "all four ownership combinations for add/sub/mul preserve native clone/drop/operator order and Weak ownership in Full and Disabled",
+      "tests": [
+        "test_fri_inspector_native_ownership",
+        "test_fri_inspector_native_callbacks",
+        "test_fri_inspector_legacy_ownership",
+        "test_inspector_native_evaluation"
+      ],
+      "dispatch_apply_instantiations_called": 36,
+      "public_add_sub_mul_values_instantiations_called": 36
+    },
+    {
+      "behavior": "cross-round, foreign transcript, pointer mismatch, absent/out-of-range origins retain error and successful prefix without executing rejected callbacks",
+      "tests": [
+        "test_inspector_errors",
+        "test_inspector_error_prefix",
+        "test_inspector_disabled_fallback",
+        "test_fri_inspector_error_prefix"
+      ]
+    },
+    {
+      "behavior": "six FRI operations and PCS chains preserve full origin history across 4096-node chunk boundary, labels, rounds, challenge information and unchanged transcript bytes",
+      "tests": [
+        "test_inspector_history",
+        "test_fri_inspector_history",
+        "test_fri_inspector_final_error"
+      ]
+    },
+    {
+      "behavior": "native callback runs outside lock; reentrancy appends before outer node; panic and poison do not append failed outer node; dropped foreign owner stays alive for current operation only",
+      "tests": [
+        "test_inspector_reentrancy",
+        "test_inspector_panic",
+        "test_inspector_poisoning",
+        "test_inspector_release",
+        "test_fri_inspector_native_callbacks"
+      ]
+    }
+  ],
+  "nonblocking_uncovered_cases": [
+    {
+      "locations": [
+        [
+          603,
+          49,
+          603,
+          50
+        ],
+        [
+          627,
+          58,
+          627,
+          59
+        ],
+        [
+          655,
+          58,
+          655,
+          59
+        ]
+      ],
+      "meaning": "Disabled native compute error propagation in PCS sub_mul/add/mul_with_inspector has zero error-region hits; current instantiations are i64 and native Probe and their Checked operations return Ok, while native panics are a separate case",
+      "assessment": "no distinct behavioral regression found; all semantic error classes and legacy Value error propagation are exercised via shared recorder and FRI dispatch; no new tests requested solely for these question-mark counters"
+    },
+    {
+      "method": "map_with_inspector",
+      "called_instantiations": 18,
+      "mapped_instantiations": 19,
+      "meaning": "one compiled closure monomorphization belongs to baseline false branch of test_inspector_errors mapped helper and is not invoked; other monomorphizations exercise missing-origin and callback suppression",
+      "assessment": "not an absent public API behavior"
+    }
+  ]
+}

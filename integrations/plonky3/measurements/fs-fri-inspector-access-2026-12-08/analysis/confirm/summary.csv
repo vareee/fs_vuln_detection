@@ -1,0 +1,4 @@
+backend,field,scenario,mode,log_height,max_log_arity,pairs,elapsed_ns_before_median,elapsed_ns_after_median,elapsed_ns_paired_ratio_median,elapsed_ns_paired_ratio_min,elapsed_ns_paired_ratio_max
+parallel,baby-bear,fibonacci,full,14,1,8,255277261.25,244081725.5,0.9534641381637647,0.8569860460876059,0.9637394725558273
+parallel,baby-bear,fibonacci,native,14,1,8,43269720.5,43368935.5,0.9967373186520987,0.9536508995478927,1.0502218623570048
+serial,baby-bear,fibonacci,full,14,1,8,157803618.5,152971294.5,0.9665461208477464,0.9305614443223165,0.9989125262578479

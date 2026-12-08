@@ -1,0 +1,38 @@
+{
+  "scope": "plonky3-clippy-serial",
+  "command": [
+    "cargo",
+    "clippy",
+    "--release",
+    "--offline",
+    "--locked",
+    "--target",
+    "x86_64-unknown-linux-gnu",
+    "-p",
+    "p3-challenger",
+    "-p",
+    "p3-fri",
+    "-p",
+    "p3-uni-stark",
+    "--features",
+    "fs-inspection,test-utils",
+    "--lib",
+    "--",
+    "-D",
+    "warnings",
+    "-A",
+    "clippy::nonminimal_bool"
+  ],
+  "cwd": "/home/vare/Documents/ChatGPT/Fiat-Shamir/fri-inspector-access-2026-12-08/after/plonky3",
+  "started_ns": 1796682709803536935,
+  "environment": {
+    "CARGO_TARGET_DIR": "/home/vare/Documents/ChatGPT/Fiat-Shamir/fri-inspector-access-2026-12-08/targets/serial",
+    "RUSTFLAGS": "-C target-cpu=native",
+    "RAYON_NUM_THREADS": "1",
+    "FS_INSPECTION_EXPECT_PARALLEL": "0",
+    "FS_INSPECTION_LARGE_CASE": "1"
+  },
+  "finished_ns": 1796682723368270745,
+  "exit_code": 0,
+  "log_sha256": "9ad3c7e5f91f70e9c9e3a9fde78b47ca8dddbf05cd01e3a365153637c5151d9a"
+}

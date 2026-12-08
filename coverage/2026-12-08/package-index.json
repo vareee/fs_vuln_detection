@@ -1,0 +1,21 @@
+{
+  "accepted_scopes": [
+    "core",
+    "plonky3-serial",
+    "plonky3-parallel"
+  ],
+  "runtime": "accepted PCS and FRI borrowed-inspector optimizations, patches 0020 and 0021",
+  "runtime_transcript_sha256": "c3b32ffb48edcdf8dc4e12ed5cd14fda3547618a192bf77f840bd9dcb950e7ee",
+  "expanded_exports": {
+    "note": "coverage.json and coverage.lcov are gzip-compressed; scope manifests include hashes of compressed and original bytes",
+    "verify_shell": "gzip -dk coverage.json.gz coverage.lcov.gz && sha256sum -c SHA256SUMS"
+  },
+  "command_failures": [],
+  "runtime_or_protocol_changes": "none in this coverage refresh; no tests added or modified",
+  "coverage_limitations": [
+    "file-level LLVM coverage includes inline tests and native implementation",
+    "serial and parallel are repeated executions, not a sum of unique tests",
+    "branch and MC/DC coverage were not collected",
+    "N/A means no executable mapping in these selected packages"
+  ]
+}

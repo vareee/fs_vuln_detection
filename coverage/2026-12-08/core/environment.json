@@ -1,0 +1,112 @@
+{
+  "started_utc": "2026-12-08T19:50:40Z",
+  "root": "/home/vare/projets/nir",
+  "target": "/home/vare/Documents/ChatGPT/Fiat-Shamir/coverage-inspector-access-2026-12-08/targets/core",
+  "fresh_target": true,
+  "branch_coverage": "not collected",
+  "steps": [
+    {
+      "command": [
+        "cargo",
+        "llvm-cov",
+        "--offline",
+        "--locked",
+        "--no-report",
+        "--all-targets"
+      ],
+      "log": "run.log",
+      "exit_code": 0,
+      "elapsed_seconds": 24.628247300999874,
+      "started_utc": "2026-12-08T19:50:40Z",
+      "finished_utc": "2026-12-08T19:51:05Z"
+    },
+    {
+      "command": [
+        "cargo",
+        "llvm-cov",
+        "report",
+        "--offline",
+        "--locked",
+        "--json",
+        "--output-path",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/coverage-inspector-access-2026-12-08/core/coverage.json",
+        "--fail-under-lines",
+        "75"
+      ],
+      "log": "export-json.log",
+      "exit_code": 0,
+      "elapsed_seconds": 0.7200576140000976,
+      "started_utc": "2026-12-08T19:51:05Z",
+      "finished_utc": "2026-12-08T19:51:06Z"
+    },
+    {
+      "command": [
+        "cargo",
+        "llvm-cov",
+        "report",
+        "--offline",
+        "--locked",
+        "--lcov",
+        "--output-path",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/coverage-inspector-access-2026-12-08/core/coverage.lcov"
+      ],
+      "log": "export-lcov.log",
+      "exit_code": 0,
+      "elapsed_seconds": 0.3680363480000324,
+      "started_utc": "2026-12-08T19:51:06Z",
+      "finished_utc": "2026-12-08T19:51:06Z"
+    },
+    {
+      "command": [
+        "cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "--doc"
+      ],
+      "log": "doctest.log",
+      "exit_code": 0,
+      "elapsed_seconds": 17.45260050600018,
+      "started_utc": "2026-12-08T19:51:07Z",
+      "finished_utc": "2026-12-08T19:51:24Z"
+    },
+    {
+      "command": [
+        "cargo",
+        "clippy",
+        "--offline",
+        "--locked",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "log": "clippy.log",
+      "exit_code": 0,
+      "elapsed_seconds": 9.737081386,
+      "started_utc": "2026-12-08T19:51:24Z",
+      "finished_utc": "2026-12-08T19:51:34Z"
+    }
+  ],
+  "environment": {
+    "CARGO_TARGET_DIR": "/home/vare/Documents/ChatGPT/Fiat-Shamir/coverage-inspector-access-2026-12-08/targets/core",
+    "CARGO_LLVM_COV_TARGET_DIR": "/home/vare/Documents/ChatGPT/Fiat-Shamir/coverage-inspector-access-2026-12-08/targets/core",
+    "CARGO_BUILD_JOBS": "4",
+    "RUSTFLAGS": null,
+    "CARGO_ENCODED_RUSTFLAGS": null,
+    "FS_INSPECTION_EXPECT_PARALLEL": null,
+    "FS_INSPECTION_LARGE_CASE": null,
+    "RAYON_NUM_THREADS": null
+  },
+  "rustc": "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.95.0\nLLVM version: 22.1.2",
+  "cargo_llvm_cov": "cargo-llvm-cov 0.9.0",
+  "git_head": "5c49cd014b8fe1ae30a95e256da9b6a90a2100ad",
+  "partitioning": "one full core command",
+  "raw_profiles_unchanged_during_exports": true,
+  "raw_profiles_count": 14,
+  "finished_utc": "2026-12-08T19:51:06Z",
+  "source_files_unchanged": true,
+  "validation_environment": {
+    "CARGO_TARGET_DIR": "/home/vare/Documents/ChatGPT/Fiat-Shamir/coverage-inspector-access-2026-12-08/validation-target"
+  }
+}

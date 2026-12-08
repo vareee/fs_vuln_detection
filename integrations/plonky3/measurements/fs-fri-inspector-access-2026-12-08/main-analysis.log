@@ -1,0 +1,25 @@
+{'valid': True, 'processes': 192, 'pairs': 96, 'windows': 1536, 'proof_shapes': 10, 'no_overlapping_processes': True, 'proofs_match_both_variants_modes_backends': True, 'manifest_sha256': 'bfbf03c715324ac685e55dc46b135171c3843394fc18e0a905b81d38b614431c'}
+parallel disabled baby-bear fibonacci 14 1 74.048 74.769 1.0041
+parallel full baby-bear fibonacci 12 1 66.407 64.508 0.9688
+parallel full baby-bear fibonacci 14 1 252.191 239.009 0.9466
+parallel full baby-bear fibonacci 14 2 239.242 231.99 0.9649
+parallel full baby-bear fibonacci 14 4 231.284 218.49 0.9512
+parallel full baby-bear fibonacci 16 1 967.477 940.653 0.9529
+parallel native baby-bear fibonacci 14 1 36.051 43.415 1.2353
+parallel full baby-bear preprocessing 14 1 244.857 233.545 0.9538
+parallel full goldilocks fibonacci 14 1 292.649 283.739 0.9719
+parallel full goldilocks preprocessing 14 1 283.761 275.369 0.9743
+parallel full koala-bear fibonacci 14 1 245.937 236.834 0.9615
+parallel full koala-bear preprocessing 14 1 242.255 228.375 0.9466
+serial disabled baby-bear fibonacci 14 1 73.901 73.656 0.9967
+serial full baby-bear fibonacci 12 1 42.471 40.481 0.9787
+serial full baby-bear fibonacci 14 1 160.838 161.016 0.9899
+serial full baby-bear fibonacci 14 2 148.011 146.564 0.9782
+serial full baby-bear fibonacci 14 4 141.512 136.211 0.9627
+serial full baby-bear fibonacci 16 1 627.101 619.735 0.9859
+serial native baby-bear fibonacci 14 1 62.506 63.037 1.0053
+serial full baby-bear preprocessing 14 1 153.251 151.13 0.9867
+serial full goldilocks fibonacci 14 1 236.37 226.313 0.9778
+serial full goldilocks preprocessing 14 1 231.238 227.6 0.9843
+serial full koala-bear fibonacci 14 1 154.72 146.947 0.9405
+serial full koala-bear preprocessing 14 1 148.687 141.953 0.9624

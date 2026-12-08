@@ -1,0 +1,4 @@
+{'valid': True, 'processes': 48, 'pairs': 24, 'windows': 768, 'proof_shapes': 1, 'no_overlapping_processes': True, 'proofs_match_both_variants_modes_backends': True, 'manifest_sha256': 'aba2fd2c4adccec908b8f80f7501e43beb7409b4c35e027c3c2ce72880ed3116'}
+parallel full baby-bear fibonacci 14 1 255.277 244.082 0.9535
+parallel native baby-bear fibonacci 14 1 43.27 43.369 0.9967
+serial full baby-bear fibonacci 14 1 157.804 152.971 0.9665

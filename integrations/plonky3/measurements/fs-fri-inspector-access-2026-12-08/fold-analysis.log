@@ -1,0 +1,13 @@
+{'valid': True, 'processes': 24, 'paired_processes': 12, 'mode_windows': 1920, 'source': 'ordinary public fold_matrix_with_inspection; local input origins; native numeric reference asserted each call', 'no_overlapping_processes': True, 'manifest_sha256': '11cd640831e95c55b5ef2424ee262726d525e56d5b3e86dee5af9921e2eb34c0'}
+baby-bear disabled 3.205 3.399 1.0748 -7.43
+baby-bear full 25.659 25.886 1.0014 -2.93
+baby-bear native 0.578 0.666 1.1423 -2.55
+baby-bear scalar 0.265 0.293 1.0633 -0.53
+goldilocks disabled 2.987 2.894 0.9725 2.51
+goldilocks full 26.081 22.34 0.8624 111.44
+goldilocks native 0.328 0.317 0.9687 0.32
+goldilocks scalar 0.258 0.253 1.0169 -0.13
+koala-bear disabled 3.343 3.278 1.0032 0.43
+koala-bear full 26.948 23.89 0.8962 85.4
+koala-bear native 0.592 0.6 1.0127 -0.22
+koala-bear scalar 0.245 0.24 0.9718 0.21

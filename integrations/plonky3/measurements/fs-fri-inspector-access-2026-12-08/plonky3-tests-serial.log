@@ -1,0 +1,718 @@
+   Compiling fs_vuln_detection v0.1.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/fri-inspector-access-2026-12-08/after/nir)
+   Compiling p3-challenger v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/fri-inspector-access-2026-12-08/after/plonky3/challenger)
+   Compiling p3-commit v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/fri-inspector-access-2026-12-08/after/plonky3/commit)
+   Compiling p3-security v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/fri-inspector-access-2026-12-08/after/plonky3/security)
+   Compiling p3-merkle-tree v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/fri-inspector-access-2026-12-08/after/plonky3/merkle-tree)
+   Compiling p3-fri v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/fri-inspector-access-2026-12-08/after/plonky3/fri)
+   Compiling p3-stir v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/fri-inspector-access-2026-12-08/after/plonky3/stir)
+   Compiling p3-circle v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/fri-inspector-access-2026-12-08/after/plonky3/circle)
+   Compiling p3-uni-stark v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/fri-inspector-access-2026-12-08/after/plonky3/uni-stark)
+    Finished `release` profile [optimized] target(s) in 5m 19s
+     Running unittests src/lib.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/fri-inspector-access-2026-12-08/targets/serial/x86_64-unknown-linux-gnu/release/deps/p3_challenger-c65ac910fdefc6c6)
+
+running 221 tests
+test duplex_challenger::tests::resampling_error_reports_the_sample_and_bound ... ok
+test duplex_challenger::tests::test_absorb_is_length_binding ... ok
+test duplex_challenger::tests::test_duplex_challenger ... ok
+test duplex_challenger::tests::test_duplex_challenger_grind_security - should panic ... ok
+test duplex_challenger::tests::test_duplex_challenger_sample_bits_security - should panic ... ok
+test duplex_challenger::tests::test_duplex_challenger_sample_bits_security_small_field - should panic ... ok
+test duplex_challenger::tests::test_duplexing_only_when_needed ... ok
+test duplex_challenger::tests::test_finalize ... ok
+test duplex_challenger::tests::test_finalize_sample_interaction ... ok
+test duplex_challenger::tests::test_flush_when_input_full ... ok
+test duplex_challenger::tests::test_observe_algebra_elements_empty_slice ... ok
+test duplex_challenger::tests::test_observe_algebra_elements_equivalence ... ok
+test duplex_challenger::tests::test_observe_algebra_elements_triggers_duplexing ... ok
+test duplex_challenger::tests::test_observe_array_of_values ... ok
+test duplex_challenger::tests::test_observe_base_as_algebra_element_consistency_with_direct_observe ... ok
+test duplex_challenger::tests::test_observe_base_as_algebra_element_stream_consistency ... ok
+test duplex_challenger::tests::test_observe_hash_array ... ok
+test duplex_challenger::tests::test_observe_nested_vecs ... ok
+test duplex_challenger::tests::test_observe_single_value ... ok
+test duplex_challenger::tests::test_output_buffer_pops_correctly ... ok
+test duplex_challenger::tests::test_sample_bits_trigger_duplex_when_empty ... ok
+test duplex_challenger::tests::test_sample_bits_within_bounds ... ok
+test duplex_challenger::tests::test_sample_multiple_extension_field ... ok
+test duplex_challenger::tests::test_sample_triggers_duplex ... ok
+test duplex_challenger::tests::uniform_zero_bit_checks_preserve_state_for_any_witness ... ok
+test duplex_challenger::tests::uniform_zero_bit_grinding_is_canonical_and_preserves_state ... ok
+test fs::bound::tests::as_inner_and_into_inner_round_trip ... ok
+test fs::bound::tests::equality_is_by_inner_value ... ok
+test fs::codecs::bytes_to_field::tests::decode_rejects_a_non_canonical_encoding ... ok
+test fs::codecs::bytes_to_field::tests::observe_writes_canonical_big_endian_padded_to_field_byte_size ... ok
+test fs::codecs::bytes_to_field::tests::sample_is_deterministic_function_of_byte_queue ... ok
+test fs::codecs::bytes_to_field::tests::wire_len_matches_the_encoded_width ... ok
+test fs::codecs::bytes_to_field::tests::wire_round_trip_recovers_the_value ... ok
+test fs::codecs::decode_field::tests::canonical_decoding_rejects_a_short_slice ... ok
+test fs::codecs::decode_field::tests::canonical_decoding_rejects_values_at_or_above_the_modulus ... ok
+test fs::codecs::decode_field::tests::canonical_encoding_round_trips_at_the_boundaries ... ok
+test fs::codecs::decode_field::tests::canonical_wire_encoding_round_trips ... ok
+test fs::codecs::decode_field::tests::decode_one_input_yields_one ... ok
+test fs::codecs::decode_field::tests::decode_zero_input_yields_zero ... ok
+test fs::codecs::decode_field::tests::horner_decode_matches_biguint_reference ... ok
+test fs::codecs::decode_field::tests::ietf_extra_byte_decoding_matches_independent_vectors ... ok
+test fs::codecs::decode_field::tests::required_bytes_matches_field_size_plus_sixteen ... ok
+test fs::codecs::extension::tests::decode_rejects_a_truncated_element ... ok
+test fs::codecs::extension::tests::extension_codec_round_trips_through_field_sponge ... ok
+test fs::codecs::extension::tests::extension_wire_layout_is_the_base_encoding_repeated ... ok
+test fs::codecs::field_to_field::tests::decode_rejects_a_non_canonical_encoding ... ok
+test fs::codecs::field_to_field::tests::observe_then_sample_round_trips ... ok
+test fs::codecs::field_to_field::tests::wire_encoding_matches_the_byte_sponge_codec ... ok
+test fs::codecs::length_prefix::tests::big_endian_ordering_is_explicit ... ok
+test fs::codecs::length_prefix::tests::round_trip_every_width ... ok
+test fs::codecs::length_prefix::tests::width_four_accepts_the_whole_range_on_every_target ... ok
+test fs::codecs::length_prefix::tests::width_matches_high_byte_of_max ... ok
+test fs::codecs::length_prefix::tests::width_one_rejects_overflow - should panic ... ok
+test fs::codecs::length_prefix::tests::width_table_boundaries ... ok
+test fs::codecs::length_prefix::tests::width_zero_only_encodes_zero ... ok
+test fs::codecs::length_prefix::tests::width_zero_rejects_nonzero_len - should panic ... ok
+test fs::domain_separator::tests::distinct_instance_labels_seed_different_streams ... ok
+test fs::domain_separator::tests::distinct_patterns_lead_to_distinct_seeds_automatically ... ok
+test fs::domain_separator::tests::distinct_protocol_names_seed_different_streams ... ok
+test fs::domain_separator::tests::empty_protocol_name_panics - should panic ... ok
+test fs::domain_separator::tests::field_alphabet_seeds_a_native_field_sponge ... ok
+test fs::domain_separator::tests::field_alphabet_separates_distinct_protocols ... ok
+test fs::domain_separator::tests::instance_chunks_are_delimited ... ok
+test fs::domain_separator::tests::names_sharing_a_zero_padded_prefix_do_not_collide ... ok
+test fs::domain_separator::tests::protocol_id_layout_carries_version_name_and_length ... ok
+test fs::domain_separator::tests::protocol_name_too_long_panics - should panic ... ok
+test fs::domain_separator::tests::seed_layout_matches_dsfs_remark_2_1 ... ok
+test fs::inspection::tests::disabled_binding_skips_commitment_metadata_checks ... ok
+test fs::inspection::tests::fault_injection_skips_the_whole_observation_once ... ok
+test fs::inspection::tests::fault_scope_is_thread_local_and_restored_after_unwind ... ok
+test fs::inspection::tests::missing_declared_input_is_rejected_before_sampling ... ok
+test fs::inspection::tests::mode_is_preserved_across_native_operations ... ok
+test fs::inspection::tests::native_operations_run_once_across_phases ... ok
+test fs::inspection::tests::panicking_native_callback_makes_context_unavailable ... ok
+test fs::inspection::tests::repeated_input_declarations_are_not_silently_removed ... ok
+test fs::inspection::tests::response_origins_distinguish_computation_from_receipt ... ok
+test fs::inspection::tests::unabsorbed_commitment_fault_is_scoped ... ok
+test fs::pattern::player::tests::abort_skips_drop_check ... ok
+test fs::pattern::player::tests::drop_without_finalize_panics - should panic ... ok
+test fs::pattern::player::tests::extra_interact_after_end_panics - should panic ... ok
+test fs::pattern::player::tests::finalize_before_end_panics - should panic ... ok
+test fs::pattern::player::tests::kind_mismatch_panics - should panic ... ok
+test fs::pattern::player::tests::label_mismatch_panics - should panic ... ok
+test fs::pattern::player::tests::length_mismatch_panics - should panic ... ok
+test fs::pattern::player::tests::record_then_play_back_exactly ... ok
+test fs::pattern::player::tests::type_mismatch_panics - should panic ... ok
+test fs::pattern::sequence::tests::empty_pattern_validates ... ok
+test fs::pattern::sequence::tests::mismatched_begin_end_is_caught ... ok
+test fs::pattern::sequence::tests::missing_begin_is_caught ... ok
+test fs::pattern::sequence::tests::missing_end_is_caught ... ok
+test fs::pattern::sequence::tests::nested_container_of_a_foreign_kind_is_rejected ... ok
+test fs::pattern::sequence::tests::nested_container_of_the_same_kind_is_accepted ... ok
+test fs::pattern::sequence::tests::non_protocol_sub_protocol_enforces_kind_match ... ok
+test fs::pattern::sequence::tests::pattern_hash_distinguishes_two_fields_of_the_same_width ... ok
+test fs::pattern::sequence::tests::pattern_hash_distinguishes_two_patterns ... ok
+test fs::pattern::sequence::tests::pattern_hash_is_stable ... ok
+test fs::pattern::sequence::tests::protocol_kind_acts_as_a_mixed_container ... ok
+test fs::pattern::sequence::tests::well_nested_protocol_validates ... ok
+test fs::pattern::state::tests::abort_disables_drop_check ... ok
+test fs::pattern::state::tests::drop_without_finalize_panics - should panic ... ok
+test fs::pattern::state::tests::empty_recorder_finalizes_to_empty_pattern ... ok
+test fs::pattern::state::tests::mismatched_close_panics_on_record - should panic ... ok
+test fs::pattern::state::tests::nested_container_of_a_foreign_kind_panics_on_record - should panic ... ok
+test fs::pattern::state::tests::nested_kind_mismatch_panics_on_record - should panic ... ok
+test fs::pattern::state::tests::orphan_close_panics_on_record - should panic ... ok
+test fs::pattern::state::tests::protocol_opener_allows_mixed_kinds ... ok
+test fs::pattern::state::tests::record_then_finalize_round_trip ... ok
+test fs::pattern::step::tests::a_biased_bit_draw_and_an_unbiased_one_are_different_shapes ... ok
+test fs::pattern::step::tests::alternate_display_carries_the_tag_and_length_prefixes_the_label ... ok
+test fs::pattern::step::tests::bit_width_is_part_of_the_shape ... ok
+test fs::pattern::step::tests::bounded_length_renders_with_max ... ok
+test fs::pattern::step::tests::closes_rejects_two_begins_or_two_ends ... ok
+test fs::pattern::step::tests::closes_requires_every_field_to_match ... ok
+test fs::pattern::step::tests::default_display_includes_type_name ... ok
+test fs::pattern::step::tests::fingerprint_separates_same_degree_polynomials_and_bases ... ok
+test fs::pattern::step::tests::opaque_records_the_step_without_its_shape ... ok
+test fs::pattern::step::tests::tag_separates_a_base_element_from_an_extension_element ... ok
+test fs::pattern::step::tests::tag_separates_bytes_from_field_elements ... ok
+test fs::pattern::step::tests::tag_separates_two_primes_of_the_same_width ... ok
+test fs::state::prover::tests::a_distinctness_predicate_draws_until_the_kept_indices_differ ... ok
+test fs::state::prover::tests::a_fixed_length_extension_challenge_list_is_one_step_both_sides_replay ... ok
+test fs::state::prover::tests::a_panic_inside_a_live_prover_scope_unwinds ... ok
+test fs::state::prover::tests::a_predicate_moves_the_stream_but_not_the_shape ... ok
+test fs::state::prover::tests::a_rejecting_index_draw_keeps_only_what_the_predicate_admits ... ok
+test fs::state::prover::tests::an_extension_challenge_list_of_the_wrong_width_fails_the_shape_check ... ok
+test fs::state::prover::tests::an_index_predicate_moves_the_stream_but_not_the_shape ... ok
+test fs::state::prover::tests::bounded_hint_length_does_not_bind_subsequent_challenges ... ok
+test fs::state::prover::tests::bounded_hint_round_trips_with_short_payload ... ok
+test fs::state::prover::tests::bounded_message_length_binds_subsequent_challenges ... ok
+test fs::state::prover::tests::bounded_scalars_round_trip ... ok
+test fs::state::prover::tests::byte_messages_are_absorbed_unlike_hints ... ok
+test fs::state::prover::tests::distinct_protocol_ids_yield_distinct_challenges ... ok
+test fs::state::prover::tests::end_to_end_wire_format_is_pinned ... ok
+test fs::state::prover::tests::extension_messages_and_challenges_round_trip ... ok
+test fs::state::prover::tests::hints_are_carried_in_narg_but_not_absorbed ... ok
+test fs::state::prover::tests::native_field_unit_challenge_stream_is_pinned ... ok
+test fs::state::prover::tests::nested_sub_protocols_replay_in_lockstep ... ok
+test fs::state::prover::tests::pattern_hash_binds_bounded_max ... ok
+test fs::state::prover::tests::proof_of_work_difficulty_mismatch_is_caught_by_the_pattern - should panic ... ok
+test fs::state::prover::tests::proof_of_work_rejects_a_tampered_witness ... ok
+test fs::state::prover::tests::proof_of_work_round_trips_and_binds_its_difficulty ... ok
+test fs::state::prover::tests::prover_abort_releases_unfinished_pattern ... ok
+test fs::state::prover::tests::prover_dropped_without_finalize_panics - should panic ... ok
+test fs::state::prover::tests::prover_panics_on_oversize_bounded_hint - should panic ... ok
+test fs::state::prover::tests::prover_round_trip_with_keccak_sponge_and_bytes_to_field_codec ... ok
+test fs::state::prover::tests::public_scalars_bind_the_sponge_without_touching_the_wire ... ok
+test fs::state::prover::tests::round_trip_over_a_duplex_sponge ... ok
+test fs::state::prover::tests::salt_changes_subsequent_challenges ... ok
+test fs::state::prover::tests::salt_round_trips_through_verifier ... ok
+test fs::state::symmetric::tests::both_drivers_play_one_body_to_one_stream ... ok
+test fs::state::symmetric::tests::the_trait_draws_what_the_inherent_methods_draw ... ok
+test fs::state::verifier::tests::a_failed_read_releases_the_drop_check ... ok
+test fs::state::verifier::tests::a_panic_inside_a_live_verifier_scope_unwinds ... ok
+test fs::state::verifier::tests::bounded_hint_rejects_length_above_max ... ok
+test fs::state::verifier::tests::bounded_hint_rejects_truncated_payload ... ok
+test fs::state::verifier::tests::bounded_scalars_rejects_a_count_the_wire_cannot_hold ... ok
+test fs::state::verifier::tests::bounded_scalars_rejects_length_above_max ... ok
+test fs::state::verifier::tests::non_canonical_scalar_encoding_is_rejected ... ok
+test fs::state::verifier::tests::observe_extensions_rejects_a_count_the_pattern_never_described ... ok
+test fs::state::verifier::tests::pattern_mismatch_on_label_panics - should panic ... ok
+test fs::state::verifier::tests::trailing_narg_bytes_rejected_at_finalize ... ok
+test fs::state::verifier::tests::truncated_narg_yields_bad_proof_shape ... ok
+test fs::state::verifier::tests::verifier_dropped_without_finalize_panics - should panic ... ok
+test fs::unit::tests::byte_unit_absorbs_the_string_verbatim ... ok
+test fs::unit::tests::field_unit_absorbs_the_empty_string_as_a_bare_length ... ok
+test fs::unit::tests::field_unit_chunk_width_is_one_byte_below_the_modulus ... ok
+test fs::unit::tests::field_unit_length_element_separates_padded_neighbours ... ok
+test fs::unit::tests::field_unit_packs_length_then_little_endian_chunks ... ok
+test hash_challenger::tests::bulk_operations_preserve_the_scalar_stream_at_boundaries ... ok
+test hash_challenger::tests::clone_from_preserves_stream_and_reuses_buffers ... ok
+test hash_challenger::tests::find_witness_matches_clones_at_any_lane_count ... ok
+test hash_challenger::tests::find_witness_matches_clones_for_byte_hashers ... ok
+test hash_challenger::tests::test_finalize ... ok
+test hash_challenger::tests::test_finalize_sample_interaction ... ok
+test hash_challenger::tests::test_flush_empty_buffer ... ok
+test hash_challenger::tests::test_flush_with_data ... ok
+test hash_challenger::tests::test_hash_challenger ... ok
+test hash_challenger::tests::test_hash_challenger_flush ... ok
+test hash_challenger::tests::test_observe_array ... ok
+test hash_challenger::tests::test_observe_empty_array_clears_output_buffer ... ok
+test hash_challenger::tests::test_observe_hash_cap_and_nested_vec ... ok
+test hash_challenger::tests::test_observe_single_value ... ok
+test hash_challenger::tests::test_output_buffer_cleared_on_observe ... ok
+test hash_challenger::tests::test_sample_after_observe ... ok
+test hash_challenger::tests::test_sample_output_buffer ... ok
+test hash_challenger::tests::test_sample_with_non_empty_output_buffer ... ok
+test multi_field_challenger::tests::prop_pow_check_matches_check_witness ... ok
+test multi_field_challenger::tests::test_absorb_no_radix_overflow_collision ... ok
+test multi_field_challenger::tests::test_duplexing_respects_rate ... ok
+test multi_field_challenger::tests::test_finalize ... ok
+test multi_field_challenger::tests::test_finalize_sample_interaction ... ok
+test multi_field_challenger::tests::test_grind_advances_state_like_direct_check ... ok
+test multi_field_challenger::tests::test_grind_advances_state_like_direct_check_bn254 ... ok
+test multi_field_challenger::tests::test_grind_rejects_oversized_request - should panic ... ok
+test multi_field_challenger::tests::test_grind_zero_bits_returns_zero ... ok
+test multi_field_challenger::tests::test_inner_sponge_matches_manual_absorb_chain ... ok
+test multi_field_challenger::tests::test_new_rejects_length_tag_overflow ... ok
+test multi_field_challenger::tests::test_new_reports_invalid_field_order ... ok
+test multi_field_challenger::tests::test_observe_hash_native_pf_high_bits_distinct ... ok
+test multi_field_challenger::tests::test_observe_hash_native_vs_expanded_f_not_equal ... ok
+test multi_field_challenger::tests::test_output_buffer_excludes_capacity ... ok
+test multi_field_challenger::tests::test_packing ... ok
+test multi_field_challenger::tests::test_partial_absorb_length_distinct_from_padded_equivalent ... ok
+test multi_field_challenger::tests::test_sample_bits_rejects_oversized_request - should panic ... ok
+test multi_field_challenger::tests::test_squeeze_covers_full_f_range ... ok
+test serializing_challenger::tests::test_grind_agrees_with_check_witness_blake3 ... ok
+test serializing_challenger::tests::test_grind_agrees_with_check_witness_keccak ... ok
+test serializing_challenger::tests::test_grind_agrees_with_check_witness_sha256 ... ok
+test serializing_challenger::tests::test_grind_agrees_with_check_witness_unbatched ... ok
+test serializing_challenger::tests::test_serializing_challenger32_grind_rehashes_pending_input_at_most_twice ... ok
+test serializing_challenger::tests::test_serializing_challenger32_grind_rejects_oversized_request - should panic ... ok
+test serializing_challenger::tests::test_serializing_challenger32_grind_zero_bits_returns_zero ... ok
+test serializing_challenger::tests::test_serializing_challenger32_sample_bits_rejects_oversized_request - should panic ... ok
+test serializing_challenger::tests::test_serializing_challenger64_grind_rehashes_pending_input_at_most_twice ... ok
+test serializing_challenger::tests::test_serializing_challenger64_grind_zero_bits_returns_zero ... ok
+test testing::tests::a_differing_name_or_label_moves_the_digest ... ok
+test testing::tests::a_recorder_keeps_every_absorbed_value_in_order ... ok
+test testing::tests::a_set_of_distinct_seeds_passes_the_pairwise_check ... ok
+test testing::tests::the_digest_ignores_the_sponge_alphabet ... ok
+test testing::tests::the_digest_is_the_digest_of_the_recorded_byte_stream ... ok
+test testing::tests::the_pairwise_check_names_the_two_labels_that_collided - should panic ... ok
+
+test result: ok. 221 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.77s
+
+     Running unittests src/lib.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/fri-inspector-access-2026-12-08/targets/serial/x86_64-unknown-linux-gnu/release/deps/p3_fri-fb40204c7ea5f468)
+
+running 122 tests
+test config::tests::every_derived_schedule_satisfies_the_two_invariants_the_verifier_leans_on ... ok
+test config::tests::grinding_sites_carries_the_batch_pow_bits ... ok
+test config::tests::schedule_folds_the_whole_way_down ... ok
+test config::tests::schedule_is_empty_without_inputs ... ok
+test config::tests::schedule_pauses_where_an_input_joins ... ok
+test config::tests::security_regime_mirrors_parameters ... ok
+test hiding_pcs::tests::commit_ldes_rejects_short_mask ... ok
+test hiding_pcs::tests::commit_rejects_insufficient_random_codewords ... ok
+test hiding_pcs::tests::commit_rejects_trace_shorter_than_hiding_budget ... ok
+test hiding_pcs::tests::duplicate_private_requests_cannot_multiply_hiding_budget - should panic ... ok
+test hiding_pcs::tests::failed_commit_validates_all_matrices_before_rng ... ok
+test hiding_pcs::tests::fused_quotient_lde_matches_two_transforms_dit_parallel ... ok
+test hiding_pcs::tests::fused_quotient_lde_matches_two_transforms_radix2_bowers ... ok
+test hiding_pcs::tests::fused_quotient_lde_matches_two_transforms_radix2_dit ... ok
+test hiding_pcs::tests::fused_quotient_lde_matches_two_transforms_small_batch ... ok
+test hiding_pcs::tests::open_rejects_excess_opening_points ... ok
+test hiding_pcs::tests::preprocessing_rejects_short_domain ... ok
+test hiding_pcs::tests::preprocessing_request_can_precede_hidden_requests ... ok
+test hiding_pcs::tests::private_commitment_cannot_be_opened_twice - should panic ... ok
+test hiding_pcs::tests::private_commitment_cannot_skip_checks_as_preprocessing - should panic ... ok
+test hiding_pcs::tests::prover_data_rejects_changed_blowup ... ok
+test hiding_pcs::tests::prover_data_rejects_changed_random_codeword_count ... ok
+test hiding_pcs::tests::public_preprocessing_can_be_reused ... ok
+test hiding_pcs::tests::quotient_ldes_reject_chunks_shorter_than_hiding_budget ... ok
+test hiding_pcs::tests::random_opening_matrix_count_mismatch ... ok
+test hiding_pcs::tests::random_opening_point_count_mismatch ... ok
+test hiding_pcs::tests::random_opening_round_count_mismatch ... ok
+test hiding_pcs::tests::random_opening_value_count_is_checked_at_later_points ... ok
+test hiding_pcs::tests::randomization_commitment_rejects_short_domain ... ok
+test hiding_pcs::tests::terminal_height_rejection_preserves_hiding_opening_state ... ok
+test hiding_pcs::tests::valid_proof_passes ... ok
+test hiding_pcs::tests::verifier_accepts_exact_hiding_budget ... ok
+test hiding_pcs::tests::verifier_counts_all_opening_points ... ok
+test hiding_pcs::tests::verifier_rejects_different_random_codeword_count ... ok
+test hiding_pcs::tests::verifier_rejects_insufficient_random_codewords ... ok
+test hiding_pcs::tests::verifier_rejects_legacy_short_trace_proof ... ok
+test hiding_pcs::tests::verifier_rejects_overflowing_hiding_budget ... ok
+test pcs_transcript::tests::a_batch_phase_missing_its_grinding_witness_is_rejected ... ok
+test pcs_transcript::tests::a_grinding_step_that_is_already_present_still_binds_its_difficulty ... ok
+test pcs_transcript::tests::an_opening_of_the_wrong_width_is_rejected ... ok
+test pcs_transcript::tests::both_sides_walk_the_delegation_bracket_identically ... ok
+test pcs_transcript::tests::every_parameter_set_this_crate_ships_is_fully_accounted_for ... ok
+test pcs_transcript::tests::no_two_configurations_of_the_shape_share_a_seed ... ok
+test pcs_transcript::tests::the_commitment_count_reaches_the_seed ... ok
+test pcs_transcript::tests::the_grinding_vocabulary_maps_the_one_grind_this_protocol_describes ... ok
+test pcs_transcript::tests::the_grouping_of_the_openings_reaches_the_seed ... ok
+test pcs_transcript::tests::the_two_halves_of_one_parameter_set_account_for_every_grind_it_describes ... ok
+test periodic::tests::lde_table_rejects_a_non_power_of_two_column - should panic ... ok
+test periodic::tests::point_evaluation_rejects_a_column_longer_than_the_trace - should panic ... ok
+test periodic::tests::test_eval_periodic_poly_at_roots ... ok
+test periodic::tests::test_eval_periodic_poly_constant ... ok
+test prover::inspection_tests::inspection_preserves_commit_phase_boundaries ... ok
+test transcript::tests::a_final_polynomial_of_the_wrong_length_is_rejected ... ok
+test transcript::tests::a_grinding_step_that_is_already_present_still_binds_its_difficulty ... ok
+test transcript::tests::a_panic_inside_a_live_prover_transcript_unwinds ... ok
+test transcript::tests::a_run_carrying_the_wrong_number_of_commit_rounds_is_rejected ... ok
+test transcript::tests::a_run_carrying_the_wrong_number_of_grinding_witnesses_is_rejected ... ok
+test transcript::tests::a_wrong_round_count_is_an_error_and_not_a_panic ... ok
+test transcript::tests::every_described_grind_carries_the_difficulty_the_regime_credits ... ok
+test transcript::tests::inspection_preserves_fri_rounds_and_queries ... ok
+test transcript::tests::no_two_configurations_of_the_shape_share_a_seed ... ok
+test transcript::tests::the_arity_of_every_round_reaches_the_seed_through_the_instance_label ... ok
+test transcript::tests::the_grinding_vocabulary_maps_both_grinds_this_protocol_describes ... ok
+test transcript::tests::the_query_index_width_is_described_where_the_indices_are_drawn ... ok
+test two_adic_pcs::tests::a_batch_grinding_witness_below_the_configured_difficulty_is_rejected ... ok
+test two_adic_pcs::tests::a_claimed_evaluation_moved_between_matrices_is_rejected ... ok
+test two_adic_pcs::tests::a_noncanonical_batch_grinding_witness_at_zero_difficulty_is_rejected ... ok
+test two_adic_pcs::tests::a_perturbed_claimed_evaluation_is_rejected ... ok
+test two_adic_pcs::tests::a_tampered_batch_grinding_witness_is_rejected ... ok
+test two_adic_pcs::tests::a_valid_opening_proof_verifies ... ok
+test two_adic_pcs::tests::fold_matrix_matches_fold_row ... ok
+test two_adic_pcs::tests::fold_matrix_packed_matches_fold_row ... ok
+test two_adic_pcs::tests::fold_row_arity_two_matches_lagrange_interpolation ... ok
+test two_adic_pcs::tests::inspected_folding_handles_interpolation_points ... ok
+test two_adic_pcs::tests::inspected_folding_matches_native ... ok
+test two_adic_pcs::tests::inspected_folding_preserves_query_origin ... ok
+test two_adic_pcs::tests::inspected_folding_rejects_mixed_rounds ... ok
+test two_adic_pcs::tests::packed_fold_gate ... ok
+test two_adic_pcs::tests::terminal_height_overflow_is_recoverable ... ok
+test two_adic_pcs::tests::terminal_height_rejection_preserves_core_challenger ... ok
+test two_adic_pcs::tests::terminal_height_rejection_preserves_pcs_challenger ... ok
+test two_adic_pcs::tests::terminal_height_valid_boundaries_roundtrip ... ok
+test two_adic_pcs::tests::test_inspection_mixed_heights ... ok
+test two_adic_pcs::tests::test_inspection_mixed_heights_fault ... ok
+test two_adic_pcs::tests::test_inspection_pcs_sources ... ok
+test verifier::pcs_fault::tests::test_pcs_fault_scope ... ok
+test verifier::roll_in_fault::test_roll_in_fault_scope ... ok
+test verifier::tests::a_caller_schedule_naming_an_unusable_arity_is_rejected ... ok
+test verifier::tests::a_uniformly_shortened_commit_phase_is_rejected ... ok
+test verifier::tests::an_extra_commit_round_is_rejected ... ok
+test verifier::tests::batch_opened_values_count_mismatch ... ok
+test verifier::tests::claimed_width_mismatch_rejected_by_input_mmcs ... ok
+test verifier::tests::colliding_queries_are_collapsed ... ok
+test verifier::tests::commit_phase_mmcs_error ... ok
+test verifier::tests::commit_phase_openings_count_mismatch ... ok
+test verifier::tests::commit_phase_query_count_mismatch ... ok
+test verifier::tests::commit_pow_witness_count_mismatch ... ok
+test verifier::tests::final_fold_height_mismatch ... ok
+test verifier::tests::final_poly_length_mismatch ... ok
+test verifier::tests::final_poly_mismatch ... ok
+test verifier::tests::forged_fold_schedule_rejected ... ok
+test verifier::tests::global_max_height_exceeds_two_adicity ... ok
+test verifier::tests::honest_high_arity_proof_accepted ... ok
+test verifier::tests::initial_reduced_opening_height_mismatch ... ok
+test verifier::tests::input_error ... ok
+test verifier::tests::input_openings_query_count_mismatch ... ok
+test verifier::tests::input_proof_batch_count_mismatch ... ok
+test verifier::tests::instance_with_nothing_committed_rejected ... ok
+test verifier::tests::invalid_pow_witness ... ok
+test verifier::tests::matrix_without_opening_points ... ok
+test verifier::tests::noncanonical_pow_witnesses_at_zero_difficulty_are_rejected ... ok
+test verifier::tests::opening_point_equal_to_query_point_is_rejected ... ok
+test verifier::tests::point_evaluation_count_mismatch ... ok
+test verifier::tests::prover_rejects_zero_queries - should panic ... ok
+test verifier::tests::rejects_with_zero_blowup ... ok
+test verifier::tests::rejects_with_zero_folding_arity ... ok
+test verifier::tests::rejects_with_zero_queries ... ok
+test verifier::tests::sibling_values_length_mismatch ... ok
+test verifier::tests::tampered_shared_node_is_rejected ... ok
+test verifier::tests::test_inspection_pcs_inputs ... ok
+test verifier::tests::unconsumed_reduced_openings ... ok
+test verifier::tests::valid_proof_passes ... ok
+
+test result: ok. 122 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+
+     Running tests/disabled_inspection.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/fri-inspector-access-2026-12-08/targets/serial/x86_64-unknown-linux-gnu/release/deps/disabled_inspection-059857ed13a1d39d)
+
+running 4 tests
+test disabled_folding_keeps_shape_errors ... ok
+test disabled_folding_matches_native ... ok
+test disabled_folding_preserves_foreign_operand_errors ... ok
+test disabled_folding_rejects_unavailable_context ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/fri.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/fri-inspector-access-2026-12-08/targets/serial/x86_64-unknown-linux-gnu/release/deps/fri-5ed88fb6e2e29663)
+
+running 2 tests
+test test_fri_ldt ... ok
+test test_fri_ldt_should_panic - should panic ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+
+     Running tests/mixed_height_inspection.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/fri-inspector-access-2026-12-08/targets/serial/x86_64-unknown-linux-gnu/release/deps/mixed_height_inspection-2a24091787e62330)
+
+running 2 tests
+test test_inspection_mixed_heights ... ok
+test test_inspection_mixed_heights_multiple_points ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/pcs.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/fri-inspector-access-2026-12-08/targets/serial/x86_64-unknown-linux-gnu/release/deps/pcs-a8393886e9c12dae)
+
+running 35 tests
+test babybear_fri_pcs::blowup_1::many_different ... ok
+test babybear_fri_pcs::blowup_1::many_different_rev ... ok
+test babybear_fri_pcs::blowup_1::many_equal ... ok
+test babybear_fri_pcs::blowup_1::multiple_rounds ... ok
+test babybear_fri_pcs::blowup_1::shared_opening_contract ... ok
+test babybear_fri_pcs::blowup_1::single ... ok
+test babybear_fri_pcs::blowup_2::many_different ... ok
+test babybear_fri_pcs::blowup_2::many_different_rev ... ok
+test babybear_fri_pcs::blowup_2::many_equal ... ok
+test babybear_fri_pcs::blowup_2::multiple_rounds ... ok
+test babybear_fri_pcs::blowup_2::shared_opening_contract ... ok
+test babybear_fri_pcs::blowup_2::single ... ok
+test babybear_fri_pcs::extrapolation ... ok
+test babybear_fri_pcs::extrapolation_fallback_to_larger_domain_with_different_shift ... ok
+test babybear_fri_pcs::high_arity_blowup_1::many_different ... ok
+test babybear_fri_pcs::high_arity_blowup_1::many_different_rev ... ok
+test babybear_fri_pcs::high_arity_blowup_1::many_equal ... ok
+test babybear_fri_pcs::high_arity_blowup_1::multiple_rounds ... ok
+test babybear_fri_pcs::high_arity_blowup_1::shared_opening_contract ... ok
+test babybear_fri_pcs::high_arity_blowup_1::single ... ok
+test babybear_fri_pcs::matrices_opened_at_up_to_three_points ... ok
+test babybear_fri_pcs::shared_contract_finds_point_dependent_matrix_in_later_commitment ... ok
+test babybear_fri_pcs::shared_contract_rejects_constant_fixture - should panic ... ok
+test m31_fri_pcs::blowup_1::many_different ... ok
+test m31_fri_pcs::blowup_1::many_different_rev ... ok
+test m31_fri_pcs::blowup_1::many_equal ... ok
+test m31_fri_pcs::blowup_1::multiple_rounds ... ok
+test m31_fri_pcs::blowup_1::shared_opening_contract ... ok
+test m31_fri_pcs::blowup_1::single ... ok
+test m31_fri_pcs::blowup_2::many_different ... ok
+test m31_fri_pcs::blowup_2::many_different_rev ... ok
+test m31_fri_pcs::blowup_2::many_equal ... ok
+test m31_fri_pcs::blowup_2::multiple_rounds ... ok
+test m31_fri_pcs::blowup_2::shared_opening_contract ... ok
+test m31_fri_pcs::blowup_2::single ... ok
+
+test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
+
+     Running tests/pcs_metadata.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/fri-inspector-access-2026-12-08/targets/serial/x86_64-unknown-linux-gnu/release/deps/pcs_metadata-0bbb1a6e7661fa5a)
+
+running 2 tests
+test test_prover_pcs_metadata ... ok
+test test_verifier_pcs_metadata ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running unittests src/lib.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/fri-inspector-access-2026-12-08/targets/serial/x86_64-unknown-linux-gnu/release/deps/p3_uni_stark-ffa702f7535bf6f8)
+
+running 57 tests
+test proof::tests::preprocessed_opening_keeps_the_flat_wire_layout ... ok
+test proof::tests::preprocessed_opening_rejects_a_next_row_without_a_current_row ... ok
+test proof::tests::preprocessed_opening_rejects_an_empty_current_row ... ok
+test proof::tests::preprocessed_opening_rejects_rows_of_different_widths ... ok
+test proof::tests::preprocessed_opening_reports_which_shape_it_refused ... ok
+test security::tests::commit_pow_increases_or_holds_security ... ok
+test security::tests::conjectured_from_params_is_monotone_in_trace_height ... ok
+test security::tests::conjectured_from_params_never_exceeds_ldt_only ... ok
+test security::tests::conjectured_more_query_grinding_is_not_less_security ... ok
+test security::tests::conjectured_security_bounded_by_collision_resistance ... ok
+test security::tests::conjectured_security_from_params_regression_vector ... ok
+test security::tests::conjectured_security_ldt_only_regression_vector ... ok
+test security::tests::conjectured_security_log_blowup_zero_returns_zero_fri_bits ... ok
+test security::tests::conjectured_security_random_words_formula ... ok
+test security::tests::deriving_the_count_lowers_the_reported_level ... ok
+test security::tests::from_air_counts_one_opening_point_without_next_row_access ... ok
+test security::tests::from_air_derives_the_batched_openings_count ... ok
+test security::tests::from_air_derives_the_doubled_zk_quotient_chunk_count ... ok
+test security::tests::from_air_threads_the_grinding_sites_into_the_report ... ok
+test security::tests::higher_arity_decreases_or_holds_security ... ok
+test security::tests::legacy_security_from_params_preserves_the_legacy_bound ... ok
+test security::tests::legacy_security_rejects_an_unrepresentable_trace_length ... ok
+test security::tests::more_batched_functions_decreases_or_holds_security ... ok
+test security::tests::more_constraints_decreases_or_holds_security ... ok
+test security::tests::more_max_combo_decreases_or_holds_security ... ok
+test security::tests::num_batched_openings_counts_every_committed_column_and_point ... ok
+test security::tests::proven_never_exceeds_conjectured_at_the_same_shape ... ok
+test security::tests::proven_security_log_blowup_zero_returns_zero ... ok
+test security::tests::proven_security_lower_than_conjectured_for_same_params ... ok
+test security::tests::proven_security_regression_benchmark_high_arity ... ok
+test security::tests::proven_security_tiny_trace_returns_zero_ldr ... ok
+test security::tests::zk_ood_budget_preserves_degree_hint_chunk_boundaries ... ok
+test symbolic::tests::test_get_log_num_quotient_chunks_multiple_constraints ... ok
+test symbolic::tests::test_get_log_num_quotient_chunks_no_constraints ... ok
+test symbolic::tests::test_get_log_num_quotient_chunks_single_constraint ... ok
+test symbolic::tests::test_max_constraint_degree_hint_exact_match ... ok
+test symbolic::tests::test_max_constraint_degree_hint_is_used ... ok
+test symbolic::tests::test_max_constraint_degree_hint_none_falls_back ... ok
+test symbolic::tests::test_max_constraint_degree_hint_too_small_uses_symbolic_degree ... ok
+test symbolic::tests::undersized_cubic_hint_preserves_quotient_chunks ... ok
+test transcript::tests::a_described_preprocessed_commitment_that_never_arrives_is_rejected ... ok
+test transcript::tests::a_forged_grinding_witness_is_rejected ... ok
+test transcript::tests::a_missing_randomization_commitment_is_rejected ... ok
+test transcript::tests::a_preprocessed_commitment_nobody_described_is_rejected ... ok
+test transcript::tests::a_public_value_the_verifier_holds_reaches_the_challenges ... ok
+test transcript::tests::a_run_with_no_grinding_differs_from_one_with_a_single_bit ... ok
+test transcript::tests::inspection_preserves_native_challenges ... ok
+test transcript::tests::inspection_preserves_native_ood_errors ... ok
+test transcript::tests::inspection_rejects_missing_preprocessed_commitment ... ok
+test transcript::tests::inspection_rejects_unexpected_preprocessed_commitment ... ok
+test transcript::tests::no_two_configurations_of_the_shape_share_a_seed ... ok
+test transcript::tests::the_delegation_bracket_leaves_the_sponge_untouched ... ok
+test transcript::tests::the_grinding_vocabulary_maps_the_one_grind_this_protocol_describes ... ok
+test transcript::tests::the_out_of_domain_grind_carries_the_difficulty_the_model_credits ... ok
+test transcript::tests::the_shape_constructor_reads_the_air_it_is_given ... ok
+test transcript::tests::the_two_sides_agree_on_every_challenge ... ok
+test transcript::tests::two_airs_differing_only_in_shape_seed_differently ... ok
+
+test result: ok. 57 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests/fib_air.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/fri-inspector-access-2026-12-08/targets/serial/x86_64-unknown-linux-gnu/release/deps/fib_air-25d030c515942522)
+
+running 35 tests
+test circle_invalid_nonlinear_transition_is_rejected ... ok
+test circle_nonlinear_transition_extension_constraints ... ok
+test circle_nonlinear_transition_with_hint ... ok
+test circle_nonlinear_transition_without_hint ... ok
+test circle_periodic_products_use_full_trace_degree ... ok
+test fs_inspection_tests::goldilocks::inspection_detects_omitted_prover_inputs ... ok
+test fs_inspection_tests::goldilocks::inspection_detects_omitted_verifier_inputs ... ok
+test fs_inspection_tests::goldilocks::inspection_detects_previous_round_value_in_prover ... ok
+test fs_inspection_tests::goldilocks::inspection_detects_previous_round_value_in_verifier ... ok
+test fs_inspection_tests::goldilocks::inspection_preserves_proof_bytes ... ok
+test fs_inspection_tests::inspection_detects_foreign_pcs_operand ... ok
+test fs_inspection_tests::inspection_detects_omitted_prover_inputs ... ok
+test fs_inspection_tests::inspection_detects_omitted_verifier_inputs ... ok
+test fs_inspection_tests::inspection_detects_previous_round_value_in_prover ... ok
+test fs_inspection_tests::inspection_detects_previous_round_value_in_verifier ... ok
+test fs_inspection_tests::inspection_preserves_fri_parameters ... ok
+test fs_inspection_tests::inspection_preserves_proof_bytes ... ok
+test fs_inspection_tests::koala_bear::inspection_detects_omitted_prover_inputs ... ok
+test fs_inspection_tests::koala_bear::inspection_detects_omitted_verifier_inputs ... ok
+test fs_inspection_tests::koala_bear::inspection_detects_previous_round_value_in_prover ... ok
+test fs_inspection_tests::koala_bear::inspection_detects_previous_round_value_in_verifier ... ok
+test fs_inspection_tests::koala_bear::inspection_preserves_proof_bytes ... ok
+test fs_inspection_tests::unsupported_pcs_does_not_silently_skip_inspection ... ok
+test generate_circle_fixture ... ignored
+test generate_two_adic_fixture ... ignored
+test hiding_budget_failure_is_recoverable ... ok
+test test_degree_bits_below_circle_pcs_minimum_rejected ... ok
+test test_degree_bits_too_large_rejected ... ok
+test test_degree_bits_too_small_for_zk_rejected ... ok
+test test_one_row_trace ... ok
+test test_public_value ... ok
+test test_short_public_values_rejected ... ok
+test test_zk ... ok
+test verify_circle_compat_fixture ... ok
+test verify_two_adic_compat_fixture ... ok
+
+test result: ok. 33 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.51s
+
+     Running tests/grinding.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/fri-inspector-access-2026-12-08/targets/serial/x86_64-unknown-linux-gnu/release/deps/grinding-e1751ea4b36b9a64)
+
+running 11 tests
+test a_noncanonical_ood_pow_witness_at_zero_difficulty_is_rejected ... ok
+test batch_grinding_raises_the_level_when_the_batch_round_binds ... ok
+test batch_pow_difficulty_mismatch_is_rejected ... ok
+test grinding_at_both_sites_round_trips ... ok
+test grinding_is_monotone_at_every_site ... ok
+test ood_pow_difficulty_mismatch_is_rejected ... ok
+test out_of_domain_grinding_raises_the_level_when_the_deep_round_binds ... ok
+test recorded_grinding_matches_what_the_security_model_credits ... ok
+test tampered_ood_pow_witness_is_rejected ... ok
+test the_configuration_these_tests_prove_with_is_accounted_for ... ok
+test ungrounded_config_is_the_default ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/mul_air.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/fri-inspector-access-2026-12-08/targets/serial/x86_64-unknown-linux-gnu/release/deps/mul_air-ba50f52aa553e951)
+
+running 10 tests
+test prove_bb_trivial_deg2 ... ok
+test prove_bb_trivial_deg3 ... ok
+test prove_bb_trivial_deg4 ... ok
+test prove_bb_twoadic_deg2 ... ok
+test prove_bb_twoadic_deg2_zk ... ok
+test prove_bb_twoadic_deg3 ... ok
+test prove_bb_twoadic_deg4 ... ok
+test prove_bb_twoadic_deg5 ... ok
+test prove_m31_circle_deg2 ... ok
+test prove_m31_circle_deg3 ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+
+     Running tests/mul_fib_pair.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/fri-inspector-access-2026-12-08/targets/serial/x86_64-unknown-linux-gnu/release/deps/mul_fib_pair-a5751e3c0477526a)
+
+running 3 tests
+test test_mul_fib_pair ... ok
+test test_mul_fib_pair_zk ... ok
+test test_tampered_preprocessed_fails ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.23s
+
+     Running tests/no_next_row.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/fri-inspector-access-2026-12-08/targets/serial/x86_64-unknown-linux-gnu/release/deps/no_next_row-9f5aa602fc599431)
+
+running 2 tests
+test test_no_next_row_air ... ok
+test test_no_next_row_rejects_present_trace_next ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/periodic_air.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/fri-inspector-access-2026-12-08/targets/serial/x86_64-unknown-linux-gnu/release/deps/periodic_air-f1bebedc996f13d9)
+
+running 5 tests
+test periodic_air_circle_prove_verify ... ok
+test periodic_air_two_adic_prove_verify ... ok
+test periodic_air_two_adic_tiny_quotient_prove_verify ... ok
+test periodic_air_two_adic_wide_period_range_prove_verify ... ok
+test periodic_air_two_adic_zk_prove_verify ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests/periodic_column_shape.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/fri-inspector-access-2026-12-08/targets/serial/x86_64-unknown-linux-gnu/release/deps/periodic_column_shape-01bdc32456c0fab9)
+
+running 4 tests
+test empty_periodic_column_is_rejected ... ok
+test every_period_dividing_the_trace_length_verifies ... ok
+test non_power_of_two_periodic_column_is_rejected ... ok
+test oversized_periodic_column_is_rejected ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/periodic_shape_agreement.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/fri-inspector-access-2026-12-08/targets/serial/x86_64-unknown-linux-gnu/release/deps/periodic_shape_agreement-5ad422209dcda103)
+
+running 1 test
+test the_debug_screen_and_the_commitment_rule_agree ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/preprocessed_next_row.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/fri-inspector-access-2026-12-08/targets/serial/x86_64-unknown-linux-gnu/release/deps/preprocessed_next_row-ca65a8f4cb335e89)
+
+running 9 tests
+test baby_bear::inspection_preserves_preprocessed_next_row ... ok
+test baby_bear::native_preprocessed_next_row ... ok
+test baby_bear::preprocessed_next_row_constraints ... ok
+test goldilocks::inspection_preserves_preprocessed_next_row ... ok
+test goldilocks::native_preprocessed_next_row ... ok
+test goldilocks::preprocessed_next_row_constraints ... ok
+test koala_bear::inspection_preserves_preprocessed_next_row ... ok
+test koala_bear::native_preprocessed_next_row ... ok
+test koala_bear::preprocessed_next_row_constraints ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.87s
+
+     Running tests/preprocessed_no_next_row.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/fri-inspector-access-2026-12-08/targets/serial/x86_64-unknown-linux-gnu/release/deps/preprocessed_no_next_row-23f9048975d3645e)
+
+running 12 tests
+test fs_inspection_tests::goldilocks::inspection_detects_omitted_preprocessing_in_prover ... ok
+test fs_inspection_tests::goldilocks::inspection_detects_omitted_preprocessing_in_verifier ... ok
+test fs_inspection_tests::goldilocks::inspection_preserves_preprocessed_proof_bytes ... ok
+test fs_inspection_tests::inspection_detects_omitted_preprocessing_in_prover ... ok
+test fs_inspection_tests::inspection_detects_omitted_preprocessing_in_verifier ... ok
+test fs_inspection_tests::inspection_preserves_preprocessed_proof_bytes ... ok
+test fs_inspection_tests::koala_bear::inspection_detects_omitted_preprocessing_in_prover ... ok
+test fs_inspection_tests::koala_bear::inspection_detects_omitted_preprocessing_in_verifier ... ok
+test fs_inspection_tests::koala_bear::inspection_preserves_preprocessed_proof_bytes ... ok
+test test_no_next_row_rejects_present_trace_next ... ok
+test test_preprocessed_no_next_row_air ... ok
+test test_preprocessed_no_next_row_rejects_present_preprocessed_next ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.27s
+
+     Running tests/rc_sub_builder.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/fri-inspector-access-2026-12-08/targets/serial/x86_64-unknown-linux-gnu/release/deps/rc_sub_builder-3e2d75f314acd76c)
+
+running 1 test
+test range_checked_sub_builder ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/security_params.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/fri-inspector-access-2026-12-08/targets/serial/x86_64-unknown-linux-gnu/release/deps/security_params-da8f664efa2ad24f)
+
+running 4 tests
+test circle_transition_cubic_security_counts_all_committed_quotient_chunks ... ok
+test opening_count_matches_circle_batching_degree ... ok
+test opening_count_matches_hiding_proof ... ok
+test opening_count_matches_proof_with_overestimated_degree_hint ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/stir_fibonacci.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/fri-inspector-access-2026-12-08/targets/serial/x86_64-unknown-linux-gnu/release/deps/stir_fibonacci-518bc755f243874d)
+
+running 6 tests
+test generate_stir_fixture ... ignored
+test test_public_value ... ignored, full STIR prove/verify round trip; run from heavy CI
+test test_public_value_with_batch_grinding ... ok
+test test_short_public_values_rejected ... ignored, full STIR prove/verify round trip; run from heavy CI
+test test_smallest_trace ... ok
+test verify_stir_compat_fixture ... ok
+
+test result: ok. 3 passed; 0 failed; 3 ignored; 0 measured; 0 filtered out; finished in 0.71s
+
+     Running tests/transcript_binding.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/fri-inspector-access-2026-12-08/targets/serial/x86_64-unknown-linux-gnu/release/deps/transcript_binding-af5ea01a675976c5)
+
+running 7 tests
+test a_tampered_degree_bits_is_rejected ... ok
+test a_tampered_quotient_commitment_is_rejected ... ok
+test a_tampered_randomization_commitment_is_rejected ... ok
+test a_tampered_trace_commitment_is_rejected ... ok
+test an_air_of_a_different_shape_does_not_verify ... ok
+test an_air_of_a_different_shape_proves_and_verifies_on_its_own ... ok
+test an_honest_proof_verifies ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+   Doc-tests p3_challenger
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests p3_fri
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests p3_uni_stark
+
+running 2 tests
+test uni-stark/src/../README.md - (line 28) ... ignored
+test uni-stark/src/security.rs - security::StarkSecurityParams::grinding (line 187) ... ignored
+
+test result: ok. 0 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+all doctests ran in 0.27s; merged doctests compilation took 0.26s

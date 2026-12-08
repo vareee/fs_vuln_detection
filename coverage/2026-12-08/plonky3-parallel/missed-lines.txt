@@ -1,0 +1,193 @@
+Uncovered mapped lines from LCOV DA records (file-level, including inline tests and native code)
+N/A files have no mapping in these exports and are not added to coverage denominators
+
+[selected] challenger/src/fs/inspection.rs
+zero-hit DA records: 4; uncovered lines in JSON/LF/LH summary: 10
+519, 520, 521, 600
+
+[selected] uni-stark/src/config.rs
+zero-hit DA records: 16; uncovered lines in JSON/LF/LH summary: 16
+62, 63, 64, 84, 85, 86, 102, 103, 104, 178, 179, 180, 181, 211, 212, 213
+
+[selected] uni-stark/src/prover.rs
+zero-hit DA records: 14; uncovered lines in JSON/LF/LH summary: 38
+131, 358, 359, 375, 376, 425, 426, 427, 470, 824, 825, 826, 827, 828
+
+[selected] uni-stark/src/verifier.rs
+zero-hit DA records: 51; uncovered lines in JSON/LF/LH summary: 89
+162, 163, 164, 165, 166, 167, 168, 201, 252, 262, 263, 264, 265, 266, 267, 268, 279, 280, 281, 283, 288, 313, 373, 443, 465, 554, 555, 556, 557, 558, 580, 581, 582, 583, 588, 589, 590, 591, 592, 593, 597, 598, 599, 600, 613, 641, 656, 706, 715, 733, 845
+
+[selected] fri/src/prover.rs
+zero-hit DA records: 3; uncovered lines in JSON/LF/LH summary: 6
+281, 282, 595
+
+[selected] fri/src/verifier.rs
+zero-hit DA records: 68; uncovered lines in JSON/LF/LH summary: 94
+532, 533, 534, 535, 536, 538, 554, 555, 582, 583, 584, 585, 586, 587, 588, 589, 999, 1303, 1304, 1305, 1306, 1307, 1311, 1312, 1313, 1314, 1315, 1342, 1343, 1344, 1361, 1481, 1485, 1531, 1908, 1942, 1969, 1986, 2021, 2048, 2049, 2050, 2051, 2073, 2505, 2650, 2686, 2729, 2764, 2797, 2836, 2922, 3076, 3139, 3188, 3242, 3280, 3323, 3378, 3459, 3507, 3565, 3592, 3630, 3650, 3680, 3710, 3946
+
+[selected] fri/src/two_adic_pcs.rs
+zero-hit DA records: 11; uncovered lines in JSON/LF/LH summary: 20
+159, 374, 540, 546, 992, 993, 994, 1485, 1919, 1935, 1958
+
+[selected] fri/src/lib.rs
+N/A: no executable line mapping
+
+[supplemental] uni-stark/src/transcript.rs
+zero-hit DA records: 1; uncovered lines in JSON/LF/LH summary: 8
+617
+
+[supplemental] fri/src/transcript.rs
+zero-hit DA records: 18; uncovered lines in JSON/LF/LH summary: 22
+394, 395, 435, 436, 437, 449, 450, 467, 468, 474, 475, 712, 713, 774, 775, 776, 792, 793
+
+[supplemental] fri/src/pcs_transcript.rs
+zero-hit DA records: 15; uncovered lines in JSON/LF/LH summary: 23
+367, 368, 369, 374, 375, 376, 377, 378, 379, 402, 403, 406, 407, 427, 624
+
+[interfaces] commit/src/pcs/univariate.rs
+N/A: no executable line mapping
+
+[other] challenger/src/duplex_challenger.rs
+zero-hit DA records: 20; uncovered lines in JSON/LF/LH summary: 20
+325, 326, 327, 328, 329, 330, 333, 334, 373, 388, 389, 391, 392, 394, 395, 398, 416, 592, 604, 621
+
+[other] challenger/src/fs/bound.rs
+zero-hit DA records: 0; uncovered lines in JSON/LF/LH summary: 0
+(none)
+
+[other] challenger/src/fs/codecs/bytes_to_field.rs
+zero-hit DA records: 0; uncovered lines in JSON/LF/LH summary: 0
+(none)
+
+[other] challenger/src/fs/codecs/decode_field.rs
+zero-hit DA records: 1; uncovered lines in JSON/LF/LH summary: 1
+65
+
+[other] challenger/src/fs/codecs/extension.rs
+zero-hit DA records: 0; uncovered lines in JSON/LF/LH summary: 0
+(none)
+
+[other] challenger/src/fs/codecs/field_to_field.rs
+zero-hit DA records: 0; uncovered lines in JSON/LF/LH summary: 0
+(none)
+
+[other] challenger/src/fs/codecs/length_prefix.rs
+zero-hit DA records: 2; uncovered lines in JSON/LF/LH summary: 2
+77, 108
+
+[other] challenger/src/fs/domain_separator.rs
+zero-hit DA records: 0; uncovered lines in JSON/LF/LH summary: 0
+(none)
+
+[other] challenger/src/fs/mod.rs
+zero-hit DA records: 0; uncovered lines in JSON/LF/LH summary: 0
+(none)
+
+[other] challenger/src/fs/pattern/mod.rs
+zero-hit DA records: 0; uncovered lines in JSON/LF/LH summary: 0
+(none)
+
+[other] challenger/src/fs/pattern/player.rs
+zero-hit DA records: 9; uncovered lines in JSON/LF/LH summary: 9
+49, 50, 51, 55, 56, 57, 67, 68, 69
+
+[other] challenger/src/fs/pattern/sequence.rs
+zero-hit DA records: 6; uncovered lines in JSON/LF/LH summary: 6
+244, 313, 330, 352, 391, 420
+
+[other] challenger/src/fs/pattern/state.rs
+zero-hit DA records: 4; uncovered lines in JSON/LF/LH summary: 4
+36, 37, 38, 67
+
+[other] challenger/src/fs/pattern/step.rs
+zero-hit DA records: 29; uncovered lines in JSON/LF/LH summary: 33
+346, 347, 348, 450, 451, 452, 454, 455, 456, 458, 461, 462, 463, 464, 466, 467, 468, 470, 511, 512, 513, 515, 516, 517, 519, 520, 521, 522, 523
+
+[other] challenger/src/fs/state/mod.rs
+zero-hit DA records: 0; uncovered lines in JSON/LF/LH summary: 0
+(none)
+
+[other] challenger/src/fs/state/prover.rs
+zero-hit DA records: 41; uncovered lines in JSON/LF/LH summary: 43
+88, 89, 90, 106, 107, 108, 288, 290, 439, 440, 441, 442, 443, 444, 445, 446, 447, 448, 449, 452, 453, 455, 457, 459, 460, 461, 462, 463, 466, 467, 469, 470, 471, 472, 473, 474, 475, 476, 477, 771, 773
+
+[other] challenger/src/fs/state/symmetric.rs
+zero-hit DA records: 0; uncovered lines in JSON/LF/LH summary: 0
+(none)
+
+[other] challenger/src/fs/state/verifier.rs
+zero-hit DA records: 61; uncovered lines in JSON/LF/LH summary: 65
+98, 99, 100, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 323, 324, 325, 326, 327, 330, 331, 332, 333, 334, 338, 339, 341, 342, 343, 344, 345, 346, 347, 348, 349, 478, 479, 480, 481, 482, 483, 484, 485, 486, 488, 489, 490, 491, 492, 493, 495, 496, 497, 498, 499, 500, 501, 502, 503, 505, 506
+
+[other] challenger/src/fs/transcript_field.rs
+zero-hit DA records: 1; uncovered lines in JSON/LF/LH summary: 1
+55
+
+[other] challenger/src/fs/unit.rs
+zero-hit DA records: 0; uncovered lines in JSON/LF/LH summary: 0
+(none)
+
+[other] challenger/src/grinding_challenger.rs
+zero-hit DA records: 26; uncovered lines in JSON/LF/LH summary: 30
+50, 149, 150, 151, 152, 153, 169, 170, 171, 172, 196, 274, 328, 329, 339, 340, 361, 363, 364, 365, 367, 368, 369, 370, 373, 374
+
+[other] challenger/src/hash_challenger.rs
+zero-hit DA records: 15; uncovered lines in JSON/LF/LH summary: 19
+334, 335, 336, 337, 339, 340, 341, 343, 344, 346, 347, 348, 770, 771, 772
+
+[other] challenger/src/lib.rs
+zero-hit DA records: 14; uncovered lines in JSON/LF/LH summary: 14
+62, 63, 64, 65, 66, 195, 196, 197, 200, 201, 202, 205, 206, 207
+
+[other] challenger/src/multi_field_challenger.rs
+zero-hit DA records: 20; uncovered lines in JSON/LF/LH summary: 28
+211, 212, 213, 214, 215, 248, 249, 250, 251, 252, 262, 263, 264, 274, 275, 276, 277, 278, 280, 491
+
+[other] challenger/src/serializing_challenger.rs
+zero-hit DA records: 69; uncovered lines in JSON/LF/LH summary: 73
+73, 74, 75, 76, 77, 83, 84, 85, 86, 87, 266, 294, 295, 296, 309, 310, 311, 312, 313, 319, 320, 321, 322, 323, 329, 330, 331, 332, 333, 335, 341, 342, 343, 349, 350, 351, 352, 353, 355, 361, 362, 363, 387, 423, 424, 425, 426, 429, 430, 494, 514, 515, 516, 525, 526, 527, 563, 564, 565, 567, 568, 569, 708, 709, 710, 755, 756, 757, 758
+
+[other] challenger/src/testing.rs
+zero-hit DA records: 2; uncovered lines in JSON/LF/LH summary: 2
+125, 127
+
+[other] fri/src/config.rs
+zero-hit DA records: 30; uncovered lines in JSON/LF/LH summary: 30
+88, 89, 90, 97, 98, 99, 257, 258, 259, 260, 261, 262, 263, 264, 265, 266, 267, 268, 269, 273, 274, 275, 276, 277, 278, 279, 280, 281, 282, 283
+
+[other] fri/src/hiding_pcs.rs
+zero-hit DA records: 10; uncovered lines in JSON/LF/LH summary: 10
+121, 122, 123, 124, 125, 126, 127, 1525, 1552, 1581
+
+[other] fri/src/periodic.rs
+zero-hit DA records: 14; uncovered lines in JSON/LF/LH summary: 16
+159, 160, 161, 162, 163, 164, 165, 182, 185, 188, 189, 201, 204, 232
+
+[other] uni-stark/src/error.rs
+zero-hit DA records: 2; uncovered lines in JSON/LF/LH summary: 2
+223, 227
+
+[other] uni-stark/src/folder.rs
+zero-hit DA records: 59; uncovered lines in JSON/LF/LH summary: 60
+118, 119, 120, 121, 122, 124, 125, 126, 127, 128, 129, 131, 132, 133, 134, 135, 136, 137, 152, 153, 154, 156, 157, 158, 161, 162, 163, 166, 167, 168, 171, 172, 173, 176, 177, 178, 179, 182, 183, 184, 185, 186, 189, 190, 191, 194, 195, 196, 206, 207, 208, 210, 211, 212, 314, 315, 316, 317, 318
+
+[other] uni-stark/src/preprocessed.rs
+zero-hit DA records: 4; uncovered lines in JSON/LF/LH summary: 5
+66, 71, 85, 86
+
+[other] uni-stark/src/proof.rs
+zero-hit DA records: 9; uncovered lines in JSON/LF/LH summary: 9
+35, 36, 37, 42, 43, 44, 49, 50, 51
+
+[other] uni-stark/src/security.rs
+zero-hit DA records: 6; uncovered lines in JSON/LF/LH summary: 6
+562, 563, 564, 565, 975, 976
+
+[other] uni-stark/src/sub_builder.rs
+zero-hit DA records: 21; uncovered lines in JSON/LF/LH summary: 21
+35, 36, 37, 88, 89, 90, 92, 93, 94, 96, 97, 98, 100, 101, 102, 108, 109, 110, 112, 113, 114
+
+[other] uni-stark/src/symbolic.rs
+zero-hit DA records: 0; uncovered lines in JSON/LF/LH summary: 1
+(none)
+

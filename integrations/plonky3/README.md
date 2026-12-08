@@ -20,13 +20,14 @@ measurement harness and recorded results.
 
 ## Package contents
 
-- `patches/`: twenty ordered source patches
+- `patches/`: twenty-one ordered source patches
 - `prepare.py`: applies the series to an existing clean checkout at the pinned revision
 - `Cargo.lock.snapshot`: the saved workspace lockfile used with the integration
 - [PERFORMANCE.md](PERFORMANCE.md): measurement scope, method, results and reproduction commands
 - [PARALLEL_PERFORMANCE.md](PARALLEL_PERFORMANCE.md): current Native/Full/Disabled time and heap scaling in serial and four-worker parallel builds
 - [PCS_PERFORMANCE.md](PCS_PERFORMANCE.md): historical serial measurements after adding PCS arithmetic tracking
 - [PCS_INSPECTOR_ACCESS.md](PCS_INSPECTOR_ACCESS.md): borrowed inspector access in PCS with preserved history and paired Full prove measurements
+- [FRI_INSPECTOR_ACCESS.md](FRI_INSPECTOR_ACCESS.md): borrowed inspector access in Full matrix folding, with exact history and paired isolated/full-prove measurements
 - [PCS_PROFILING.md](PCS_PROFILING.md): current Full proving CPU samples, allocation attribution and next optimization proposals
 - [OWNED_ARITHMETIC.md](OWNED_ARITHMETIC.md): consumed-operand Weak transfer, regression checks and balanced Full prove comparison
 - [JOURNAL_LABELS.md](JOURNAL_LABELS.md): registration label table, exact diagnostics and measured journal memory/prove-time effects
@@ -40,7 +41,7 @@ measurement harness and recorded results.
 - [FULL.md](FULL.md): Full response-binding optimization, memory checks and timing confirmation
 - [PCS.md](PCS.md): retained PCS inputs, reduction arithmetic and FRI provenance
 - [PARALLEL.md](PARALLEL.md): serial/Rayon full-cycle checks and cross-build proof comparisons
-- [Current full-suite coverage](../../coverage/2026-12-06/README.md): accepted uncached core and complete serial/parallel challenger, FRI and uni-STARK suites
+- [Current full-suite coverage](../../coverage/2026-12-08/README.md): core after PCS/FRI inspector-access optimizations and complete serial/parallel challenger, FRI and uni-STARK suites
 - [Mixed-height library validation](validation/mixed-height-2026-12-05/summary.json): targeted ordinary-library PCS/FRI cycles and merge-path evidence
 - [PCS metadata validation](validation/pcs-metadata-2026-12-05/summary.json): malformed public metadata, exact refusals and recovery controls
 - [SCALING.md](SCALING.md): trace size/FRI parameter matrix, time/heap scaling and figures
@@ -69,6 +70,7 @@ The patches are separated by functionality:
 18. phase-controlled serial CPU sampling, sampler self-check and analysis tools (diagnostics only)
 19. warmed parallel time/heap probes, proof fingerprints, allocator self-checks and validated resumable collection (diagnostics only)
 20. borrowed inspector access in the PCS reduction, retaining checks, operation order and native arithmetic
+21. borrowed inspector access in Full FRI matrix folding, retaining six separate operations and operand ownership
 
 The [metadata validation](validation/pcs-metadata-2026-12-05/summary.json)
 records the earlier 17-patch reproduction of 1,296 files, including `Cargo.lock`,
@@ -360,3 +362,15 @@ working-tree files; measurements use the accepted local mechanism dependency.
 The [PCS inspector-access validation](validation/pcs-inspector-access-2026-12-08/summary.json)
 records the twenty-patch reproduction and the final correctness and measurement
 checks for the borrowed-owner optimization. Earlier measurement datasets remain unchanged.
+
+The [FRI inspector-access validation](validation/fri-inspector-access-2026-12-08/summary.json)
+records the twenty-one-patch reproduction and the correctness and measurement
+checks for Full matrix folding. The existing PCS optimization remains the baseline.
+
+
+The [coverage refresh after PCS/FRI inspector access](../../coverage/2026-12-08/README.md)
+passes 238 core runtime tests plus 3 doctests, and 551 Plonky3 debug tests
+per serial/parallel build (5 ignored each). It retains separate raw exports,
+source manifests, target inventories and an independent audit. These file-level
+percentages include native code and inline tests; no branch coverage or new
+performance measurements are claimed. Earlier snapshots remain unchanged.

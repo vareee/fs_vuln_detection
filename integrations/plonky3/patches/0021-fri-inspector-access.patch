@@ -1,0 +1,47 @@
+diff --git a/fri/src/two_adic_pcs.rs b/fri/src/two_adic_pcs.rs
+--- a/fri/src/two_adic_pcs.rs
++++ b/fri/src/two_adic_pcs.rs
+@@ -40,7 +40,7 @@
+ use tracing::{debug_span, instrument};
+ 
+ #[cfg(feature = "fs-inspection")]
+-use fs_vuln_detection::{InspectionMode, TaggedValue, TranscriptError};
++use fs_vuln_detection::{InspectionMode, TaggedValue, TranscriptError, TranscriptInspector};
+ #[cfg(feature = "fs-inspection")]
+ use p3_challenger::fs::inspection::InspectionContext;
+ #[cfg(feature = "fs-inspection")]
+@@ -319,11 +319,12 @@
+             .map(|factor| inspection.constant(factor))
+             .collect::<Result<_, _>>()?;
+ 
++        let inspector = inspection.inspector()?;
+         let mut current_beta = beta.clone();
+         for round in 0..log_arity {
+             values = values.chunks_exact(2).zip(&factors)
+                 .map(|(pair, factor)| {
+-                    fold_pair_with_inspection(&pair[0], &pair[1], &current_beta, factor)
++                    fold_pair_with_inspector(&pair[0], &pair[1], &current_beta, factor, inspector)
+                 })
+                 .collect::<Result<_, _>>()?;
+             if round + 1 < log_arity {
+@@ -344,6 +345,20 @@
+     let even = (lo + hi)?.map(|value| value.halve())?;
+     let odd = ((lo - hi)? * beta)? * halve_inv_power;
+     even + odd?
++}
++
++// retain each operation and its ownership form while borrowing the full matrix's inspector
++#[cfg(feature = "fs-inspection")]
++fn fold_pair_with_inspector<F: TwoAdicField, EF: ExtensionField<F>>(
++    lo: &TaggedValue<EF>,
++    hi: &TaggedValue<EF>,
++    beta: &TaggedValue<EF>,
++    halve_inv_power: &TaggedValue<F>,
++    inspector: &TranscriptInspector<()>
++) -> Result<TaggedValue<EF>, TranscriptError> {
++    let even = inspector.add_values(lo, hi)?.map_with_inspector(inspector, |value| value.halve())?;
++    let odd = inspector.mul_values(inspector.mul_values(inspector.sub_values(lo, hi)?, beta)?, halve_inv_power);
++    inspector.add_values(even, odd?)
+ }
+ 
+ #[cfg(feature = "fs-inspection")]

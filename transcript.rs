@@ -324,6 +324,21 @@ impl<T> TaggedValue<T> {
     }
 
     #[inline(always)]
+    fn binary_result_with_inspector<B, U, V>(
+        &self,
+        inspector: &TranscriptInspector<B>,
+        other: &TaggedValue<U>,
+        operation: fn(usize, usize) -> OriginOperation,
+        compute: impl FnOnce() -> Result<V, TranscriptError>
+    ) -> Result<(V, Option<usize>), TranscriptError> {
+        let Some(operation) = self.binary_operation(other, operation)? else {
+            return Ok((compute()?, None));
+        };
+        let (value, origin_id) = self.record_origin_with_inspector(inspector, operation, compute)?;
+        Ok((value, Some(origin_id)))
+    }
+
+    #[inline(always)]
     fn record_binary<U, V>(
         &self,
         other: &TaggedValue<U>,
@@ -916,6 +931,151 @@ impl_tagged_binary_operator!(Sub, sub, checked_sub);
 impl_tagged_binary_operator!(Mul, mul, checked_mul);
 
 
+// mirror operator ownership without adding another value wrapper or changing native operand drops
+macro_rules! impl_inspector_binary_operation {
+    ($dispatch:ident, $operator:ident, $checked_method:ident) => {
+        trait $dispatch<Rhs = Self> {
+            type Output;
+            fn apply<B>(
+                self,
+                inspector: &TranscriptInspector<B>,
+                other: Rhs
+            ) -> Result<TaggedValue<Self::Output>, TranscriptError>;
+        }
+
+        impl<Rhs: Borrow<TaggedValue>> $dispatch<Rhs> for TaggedValue {
+            type Output = Value;
+
+            #[inline(always)]
+            fn apply<B>(
+                self,
+                inspector: &TranscriptInspector<B>,
+                other: Rhs
+            ) -> Result<TaggedValue, TranscriptError> {
+                let (value, origin_id) = {
+                    let other = other.borrow();
+                    self.binary_result_with_inspector(inspector, other, OriginOperation::$operator, || {
+                        self.value.$checked_method(&other.value)
+                    })?
+                };
+                Ok(TaggedValue {
+                    value,
+                    transcript_id: self.transcript_id,
+                    origin_id,
+                    inspection: if origin_id.is_some() { self.inspection } else { Weak::new() }
+                })
+            }
+        }
+
+        impl<Rhs: Borrow<TaggedValue>> $dispatch<Rhs> for &TaggedValue {
+            type Output = Value;
+
+            #[inline(always)]
+            fn apply<B>(
+                self,
+                inspector: &TranscriptInspector<B>,
+                other: Rhs
+            ) -> Result<TaggedValue, TranscriptError> {
+                let other = other.borrow();
+                let (value, origin_id) = self.binary_result_with_inspector(
+                    inspector, other, OriginOperation::$operator, || {
+                        self.value.$checked_method(&other.value)
+                    }
+                )?;
+                Ok(self.tag_result(value, origin_id))
+            }
+        }
+
+        impl<T, U> $dispatch<TaggedValue<U>> for TaggedValue<T>
+        where T: Clone + std::ops::$operator<U>, U: Clone {
+            type Output = <T as std::ops::$operator<U>>::Output;
+
+            #[inline(always)]
+            fn apply<B>(
+                self,
+                inspector: &TranscriptInspector<B>,
+                other: TaggedValue<U>
+            ) -> Result<TaggedValue<Self::Output>, TranscriptError> {
+                let (value, origin_id) = self.binary_result_with_inspector(inspector, &other, OriginOperation::$operator, || {
+                    self.value.$checked_method(&other.value)
+                })?;
+                Ok(TaggedValue {
+                    value,
+                    transcript_id: self.transcript_id,
+                    origin_id,
+                    inspection: if origin_id.is_some() { self.inspection } else { Weak::new() }
+                })
+            }
+        }
+
+        impl<T, U> $dispatch<&TaggedValue<U>> for TaggedValue<T>
+        where T: Clone + std::ops::$operator<U>, U: Clone {
+            type Output = <T as std::ops::$operator<U>>::Output;
+
+            #[inline(always)]
+            fn apply<B>(
+                self,
+                inspector: &TranscriptInspector<B>,
+                other: &TaggedValue<U>
+            ) -> Result<TaggedValue<Self::Output>, TranscriptError> {
+                let (value, origin_id) = self.binary_result_with_inspector(inspector, other, OriginOperation::$operator, || {
+                    self.value.$checked_method(&other.value)
+                })?;
+                Ok(TaggedValue {
+                    value,
+                    transcript_id: self.transcript_id,
+                    origin_id,
+                    inspection: if origin_id.is_some() { self.inspection } else { Weak::new() }
+                })
+            }
+        }
+
+        impl<T, U> $dispatch<TaggedValue<U>> for &TaggedValue<T>
+        where T: Clone + std::ops::$operator<U>, U: Clone {
+            type Output = <T as std::ops::$operator<U>>::Output;
+
+            #[inline(always)]
+            fn apply<B>(
+                self,
+                inspector: &TranscriptInspector<B>,
+                other: TaggedValue<U>
+            ) -> Result<TaggedValue<Self::Output>, TranscriptError> {
+                let (value, origin_id) = self.binary_result_with_inspector(inspector, &other, OriginOperation::$operator, || {
+                    self.value.$checked_method(&other.value)
+                })?;
+                Ok(TaggedValue {
+                    value,
+                    transcript_id: self.transcript_id,
+                    origin_id,
+                    inspection: if origin_id.is_some() { other.inspection } else { Weak::new() }
+                })
+            }
+        }
+
+        impl<T, U> $dispatch<&TaggedValue<U>> for &TaggedValue<T>
+        where T: Clone + std::ops::$operator<U>, U: Clone {
+            type Output = <T as std::ops::$operator<U>>::Output;
+
+            #[inline(always)]
+            fn apply<B>(
+                self,
+                inspector: &TranscriptInspector<B>,
+                other: &TaggedValue<U>
+            ) -> Result<TaggedValue<Self::Output>, TranscriptError> {
+                let (value, origin_id) = self.binary_result_with_inspector(inspector, other, OriginOperation::$operator, || {
+                    self.value.$checked_method(&other.value)
+                })?;
+                Ok(self.tag_result(value, origin_id))
+            }
+        }
+    };
+}
+
+impl_inspector_binary_operation!(InspectorAdd, Add, checked_add);
+impl_inspector_binary_operation!(InspectorSub, Sub, checked_sub);
+impl_inspector_binary_operation!(InspectorMul, Mul, checked_mul);
+
+
 // operation kinds and inspection summaries belong to one inspector-owned journal
 #[derive(Debug, Clone, PartialEq, Eq)]
 enum OriginOperation {
@@ -1235,6 +1395,46 @@ impl TranscriptInspector {
 }
 
 impl<B> TranscriptInspector<B> {
+    /// add owned or borrowed tagged operands using this inspector as an optional access hint
+    /// preserve the corresponding operator's checks, origin edges and native clone and drop order
+    /// a different inspector falls back to the operands' own context without changing their provenance
+    #[allow(private_bounds)]
+    #[inline(always)]
+    pub fn add_values<L, R, T>(
+        &self,
+        left: L,
+        right: R
+    ) -> Result<TaggedValue<T>, TranscriptError>
+    where L: InspectorAdd<R, Output = T> {
+        InspectorAdd::apply(left, self, right)
+    }
+
+    /// subtract owned or borrowed tagged operands with the same checks and ownership as the operator
+    /// borrow this inspector only when it owns the operands' journal, otherwise use their own context
+    #[allow(private_bounds)]
+    #[inline(always)]
+    pub fn sub_values<L, R, T>(
+        &self,
+        left: L,
+        right: R
+    ) -> Result<TaggedValue<T>, TranscriptError>
+    where L: InspectorSub<R, Output = T> {
+        InspectorSub::apply(left, self, right)
+    }
+
+    /// multiply owned or borrowed tagged operands with the same checks and ownership as the operator
+    /// borrow this inspector only when it owns the operands' journal, otherwise use their own context
+    #[allow(private_bounds)]
+    #[inline(always)]
+    pub fn mul_values<L, R, T>(
+        &self,
+        left: L,
+        right: R
+    ) -> Result<TaggedValue<T>, TranscriptError>
+    where L: InspectorMul<R, Output = T> {
+        InspectorMul::apply(left, self, right)
+    }
+
     /// inspect an initialized native transcript without adding another domain separator
     pub fn with_backend(backend: B) -> Self {
         Self::with_backend_and_mode(backend, InspectionMode::Full)
@@ -1969,6 +2169,10 @@ mod journal_storage_tests;
 #[cfg(test)]
 #[path = "tests/support/origin_identity.rs"]
 mod origin_identity_tests;
+#[cfg(test)]
+#[path = "tests/support/fri_inspector_access.rs"]
+mod fri_inspector_access;
+
 #[cfg(test)]
 #[path = "tests/support/inspector_access.rs"]
 mod inspector_access;

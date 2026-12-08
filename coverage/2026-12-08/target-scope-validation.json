@@ -1,0 +1,144 @@
+{
+  "valid": true,
+  "library_packages": [
+    "p3-challenger",
+    "p3-fri",
+    "p3-uni-stark"
+  ],
+  "integration_targets": [
+    {
+      "package": "p3-uni-stark",
+      "name": "fib_air",
+      "kind": [
+        "test"
+      ]
+    },
+    {
+      "package": "p3-uni-stark",
+      "name": "grinding",
+      "kind": [
+        "test"
+      ]
+    },
+    {
+      "package": "p3-uni-stark",
+      "name": "mul_air",
+      "kind": [
+        "test"
+      ]
+    },
+    {
+      "package": "p3-uni-stark",
+      "name": "mul_fib_pair",
+      "kind": [
+        "test"
+      ]
+    },
+    {
+      "package": "p3-uni-stark",
+      "name": "no_next_row",
+      "kind": [
+        "test"
+      ]
+    },
+    {
+      "package": "p3-uni-stark",
+      "name": "periodic_air",
+      "kind": [
+        "test"
+      ]
+    },
+    {
+      "package": "p3-uni-stark",
+      "name": "periodic_column_shape",
+      "kind": [
+        "test"
+      ]
+    },
+    {
+      "package": "p3-uni-stark",
+      "name": "periodic_shape_agreement",
+      "kind": [
+        "test"
+      ]
+    },
+    {
+      "package": "p3-uni-stark",
+      "name": "preprocessed_next_row",
+      "kind": [
+        "test"
+      ]
+    },
+    {
+      "package": "p3-uni-stark",
+      "name": "preprocessed_no_next_row",
+      "kind": [
+        "test"
+      ]
+    },
+    {
+      "package": "p3-uni-stark",
+      "name": "rc_sub_builder",
+      "kind": [
+        "test"
+      ]
+    },
+    {
+      "package": "p3-uni-stark",
+      "name": "security_params",
+      "kind": [
+        "test"
+      ]
+    },
+    {
+      "package": "p3-uni-stark",
+      "name": "stir_fibonacci",
+      "kind": [
+        "test"
+      ]
+    },
+    {
+      "package": "p3-uni-stark",
+      "name": "transcript_binding",
+      "kind": [
+        "test"
+      ]
+    },
+    {
+      "package": "p3-fri",
+      "name": "disabled_inspection",
+      "kind": [
+        "test"
+      ]
+    },
+    {
+      "package": "p3-fri",
+      "name": "fri",
+      "kind": [
+        "test"
+      ]
+    },
+    {
+      "package": "p3-fri",
+      "name": "mixed_height_inspection",
+      "kind": [
+        "test"
+      ]
+    },
+    {
+      "package": "p3-fri",
+      "name": "pcs",
+      "kind": [
+        "test"
+      ]
+    },
+    {
+      "package": "p3-fri",
+      "name": "pcs_metadata",
+      "kind": [
+        "test"
+      ]
+    }
+  ],
+  "same_targets_as_2026_12_06": true
+}

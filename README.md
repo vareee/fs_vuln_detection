@@ -8,7 +8,7 @@ MVP on Python is stored on python_proto dir.
 
 The complete test matrix and saved coverage measurements are documented in
 [`TESTING.md`](TESTING.md), including the refreshed
-[core and serial/parallel Plonky3 report](coverage/2026-12-06/README.md).
+[core and serial/parallel Plonky3 report](coverage/2026-12-08/README.md).
 
 Trace-size and FRI-parameter scaling for Native, Full and Disabled, including
 serial and four-worker parallel time/heap measurements and figures, is recorded in
@@ -245,6 +245,15 @@ rules. Add/mul consume the right operand and move its service link. Ordinary
 operators and the shape of `TaggedValue` are unchanged. See
 [PCS inspector access](integrations/plonky3/PCS_INSPECTOR_ACCESS.md) for the direct
 integration, regression checks and measurements.
+
+For hot loops with mixed operand ownership, `inspector.add_values(left, right)`,
+`sub_values` and `mul_values` accept the same owned or borrowed tagged operands
+as the corresponding operators. They borrow the matching journal owner and
+preserve each operator's native clone/drop order and service-link transfer.
+The inspector is only an access hint; a different owner uses the original
+operand context. These methods do not register transcript elements, merge
+operations or relax checks. Existing operators and PCS methods are unchanged.
+See [FRI inspector access](integrations/plonky3/FRI_INSPECTOR_ACCESS.md).
 
 `value.map(|x| ...)` preserves a unary conversion's origin; `left.zip_map(&right,
 |x, y| ...)` checks and records a binary native operation. These closures must

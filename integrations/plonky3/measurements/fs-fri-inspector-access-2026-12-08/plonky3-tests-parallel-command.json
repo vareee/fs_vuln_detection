@@ -1,0 +1,34 @@
+{
+  "scope": "plonky3-tests-parallel",
+  "command": [
+    "cargo",
+    "test",
+    "--release",
+    "--offline",
+    "--locked",
+    "--target",
+    "x86_64-unknown-linux-gnu",
+    "-p",
+    "p3-challenger",
+    "-p",
+    "p3-fri",
+    "-p",
+    "p3-uni-stark",
+    "--features",
+    "fs-inspection,test-utils,parallel",
+    "--",
+    "--test-threads=1"
+  ],
+  "cwd": "/home/vare/Documents/ChatGPT/Fiat-Shamir/fri-inspector-access-2026-12-08/after/plonky3",
+  "started_ns": 1796682383024007315,
+  "environment": {
+    "CARGO_TARGET_DIR": "/home/vare/Documents/ChatGPT/Fiat-Shamir/fri-inspector-access-2026-12-08/targets/parallel",
+    "RUSTFLAGS": "-C target-cpu=native",
+    "RAYON_NUM_THREADS": "4",
+    "FS_INSPECTION_EXPECT_PARALLEL": "1",
+    "FS_INSPECTION_LARGE_CASE": "1"
+  },
+  "finished_ns": 1796682759712038470,
+  "exit_code": 0,
+  "log_sha256": "097432fde157f13079c8b879f3febefc719f590635bf738b1162ea086a2a63d5"
+}

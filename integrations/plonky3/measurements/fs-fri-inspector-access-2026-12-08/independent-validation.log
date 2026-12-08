@@ -1,0 +1,3 @@
+{"valid": true, "scopes": {"pilot": {"processes": 16, "pairs": 8, "windows": 160, "cases": 2}, "main": {"processes": 192, "pairs": 96, "windows": 1536, "cases": 24}, "heap": {"processes": 24, "pairs": 12, "windows": 24, "cases": 4}, "fold": {"processes": 24, "pairs": 12, "windows": 1920, "cases": 3}, "confirm": {"processes": 48, "pairs": 24, "windows": 768, "cases": 3}}, "proof_shapes": 10, "outliers": 83}
+{"full_reference_matrix": "serial", "cases": 6, "median_reduction_percent": 1.8960754536092361, "min_reduction_percent": 1.0141646153393413, "max_reduction_percent": 5.954632508350621}
+{"full_reference_matrix": "parallel", "cases": 6, "median_reduction_percent": 4.234088577450357, "min_reduction_percent": 2.5713520552473446, "max_reduction_percent": 5.344443238510377}

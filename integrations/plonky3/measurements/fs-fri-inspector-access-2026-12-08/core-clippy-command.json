@@ -1,0 +1,21 @@
+{
+  "scope": "core-clippy",
+  "command": [
+    "cargo",
+    "clippy",
+    "--all-targets",
+    "--offline",
+    "--locked",
+    "--",
+    "-D",
+    "warnings"
+  ],
+  "cwd": "/home/vare/Documents/ChatGPT/Fiat-Shamir/fri-inspector-access-2026-12-08/after/nir",
+  "started_ns": 1796682307970107776,
+  "environment": {
+    "CARGO_TARGET_DIR": "/home/vare/Documents/ChatGPT/Fiat-Shamir/fri-inspector-access-2026-12-08/targets/core-check"
+  },
+  "finished_ns": 1796682315423787095,
+  "exit_code": 0,
+  "log_sha256": "32864726ab9b1992d417d59e88cbc3247cbc274a59a62a3c1ba6ab1279c12876"
+}

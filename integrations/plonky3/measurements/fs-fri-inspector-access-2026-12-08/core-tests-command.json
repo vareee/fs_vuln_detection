@@ -1,0 +1,17 @@
+{
+  "scope": "core-tests",
+  "command": [
+    "cargo",
+    "test",
+    "--offline",
+    "--locked"
+  ],
+  "cwd": "/home/vare/Documents/ChatGPT/Fiat-Shamir/fri-inspector-access-2026-12-08/after/nir",
+  "started_ns": 1796682305261114753,
+  "environment": {
+    "CARGO_TARGET_DIR": "/home/vare/Documents/ChatGPT/Fiat-Shamir/fri-inspector-access-2026-12-08/targets/core-check"
+  },
+  "finished_ns": 1796682307915362765,
+  "exit_code": 0,
+  "log_sha256": "6ba6780a7bf5468a6005a2956b9f3b23a5031cf09811bd75c504134ee6103cad"
+}

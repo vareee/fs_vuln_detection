@@ -1,0 +1,9 @@
+{
+  "valid": true,
+  "processes": 24,
+  "paired_processes": 12,
+  "mode_windows": 1920,
+  "source": "ordinary public fold_matrix_with_inspection; local input origins; native numeric reference asserted each call",
+  "no_overlapping_processes": true,
+  "manifest_sha256": "11cd640831e95c55b5ef2424ee262726d525e56d5b3e86dee5af9921e2eb34c0"
+}

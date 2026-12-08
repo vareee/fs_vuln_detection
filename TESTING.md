@@ -38,14 +38,14 @@ component.
 
 ## Coverage targets
 
-The current measurement is from 2026-12-06, after removing the rejected one-entry
-cache and retaining the accepted owned-Weak and label-table optimizations.
+The current measurement is from 2026-12-08, after the accepted PCS and FRI
+borrowed-inspector optimizations. This refresh changes no runtime source or tests.
 
 | Scope | Target | Measured | Status |
 | --- | ---: | ---: | --- |
-| Core mechanism file `transcript.rs` | 90% | 97.61% | reached |
+| Core mechanism file `transcript.rs` | 90% | 97.82% | reached |
 | Scalar backend in `transcript_backend.rs` | 90% | 100.00% | reached |
-| Default project report | 75% | 88.94% | reached |
+| Default project report | 75% | 89.73% | reached |
 
 The run uses Rust 1.95.0, LLVM 22.1.2 and `cargo-llvm-cov` 0.9.0 with a fresh
 isolated target. `cargo llvm-cov --offline --locked --no-report --all-targets`
@@ -54,12 +54,12 @@ line target.
 
 | File | Regions | Functions | Lines | Covered / total lines |
 | --- | ---: | ---: | ---: | ---: |
-| `transcript.rs` | 97.03% | 98.25% | 97.61% | 2323 / 2380 |
+| `transcript.rs` | 97.24% | 98.44% | 97.82% | 2559 / 2616 |
 | `transcript_backend.rs` | 100.00% | 100.00% | 100.00% | 66 / 66 |
 | `weak_bulletproofs.rs` | 45.25% | 35.59% | 50.00% | 145 / 290 |
 | `weak_shnorr.rs` | 68.27% | 15.31% | 63.37% | 192 / 303 |
 | `main.rs` | 0.00% | 0.00% | 0.00% | 0 / 26 |
-| Total | 85.99% | 67.94% | 88.94% | 2726 / 3065 |
+| Total | 86.64% | 70.07% | 89.73% | 2962 / 3301 |
 
 These are LLVM file-level totals, including inline tests in `transcript.rs`.
 Separate `tests/`, `benches/` and `examples/` files are excluded from the default
@@ -68,33 +68,34 @@ function is not executed, and the negative Bulletproof example stops at its
 first violation. Branch and MC/DC coverage were not collected; zero branch
 counters do not mean 100% branch coverage.
 
-The current core suite passes **225 tests**: 222 runtime tests (108 unit and
-114 integration) and three separately run compile-fail doctests. Clippy
+The current core suite passes **241 tests**: 238 runtime tests (124 unit and
+114 integration) and 3 separately run compile-fail doctests. Clippy
 all-targets passes with `-D warnings`. The 40 Criterion smoke cases in the
 coverage command are not extra Rust tests or timing measurements. The six
 historical Python/Rust comparisons were not rerun by this coverage command.
 
-The mechanism/backend subtotal is 2389/2446 mapped lines (97.67%). The
-[current coverage report](coverage/2026-12-06/README.md) retains exact totals,
+The mechanism/backend subtotal is 2625 / 2682 (97.87%) mapped lines.
+The [current coverage report](coverage/2026-12-08/README.md) retains exact totals,
 compressed raw exports, commands, source hashes and independent checks.
-The full affected Plonky3 scope passes 551 tests
-in serial and 551 in parallel, with
-5 ignored per build. It includes the challenger,
-FRI and uni-STARK packages; earlier 330-test runs used a narrower package scope.
-The serial/parallel results are repeated executions, not a sum of unique tests.
+The complete challenger/FRI/uni-STARK scope passes 551 tests in serial and
+551 in parallel, with 5 ignored per build. These debug coverage totals differ
+from the preceding 550-test release validation by two debug-only tests and one
+release-only test. Serial/parallel results are repeated executions, not a sum
+of unique tests; native-only Circle/STIR tests do not extend inspection support.
 
-The [2026-12-04](coverage/2026-12-04/README.md),
+The [2026-12-06](coverage/2026-12-06/README.md),
+[2026-12-04](coverage/2026-12-04/README.md),
 [2026-12-01](coverage/2026-12-01/core/summary.json) and initial snapshots remain
 historical. Their percentages and counts are not relabelled as current.
-The old cache candidate's 236-test result is also historical and is excluded
-from the accepted suite.
+The rejected cache candidate's 236-test result is excluded from the accepted suite.
 
-`test_native_callback_poisoning` retains a useful general failure case after
+The existing `test_native_callback_poisoning` regression remains active after
 removing the cache-only tests. A native callback poisons the journal lock;
-registration then returns `InspectionStatePoisoned`. The callback runs once,
-and the journal and transcript bytes remain unchanged. The previously unexecuted
-second-lock error region is now exercised, although its line was already
-covered by the successful path. No production hook was introduced for this test.
+registration returns `InspectionStatePoisoned`. The callback runs once, and the
+journal and transcript bytes remain unchanged. The
+[new-API audit](coverage/2026-12-08/validation/core-new-api-audit.json) examines
+borrowed-inspector PCS/FRI methods, ownership forms and error regions. A covered
+line does not mean every return path on that line executed.
 
 The historical cross-round example intentionally differs: Python rejects an
 early value with a later challenge, while Rust accepts it. The comparison script
@@ -875,7 +876,7 @@ are reported separately. These file-level figures include native code and inline
 tests; they are neither production-only coverage nor a security guarantee.
 No branch coverage was collected. The historical 2026-12-04 core figures are
 preserved in that report; the current table at the start of this document uses
-the separate 2026-12-06 run.
+the separate 2026-12-08 run.
 
 Patch `0015-parallel-transcript-tests.patch` fixes only two unit-test expectations
 about independent nonzero-PoW runs. Each run still checks prover/verifier replay;
@@ -1182,3 +1183,31 @@ prefixes, foreign/expired contexts, Disabled mode, reentrancy, panic/poisoning a
 native clone/drop order. It also checks temporary strong-reference counts.
 The full core and serial/parallel Plonky3 results are recorded in
 [integrations/plonky3/PCS_INSPECTOR_ACCESS.md](integrations/plonky3/PCS_INSPECTOR_ACCESS.md).
+
+## FRI inspector access
+
+`tests/support/fri_inspector_access.rs` compares the six separate fold operations
+with ordinary arithmetic, including complete histories across a journal block
+boundary, all native and legacy ownership forms, exact error prefixes, expired
+owners, callback reentrancy, panic/poisoning and native clone/drop order.
+The experiment changes only Full matrix folding; Disabled and verifier row
+folding keep their original path. Existing full-cycle and negative Plonky3 tests
+remain active. See [the FRI report](integrations/plonky3/FRI_INSPECTOR_ACCESS.md)
+for current test results, paired fold/prove measurements and their limitations.
+Earlier LLVM coverage percentages are not updated by this experiment.
+
+
+## Coverage after PCS and FRI inspector access (2026-12-08)
+
+The [new snapshot](coverage/2026-12-08/README.md) reruns the existing core tests and
+all nineteen integration targets plus three Plonky3 libraries after patches
+0020 and 0021. Serial and four-worker parallel profiles remain separate. Selected
+Plonky3 file coverage is 5454 / 5727 (95.23%) in serial and
+5454 / 5727 (95.23%) in parallel. Supplemental transcript
+files are reported separately. Source hashes bind the measurements to the local
+working trees, including the accepted uncommitted FRI changes.
+
+No new runtime code, tests or performance measurements are introduced by this
+coverage refresh. Earlier measurement reports retain their original scope and
+results. The raw coverage exports, per-target logs and independent validation
+record exactly what ran and the limits of these file-level percentages.

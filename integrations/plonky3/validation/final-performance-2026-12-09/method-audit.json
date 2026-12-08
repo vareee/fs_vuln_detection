@@ -1,0 +1,129 @@
+{
+  "valid": true,
+  "kind": "static measurement-method continuity and optional completed-matrix source audit",
+  "historical_audit_sha256": "529560c43215800d98190fd3f062ea9bb1ccdf73951903059ea913fe094e774d",
+  "historical_source_manifest_sha256": "0a6282705579b181204041747044ff3defce715acfea591c8d4925d6189dec27",
+  "measurement_source_sha256": {
+    "plonky3/uni-stark/benches/inspection_time.rs": "78360b3e0a9c527b9f424a3b435271614b0090744278708abca1223c0a3b1dff",
+    "plonky3/uni-stark/benches/inspection_memory.rs": "271aa8665a9b72f76e20b4405c0a6ea37be93f9942c0470173139c4677c74256",
+    "plonky3/uni-stark/benches/inspection/common.rs": "26ba5a63b0d07ee86102d980a02fd2d4d89edbe9df3ce57aaec8946f110c4f64",
+    "plonky3/uni-stark/benches/inspection/fixtures.rs": "5e1f9e309f8ebf6acf0f2d5bdd48b04b0669b0411e4f21d42cb419436ae62692",
+    "plonky3/uni-stark/benches/inspection/memory.rs": "cbbe70f96f23138b88e0b0ab103f0dd1402fc2fbae3b4bf034c7e6186ecdfb7d",
+    "plonky3/uni-stark/benches/inspection/check_memory.rs": "7abc06bf23cec5b155cff33316707f09f07c74e7bfb94fce9631dc373a3fe92a",
+    "plonky3/uni-stark/scripts/measure_inspection.py": "ddb7c4577f3f3538572f2a895222ac55be59d6b7cfb443397c3bb277100db64d",
+    "plonky3/uni-stark/scripts/test_measure_inspection.py": "6b87abad67583c9b43759e983fdb7452a1141afb170237fe87edb348b1fcb697"
+  },
+  "all_eight_measurement_sources_identical_to_audited_baseline": true,
+  "cpu_topology": {
+    "0": {
+      "topology/core_id": "0",
+      "topology/physical_package_id": "0",
+      "topology/thread_siblings_list": "0",
+      "acpi_cppc/highest_perf": "87"
+    },
+    "1": {
+      "topology/core_id": "4",
+      "topology/physical_package_id": "0",
+      "topology/thread_siblings_list": "1",
+      "acpi_cppc/highest_perf": "87"
+    },
+    "2": {
+      "topology/core_id": "16",
+      "topology/physical_package_id": "0",
+      "topology/thread_siblings_list": "2",
+      "acpi_cppc/highest_perf": "87"
+    },
+    "3": {
+      "topology/core_id": "20",
+      "topology/physical_package_id": "0",
+      "topology/thread_siblings_list": "3",
+      "acpi_cppc/highest_perf": "87"
+    }
+  },
+  "fresh_scopes": {
+    "serial/size_arity": {
+      "source_manifest_sha256": "7ea9e208c30c395820ff99de67f0ce25d3fa4ce25509d516c331ee5e85ee868a",
+      "environment_sha256": "9a24b7fc43445dbd6d7b29c1077d69904a0226e0f2b1da102e1547ab26834161",
+      "executables_sha256": {
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/final-performance-2026-12-09/builds/serial/final/inspection_time": "fedf96a9e88d13f21bcddcff25417a92c0db7d21914dade40f1cf29263e691bb",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/final-performance-2026-12-09/builds/serial/final/inspection_memory": "3fb9b5e0dab1ef5ed1f50ebd32c24d11a6cfad259d5eaa212752ab6f04f46b7e"
+      }
+    },
+    "serial/blowup": {
+      "source_manifest_sha256": "7ea9e208c30c395820ff99de67f0ce25d3fa4ce25509d516c331ee5e85ee868a",
+      "environment_sha256": "a199e2fda071070684773d0e713faf628a1ad59a2c5c9e7a589a34d7c9809f6d",
+      "executables_sha256": {
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/final-performance-2026-12-09/builds/serial/final/inspection_time": "fedf96a9e88d13f21bcddcff25417a92c0db7d21914dade40f1cf29263e691bb",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/final-performance-2026-12-09/builds/serial/final/inspection_memory": "3fb9b5e0dab1ef5ed1f50ebd32c24d11a6cfad259d5eaa212752ab6f04f46b7e"
+      }
+    },
+    "serial/final_poly": {
+      "source_manifest_sha256": "7ea9e208c30c395820ff99de67f0ce25d3fa4ce25509d516c331ee5e85ee868a",
+      "environment_sha256": "e38c3a5cc0f32ddc36c8783c9e5ea056696f7e7243b0ea492b9b8d8fdbbf786f",
+      "executables_sha256": {
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/final-performance-2026-12-09/builds/serial/final/inspection_time": "fedf96a9e88d13f21bcddcff25417a92c0db7d21914dade40f1cf29263e691bb",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/final-performance-2026-12-09/builds/serial/final/inspection_memory": "3fb9b5e0dab1ef5ed1f50ebd32c24d11a6cfad259d5eaa212752ab6f04f46b7e"
+      }
+    },
+    "serial/queries": {
+      "source_manifest_sha256": "7ea9e208c30c395820ff99de67f0ce25d3fa4ce25509d516c331ee5e85ee868a",
+      "environment_sha256": "37c0ed5bdb4e881266cddb258f3a36840109729575aa83b650a470995cbab1dc",
+      "executables_sha256": {
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/final-performance-2026-12-09/builds/serial/final/inspection_time": "fedf96a9e88d13f21bcddcff25417a92c0db7d21914dade40f1cf29263e691bb",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/final-performance-2026-12-09/builds/serial/final/inspection_memory": "3fb9b5e0dab1ef5ed1f50ebd32c24d11a6cfad259d5eaa212752ab6f04f46b7e"
+      }
+    },
+    "parallel/size_arity": {
+      "source_manifest_sha256": "7ea9e208c30c395820ff99de67f0ce25d3fa4ce25509d516c331ee5e85ee868a",
+      "environment_sha256": "28291314ec8c7c3e19647c6bf5b58097d49a7f3ea992592f5a7a3c0e65248723",
+      "executables_sha256": {
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/final-performance-2026-12-09/builds/parallel/final/inspection_time": "a273cf986b8719376410af0c3d3edf02aea58d6cebb5b4f040b603757989f0a5",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/final-performance-2026-12-09/builds/parallel/final/inspection_memory": "040a3c069a71f40cb14bb769f4e3d0c4c303cc3c6cdff8b3a11d61fe34f3b694"
+      }
+    },
+    "parallel/blowup": {
+      "source_manifest_sha256": "7ea9e208c30c395820ff99de67f0ce25d3fa4ce25509d516c331ee5e85ee868a",
+      "environment_sha256": "3c6e8877f44402fd0d4649f451ada2643f5280802096ffb4cac211caf8b63fd6",
+      "executables_sha256": {
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/final-performance-2026-12-09/builds/parallel/final/inspection_time": "a273cf986b8719376410af0c3d3edf02aea58d6cebb5b4f040b603757989f0a5",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/final-performance-2026-12-09/builds/parallel/final/inspection_memory": "040a3c069a71f40cb14bb769f4e3d0c4c303cc3c6cdff8b3a11d61fe34f3b694"
+      }
+    },
+    "parallel/final_poly": {
+      "source_manifest_sha256": "7ea9e208c30c395820ff99de67f0ce25d3fa4ce25509d516c331ee5e85ee868a",
+      "environment_sha256": "bb1bf31431f93341260bb9aa551d99e61f53f1b0442110889529fd099071426a",
+      "executables_sha256": {
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/final-performance-2026-12-09/builds/parallel/final/inspection_time": "a273cf986b8719376410af0c3d3edf02aea58d6cebb5b4f040b603757989f0a5",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/final-performance-2026-12-09/builds/parallel/final/inspection_memory": "040a3c069a71f40cb14bb769f4e3d0c4c303cc3c6cdff8b3a11d61fe34f3b694"
+      }
+    },
+    "parallel/queries": {
+      "source_manifest_sha256": "7ea9e208c30c395820ff99de67f0ce25d3fa4ce25509d516c331ee5e85ee868a",
+      "environment_sha256": "44b3840f64bc3d44b95ac6db9de858ca9e2b3a6786e1bf528fdb7ef41676c5a4",
+      "executables_sha256": {
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/final-performance-2026-12-09/builds/parallel/final/inspection_time": "a273cf986b8719376410af0c3d3edf02aea58d6cebb5b4f040b603757989f0a5",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/final-performance-2026-12-09/builds/parallel/final/inspection_memory": "040a3c069a71f40cb14bb769f4e3d0c4c303cc3c6cdff8b3a11d61fe34f3b694"
+      }
+    }
+  },
+  "semantics": {
+    "time_window": "prove or verify and internal cleanup; setup, trace clone, output serialization/verification and returned proof drop excluded",
+    "heap": "requested live Rust allocations with baseline-relative peak, not RSS, stack or allocator arenas",
+    "native": "inspection unset in same patched release executable within each backend",
+    "proof_controls": "every produced proof byte-compared with native reference and verified; reference Keccak digest emitted outside windows",
+    "worker_warmup": "all Rayon workers visited before reference setup and phase measurement; three phase warmups separately"
+  },
+  "fresh_dynamic_checks_required_separately": [
+    "collector unit tests",
+    "counting allocator self-check",
+    "release serial and parallel smoke runs with exact runtime backend and worker count",
+    "complete independent dataset validation of commands, samples, fingerprints, quantiles, ratios and non-overlapping windows"
+  ],
+  "limits": [
+    "historical dynamic test results are not fresh test results",
+    "only Fibonacci and one-column current-row preprocessing are benchmarked",
+    "zero PoW and fixed seed are performance fixtures, not production parameters",
+    "distinct dates are not a controlled causal experiment for individual optimizations",
+    "parallel scheduling, thermal state and unrelated system activity can affect results"
+  ]
+}

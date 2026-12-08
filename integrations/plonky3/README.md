@@ -24,7 +24,8 @@ measurement harness and recorded results.
 - `prepare.py`: applies the series to an existing clean checkout at the pinned revision
 - `Cargo.lock.snapshot`: the saved workspace lockfile used with the integration
 - [PERFORMANCE.md](PERFORMANCE.md): measurement scope, method, results and reproduction commands
-- [PARALLEL_PERFORMANCE.md](PARALLEL_PERFORMANCE.md): current Native/Full/Disabled time and heap scaling in serial and four-worker parallel builds
+- [FINAL_PERFORMANCE.md](FINAL_PERFORMANCE.md): complete current Native/Full/Disabled prove/verify time and heap matrix after PCS/FRI inspector-access optimizations
+- [PARALLEL_PERFORMANCE.md](PARALLEL_PERFORMANCE.md): historical serial/parallel time and heap matrix after patch 0019
 - [PCS_PERFORMANCE.md](PCS_PERFORMANCE.md): historical serial measurements after adding PCS arithmetic tracking
 - [PCS_INSPECTOR_ACCESS.md](PCS_INSPECTOR_ACCESS.md): borrowed inspector access in PCS with preserved history and paired Full prove measurements
 - [FRI_INSPECTOR_ACCESS.md](FRI_INSPECTOR_ACCESS.md): borrowed inspector access in Full matrix folding, with exact history and paired isolated/full-prove measurements
@@ -281,15 +282,15 @@ path in the same feature-enabled build.
 
 ## Repeat the measurements
 
-The current [performance report](PARALLEL_PERFORMANCE.md) covers 1,296 matched
-serial/parallel cases after the accepted Weak-transfer and label-table
-optimizations and removal of the rejected cache. It retains 38,880 timings and
+The current [performance report](FINAL_PERFORMANCE.md) covers 1,296 matched
+serial/parallel cases on core `3c3751e` and the complete 0001–0022 integration,
+including the accepted PCS and FRI inspector-access optimizations. It retains 38,880 timings and
 3,888 heap samples for BabyBear, Goldilocks and KoalaBear, Fibonacci/current-row
 preprocessing, prove/verify and Native/Full/Disabled. The four sweeps vary trace
 size, maximum FRI arity, blowup, final polynomial length and query count.
 
-The helper restores `uni-stark/PARALLEL_PERFORMANCE.md` and the archived dataset
-under `uni-stark/measurements/fs-parallel-scaling-2026-12-06/`, together with the
+The helper restores `uni-stark/FINAL_PERFORMANCE.md` and the archived dataset
+under `uni-stark/measurements/fs-final-performance-2026-12-09/`, together with the
 unchanged historical reports/data. Follow the report's commands to build the
 separate serial and parallel `inspection_time`/`inspection_memory` executables.
 The collector validates the compiled backend and actual worker count; this run
@@ -298,7 +299,7 @@ before the measured phase. The metric is additional peak requested Rust heap,
 not RSS. Multicolumn next-row preprocessing remains a correctness fixture rather
 than part of this performance matrix.
 
-The [dataset README](measurements/fs-parallel-scaling-2026-12-06/README.md)
+The [dataset README](measurements/fs-final-performance-2026-12-09/README.md)
 explains how to restore all raw rows and process evidence from the compressed
 archives and recompute the statistics without running the protocol. Original
 commands, absolute paths and source/executable hashes remain as provenance.
@@ -306,7 +307,7 @@ Rebuilds at different paths may have different source hashes; use new output
 directories and retain their environment metadata. Earlier
 [post-PCS](PCS_PERFORMANCE.md) and [scaling](SCALING.md) results remain historical.
 Performance runs do not refresh the full-suite counts or LLVM percentages in the
-[2026-12-06 coverage report](../../coverage/2026-12-06/README.md).
+[2026-12-09 coverage report](../../coverage/2026-12-09/README.md).
 
 Cost attribution, owned-Weak transfer, label-table optimization, cache rejection,
 coverage refresh and the broader serial/parallel measurement matrix are complete.

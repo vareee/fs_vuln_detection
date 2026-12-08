@@ -1311,3 +1311,30 @@ both correctness and LLVM coverage, superseding the earlier need to combine
 551-test coverage results with a separate targeted 315-test validation. Those
 historical artifacts are preserved. No new Rust test or runtime code is added
 by this refresh; the existing four regressions run as part of the full suite.
+
+
+## Final performance matrix after PCS/FRI optimizations (2026-12-09)
+
+The [final performance report](integrations/plonky3/FINAL_PERFORMANCE.md) and
+[dataset](integrations/plonky3/measurements/fs-final-performance-2026-12-09/README.md)
+refresh the complete 1,296-case matrix on core `3c3751e` and Plonky3 patches
+0001–0022. Native, Full and Disabled cover prove/verify, serial and four-worker
+parallel execution, three fields, Fibonacci and one-column current-row
+preprocessing. Four sweeps vary trace size, FRI arity, blowup, final length and queries.
+
+The 7,776 accepted processes retain 38,880 timing samples and 3,888 heap samples.
+Independent validation reconstructs samples from process output, recomputes
+statistics, checks identical source manifests and verifies 108 workload-specific
+proof fingerprints across modes, phases, probes and backends. Timing and heap use
+separate release executables, with worker initialization and phase warmup outside
+the measured windows. Heap is requested live Rust memory, not RSS.
+
+Fresh auxiliary checks include 12 collector tests, 10 allocator self-check runs
+and 148 preliminary probe processes. They are separate from Rust suite totals and
+accepted performance samples. Archive hashes and an unpacked-data revalidation
+protect the saved evidence. Historical data and individual PCS/FRI before/after
+experiments remain separate; date-to-date differences alone are not causal evidence.
+
+No protocol arithmetic, checking rules, journal representation or Rust source was
+changed for this refresh. `prepare.py` additionally installs the new report.
+This measurement task does not refresh or add to LLVM coverage or Rust test totals.

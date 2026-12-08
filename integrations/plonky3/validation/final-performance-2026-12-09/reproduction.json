@@ -1,0 +1,19 @@
+{
+  "valid": true,
+  "patches": 22,
+  "checked_plonky3_rust_and_cargo_files": 1032,
+  "normalized_dependency_paths": [
+    "challenger/Cargo.toml",
+    "fri/Cargo.toml",
+    "uni-stark/Cargo.toml"
+  ],
+  "dataset_files_identical": 267,
+  "final_report_installed": true,
+  "source_repository_heads_unchanged": true,
+  "commands": [
+    "git clone --shared --no-checkout /home/vare/projets/plonky3-fs-inspection reproduction",
+    "git -C reproduction checkout --detach a21e3ed42905040ad49c519e402f018381c12d0c",
+    "python3 /home/vare/projets/nir/integrations/plonky3/prepare.py reproduction"
+  ],
+  "original_plonky3_all_files_unchanged": true
+}

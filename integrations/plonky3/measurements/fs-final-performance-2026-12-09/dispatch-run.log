@@ -1,0 +1,145 @@
+starting job-000 serial size_arity pair 0
+completed job-000 108 elapsed 37.56
+starting job-001 parallel size_arity pair 0
+completed job-001 108 elapsed 21.21
+starting job-002 parallel size_arity pair 1
+completed job-002 216 elapsed 25.66
+starting job-003 serial size_arity pair 1
+completed job-003 216 elapsed 43.07
+starting job-004 serial size_arity pair 2
+completed job-004 324 elapsed 32.11
+starting job-005 parallel size_arity pair 2
+completed job-005 324 elapsed 20.82
+starting job-006 parallel size_arity pair 3
+completed job-006 432 elapsed 17.02
+starting job-007 serial size_arity pair 3
+completed job-007 432 elapsed 32.61
+starting job-008 serial size_arity pair 4
+completed job-008 540 elapsed 36.84
+starting job-009 parallel size_arity pair 4
+completed job-009 540 elapsed 22.07
+starting job-010 parallel size_arity pair 5
+completed job-010 648 elapsed 30.75
+starting job-011 serial size_arity pair 5
+completed job-011 648 elapsed 50.45
+starting job-012 serial size_arity pair 6
+completed job-012 756 elapsed 21.18
+starting job-013 parallel size_arity pair 6
+completed job-013 756 elapsed 12.51
+starting job-014 parallel size_arity pair 7
+completed job-014 864 elapsed 21.05
+starting job-015 serial size_arity pair 7
+completed job-015 864 elapsed 48.97
+starting job-016 serial size_arity pair 8
+completed job-016 972 elapsed 30.57
+starting job-017 parallel size_arity pair 8
+completed job-017 972 elapsed 18.69
+starting job-018 parallel size_arity pair 9
+completed job-018 1080 elapsed 21.03
+starting job-019 serial size_arity pair 9
+completed job-019 1080 elapsed 36.89
+starting job-020 serial size_arity pair 10
+completed job-020 1188 elapsed 44.27
+starting job-021 parallel size_arity pair 10
+completed job-021 1188 elapsed 24.01
+starting job-022 parallel size_arity pair 11
+completed job-022 1296 elapsed 20.07
+starting job-023 serial size_arity pair 11
+completed job-023 1296 elapsed 32.08
+starting job-024 serial size_arity pair 12
+completed job-024 1404 elapsed 11.43
+starting job-025 parallel size_arity pair 12
+completed job-025 1404 elapsed 8.44
+starting job-026 parallel size_arity pair 13
+completed job-026 1512 elapsed 9.89
+starting job-027 serial size_arity pair 13
+completed job-027 1512 elapsed 15.86
+starting job-028 serial size_arity pair 14
+completed job-028 1620 elapsed 19.29
+starting job-029 parallel size_arity pair 14
+completed job-029 1620 elapsed 11.53
+starting job-030 parallel size_arity pair 15
+completed job-030 1728 elapsed 10.14
+starting job-031 serial size_arity pair 15
+completed job-031 1728 elapsed 17.11
+starting job-032 serial size_arity pair 16
+completed job-032 1836 elapsed 22.95
+starting job-033 parallel size_arity pair 16
+completed job-033 1836 elapsed 11.49
+starting job-034 parallel size_arity pair 17
+completed job-034 1944 elapsed 9.36
+starting job-035 serial size_arity pair 17
+completed job-035 1944 elapsed 12.43
+starting job-036 serial size_arity pair 18
+completed job-036 2052 elapsed 13.93
+starting job-037 parallel size_arity pair 18
+completed job-037 2052 elapsed 8.96
+starting job-038 parallel size_arity pair 19
+completed job-038 2160 elapsed 10.62
+starting job-039 serial size_arity pair 19
+completed job-039 2160 elapsed 17.27
+starting job-040 serial size_arity pair 20
+completed job-040 2268 elapsed 18.08
+starting job-041 parallel size_arity pair 20
+completed job-041 2268 elapsed 9.63
+starting job-042 parallel size_arity pair 21
+completed job-042 2376 elapsed 11.32
+starting job-043 serial size_arity pair 21
+completed job-043 2376 elapsed 19.32
+starting job-044 serial size_arity pair 22
+completed job-044 2484 elapsed 15.56
+starting job-045 parallel size_arity pair 22
+completed job-045 2484 elapsed 10.31
+starting job-046 parallel size_arity pair 23
+completed job-046 2592 elapsed 9.56
+starting job-047 serial size_arity pair 23
+completed job-047 2592 elapsed 16.72
+starting job-048 serial blowup pair 0
+completed job-048 108 elapsed 39.24
+starting job-049 parallel blowup pair 0
+completed job-049 108 elapsed 22.13
+starting job-050 parallel blowup pair 1
+completed job-050 216 elapsed 20.17
+starting job-051 serial blowup pair 1
+completed job-051 216 elapsed 36.82
+starting job-052 serial blowup pair 2
+completed job-052 324 elapsed 17.36
+starting job-053 parallel blowup pair 2
+completed job-053 324 elapsed 10.98
+starting job-054 parallel blowup pair 3
+completed job-054 432 elapsed 9.18
+starting job-055 serial blowup pair 3
+completed job-055 432 elapsed 15.42
+starting job-056 serial final_poly pair 0
+completed job-056 108 elapsed 30.94
+starting job-057 parallel final_poly pair 0
+completed job-057 108 elapsed 18.78
+starting job-058 parallel final_poly pair 1
+completed job-058 216 elapsed 16.83
+starting job-059 serial final_poly pair 1
+completed job-059 216 elapsed 27.54
+starting job-060 serial final_poly pair 2
+completed job-060 324 elapsed 13.57
+starting job-061 parallel final_poly pair 2
+completed job-061 324 elapsed 8.78
+starting job-062 parallel final_poly pair 3
+completed job-062 432 elapsed 8.68
+starting job-063 serial final_poly pair 3
+completed job-063 432 elapsed 13.15
+starting job-064 serial queries pair 0
+completed job-064 108 elapsed 32.55
+starting job-065 parallel queries pair 0
+completed job-065 108 elapsed 19.45
+starting job-066 parallel queries pair 1
+completed job-066 216 elapsed 17.53
+starting job-067 serial queries pair 1
+completed job-067 216 elapsed 30.31
+starting job-068 serial queries pair 2
+completed job-068 324 elapsed 13.65
+starting job-069 parallel queries pair 2
+completed job-069 324 elapsed 9.41
+starting job-070 parallel queries pair 3
+completed job-070 432 elapsed 9.32
+starting job-071 serial queries pair 3
+completed job-071 432 elapsed 13.31
+dispatch progress 72 / 72

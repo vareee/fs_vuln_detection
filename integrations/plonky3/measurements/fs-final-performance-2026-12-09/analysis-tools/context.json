@@ -1,0 +1,13 @@
+{
+  "measured_date": "2026-12-09",
+  "timezone": "Europe/Moscow",
+  "core_commit": "3c3751eef00de8f31753e4db6d15b1f7b55ac6ff",
+  "plonky3_base": "a21e3ed42905040ad49c519e402f018381c12d0c",
+  "plonky3_local_head": "7607d4717ec00d72958a17b8e48ac6482dc5103c",
+  "patch_series": "0001\u20130022",
+  "notes": [
+    "The source manifests identify the actual patched checkout; the local Plonky3 HEAD alone is not the measured upstream revision.",
+    "The current matrix includes accepted PCS/FRI inspector-access optimizations and the test-only subtranscript-context patch.",
+    "Host: Intel Core Ultra 9 285H, x86_64 Linux; Rust 1.95.0, LLVM 22.1.2; isolated release builds with -C target-cpu=native. Full environment and executable fingerprints are retained in the dataset."
+  ]
+}

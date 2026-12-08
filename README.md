@@ -15,8 +15,8 @@ implementation, passing tests and documented limits in
 [REQUIREMENTS_MATRIX.md](REQUIREMENTS_MATRIX.md).
 
 Trace-size and FRI-parameter scaling for Native, Full and Disabled, including
-serial and four-worker parallel time/heap measurements and figures, is recorded in
-[the refreshed performance report](integrations/plonky3/PARALLEL_PERFORMANCE.md).
+serial and four-worker parallel time/heap measurements, is recorded in
+[the refreshed performance report](integrations/plonky3/FINAL_PERFORMANCE.md).
 The earlier [post-PCS](integrations/plonky3/PCS_PERFORMANCE.md) and
 [scaling](integrations/plonky3/SCALING.md) reports retain their historical results.
 
@@ -71,7 +71,7 @@ the native PCS still opens the full row. See `TESTING.md` for proof-byte equalit
 cross-mode verification, existing negative tests on both sides, tested boundaries
 and unsupported PCS types. Release time and heap measurements of the expanded
 PCS arithmetic path, including serial and parallel execution, are included in the
-[refreshed report](integrations/plonky3/PARALLEL_PERFORMANCE.md). The original
+[refreshed report](integrations/plonky3/FINAL_PERFORMANCE.md). The original
 [integration report](integrations/plonky3/PERFORMANCE.md) remains historical.
 Full cycles also pass with the native Rayon backend and 1/2/4-worker pools,
 including next-row preprocessing; see [parallel validation](integrations/plonky3/PARALLEL.md).
@@ -665,7 +665,7 @@ The direct Plonky3 integration and its tests are supplied separately in
 Challenge batches are prepared before committing origin records, keeping failed
 metadata access from partially modifying the cryptographic transcript. This
 uses a temporary copy of the transcript. The
-[serial/parallel measurements](integrations/plonky3/PARALLEL_PERFORMANCE.md) cover the current
+[serial/parallel measurements](integrations/plonky3/FINAL_PERFORMANCE.md) cover the current
 direct Plonky3 path, including its provenance and round-policy implementation.
 Earlier standalone core benchmark results remain historical and are not
 refreshed by those integration measurements.

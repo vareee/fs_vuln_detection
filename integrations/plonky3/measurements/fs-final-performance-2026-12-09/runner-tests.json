@@ -1,0 +1,17 @@
+{
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "uni-stark/scripts",
+    "-p",
+    "test_measure_inspection.py"
+  ],
+  "cwd": "/home/vare/projets/plonky3-fs-inspection",
+  "exit_code": 0,
+  "tests_passed": 12,
+  "test_report": "Ran 12 tests in 2.526s; OK",
+  "output_capture": "tool result retained in conversation; no separate original log"
+}

@@ -1,0 +1,393 @@
+{
+  "started_utc": "2026-12-08T22:43:31Z",
+  "configuration": {
+    "log_height": [
+      12
+    ],
+    "max_log_arity": [
+      1
+    ],
+    "log_blowup": [
+      1,
+      3
+    ],
+    "log_final_poly_len": [
+      0
+    ],
+    "num_queries": [
+      16
+    ],
+    "cpus": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "parallel": true,
+    "threads": 4,
+    "samples": 10,
+    "batches": 3,
+    "memory_repeats": 3,
+    "warmup": 3,
+    "time_bin": "/home/vare/Documents/ChatGPT/Fiat-Shamir/final-performance-2026-12-09/builds/parallel/final/inspection_time",
+    "memory_bin": "/home/vare/Documents/ChatGPT/Fiat-Shamir/final-performance-2026-12-09/builds/parallel/final/inspection_memory"
+  },
+  "parameters": {
+    "time_bin": "/home/vare/Documents/ChatGPT/Fiat-Shamir/final-performance-2026-12-09/builds/parallel/final/inspection_time",
+    "memory_bin": "/home/vare/Documents/ChatGPT/Fiat-Shamir/final-performance-2026-12-09/builds/parallel/final/inspection_memory",
+    "output": "/home/vare/Documents/ChatGPT/Fiat-Shamir/final-performance-2026-12-09/data/parallel/blowup",
+    "cpu": null,
+    "cpus": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "parallel": true,
+    "threads": 4,
+    "resume": false,
+    "max_processes": 108,
+    "log_heights": [
+      12
+    ],
+    "max_log_arities": [
+      1
+    ],
+    "log_blowups": [
+      1,
+      3
+    ],
+    "log_final_poly_lens": [
+      0
+    ],
+    "query_counts": [
+      16
+    ],
+    "samples": 10,
+    "batches": 3,
+    "memory_repeats": 3,
+    "warmup": 3
+  },
+  "matrix": {
+    "log_height": [
+      12
+    ],
+    "max_log_arity": [
+      1
+    ],
+    "log_blowup": [
+      1,
+      3
+    ],
+    "log_final_poly_len": [
+      0
+    ],
+    "num_queries": [
+      16
+    ],
+    "fields": [
+      "baby-bear",
+      "goldilocks",
+      "koala-bear"
+    ],
+    "scenarios": [
+      "fibonacci",
+      "preprocessing"
+    ],
+    "phases": [
+      "prove",
+      "verify"
+    ],
+    "modes": [
+      "native",
+      "full",
+      "disabled"
+    ]
+  },
+  "case_count": 72,
+  "process_count": 432,
+  "expected_sample_rows": 2376,
+  "rustc": "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.95.0\nLLVM version: 22.1.2",
+  "cargo": "cargo 1.95.0 (f2d3ce0bd 2026-03-21)",
+  "kernel": "Linux 6.12.117+deb13-amd64 x86_64 GNU/Linux",
+  "lscpu": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           46 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  16\nOn-line CPU(s) list:                     0-15\nVendor ID:                               GenuineIntel\nModel name:                              Intel(R) Core(TM) Ultra 9 285H\nCPU family:                              6\nModel:                                   197\nThread(s) per core:                      1\nCore(s) per socket:                      16\nSocket(s):                               1\nStepping:                                2\nCPU(s) scaling MHz:                      24%\nCPU max MHz:                             6800.0000\nCPU min MHz:                             400.0000\nBogoMIPS:                                7372.80\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid rdseed adx smap clflushopt clwb intel_pt sha_ni xsaveopt xsavec xgetbv1 xsaves split_lock_detect user_shstk avx_vnni lam wbnoinvd dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp hwp_pkg_req hfi vnmi umip pku ospke waitpkg gfni vaes vpclmulqdq rdpid bus_lock_detect movdiri movdir64b fsrm md_clear serialize pconfig arch_lbr ibt flush_l1d arch_capabilities\nVirtualization:                          VT-x\nL1d cache:                               480 KiB (12 instances)\nL1i cache:                               768 KiB (12 instances)\nL2 cache:                                28 MiB (9 instances)\nL3 cache:                                24 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-15\nVulnerability Gather data sampling:      Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS Not affected; BHI BHI_DIS_S\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Mitigation; IBPB before exit to userspace",
+  "git_head": "7607d4717ec00d72958a17b8e48ac6482dc5103c",
+  "git_status": "M challenger/src/fs/inspection.rs\n M commit/src/pcs/univariate.rs\n M fri/src/pcs_transcript.rs\n M fri/src/prover.rs\n M fri/src/transcript.rs\n M fri/src/two_adic_pcs.rs\n M fri/src/verifier.rs\n M uni-stark/Cargo.toml\n M uni-stark/benches/inspection/check_memory.rs\n M uni-stark/benches/inspection/common.rs\n M uni-stark/benches/inspection/memory.rs\n M uni-stark/scripts/measure_inspection.py\n M uni-stark/src/prover.rs\n M uni-stark/src/transcript.rs\n M uni-stark/src/verifier.rs\n M uni-stark/tests/fib_air.rs\n M uni-stark/tests/preprocessed_no_next_row.rs\n?? fri/tests/disabled_inspection.rs\n?? fri/tests/mixed_height_inspection.rs\n?? fri/tests/pcs_metadata.rs\n?? uni-stark/DISABLED.md\n?? uni-stark/FRI_INSPECTOR_ACCESS.md\n?? uni-stark/FULL.md\n?? uni-stark/JOURNAL.md\n?? uni-stark/JOURNAL_LABELS.md\n?? uni-stark/JOURNAL_SPEED.md\n?? uni-stark/OPTIMIZATION.md\n?? uni-stark/OWNED_ARITHMETIC.md\n?? uni-stark/PCS_INSPECTOR_ACCESS.md\n?? uni-stark/PCS_PERFORMANCE.md\n?? uni-stark/PCS_PROFILING.md\n?? uni-stark/PROFILING.md\n?? uni-stark/SCALING.md\n?? uni-stark/benches/inspection/check_profile.rs\n?? uni-stark/benches/inspection/cpu_sampler.c\n?? uni-stark/benches/inspection/cpu_sampler_selfcheck.c\n?? uni-stark/benches/inspection/profile.rs\n?? uni-stark/benches/inspection_cpu.rs\n?? uni-stark/benches/inspection_fold.rs\n?? uni-stark/benches/inspection_profile.rs\n?? uni-stark/measurements/fs-constants-2026-11-29/\n?? uni-stark/measurements/fs-disabled-2026-12-01/\n?? uni-stark/measurements/fs-full-2026-12-01/\n?? uni-stark/measurements/fs-journal-2026-11-29/\n?? uni-stark/measurements/fs-journal-speed-2026-11-29/\n?? uni-stark/measurements/fs-label-table-2026-12-06/\n?? uni-stark/measurements/fs-overhead-2026-11-29/\n?? uni-stark/measurements/fs-owned-link-2026-12-06/\n?? uni-stark/measurements/fs-pcs-profile-2026-12-06/\n?? uni-stark/measurements/fs-scaling-2026-12-01/\n?? uni-stark/scripts/analyze_inspection_cpu.py\n?? uni-stark/scripts/check_inspection_parallel.py\n?? uni-stark/scripts/collect_inspection_cpu.py\n?? uni-stark/scripts/compare_inspection.py\n?? uni-stark/scripts/profile_inspection.py\n?? uni-stark/scripts/summarize_inspection_cpu.py\n?? uni-stark/scripts/summarize_profile.py\n?? uni-stark/scripts/test_measure_inspection.py\n?? uni-stark/tests/preprocessed_next_row.rs\n?? uni-stark/tests/support/",
+  "environment": {
+    "RUSTFLAGS": null,
+    "CARGO_ENCODED_RUSTFLAGS": null,
+    "CARGO_TARGET_DIR": null,
+    "RAYON_NUM_THREADS": null
+  },
+  "benchmark_environment": {
+    "RAYON_NUM_THREADS": "4",
+    "removed_prefixes": [
+      "LLVM_",
+      "LD_",
+      "FS_INSPECTION_",
+      "FS_CPU_"
+    ],
+    "removed_names": [
+      "P3_MIN_PARALLEL_NS",
+      "P3_MAX_TASK_NS"
+    ]
+  },
+  "effective_tunables": {
+    "RAYON_NUM_THREADS": "4",
+    "RAYON_RS_NUM_CPUS": null,
+    "RUST_MIN_STACK": null,
+    "GLIBC_TUNABLES": null,
+    "MALLOC_ARENA_MAX": null,
+    "MALLOC_MMAP_THRESHOLD_": null,
+    "MALLOC_TRIM_THRESHOLD_": null,
+    "MALLOC_TOP_PAD_": null,
+    "MALLOC_PERTURB_": null
+  },
+  "executables_sha256": {
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/final-performance-2026-12-09/builds/parallel/final/inspection_time": "a273cf986b8719376410af0c3d3edf02aea58d6cebb5b4f040b603757989f0a5",
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/final-performance-2026-12-09/builds/parallel/final/inspection_memory": "040a3c069a71f40cb14bb769f4e3d0c4c303cc3c6cdff8b3a11d61fe34f3b694"
+  },
+  "method": "one benchmark process at a time; explicit CPU mask and observed backend/thread count; shuffled matched-case mode order; warmed phase; separate timing and allocation binaries",
+  "source_hashes_note": "active Rust/Python sources and Cargo manifests/locks; archived measurements, coverage and validation directories excluded",
+  "invocations": [
+    {
+      "started_utc": "2026-12-08T22:43:32Z",
+      "command": [
+        "/usr/bin/python3",
+        "/home/vare/projets/plonky3-fs-inspection/uni-stark/scripts/measure_inspection.py",
+        "--time-bin",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/final-performance-2026-12-09/builds/parallel/final/inspection_time",
+        "--memory-bin",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/final-performance-2026-12-09/builds/parallel/final/inspection_memory",
+        "--output",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/final-performance-2026-12-09/data/parallel/blowup",
+        "--samples",
+        "10",
+        "--batches",
+        "3",
+        "--memory-repeats",
+        "3",
+        "--warmup",
+        "3",
+        "--max-processes",
+        "108",
+        "--parallel",
+        "--threads",
+        "4",
+        "--cpus",
+        "0",
+        "1",
+        "2",
+        "3",
+        "--log-heights",
+        "12",
+        "--log-blowups",
+        "1",
+        "3"
+      ],
+      "start_process": 0,
+      "stop_process": 108,
+      "available_cpu_affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "finished_utc": "2026-12-08T22:43:53Z",
+      "success": true
+    },
+    {
+      "started_utc": "2026-12-08T22:43:54Z",
+      "command": [
+        "/usr/bin/python3",
+        "/home/vare/projets/plonky3-fs-inspection/uni-stark/scripts/measure_inspection.py",
+        "--time-bin",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/final-performance-2026-12-09/builds/parallel/final/inspection_time",
+        "--memory-bin",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/final-performance-2026-12-09/builds/parallel/final/inspection_memory",
+        "--output",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/final-performance-2026-12-09/data/parallel/blowup",
+        "--samples",
+        "10",
+        "--batches",
+        "3",
+        "--memory-repeats",
+        "3",
+        "--warmup",
+        "3",
+        "--max-processes",
+        "108",
+        "--parallel",
+        "--threads",
+        "4",
+        "--cpus",
+        "0",
+        "1",
+        "2",
+        "3",
+        "--log-heights",
+        "12",
+        "--log-blowups",
+        "1",
+        "3",
+        "--resume"
+      ],
+      "start_process": 108,
+      "stop_process": 216,
+      "available_cpu_affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "finished_utc": "2026-12-08T22:44:14Z",
+      "success": true
+    },
+    {
+      "started_utc": "2026-12-08T22:45:08Z",
+      "command": [
+        "/usr/bin/python3",
+        "/home/vare/projets/plonky3-fs-inspection/uni-stark/scripts/measure_inspection.py",
+        "--time-bin",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/final-performance-2026-12-09/builds/parallel/final/inspection_time",
+        "--memory-bin",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/final-performance-2026-12-09/builds/parallel/final/inspection_memory",
+        "--output",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/final-performance-2026-12-09/data/parallel/blowup",
+        "--samples",
+        "10",
+        "--batches",
+        "3",
+        "--memory-repeats",
+        "3",
+        "--warmup",
+        "3",
+        "--max-processes",
+        "108",
+        "--parallel",
+        "--threads",
+        "4",
+        "--cpus",
+        "0",
+        "1",
+        "2",
+        "3",
+        "--log-heights",
+        "12",
+        "--log-blowups",
+        "1",
+        "3",
+        "--resume"
+      ],
+      "start_process": 216,
+      "stop_process": 324,
+      "available_cpu_affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "finished_utc": "2026-12-08T22:45:19Z",
+      "success": true
+    },
+    {
+      "started_utc": "2026-12-08T22:45:19Z",
+      "command": [
+        "/usr/bin/python3",
+        "/home/vare/projets/plonky3-fs-inspection/uni-stark/scripts/measure_inspection.py",
+        "--time-bin",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/final-performance-2026-12-09/builds/parallel/final/inspection_time",
+        "--memory-bin",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/final-performance-2026-12-09/builds/parallel/final/inspection_memory",
+        "--output",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/final-performance-2026-12-09/data/parallel/blowup",
+        "--samples",
+        "10",
+        "--batches",
+        "3",
+        "--memory-repeats",
+        "3",
+        "--warmup",
+        "3",
+        "--max-processes",
+        "108",
+        "--parallel",
+        "--threads",
+        "4",
+        "--cpus",
+        "0",
+        "1",
+        "2",
+        "3",
+        "--log-heights",
+        "12",
+        "--log-blowups",
+        "1",
+        "3",
+        "--resume"
+      ],
+      "start_process": 324,
+      "stop_process": 432,
+      "available_cpu_affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "finished_utc": "2026-12-08T22:45:28Z",
+      "success": true
+    }
+  ],
+  "complete": true,
+  "completed_processes": 432,
+  "sample_rows": 2376,
+  "finished_utc": "2026-12-08T22:45:28Z"
+}

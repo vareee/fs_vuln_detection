@@ -1,0 +1,108 @@
+   Compiling cfg-if v1.0.5
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling crossbeam-utils v0.8.23
+   Compiling crossbeam-epoch v0.9.21
+   Compiling autocfg v1.5.1
+   Compiling serde_core v1.0.229
+   Compiling crossbeam-deque v0.8.8
+   Compiling rayon-core v1.13.0
+   Compiling num-traits v0.2.19
+   Compiling syn v3.0.9
+   Compiling zeroize v1.9.1
+   Compiling serde v1.0.229
+   Compiling either v1.19.0
+   Compiling num-integer v0.1.47
+   Compiling libc v0.2.191
+   Compiling version_check v0.9.5
+   Compiling generic-array v0.14.7
+   Compiling rayon v1.12.0
+   Compiling serde_derive v1.0.229
+   Compiling syn v2.0.119
+   Compiling cpufeatures v0.3.1
+   Compiling rand_core v0.10.1
+   Compiling paste v1.0.15
+   Compiling chacha20 v0.10.2
+   Compiling p3-maybe-rayon v0.8.0 (/home/vare/projets/plonky3-fs-inspection/maybe-rayon)
+   Compiling thiserror v2.0.21
+   Compiling tracing-core v0.1.36
+   Compiling pin-project-lite v0.2.17
+   Compiling typenum v1.20.1
+   Compiling p3-util v0.8.0 (/home/vare/projets/plonky3-fs-inspection/util)
+   Compiling rand v0.10.3
+   Compiling thiserror-impl v2.0.21
+   Compiling num-bigint v0.5.1
+   Compiling itertools v0.15.0
+   Compiling tracing-attributes v0.1.31
+   Compiling subtle v2.6.1
+   Compiling const-oid v0.9.6
+   Compiling getrandom v0.2.17
+   Compiling rand_core v0.6.4
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling tracing v0.1.44
+   Compiling scopeguard v1.2.0
+   Compiling digest v0.10.7
+   Compiling lock_api v0.4.14
+   Compiling p3-field v0.8.0 (/home/vare/projets/plonky3-fs-inspection/field)
+   Compiling der v0.7.10
+   Compiling spin v0.12.3
+   Compiling zerocopy v0.8.63
+   Compiling p3-symmetric v0.8.0 (/home/vare/projets/plonky3-fs-inspection/symmetric)
+   Compiling p3-matrix v0.8.0 (/home/vare/projets/plonky3-fs-inspection/matrix)
+   Compiling p3-dft v0.8.0 (/home/vare/projets/plonky3-fs-inspection/dft)
+   Compiling spki v0.7.3
+   Compiling ff v0.13.1
+   Compiling base16ct v0.2.0
+   Compiling pkcs8 v0.10.2
+   Compiling group v0.13.0
+   Compiling sec1 v0.7.3
+   Compiling hmac v0.12.1
+   Compiling crypto-bigint v0.5.5
+   Compiling ppv-lite86 v0.2.21
+   Compiling getrandom v0.4.3
+   Compiling crunchy v0.2.4
+   Compiling rand_chacha v0.3.1
+   Compiling rfc6979 v0.4.0
+   Compiling signature v2.2.0
+   Compiling cpufeatures v0.2.17
+   Compiling elliptic-curve v0.13.8
+   Compiling tiny-keccak v2.0.2
+   Compiling sha2 v0.10.9
+   Compiling rand v0.8.8
+   Compiling ecdsa v0.16.9
+   Compiling once_cell v1.21.4
+   Compiling keccak v0.1.6
+   Compiling k256 v0.13.4
+   Compiling num-bigint v0.4.8
+   Compiling sha3 v0.10.9
+   Compiling uuid v1.29.0
+   Compiling hex v0.4.3
+   Compiling p3-keccak v0.8.0 (/home/vare/projets/plonky3-fs-inspection/keccak)
+   Compiling fs_vuln_detection v0.1.0 (/home/vare/projets/nir)
+   Compiling p3-mds v0.8.0 (/home/vare/projets/plonky3-fs-inspection/mds)
+   Compiling libm v0.2.16
+   Compiling p3-challenger v0.8.0 (/home/vare/projets/plonky3-fs-inspection/challenger)
+   Compiling p3-poseidon1 v0.8.0 (/home/vare/projets/plonky3-fs-inspection/poseidon1)
+   Compiling p3-poseidon2 v0.8.0 (/home/vare/projets/plonky3-fs-inspection/poseidon2)
+   Compiling p3-air v0.8.0 (/home/vare/projets/plonky3-fs-inspection/air)
+   Compiling p3-commit v0.8.0 (/home/vare/projets/plonky3-fs-inspection/commit)
+   Compiling zmij v1.0.23
+   Compiling p3-monty-31 v0.8.0 (/home/vare/projets/plonky3-fs-inspection/monty-31)
+   Compiling serde_json v1.0.154
+   Compiling p3-security v0.8.0 (/home/vare/projets/plonky3-fs-inspection/security)
+   Compiling cobs v0.3.0
+   Compiling p3-fri v0.8.0 (/home/vare/projets/plonky3-fs-inspection/fri)
+   Compiling memchr v2.8.3
+   Compiling itoa v1.0.18
+   Compiling p3-koala-bear v0.8.0 (/home/vare/projets/plonky3-fs-inspection/koala-bear)
+   Compiling p3-baby-bear v0.8.0 (/home/vare/projets/plonky3-fs-inspection/baby-bear)
+   Compiling p3-circle v0.8.0 (/home/vare/projets/plonky3-fs-inspection/circle)
+   Compiling p3-stir v0.8.0 (/home/vare/projets/plonky3-fs-inspection/stir)
+   Compiling p3-uni-stark v0.8.0 (/home/vare/projets/plonky3-fs-inspection/uni-stark)
+   Compiling postcard v1.1.3
+   Compiling p3-merkle-tree v0.8.0 (/home/vare/projets/plonky3-fs-inspection/merkle-tree)
+   Compiling p3-mersenne-31 v0.8.0 (/home/vare/projets/plonky3-fs-inspection/mersenne-31)
+   Compiling p3-goldilocks v0.8.0 (/home/vare/projets/plonky3-fs-inspection/goldilocks)
+    Finished `bench` profile [optimized] target(s) in 1m 12s

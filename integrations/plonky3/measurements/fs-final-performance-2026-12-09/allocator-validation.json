@@ -1,0 +1,103 @@
+{
+  "build_command": [
+    "rustc",
+    "--edition=2024",
+    "-O",
+    "/home/vare/projets/plonky3-fs-inspection/uni-stark/benches/inspection/check_memory.rs",
+    "-o",
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/final-performance-2026-12-09/check_memory"
+  ],
+  "checks": [
+    {
+      "index": 0,
+      "command": [
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/final-performance-2026-12-09/check_memory"
+      ],
+      "exit_code": 0,
+      "stdout": "allocator checks passed: allocate/zero/realloc/free, preexisting free, failures, reset, concurrent workers\n",
+      "stderr": ""
+    },
+    {
+      "index": 1,
+      "command": [
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/final-performance-2026-12-09/check_memory"
+      ],
+      "exit_code": 0,
+      "stdout": "allocator checks passed: allocate/zero/realloc/free, preexisting free, failures, reset, concurrent workers\n",
+      "stderr": ""
+    },
+    {
+      "index": 2,
+      "command": [
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/final-performance-2026-12-09/check_memory"
+      ],
+      "exit_code": 0,
+      "stdout": "allocator checks passed: allocate/zero/realloc/free, preexisting free, failures, reset, concurrent workers\n",
+      "stderr": ""
+    },
+    {
+      "index": 3,
+      "command": [
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/final-performance-2026-12-09/check_memory"
+      ],
+      "exit_code": 0,
+      "stdout": "allocator checks passed: allocate/zero/realloc/free, preexisting free, failures, reset, concurrent workers\n",
+      "stderr": ""
+    },
+    {
+      "index": 4,
+      "command": [
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/final-performance-2026-12-09/check_memory"
+      ],
+      "exit_code": 0,
+      "stdout": "allocator checks passed: allocate/zero/realloc/free, preexisting free, failures, reset, concurrent workers\n",
+      "stderr": ""
+    },
+    {
+      "index": 5,
+      "command": [
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/final-performance-2026-12-09/check_memory"
+      ],
+      "exit_code": 0,
+      "stdout": "allocator checks passed: allocate/zero/realloc/free, preexisting free, failures, reset, concurrent workers\n",
+      "stderr": ""
+    },
+    {
+      "index": 6,
+      "command": [
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/final-performance-2026-12-09/check_memory"
+      ],
+      "exit_code": 0,
+      "stdout": "allocator checks passed: allocate/zero/realloc/free, preexisting free, failures, reset, concurrent workers\n",
+      "stderr": ""
+    },
+    {
+      "index": 7,
+      "command": [
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/final-performance-2026-12-09/check_memory"
+      ],
+      "exit_code": 0,
+      "stdout": "allocator checks passed: allocate/zero/realloc/free, preexisting free, failures, reset, concurrent workers\n",
+      "stderr": ""
+    },
+    {
+      "index": 8,
+      "command": [
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/final-performance-2026-12-09/check_memory"
+      ],
+      "exit_code": 0,
+      "stdout": "allocator checks passed: allocate/zero/realloc/free, preexisting free, failures, reset, concurrent workers\n",
+      "stderr": ""
+    },
+    {
+      "index": 9,
+      "command": [
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/final-performance-2026-12-09/check_memory"
+      ],
+      "exit_code": 0,
+      "stdout": "allocator checks passed: allocate/zero/realloc/free, preexisting free, failures, reset, concurrent workers\n",
+      "stderr": ""
+    }
+  ],
+  "passed": 10
+}

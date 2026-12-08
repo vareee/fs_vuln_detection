@@ -1,0 +1,307 @@
+{
+  "valid": true,
+  "independent_of_runner_and_analysis_implementation": true,
+  "scopes": {
+    "serial/size_arity": {
+      "valid": true,
+      "backend": "serial",
+      "sweep": "size_arity",
+      "cases": 432,
+      "processes": 2592,
+      "time_samples": 12960,
+      "heap_samples": 1296,
+      "raw_rows": 14256,
+      "summary_rows_recomputed": 432,
+      "heap_metrics_with_variable_repeats": {},
+      "extra_finished_attempts": [],
+      "executable_checks": {
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/final-performance-2026-12-09/builds/serial/final/inspection_time": "matches",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/final-performance-2026-12-09/builds/serial/final/inspection_memory": "matches"
+      },
+      "features_and_packing": [
+        [
+          false,
+          true,
+          false,
+          4
+        ],
+        [
+          false,
+          true,
+          false,
+          8
+        ]
+      ],
+      "samples_sha256": "5f34521f1ce58c85aed0b716640e211dd35b5bf61b843838bbc5861379c1dd98",
+      "source_manifest_sha256": "7ea9e208c30c395820ff99de67f0ce25d3fa4ce25509d516c331ee5e85ee868a",
+      "summary_sha256": "084838b47a778819ad9f010746e6626de79fed6f729b204c95958733129c2770"
+    },
+    "serial/blowup": {
+      "valid": true,
+      "backend": "serial",
+      "sweep": "blowup",
+      "cases": 72,
+      "processes": 432,
+      "time_samples": 2160,
+      "heap_samples": 216,
+      "raw_rows": 2376,
+      "summary_rows_recomputed": 72,
+      "heap_metrics_with_variable_repeats": {},
+      "extra_finished_attempts": [],
+      "executable_checks": {
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/final-performance-2026-12-09/builds/serial/final/inspection_time": "matches",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/final-performance-2026-12-09/builds/serial/final/inspection_memory": "matches"
+      },
+      "features_and_packing": [
+        [
+          false,
+          true,
+          false,
+          4
+        ],
+        [
+          false,
+          true,
+          false,
+          8
+        ]
+      ],
+      "samples_sha256": "e46c81a2b2113950399cefca3c3644f5e3e769063e518cb1dec208601aed1aa2",
+      "source_manifest_sha256": "7ea9e208c30c395820ff99de67f0ce25d3fa4ce25509d516c331ee5e85ee868a",
+      "summary_sha256": "c017d10a3c388bf07cd4f1970ec3bf7298d41e4c407fa0353ef2e16f2a8fc431"
+    },
+    "serial/final_poly": {
+      "valid": true,
+      "backend": "serial",
+      "sweep": "final_poly",
+      "cases": 72,
+      "processes": 432,
+      "time_samples": 2160,
+      "heap_samples": 216,
+      "raw_rows": 2376,
+      "summary_rows_recomputed": 72,
+      "heap_metrics_with_variable_repeats": {},
+      "extra_finished_attempts": [],
+      "executable_checks": {
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/final-performance-2026-12-09/builds/serial/final/inspection_time": "matches",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/final-performance-2026-12-09/builds/serial/final/inspection_memory": "matches"
+      },
+      "features_and_packing": [
+        [
+          false,
+          true,
+          false,
+          4
+        ],
+        [
+          false,
+          true,
+          false,
+          8
+        ]
+      ],
+      "samples_sha256": "f1eeb10627aee509d1cfdb309ddf4b1128c97f3079fa2c4a3d20191fba8b71d7",
+      "source_manifest_sha256": "7ea9e208c30c395820ff99de67f0ce25d3fa4ce25509d516c331ee5e85ee868a",
+      "summary_sha256": "1bad6272050fd27e88c233e89fa8d4b75ea7be902a334edc16f45aec6515bde6"
+    },
+    "serial/queries": {
+      "valid": true,
+      "backend": "serial",
+      "sweep": "queries",
+      "cases": 72,
+      "processes": 432,
+      "time_samples": 2160,
+      "heap_samples": 216,
+      "raw_rows": 2376,
+      "summary_rows_recomputed": 72,
+      "heap_metrics_with_variable_repeats": {},
+      "extra_finished_attempts": [],
+      "executable_checks": {
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/final-performance-2026-12-09/builds/serial/final/inspection_time": "matches",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/final-performance-2026-12-09/builds/serial/final/inspection_memory": "matches"
+      },
+      "features_and_packing": [
+        [
+          false,
+          true,
+          false,
+          4
+        ],
+        [
+          false,
+          true,
+          false,
+          8
+        ]
+      ],
+      "samples_sha256": "ebaf1e934f33c0c5d3dc4c2dde7584074187c914777a2fe0ad68fdd6336630c0",
+      "source_manifest_sha256": "7ea9e208c30c395820ff99de67f0ce25d3fa4ce25509d516c331ee5e85ee868a",
+      "summary_sha256": "fe3794f79969776ca6d45ba39bb59990ce41d905d4a24709980315ce73579ab7"
+    },
+    "parallel/size_arity": {
+      "valid": true,
+      "backend": "parallel",
+      "sweep": "size_arity",
+      "cases": 432,
+      "processes": 2592,
+      "time_samples": 12960,
+      "heap_samples": 1296,
+      "raw_rows": 14256,
+      "summary_rows_recomputed": 432,
+      "heap_metrics_with_variable_repeats": {
+        "phase_allocation_calls": 215,
+        "phase_requested_bytes": 215
+      },
+      "extra_finished_attempts": [],
+      "executable_checks": {
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/final-performance-2026-12-09/builds/parallel/final/inspection_time": "matches",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/final-performance-2026-12-09/builds/parallel/final/inspection_memory": "matches"
+      },
+      "features_and_packing": [
+        [
+          true,
+          true,
+          false,
+          4
+        ],
+        [
+          true,
+          true,
+          false,
+          8
+        ]
+      ],
+      "samples_sha256": "fff99390b5901ca10acbace2ffc0d982f3cf0b55b3561d59fa2203ec31faa0f5",
+      "source_manifest_sha256": "7ea9e208c30c395820ff99de67f0ce25d3fa4ce25509d516c331ee5e85ee868a",
+      "summary_sha256": "a31d0f4e1f13c01def681a5af75757389e4f205273a02e5380729f7c818f42dd"
+    },
+    "parallel/blowup": {
+      "valid": true,
+      "backend": "parallel",
+      "sweep": "blowup",
+      "cases": 72,
+      "processes": 432,
+      "time_samples": 2160,
+      "heap_samples": 216,
+      "raw_rows": 2376,
+      "summary_rows_recomputed": 72,
+      "heap_metrics_with_variable_repeats": {
+        "phase_allocation_calls": 36,
+        "phase_requested_bytes": 36
+      },
+      "extra_finished_attempts": [],
+      "executable_checks": {
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/final-performance-2026-12-09/builds/parallel/final/inspection_time": "matches",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/final-performance-2026-12-09/builds/parallel/final/inspection_memory": "matches"
+      },
+      "features_and_packing": [
+        [
+          true,
+          true,
+          false,
+          4
+        ],
+        [
+          true,
+          true,
+          false,
+          8
+        ]
+      ],
+      "samples_sha256": "6a23f9587cb4e0b2595552b7d8f4c80b7cc973bd4657f8996867092f9ba235a0",
+      "source_manifest_sha256": "7ea9e208c30c395820ff99de67f0ce25d3fa4ce25509d516c331ee5e85ee868a",
+      "summary_sha256": "227d292d6ffaa162cb1c7b843d25e7d9baab22de521be8e5ef26e0937c883ccc"
+    },
+    "parallel/final_poly": {
+      "valid": true,
+      "backend": "parallel",
+      "sweep": "final_poly",
+      "cases": 72,
+      "processes": 432,
+      "time_samples": 2160,
+      "heap_samples": 216,
+      "raw_rows": 2376,
+      "summary_rows_recomputed": 72,
+      "heap_metrics_with_variable_repeats": {
+        "phase_allocation_calls": 36,
+        "phase_requested_bytes": 36
+      },
+      "extra_finished_attempts": [],
+      "executable_checks": {
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/final-performance-2026-12-09/builds/parallel/final/inspection_time": "matches",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/final-performance-2026-12-09/builds/parallel/final/inspection_memory": "matches"
+      },
+      "features_and_packing": [
+        [
+          true,
+          true,
+          false,
+          4
+        ],
+        [
+          true,
+          true,
+          false,
+          8
+        ]
+      ],
+      "samples_sha256": "c5f722569293e649336cb44da1f8d476074e16b280e13f8ab8133b4f79187b15",
+      "source_manifest_sha256": "7ea9e208c30c395820ff99de67f0ce25d3fa4ce25509d516c331ee5e85ee868a",
+      "summary_sha256": "d0d5c6f7f71b18096858e2d031886449695ec98867d7b661cf72b7ff862a8710"
+    },
+    "parallel/queries": {
+      "valid": true,
+      "backend": "parallel",
+      "sweep": "queries",
+      "cases": 72,
+      "processes": 432,
+      "time_samples": 2160,
+      "heap_samples": 216,
+      "raw_rows": 2376,
+      "summary_rows_recomputed": 72,
+      "heap_metrics_with_variable_repeats": {
+        "phase_allocation_calls": 36,
+        "phase_requested_bytes": 36
+      },
+      "extra_finished_attempts": [],
+      "executable_checks": {
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/final-performance-2026-12-09/builds/parallel/final/inspection_time": "matches",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/final-performance-2026-12-09/builds/parallel/final/inspection_memory": "matches"
+      },
+      "features_and_packing": [
+        [
+          true,
+          true,
+          false,
+          4
+        ],
+        [
+          true,
+          true,
+          false,
+          8
+        ]
+      ],
+      "samples_sha256": "e72e151969f8547928d0186bec76320e12c238035c6b4597f6c33b85d5135f98",
+      "source_manifest_sha256": "7ea9e208c30c395820ff99de67f0ce25d3fa4ce25509d516c331ee5e85ee868a",
+      "summary_sha256": "5e202b9054748795bb49c2f5db4d3d750555796b8c0567a8c76648062ca64f12"
+    }
+  },
+  "cases": 1296,
+  "processes": 7776,
+  "time_samples": 38880,
+  "heap_samples": 3888,
+  "distinct_proof_configurations": 108,
+  "proof_sizes_and_keccak256_equal_across_backends_modes_phases_probes_repeats": true,
+  "source_manifests_identical_across_all_scopes": true,
+  "all_raw_samples_reconstructed_from_validated_process_stdout": true,
+  "summary_quantiles_heap_ranges_and_matched_native_ratios_recomputed": true,
+  "recorded_process_windows_do_not_overlap": true,
+  "timestamp_note": "process windows use monotonic nanoseconds on the same host; UTC metadata is retained separately",
+  "limitations": [
+    "requested live Rust heap, not RSS",
+    "parallel allocation overlap can vary between repeats",
+    "hash equality compares proof fingerprints; produced proofs are additionally compared byte-for-byte with the native reference inside each process",
+    "these measurements do not prove protocol security or every-AIR coverage"
+  ]
+}

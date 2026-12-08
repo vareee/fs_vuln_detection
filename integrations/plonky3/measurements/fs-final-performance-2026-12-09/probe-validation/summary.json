@@ -1,0 +1,32 @@
+{
+  "valid": true,
+  "processes": 148,
+  "proof_fingerprints": {
+    "('baby-bear', 'fibonacci')": [
+      11693,
+      "16860c9877bee27572820b99e1fcb8f716987c5bfcc5f9a3c5803f3aa4b95dec"
+    ],
+    "('baby-bear', 'preprocessing')": [
+      15439,
+      "f184f230dce222b01ff1417a0aca1863f12651de0233eb3b2a123a2faa1f159a"
+    ],
+    "('goldilocks', 'fibonacci')": [
+      11945,
+      "1032f1d7022a9448497b41103367954579954669a76924b3b8a666ebc59cadc0"
+    ],
+    "('goldilocks', 'preprocessing')": [
+      15275,
+      "928e3ac9accb3c5e6aa5e46558bd21f048887b1b2b37dca5883d6593569d2c1f"
+    ],
+    "('koala-bear', 'fibonacci')": [
+      11053,
+      "5b4565a21da032f9cddc1ff5c80fbd6fd6d605b4310614758787538f292d0ad2"
+    ],
+    "('koala-bear', 'preprocessing')": [
+      13839,
+      "c8999505457c8b5bab3ee9258924ac9089773dc334053ffd3d900f4dd64a41ea"
+    ]
+  },
+  "finished_utc": "2026-12-08T22:25:40Z",
+  "not_performance_samples": true
+}

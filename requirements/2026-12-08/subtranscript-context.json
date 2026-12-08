@@ -1,0 +1,57 @@
+{
+  "id": "P09",
+  "date": "2026-12-08",
+  "baseline": "requirements/2026-12-08/evidence.json",
+  "baseline_sha256": "85541a17983d3c0487383459d67d2226aea123ca02a6bd9954c24fdd27d5478f",
+  "baseline_registry_unchanged": true,
+  "applies_after_patch": "0022-subtranscript-context-test.patch",
+  "requirement": "V2: loss of prior subtranscript context",
+  "status": "confirmed for the declared input set and tested restart boundary",
+  "validation": "integrations/plonky3/validation/subtranscript-context-2026-12-08/summary.json",
+  "validation_sha256": "7e34245b29c57112066c15b23caa2008043df20a3c626625241f4c846fd880fb",
+  "tests": [
+    {
+      "file": "challenger/src/fs/inspection.rs",
+      "line": 745,
+      "case": "fs::inspection::tests::subtranscript_restart_is_scoped",
+      "target": "p3-challenger lib",
+      "sha256": "d783b44997265a6e9f3dd4623a1059be6cc35bfb0ac84f7689ffe22d953fc86b",
+      "serial": "ok",
+      "parallel": "ok"
+    },
+    {
+      "file": "challenger/src/fs/inspection.rs",
+      "line": 777,
+      "case": "fs::inspection::tests::subtranscript_restart_retains_required_inputs",
+      "target": "p3-challenger lib",
+      "sha256": "d783b44997265a6e9f3dd4623a1059be6cc35bfb0ac84f7689ffe22d953fc86b",
+      "serial": "ok",
+      "parallel": "ok"
+    },
+    {
+      "file": "uni-stark/tests/support/subtranscript_context.rs",
+      "line": 160,
+      "case": "subtranscript_context::inspection_detects_subtranscript_context_loss_in_prover",
+      "target": "fib_air",
+      "sha256": "2cfa017bef5e8179f71af5afcad9a61db3182a2868f5ed2169d6a53ef6e707b3",
+      "serial": "ok",
+      "parallel": "ok"
+    },
+    {
+      "file": "uni-stark/tests/support/subtranscript_context.rs",
+      "line": 238,
+      "case": "subtranscript_context::inspection_detects_subtranscript_context_loss_in_verifier",
+      "target": "fib_air",
+      "sha256": "2cfa017bef5e8179f71af5afcad9a61db3182a2868f5ed2169d6a53ef6e707b3",
+      "serial": "ok",
+      "parallel": "ok"
+    }
+  ],
+  "limits": [
+    "does not detect a hidden reset of only the native challenger while keeping its old inspector",
+    "requires independent earlier-input declarations; does not infer a forgotten protocol specification",
+    "one full-cycle boundary and field; not a proof of universal vulnerability-class coverage",
+    "LLVM coverage percentages and performance measurements were not refreshed"
+  ],
+  "new_coverage_percentage_claimed": false
+}

@@ -1,0 +1,41 @@
+{
+  "scope": "checker self-checks with temporary manifest/inventory copies; no repository sources or saved logs changed",
+  "checks": [
+    {
+      "case": "unchanged_evidence",
+      "passed": true,
+      "expected_error": null,
+      "expected_numerator": 7
+    },
+    {
+      "case": "changed_denominator",
+      "passed": true,
+      "expected_error": "changed report denominator",
+      "expected_numerator": null
+    },
+    {
+      "case": "changed_source",
+      "passed": true,
+      "expected_error": "changed source: core/transcript.rs",
+      "expected_numerator": null
+    },
+    {
+      "case": "missing_test_result",
+      "passed": true,
+      "expected_error": "missing or ambiguous result",
+      "expected_numerator": null
+    },
+    {
+      "case": "unreviewed_class",
+      "passed": true,
+      "expected_error": null,
+      "expected_numerator": 6
+    },
+    {
+      "case": "failed_test_result",
+      "passed": true,
+      "expected_error": "test not passed:",
+      "expected_numerator": null
+    }
+  ]
+}

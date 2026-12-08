@@ -1,0 +1,67 @@
+{
+  "steps": [
+    {
+      "name": "clippy",
+      "command": [
+        "cargo",
+        "clippy",
+        "--offline",
+        "--locked",
+        "-p",
+        "p3-challenger",
+        "-p",
+        "p3-uni-stark",
+        "--features",
+        "fs-inspection,test-utils",
+        "--lib",
+        "--test",
+        "fib_air",
+        "--",
+        "-D",
+        "warnings",
+        "-A",
+        "clippy::nonminimal_bool"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 13.270762363999893,
+      "log": "clippy.log"
+    },
+    {
+      "name": "ordinary-library",
+      "command": [
+        "cargo",
+        "check",
+        "--offline",
+        "--locked",
+        "-p",
+        "p3-challenger",
+        "-p",
+        "p3-uni-stark",
+        "--features",
+        "fs-inspection",
+        "--lib"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 6.172337893999611,
+      "log": "ordinary-library.log"
+    },
+    {
+      "name": "native-fib",
+      "command": [
+        "cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "-p",
+        "p3-uni-stark",
+        "--test",
+        "fib_air",
+        "--",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 16.242000118999385,
+      "log": "native-fib.log"
+    }
+  ]
+}

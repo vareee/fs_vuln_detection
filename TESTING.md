@@ -38,19 +38,14 @@ component.
 
 ## Coverage targets
 
-The current measurement is from 2026-12-08, after the accepted PCS and FRI
-borrowed-inspector optimizations. This refresh changes no runtime source or tests.
+The current measurement is from 2026-12-09, including patch 0022. No runtime source,
+tests, inspection rules or protocol calculations are changed by this refresh.
 
 | Scope | Target | Measured | Status |
 | --- | ---: | ---: | --- |
 | Core mechanism file `transcript.rs` | 90% | 97.82% | reached |
 | Scalar backend in `transcript_backend.rs` | 90% | 100.00% | reached |
 | Default project report | 75% | 89.73% | reached |
-
-The run uses Rust 1.95.0, LLVM 22.1.2 and `cargo-llvm-cov` 0.9.0 with a fresh
-isolated target. `cargo llvm-cov --offline --locked --no-report --all-targets`
-is followed by separate JSON/LCOV exports; the JSON export enforces the 75%
-line target.
 
 | File | Regions | Functions | Lines | Covered / total lines |
 | --- | ---: | ---: | ---: | ---: |
@@ -61,41 +56,33 @@ line target.
 | `main.rs` | 0.00% | 0.00% | 0.00% | 0 / 26 |
 | Total | 86.64% | 70.07% | 89.73% | 2962 / 3301 |
 
-These are LLVM file-level totals, including inline tests in `transcript.rs`.
-Separate `tests/`, `benches/` and `examples/` files are excluded from the default
-denominator, so this is not production-only coverage. The demonstration main
-function is not executed, and the negative Bulletproof example stops at its
-first violation. Branch and MC/DC coverage were not collected; zero branch
-counters do not mean 100% branch coverage.
+The core suite passes **238 runtime tests and 3 compile-fail doctests**; Clippy
+all-targets passes with `-D warnings`. The 40 Criterion smoke cases are neither
+extra Rust tests nor performance measurements. Core mechanism/backend coverage
+is **2625/2682 (97.87%)**. File totals include inline tests; standalone test,
+benchmark and example files are outside the default denominator. `main` is not
+executed and the negative Bulletproof example stops at its first violation.
 
-The current core suite passes **241 tests**: 238 runtime tests (124 unit and
-114 integration) and 3 separately run compile-fail doctests. Clippy
-all-targets passes with `-D warnings`. The 40 Criterion smoke cases in the
-coverage command are not extra Rust tests or timing measurements. The six
-historical Python/Rust comparisons were not rerun by this coverage command.
+The [current coverage report](coverage/2026-12-09/README.md) preserves commands,
+compressed raw exports, source hashes and independent checks. The complete
+selected challenger/FRI/uni-STARK scope passes **555 tests with 5 ignored per
+build**, separately in serial and four-worker parallel. All nineteen integration
+targets and three libraries run, including the four regressions from 0022.
+Selected Plonky3 mapped lines: **5558/5834 (95.27%)** in serial,
+**5558/5834 (95.27%)** in parallel.
 
-The mechanism/backend subtotal is 2625 / 2682 (97.87%) mapped lines.
-The [current coverage report](coverage/2026-12-08/README.md) retains exact totals,
-compressed raw exports, commands, source hashes and independent checks.
-The complete challenger/FRI/uni-STARK scope passes 551 tests in serial and
-551 in parallel, with 5 ignored per build. These debug coverage totals differ
-from the preceding 550-test release validation by two debug-only tests and one
-release-only test. Serial/parallel results are repeated executions, not a sum
-of unique tests; native-only Circle/STIR tests do not extend inspection support.
+The increase from the [2026-12-08 snapshot](coverage/2026-12-08/README.md) is exactly
+four passing tests; prior cases/results are retained. Historical snapshots and
+performance measurements remain unchanged. Repeated serial/parallel executions
+are not added as unique tests. These debug builds can have different conditional
+tests from release validation. Native-only Circle/STIR/Hiding cases do not
+extend inspection support.
 
-The [2026-12-06](coverage/2026-12-06/README.md),
-[2026-12-04](coverage/2026-12-04/README.md),
-[2026-12-01](coverage/2026-12-01/core/summary.json) and initial snapshots remain
-historical. Their percentages and counts are not relabelled as current.
-The rejected cache candidate's 236-test result is excluded from the accepted suite.
-
-The existing `test_native_callback_poisoning` regression remains active after
-removing the cache-only tests. A native callback poisons the journal lock;
-registration returns `InspectionStatePoisoned`. The callback runs once, and the
-journal and transcript bytes remain unchanged. The
-[new-API audit](coverage/2026-12-08/validation/core-new-api-audit.json) examines
-borrowed-inspector PCS/FRI methods, ownership forms and error regions. A covered
-line does not mean every return path on that line executed.
+Branch/MC/DC coverage is not collected. The [0022 audit](coverage/2026-12-09/validation/patch-0022-audit.json)
+checks the new runtime sites and exact inventory delta. A covered line does not
+establish execution of every branch or error return. The [earlier PCS/FRI API
+audit](coverage/2026-12-08/validation/core-new-api-audit.json) retains its original
+scope. Historical Python/Rust comparisons are not rerun by this coverage command.
 
 The historical cross-round example intentionally differs: Python rejects an
 early value with a later challenge, while Rust accepts it. The comparison script
@@ -1211,3 +1198,116 @@ No new runtime code, tests or performance measurements are introduced by this
 coverage refresh. Earlier measurement reports retain their original scope and
 results. The raw coverage exports, per-target logs and independent validation
 record exactly what ran and the limits of these file-level percentages.
+
+
+## Negative subtranscript-context regression
+
+Patch `0022-subtranscript-context-test.patch` adds a full-API Fibonacci/BabyBear
+regression at height 32 with binary FRI and PoW disabled. Before observing
+`stark/quotient_commitment`, the scoped test hook starts a fresh inspector while
+retaining `required_inputs`, which uni-STARK declared independently before the
+observations. The test challenger really replaces its native sponge with its
+initial state and then absorbs the quotient commitment once. No journal entry
+is edited, and no missing-input list is inferred from observed events.
+
+The two tests
+`subtranscript_context::inspection_detects_subtranscript_context_loss_in_prover`
+and `subtranscript_context::inspection_detects_subtranscript_context_loss_in_verifier`
+exercise ordinary `prove` and `verify` calls. Full must return
+`UnknownElementInChallenge` for `stark/zeta` and one of the lost earlier inputs:
+`stark/trace_commitment` or `stark/public_values`. Either is valid because the
+inspector traverses a hash set. The test requires exactly one native reset and
+one subsequent quotient observation, and no native sampling after the reset.
+State-change probes sample cloned challengers without changing the live state.
+
+Controls compare ordinary Native/Full/Disabled proof bytes and cross-verify the
+modes. With the same restart on both sides, Disabled completes prove/verify;
+combining a restarted prover with an ordinary verifier, or vice versa, fails.
+A correct Full cycle works again after leaving the fault scope. The additional
+unit tests check preservation of independent requirements and scoped hook
+restoration across nesting, threads and unwinding. Library additions are under
+`test-utils`; the resettable challenger wrapper is integration-test-only.
+
+From the prepared Plonky3 checkout, run the focused serial checks:
+
+```sh
+FS_INSPECTION_EXPECT_PARALLEL=0 RAYON_NUM_THREADS=1 \
+  cargo test --locked --offline -p p3-uni-stark --features fs-inspection,p3-challenger/test-utils \
+  --test fib_air subtranscript_context -- --test-threads=1
+cargo test --locked --offline -p p3-challenger --features fs-inspection,test-utils \
+  --lib subtranscript_restart -- --test-threads=1
+```
+
+Repeat with Rayon enabled:
+
+```sh
+FS_INSPECTION_EXPECT_PARALLEL=1 RAYON_NUM_THREADS=4 \
+  cargo test --locked --offline -p p3-uni-stark --features fs-inspection,p3-challenger/test-utils,parallel \
+  --test fib_air subtranscript_context -- --test-threads=1
+RAYON_NUM_THREADS=4 \
+  cargo test --locked --offline -p p3-challenger --features fs-inspection,test-utils,parallel \
+  --lib subtranscript_restart -- --test-threads=1
+```
+
+The affected regression runs pass **315 tests with 2 ignored in serial**, and
+**315 tests with 2 ignored in parallel**: 223 challenger unit tests, 57 uni-STARK
+unit tests and 35 Fibonacci tests per build. This scope includes the four new
+regressions; it is not the complete challenger/FRI/uni-STARK suite with all
+integration targets. Clippy passes with the existing
+`-A clippy::nonminimal_bool` exception. Repeated serial/parallel results are not
+added together as unique tests.
+
+See the [saved validation](integrations/plonky3/validation/subtranscript-context-2026-12-08/summary.json)
+for the commands, actual outcomes and source hashes. The requirements mapping
+is recorded separately in [the P09 supplement](requirements/2026-12-08/subtranscript-context.json).
+The earlier `coverage/2026-12-08` exports, source manifests, percentages and full
+suite counts remain historical evidence for patches 0001–0021. This addition
+performs no new LLVM coverage or performance measurement.
+
+The result covers a restarted observed context whose independent specification
+still requires earlier inputs. Resetting only a native backend while retaining
+the old inspector remains a trusted-backend limitation. These injected faults
+do not establish an unknown vulnerability in unmodified Plonky3.
+
+
+## Plonky3 parameter-binding audit, 2026-12-09
+
+The [parameter audit](integrations/plonky3/PARAMETER_BINDING.md) traces field and
+extension identity, fixed generators, verifier AIR/VK/suite selection, native
+shape seeds and PCS/FRI parameters without changing executable sources.
+
+The selected existing serial regressions pass **365 tests, with 2 ignored**:
+144 challenger FS tests, 17 uni-STARK transcript tests, 122 FRI/PCS unit tests,
+and 82 uni-STARK integration tests. They cover shape and algebra tags,
+commitment/degree/PoW mismatches, preprocessing and Native/Full/Disabled controls.
+Some are native Plonky3 checks rather than detector-specific findings.
+
+Exact offline locked commands, logs, outcomes and source hashes are in the
+[saved validation](integrations/plonky3/validation/parameter-binding-2026-12-09/summary.json).
+No new tests, runtime patch, LLVM coverage, parallel rerun or performance
+measurement are claimed by this audit. Absence of a separate fixed-generator
+absorb is not classified as a discovered Fiat–Shamir vulnerability.
+
+
+## Vulnerability-class control coverage, 2026-12-09
+
+The [assessment](requirements/2026-12-09/README.md) fixes the seven report classes
+and a rule requiring representative negative scenarios, mechanism-specific
+errors, valid controls, independent expected inputs and preserved test evidence.
+The resulting **7/7 control-class coverage** uses 12 unique saved passing tests;
+it is not universal vulnerability recall or LLVM line coverage. V5 is supported
+by an actual missing observation/PCS opening, and V6 remains a heuristic control.
+
+[verify.py](requirements/2026-12-09/verify.py) checks source/evidence fingerprints,
+case results and the denominator before computing the recorded metric. This
+assessment adds no Rust tests, runs no Rust test suite, changes no protocol code
+and preserves the earlier coverage and performance artifacts.
+
+
+## Complete refresh including subtranscript-context tests (2026-12-09)
+
+The [new full snapshot](coverage/2026-12-09/README.md) now includes patch 0022 in
+both correctness and LLVM coverage, superseding the earlier need to combine
+551-test coverage results with a separate targeted 315-test validation. Those
+historical artifacts are preserved. No new Rust test or runtime code is added
+by this refresh; the existing four regressions run as part of the full suite.

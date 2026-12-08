@@ -1,0 +1,33 @@
+{
+  "scope": "serial",
+  "environment": {
+    "CARGO_TARGET_DIR": "/home/vare/Documents/ChatGPT/Fiat-Shamir/subtranscript-context-2026-12-08/targets/serial",
+    "CARGO_BUILD_JOBS": "4",
+    "RAYON_NUM_THREADS": "1",
+    "FS_INSPECTION_EXPECT_PARALLEL": "0"
+  },
+  "steps": [
+    {
+      "command": [
+        "cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "-p",
+        "p3-challenger",
+        "-p",
+        "p3-uni-stark",
+        "--features",
+        "fs-inspection,test-utils",
+        "--lib",
+        "--test",
+        "fib_air",
+        "--",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 55.07733463000022,
+      "log": "test.log"
+    }
+  ]
+}

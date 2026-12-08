@@ -1,0 +1,172 @@
+   Compiling serde_core v1.0.229
+   Compiling rand v0.10.3
+   Compiling proptest v1.12.0
+   Compiling serde v1.0.229
+   Compiling p3-util v0.8.0 (/home/vare/projets/plonky3-fs-inspection/util)
+   Compiling p3-field v0.8.0 (/home/vare/projets/plonky3-fs-inspection/field)
+   Compiling p3-symmetric v0.8.0 (/home/vare/projets/plonky3-fs-inspection/symmetric)
+   Compiling p3-matrix v0.8.0 (/home/vare/projets/plonky3-fs-inspection/matrix)
+   Compiling p3-sha256 v0.8.0 (/home/vare/projets/plonky3-fs-inspection/sha256)
+   Compiling p3-blake3 v0.8.0 (/home/vare/projets/plonky3-fs-inspection/blake3)
+   Compiling p3-keccak v0.8.0 (/home/vare/projets/plonky3-fs-inspection/keccak)
+   Compiling p3-dft v0.8.0 (/home/vare/projets/plonky3-fs-inspection/dft)
+   Compiling p3-mds v0.8.0 (/home/vare/projets/plonky3-fs-inspection/mds)
+   Compiling p3-poseidon2 v0.8.0 (/home/vare/projets/plonky3-fs-inspection/poseidon2)
+   Compiling p3-poseidon1 v0.8.0 (/home/vare/projets/plonky3-fs-inspection/poseidon1)
+   Compiling p3-bn254 v0.8.0 (/home/vare/projets/plonky3-fs-inspection/bn254)
+   Compiling p3-monty-31 v0.8.0 (/home/vare/projets/plonky3-fs-inspection/monty-31)
+   Compiling p3-goldilocks v0.8.0 (/home/vare/projets/plonky3-fs-inspection/goldilocks)
+   Compiling p3-koala-bear v0.8.0 (/home/vare/projets/plonky3-fs-inspection/koala-bear)
+   Compiling p3-baby-bear v0.8.0 (/home/vare/projets/plonky3-fs-inspection/baby-bear)
+   Compiling p3-challenger v0.8.0 (/home/vare/projets/plonky3-fs-inspection/challenger)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 11.61s
+     Running unittests src/lib.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/subtranscript-context-2026-12-08/targets/serial/debug/deps/p3_challenger-2102a48e140bc867)
+
+running 144 tests
+test fs::bound::tests::as_inner_and_into_inner_round_trip ... ok
+test fs::bound::tests::equality_is_by_inner_value ... ok
+test fs::codecs::bytes_to_field::tests::decode_rejects_a_non_canonical_encoding ... ok
+test fs::codecs::bytes_to_field::tests::observe_writes_canonical_big_endian_padded_to_field_byte_size ... ok
+test fs::codecs::bytes_to_field::tests::sample_is_deterministic_function_of_byte_queue ... ok
+test fs::codecs::bytes_to_field::tests::wire_len_matches_the_encoded_width ... ok
+test fs::codecs::bytes_to_field::tests::wire_round_trip_recovers_the_value ... ok
+test fs::codecs::decode_field::tests::canonical_decoding_rejects_a_short_slice ... ok
+test fs::codecs::decode_field::tests::canonical_decoding_rejects_values_at_or_above_the_modulus ... ok
+test fs::codecs::decode_field::tests::canonical_encoding_round_trips_at_the_boundaries ... ok
+test fs::codecs::decode_field::tests::canonical_wire_encoding_round_trips ... ok
+test fs::codecs::decode_field::tests::decode_one_input_yields_one ... ok
+test fs::codecs::decode_field::tests::decode_zero_input_yields_zero ... ok
+test fs::codecs::decode_field::tests::horner_decode_matches_biguint_reference ... ok
+test fs::codecs::decode_field::tests::ietf_extra_byte_decoding_matches_independent_vectors ... ok
+test fs::codecs::decode_field::tests::required_bytes_matches_field_size_plus_sixteen ... ok
+test fs::codecs::extension::tests::decode_rejects_a_truncated_element ... ok
+test fs::codecs::extension::tests::extension_codec_round_trips_through_field_sponge ... ok
+test fs::codecs::extension::tests::extension_wire_layout_is_the_base_encoding_repeated ... ok
+test fs::codecs::field_to_field::tests::decode_rejects_a_non_canonical_encoding ... ok
+test fs::codecs::field_to_field::tests::observe_then_sample_round_trips ... ok
+test fs::codecs::field_to_field::tests::wire_encoding_matches_the_byte_sponge_codec ... ok
+test fs::codecs::length_prefix::tests::big_endian_ordering_is_explicit ... ok
+test fs::codecs::length_prefix::tests::round_trip_every_width ... ok
+test fs::codecs::length_prefix::tests::width_four_accepts_the_whole_range_on_every_target ... ok
+test fs::codecs::length_prefix::tests::width_matches_high_byte_of_max ... ok
+test fs::codecs::length_prefix::tests::width_one_rejects_overflow - should panic ... ok
+test fs::codecs::length_prefix::tests::width_table_boundaries ... ok
+test fs::codecs::length_prefix::tests::width_zero_only_encodes_zero ... ok
+test fs::codecs::length_prefix::tests::width_zero_rejects_nonzero_len - should panic ... ok
+test fs::domain_separator::tests::distinct_instance_labels_seed_different_streams ... ok
+test fs::domain_separator::tests::distinct_patterns_lead_to_distinct_seeds_automatically ... ok
+test fs::domain_separator::tests::distinct_protocol_names_seed_different_streams ... ok
+test fs::domain_separator::tests::empty_protocol_name_panics - should panic ... ok
+test fs::domain_separator::tests::field_alphabet_seeds_a_native_field_sponge ... ok
+test fs::domain_separator::tests::field_alphabet_separates_distinct_protocols ... ok
+test fs::domain_separator::tests::instance_chunks_are_delimited ... ok
+test fs::domain_separator::tests::names_sharing_a_zero_padded_prefix_do_not_collide ... ok
+test fs::domain_separator::tests::protocol_id_layout_carries_version_name_and_length ... ok
+test fs::domain_separator::tests::protocol_name_too_long_panics - should panic ... ok
+test fs::domain_separator::tests::seed_layout_matches_dsfs_remark_2_1 ... ok
+test fs::inspection::tests::disabled_binding_skips_commitment_metadata_checks ... ok
+test fs::inspection::tests::fault_injection_skips_the_whole_observation_once ... ok
+test fs::inspection::tests::fault_scope_is_thread_local_and_restored_after_unwind ... ok
+test fs::inspection::tests::missing_declared_input_is_rejected_before_sampling ... ok
+test fs::inspection::tests::mode_is_preserved_across_native_operations ... ok
+test fs::inspection::tests::native_operations_run_once_across_phases ... ok
+test fs::inspection::tests::panicking_native_callback_makes_context_unavailable ... ok
+test fs::inspection::tests::repeated_input_declarations_are_not_silently_removed ... ok
+test fs::inspection::tests::response_origins_distinguish_computation_from_receipt ... ok
+test fs::inspection::tests::subtranscript_restart_is_scoped ... ok
+test fs::inspection::tests::subtranscript_restart_retains_required_inputs ... ok
+test fs::inspection::tests::unabsorbed_commitment_fault_is_scoped ... ok
+test fs::pattern::player::tests::abort_skips_drop_check ... ok
+test fs::pattern::player::tests::drop_without_finalize_panics - should panic ... ok
+test fs::pattern::player::tests::extra_interact_after_end_panics - should panic ... ok
+test fs::pattern::player::tests::finalize_before_end_panics - should panic ... ok
+test fs::pattern::player::tests::kind_mismatch_panics - should panic ... ok
+test fs::pattern::player::tests::label_mismatch_panics - should panic ... ok
+test fs::pattern::player::tests::length_mismatch_panics - should panic ... ok
+test fs::pattern::player::tests::record_then_play_back_exactly ... ok
+test fs::pattern::player::tests::type_mismatch_panics - should panic ... ok
+test fs::pattern::sequence::tests::empty_pattern_validates ... ok
+test fs::pattern::sequence::tests::mismatched_begin_end_is_caught ... ok
+test fs::pattern::sequence::tests::missing_begin_is_caught ... ok
+test fs::pattern::sequence::tests::missing_end_is_caught ... ok
+test fs::pattern::sequence::tests::nested_container_of_a_foreign_kind_is_rejected ... ok
+test fs::pattern::sequence::tests::nested_container_of_the_same_kind_is_accepted ... ok
+test fs::pattern::sequence::tests::non_protocol_sub_protocol_enforces_kind_match ... ok
+test fs::pattern::sequence::tests::pattern_hash_distinguishes_two_fields_of_the_same_width ... ok
+test fs::pattern::sequence::tests::pattern_hash_distinguishes_two_patterns ... ok
+test fs::pattern::sequence::tests::pattern_hash_is_stable ... ok
+test fs::pattern::sequence::tests::protocol_kind_acts_as_a_mixed_container ... ok
+test fs::pattern::sequence::tests::well_nested_protocol_validates ... ok
+test fs::pattern::state::tests::abort_disables_drop_check ... ok
+test fs::pattern::state::tests::drop_without_finalize_panics - should panic ... ok
+test fs::pattern::state::tests::empty_recorder_finalizes_to_empty_pattern ... ok
+test fs::pattern::state::tests::mismatched_close_panics_on_record - should panic ... ok
+test fs::pattern::state::tests::nested_container_of_a_foreign_kind_panics_on_record - should panic ... ok
+test fs::pattern::state::tests::nested_kind_mismatch_panics_on_record - should panic ... ok
+test fs::pattern::state::tests::orphan_close_panics_on_record - should panic ... ok
+test fs::pattern::state::tests::protocol_opener_allows_mixed_kinds ... ok
+test fs::pattern::state::tests::record_then_finalize_round_trip ... ok
+test fs::pattern::step::tests::a_biased_bit_draw_and_an_unbiased_one_are_different_shapes ... ok
+test fs::pattern::step::tests::alternate_display_carries_the_tag_and_length_prefixes_the_label ... ok
+test fs::pattern::step::tests::bit_width_is_part_of_the_shape ... ok
+test fs::pattern::step::tests::bounded_length_renders_with_max ... ok
+test fs::pattern::step::tests::closes_rejects_two_begins_or_two_ends ... ok
+test fs::pattern::step::tests::closes_requires_every_field_to_match ... ok
+test fs::pattern::step::tests::default_display_includes_type_name ... ok
+test fs::pattern::step::tests::fingerprint_separates_same_degree_polynomials_and_bases ... ok
+test fs::pattern::step::tests::opaque_records_the_step_without_its_shape ... ok
+test fs::pattern::step::tests::tag_separates_a_base_element_from_an_extension_element ... ok
+test fs::pattern::step::tests::tag_separates_bytes_from_field_elements ... ok
+test fs::pattern::step::tests::tag_separates_two_primes_of_the_same_width ... ok
+test fs::state::prover::tests::a_distinctness_predicate_draws_until_the_kept_indices_differ ... ok
+test fs::state::prover::tests::a_fixed_length_extension_challenge_list_is_one_step_both_sides_replay ... ok
+test fs::state::prover::tests::a_panic_inside_a_live_prover_scope_unwinds ... ok
+test fs::state::prover::tests::a_predicate_moves_the_stream_but_not_the_shape ... ok
+test fs::state::prover::tests::a_rejecting_index_draw_keeps_only_what_the_predicate_admits ... ok
+test fs::state::prover::tests::an_extension_challenge_list_of_the_wrong_width_fails_the_shape_check ... ok
+test fs::state::prover::tests::an_index_predicate_moves_the_stream_but_not_the_shape ... ok
+test fs::state::prover::tests::bounded_hint_length_does_not_bind_subsequent_challenges ... ok
+test fs::state::prover::tests::bounded_hint_round_trips_with_short_payload ... ok
+test fs::state::prover::tests::bounded_message_length_binds_subsequent_challenges ... ok
+test fs::state::prover::tests::bounded_scalars_round_trip ... ok
+test fs::state::prover::tests::byte_messages_are_absorbed_unlike_hints ... ok
+test fs::state::prover::tests::distinct_protocol_ids_yield_distinct_challenges ... ok
+test fs::state::prover::tests::end_to_end_wire_format_is_pinned ... ok
+test fs::state::prover::tests::extension_messages_and_challenges_round_trip ... ok
+test fs::state::prover::tests::hints_are_carried_in_narg_but_not_absorbed ... ok
+test fs::state::prover::tests::native_field_unit_challenge_stream_is_pinned ... ok
+test fs::state::prover::tests::nested_sub_protocols_replay_in_lockstep ... ok
+test fs::state::prover::tests::pattern_hash_binds_bounded_max ... ok
+test fs::state::prover::tests::proof_of_work_difficulty_mismatch_is_caught_by_the_pattern - should panic ... ok
+test fs::state::prover::tests::proof_of_work_rejects_a_tampered_witness ... ok
+test fs::state::prover::tests::proof_of_work_round_trips_and_binds_its_difficulty ... ok
+test fs::state::prover::tests::prover_abort_releases_unfinished_pattern ... ok
+test fs::state::prover::tests::prover_dropped_without_finalize_panics - should panic ... ok
+test fs::state::prover::tests::prover_panics_on_oversize_bounded_hint - should panic ... ok
+test fs::state::prover::tests::prover_round_trip_with_keccak_sponge_and_bytes_to_field_codec ... ok
+test fs::state::prover::tests::public_scalars_bind_the_sponge_without_touching_the_wire ... ok
+test fs::state::prover::tests::round_trip_over_a_duplex_sponge ... ok
+test fs::state::prover::tests::salt_changes_subsequent_challenges ... ok
+test fs::state::prover::tests::salt_round_trips_through_verifier ... ok
+test fs::state::symmetric::tests::both_drivers_play_one_body_to_one_stream ... ok
+test fs::state::symmetric::tests::the_trait_draws_what_the_inherent_methods_draw ... ok
+test fs::state::verifier::tests::a_failed_read_releases_the_drop_check ... ok
+test fs::state::verifier::tests::a_panic_inside_a_live_verifier_scope_unwinds ... ok
+test fs::state::verifier::tests::bounded_hint_rejects_length_above_max ... ok
+test fs::state::verifier::tests::bounded_hint_rejects_truncated_payload ... ok
+test fs::state::verifier::tests::bounded_scalars_rejects_a_count_the_wire_cannot_hold ... ok
+test fs::state::verifier::tests::bounded_scalars_rejects_length_above_max ... ok
+test fs::state::verifier::tests::non_canonical_scalar_encoding_is_rejected ... ok
+test fs::state::verifier::tests::observe_extensions_rejects_a_count_the_pattern_never_described ... ok
+test fs::state::verifier::tests::pattern_mismatch_on_label_panics - should panic ... ok
+test fs::state::verifier::tests::trailing_narg_bytes_rejected_at_finalize ... ok
+test fs::state::verifier::tests::truncated_narg_yields_bad_proof_shape ... ok
+test fs::state::verifier::tests::verifier_dropped_without_finalize_panics - should panic ... ok
+test fs::unit::tests::byte_unit_absorbs_the_string_verbatim ... ok
+test fs::unit::tests::field_unit_absorbs_the_empty_string_as_a_bare_length ... ok
+test fs::unit::tests::field_unit_chunk_width_is_one_byte_below_the_modulus ... ok
+test fs::unit::tests::field_unit_length_element_separates_padded_neighbours ... ok
+test fs::unit::tests::field_unit_packs_length_then_little_endian_chunks ... ok
+
+test result: ok. 144 passed; 0 failed; 0 ignored; 0 measured; 79 filtered out; finished in 0.14s
+

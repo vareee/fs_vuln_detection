@@ -1,0 +1,462 @@
+diff --git a/challenger/src/fs/inspection.rs b/challenger/src/fs/inspection.rs
+--- a/challenger/src/fs/inspection.rs
++++ b/challenger/src/fs/inspection.rs
+@@ -28,6 +28,22 @@
+     faults::with_unabsorbed_commitment(label, run)
+ }
+ 
++/// start a fresh inspected subtranscript before one commitment observation
++///
++/// independently declared required inputs survive the restart, while the old
++/// inspector is discarded without editing its journal
++/// the native callback must consume the reset request and create a fresh challenger
++#[cfg(feature = "test-utils")]
++pub fn with_restarted_subtranscript_for_testing<R>(label: &str, run: impl FnOnce() -> R) -> R {
++    faults::with_restarted_subtranscript(label, run)
++}
++
++/// consume the one-shot native reset request inside the selected observation
++#[cfg(feature = "test-utils")]
++pub fn take_subtranscript_restart_for_testing() -> bool {
++    faults::take_subtranscript_restart()
++}
++
+ #[cfg(feature = "test-utils")]
+ pub(crate) fn take_opaque_omission_for_testing() -> bool {
+     faults::take_opaque_omission()
+@@ -44,6 +60,8 @@
+         static OMITTED_INPUT: RefCell<Option<String>> = const { RefCell::new(None) };
+         static UNABSORBED_COMMITMENT: RefCell<Option<String>> = const { RefCell::new(None) };
+         static OMIT_NEXT_OPAQUE: Cell<bool> = const { Cell::new(false) };
++        static RESTARTED_SUBTRANSCRIPT: RefCell<Option<String>> = const { RefCell::new(None) };
++        static RESTART_NATIVE: Cell<bool> = const { Cell::new(false) };
+     }
+ 
+     struct Restore(Option<String>);
+@@ -72,6 +90,46 @@
+         fn drop(&mut self) {
+             OMIT_NEXT_OPAQUE.with(|slot| slot.set(self.0));
+         }
++    }
++
++    struct RestoreSubtranscript(Option<String>);
++
++    impl Drop for RestoreSubtranscript {
++        fn drop(&mut self) {
++            RESTARTED_SUBTRANSCRIPT.with(|slot| {
++                slot.replace(self.0.take());
++            });
++        }
++    }
++
++    struct RestoreNative(bool);
++
++    impl Drop for RestoreNative {
++        fn drop(&mut self) {
++            RESTART_NATIVE.with(|slot| slot.set(self.0));
++        }
++    }
++
++    pub(super) fn restarted_subtranscript() -> Option<String> {
++        RESTARTED_SUBTRANSCRIPT.with(|slot| slot.borrow().clone())
++    }
++
++    pub(super) fn with_restarted_subtranscript<R>(label: &str, run: impl FnOnce() -> R) -> R {
++        let previous = RESTARTED_SUBTRANSCRIPT.with(|slot| slot.replace(Some(label.to_string())));
++        let _restore = RestoreSubtranscript(previous);
++        run()
++    }
++
++    pub(super) fn restarting_native<R>(run: impl FnOnce() -> R) -> R {
++        let previous = RESTART_NATIVE.with(|slot| slot.replace(true));
++        let _restore = RestoreNative(previous);
++        let result = run();
++        assert!(!RESTART_NATIVE.with(Cell::get), "fault callback did not restart native challenger");
++        result
++    }
++
++    pub(super) fn take_subtranscript_restart() -> bool {
++        RESTART_NATIVE.with(|slot| slot.replace(false))
+     }
+ 
+     pub(super) fn unabsorbed_commitment() -> Option<String> {
+@@ -119,6 +177,8 @@
+     omitted_input: Option<String>,
+     #[cfg(feature = "test-utils")]
+     unabsorbed_commitment: Option<String>,
++    #[cfg(feature = "test-utils")]
++    restarted_subtranscript: Option<String>,
+ }
+ 
+ impl InspectionContext {
+@@ -133,6 +193,8 @@
+             omitted_input: faults::snapshot(),
+             #[cfg(feature = "test-utils")]
+             unabsorbed_commitment: faults::unabsorbed_commitment(),
++            #[cfg(feature = "test-utils")]
++            restarted_subtranscript: faults::restarted_subtranscript(),
+         }
+     }
+ 
+@@ -172,6 +234,13 @@
+         value: T,
+         observe: impl FnOnce(&T)
+     ) -> Result<(), TranscriptError> {
++        #[cfg(feature = "test-utils")]
++        if self.restarted_subtranscript.as_deref() == Some(label) {
++            self.restarted_subtranscript = None;
++            // retain the independent protocol declarations, not the previous registrations
++            self.inspector = Self::new(self.mode()?).inspector;
++            return faults::restarting_native(|| self.observe_commitment(label, value, observe));
++        }
+         #[cfg(feature = "test-utils")]
+         if self.omit_input(label) {
+             return Ok(());
+@@ -670,4 +739,68 @@
+         });
+         assert_eq!(faults::snapshot(), None);
+     }
+-}
++
++    #[cfg(all(feature = "test-utils", panic = "unwind"))]
++    #[test]
++    fn subtranscript_restart_is_scoped() {
++        use std::panic::{AssertUnwindSafe, catch_unwind};
++
++        assert_eq!(faults::restarted_subtranscript(), None);
++        assert!(!take_subtranscript_restart_for_testing());
++        with_restarted_subtranscript_for_testing("outer", || {
++            assert_eq!(faults::restarted_subtranscript().as_deref(), Some("outer"));
++            assert_eq!(std::thread::spawn(faults::restarted_subtranscript).join().unwrap(), None);
++            let panic = catch_unwind(AssertUnwindSafe(|| {
++                with_restarted_subtranscript_for_testing("inner", || {
++                    assert_eq!(faults::restarted_subtranscript().as_deref(), Some("inner"));
++                    faults::restarting_native(|| {
++                        assert!(!std::thread::spawn(take_subtranscript_restart_for_testing).join().unwrap());
++                        assert!(take_subtranscript_restart_for_testing());
++                        assert!(!take_subtranscript_restart_for_testing());
++                        panic!("native restart failed");
++                    });
++                });
++            }));
++            assert!(panic.is_err());
++            assert_eq!(faults::restarted_subtranscript().as_deref(), Some("outer"));
++            assert!(!take_subtranscript_restart_for_testing());
++            let unused = catch_unwind(|| faults::restarting_native(|| {}));
++            assert!(unused.is_err());
++            assert!(!take_subtranscript_restart_for_testing());
++        });
++        assert_eq!(faults::restarted_subtranscript(), None);
++        assert!(!take_subtranscript_restart_for_testing());
++    }
++
++    #[cfg(feature = "test-utils")]
++    #[test]
++    fn subtranscript_restart_retains_required_inputs() {
++        for mode in [InspectionMode::Full, InspectionMode::Disabled] {
++            with_restarted_subtranscript_for_testing("quotient", || {
++                let mut context = InspectionContext::new(mode);
++                context.expect_input("public");
++                context.observe_message("public", 3u32, |_| ()).unwrap();
++                context.sample("alpha", || 11u32).unwrap();
++                context.expect_input("quotient");
++                let observations = Cell::new(0);
++                context.observe_commitment("quotient", 7u32, |_| {
++                    assert!(take_subtranscript_restart_for_testing());
++                    assert!(!take_subtranscript_restart_for_testing());
++                    observations.set(observations.get() + 1);
++                }).unwrap();
++                assert_eq!(observations.get(), 1);
++                assert_eq!(context.mode().unwrap(), mode);
++                let sampled = Cell::new(false);
++                let result = context.sample("zeta", || { sampled.set(true); 13u32 });
++                if mode == InspectionMode::Full {
++                    assert!(matches!(result, Err(TranscriptError::UnknownElementInChallenge(challenge, input))
++                        if challenge == "zeta" && input == "public"));
++                    assert!(!sampled.get());
++                } else {
++                    assert_eq!(result.unwrap(), 13);
++                    assert!(sampled.get());
++                }
++            });
++        }
++    }
++}
+diff --git a/uni-stark/tests/fib_air.rs b/uni-stark/tests/fib_air.rs
+--- a/uni-stark/tests/fib_air.rs
++++ b/uni-stark/tests/fib_air.rs
+@@ -1,6 +1,10 @@
+ #[cfg(feature = "fs-inspection")]
+ #[path = "support/inspection_execution.rs"]
+ mod inspection_execution;
++
++#[cfg(feature = "fs-inspection")]
++#[path = "support/subtranscript_context.rs"]
++mod subtranscript_context;
+ 
+ use core::borrow::Borrow;
+ use std::borrow::Cow;
+diff --git a/uni-stark/tests/support/subtranscript_context.rs b/uni-stark/tests/support/subtranscript_context.rs
+new file mode 100644
+--- /dev/null
++++ b/uni-stark/tests/support/subtranscript_context.rs
+@@ -0,0 +1,259 @@
++use super::*;
++
++use std::sync::{Arc, Mutex};
++
++use fs_vuln_detection::{InspectionMode, TranscriptError};
++use p3_challenger::fs::inspection::{
++    take_subtranscript_restart_for_testing, with_restarted_subtranscript_for_testing,
++};
++use p3_challenger::{CanObserve, CanSample, CanSampleBits, FieldChallenger, GrindingChallenger};
++use p3_uni_stark::{ProvingError, StarkGenericConfig, VerificationError};
++
++const RESTART_INPUT: &str = "stark/quotient_commitment";
++
++#[derive(Clone, Debug, Default)]
++struct NativeOperations {
++    restarts: usize,
++    samples_before_restart: usize,
++    samples_after_restart: usize,
++    observations_after_restart: usize,
++    restart_changed_state: bool,
++}
++
++// the test wrapper resets the actual sponge and forwards every protocol operation
++// its probes use cloned native challengers and never advance the live transcript
++#[derive(Clone)]
++struct RestartingChallenger {
++    inner: Challenger,
++    initial: Challenger,
++    operations: Arc<Mutex<NativeOperations>>,
++    restarted: bool,
++}
++
++impl RestartingChallenger {
++    fn before_observation(&mut self) {
++        if take_subtranscript_restart_for_testing() {
++            let mut previous = self.inner.clone();
++            let mut initial = self.initial.clone();
++            let previous_samples: [Val; 4] = CanSample::<Val>::sample_array(&mut previous);
++            let initial_samples: [Val; 4] = CanSample::<Val>::sample_array(&mut initial);
++            self.inner = self.initial.clone();
++            self.restarted = true;
++            let mut operations = self.operations.lock().unwrap();
++            operations.restarts += 1;
++            operations.restart_changed_state |= previous_samples != initial_samples;
++        }
++        if self.restarted {
++            self.operations.lock().unwrap().observations_after_restart += 1;
++        }
++    }
++
++    fn before_sampling(&self) {
++        let mut operations = self.operations.lock().unwrap();
++        if self.restarted {
++            operations.samples_after_restart += 1;
++        } else {
++            operations.samples_before_restart += 1;
++        }
++    }
++}
++
++impl<T> CanObserve<T> for RestartingChallenger
++where
++    Challenger: CanObserve<T>,
++{
++    fn observe(&mut self, value: T) {
++        self.before_observation();
++        self.inner.observe(value);
++    }
++}
++
++impl<T> CanSample<T> for RestartingChallenger
++where
++    Challenger: CanSample<T>,
++{
++    fn sample(&mut self) -> T {
++        self.before_sampling();
++        self.inner.sample()
++    }
++}
++
++impl CanSampleBits<usize> for RestartingChallenger {
++    fn sample_bits(&mut self, bits: usize) -> usize {
++        self.before_sampling();
++        self.inner.sample_bits(bits)
++    }
++}
++
++impl FieldChallenger<Val> for RestartingChallenger {}
++
++impl GrindingChallenger for RestartingChallenger {
++    type Witness = Val;
++
++    fn grind(&mut self, bits: usize) -> Val {
++        // this fixture has no grinding, so direct forwarding cannot hide sampled work
++        assert_eq!(bits, 0);
++        self.inner.grind(bits)
++    }
++
++    fn check_witness(&mut self, bits: usize, witness: Val) -> bool {
++        assert_eq!(bits, 0);
++        self.inner.check_witness(bits, witness)
++    }
++}
++
++type RestartConfig = StarkConfig<Pcs, Challenge, RestartingChallenger>;
++type Operations = Arc<Mutex<NativeOperations>>;
++
++fn restart_config(mode: Option<InspectionMode>) -> (RestartConfig, Operations) {
++    let source = make_two_adic_config_with_params(0, 1, 0, 0);
++    let initial = source.initialise_challenger();
++    let operations = Arc::new(Mutex::new(NativeOperations::default()));
++    let challenger = RestartingChallenger {
++        inner: initial.clone(),
++        initial,
++        operations: Arc::clone(&operations),
++        restarted: false,
++    };
++    let config = StarkConfig::new(source.pcs().clone(), challenger);
++    let config = match mode {
++        Some(mode) => config.with_transcript_inspection(mode),
++        None => config,
++    };
++    (config, operations)
++}
++
++fn clear_operations(operations: &Operations) {
++    *operations.lock().unwrap() = NativeOperations::default();
++}
++
++fn assert_restart(operations: &Operations, stopped_before_challenge: bool) {
++    let operations = operations.lock().unwrap().clone();
++    assert_eq!(operations.restarts, 1, "{operations:?}");
++    assert!(operations.restart_changed_state, "the native sponge must lose its earlier context");
++    assert!(operations.samples_before_restart > 0, "alpha must precede the restart");
++    if stopped_before_challenge {
++        assert_eq!(operations.observations_after_restart, 1, "the quotient is still absorbed once");
++        assert_eq!(operations.samples_after_restart, 0, "zeta must not be sampled after rejection");
++    } else {
++        assert!(operations.observations_after_restart > 1, "the faulty native run must continue");
++        assert!(operations.samples_after_restart > 0, "the faulty native run must sample challenges");
++    }
++}
++
++fn assert_lost_context(error: TranscriptError) {
++    match error {
++        TranscriptError::UnknownElementInChallenge(challenge, input) => {
++            assert_eq!(challenge, "stark/zeta");
++            // required inputs are declared by uni-STARK before any observation
++            // hash-set iteration may report either of the two lost earlier inputs
++            assert!(
++                matches!(input.as_str(), "stark/trace_commitment" | "stark/public_values"),
++                "expected an earlier required input, got {input}"
++            );
++        }
++        error => panic!("expected a lost subtranscript input, got {error:?}"),
++    }
++}
++
++#[test]
++fn inspection_detects_subtranscript_context_loss_in_prover() {
++    inspection_execution::assert_execution();
++    let trace = generate_trace_rows::<Val>(0, 1, 32);
++    let public_values = vec![Val::ZERO, Val::ONE, *trace.values.last().unwrap()];
++    let native = make_two_adic_config_with_params(0, 1, 0, 0);
++    let native_proof = prove(&native, &FibonacciAir {}, trace.clone(), &public_values).unwrap();
++    verify(&native, &FibonacciAir {}, &native_proof, &public_values).unwrap();
++    let native_bytes = postcard::to_allocvec(&native_proof).unwrap();
++    let configs = [
++        restart_config(None),
++        restart_config(Some(InspectionMode::Full)),
++        restart_config(Some(InspectionMode::Disabled)),
++    ];
++
++    // the inactive wrapper preserves the original prover and all three verifier modes
++    let proofs: Vec<_> = configs.iter().map(|(config, _)| {
++        prove(config, &FibonacciAir {}, trace.clone(), &public_values).unwrap()
++    }).collect();
++    for proof in &proofs {
++        assert_eq!(postcard::to_allocvec(proof).unwrap(), native_bytes);
++        for (config, _) in &configs {
++            verify(config, &FibonacciAir {}, proof, &public_values).unwrap();
++        }
++    }
++    for (_, operations) in &configs {
++        assert_eq!(operations.lock().unwrap().restarts, 0);
++        clear_operations(operations);
++    }
++
++    let (full, full_operations) = &configs[1];
++    let result = with_restarted_subtranscript_for_testing(RESTART_INPUT, || {
++        prove(full, &FibonacciAir {}, trace.clone(), &public_values)
++    });
++    match result.err().expect("full inspection must detect the lost earlier context") {
++        ProvingError::TranscriptInspection { source } => assert_lost_context(source),
++        error => panic!("expected inspector rejection before zeta, got {error:?}"),
++    }
++    assert_restart(full_operations, true);
++
++    // both faulty native parties agree when checks are disabled
++    // this exercises the actual changed sponge, not a forged journal or injected error
++    let (disabled, disabled_operations) = &configs[2];
++    let faulty_proof = with_restarted_subtranscript_for_testing(RESTART_INPUT, || {
++        prove(disabled, &FibonacciAir {}, trace.clone(), &public_values)
++    }).unwrap();
++    assert_restart(disabled_operations, false);
++    assert_ne!(postcard::to_allocvec(&faulty_proof).unwrap(), native_bytes);
++    clear_operations(disabled_operations);
++    with_restarted_subtranscript_for_testing(RESTART_INPUT, || {
++        verify(disabled, &FibonacciAir {}, &faulty_proof, &public_values)
++    }).unwrap();
++    assert_restart(disabled_operations, false);
++
++    // a verifier keeping the earlier context cannot verify the restarted transcript
++    let (wrapped_native, _) = &configs[0];
++    assert!(verify(wrapped_native, &FibonacciAir {}, &faulty_proof, &public_values).is_err());
++    clear_operations(disabled_operations);
++    let mismatched = with_restarted_subtranscript_for_testing(RESTART_INPUT, || {
++        verify(disabled, &FibonacciAir {}, &proofs[0], &public_values)
++    });
++    let error = mismatched.expect_err("a restarted verifier must reject the original transcript");
++    assert!(!matches!(
++        error,
++        VerificationError::TranscriptInspection { .. }
++            | VerificationError::InspectionUnsupported
++            | VerificationError::InvalidOpeningArgument(p3_fri::verifier::FriError::Inspection(_))
++    ));
++    assert_restart(disabled_operations, false);
++
++    // leaving the scope restores the ordinary full prove and verify paths
++    clear_operations(full_operations);
++    let recovered = prove(full, &FibonacciAir {}, trace, &public_values).unwrap();
++    assert_eq!(postcard::to_allocvec(&recovered).unwrap(), native_bytes);
++    verify(full, &FibonacciAir {}, &recovered, &public_values).unwrap();
++    assert_eq!(full_operations.lock().unwrap().restarts, 0);
++}
++
++#[test]
++fn inspection_detects_subtranscript_context_loss_in_verifier() {
++    inspection_execution::assert_execution();
++    let (full, operations) = restart_config(Some(InspectionMode::Full));
++    let trace = generate_trace_rows::<Val>(0, 1, 32);
++    let public_values = vec![Val::ZERO, Val::ONE, *trace.values.last().unwrap()];
++    let proof = prove(&full, &FibonacciAir {}, trace, &public_values).unwrap();
++    verify(&full, &FibonacciAir {}, &proof, &public_values).unwrap();
++    clear_operations(&operations);
++
++    let result = with_restarted_subtranscript_for_testing(RESTART_INPUT, || {
++        verify(&full, &FibonacciAir {}, &proof, &public_values)
++    });
++    match result.expect_err("full inspection must detect the verifier's lost context") {
++        VerificationError::TranscriptInspection { source } => assert_lost_context(source),
++        error => panic!("expected inspector rejection before zeta, got {error:?}"),
++    }
++    assert_restart(&operations, true);
++
++    clear_operations(&operations);
++    verify(&full, &FibonacciAir {}, &proof, &public_values).unwrap();
++    assert_eq!(operations.lock().unwrap().restarts, 0);
++}

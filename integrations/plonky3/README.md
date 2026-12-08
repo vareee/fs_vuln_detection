@@ -20,7 +20,7 @@ measurement harness and recorded results.
 
 ## Package contents
 
-- `patches/`: twenty-one ordered source patches
+- `patches/`: twenty-two ordered source patches
 - `prepare.py`: applies the series to an existing clean checkout at the pinned revision
 - `Cargo.lock.snapshot`: the saved workspace lockfile used with the integration
 - [PERFORMANCE.md](PERFORMANCE.md): measurement scope, method, results and reproduction commands
@@ -40,8 +40,9 @@ measurement harness and recorded results.
 - [DISABLED.md](DISABLED.md): Disabled arithmetic/FRI optimization and before/after results
 - [FULL.md](FULL.md): Full response-binding optimization, memory checks and timing confirmation
 - [PCS.md](PCS.md): retained PCS inputs, reduction arithmetic and FRI provenance
+- [PARAMETER_BINDING.md](PARAMETER_BINDING.md): local audit of verifier configuration, field/generator constants and native challenge binding, with 365 selected passing regressions
 - [PARALLEL.md](PARALLEL.md): serial/Rayon full-cycle checks and cross-build proof comparisons
-- [Current full-suite coverage](../../coverage/2026-12-08/README.md): core after PCS/FRI inspector-access optimizations and complete serial/parallel challenger, FRI and uni-STARK suites
+- [Current full-suite coverage](../../coverage/2026-12-09/README.md): complete core and serial/parallel challenger, FRI and uni-STARK suites including patch 0022
 - [Mixed-height library validation](validation/mixed-height-2026-12-05/summary.json): targeted ordinary-library PCS/FRI cycles and merge-path evidence
 - [PCS metadata validation](validation/pcs-metadata-2026-12-05/summary.json): malformed public metadata, exact refusals and recovery controls
 - [SCALING.md](SCALING.md): trace size/FRI parameter matrix, time/heap scaling and figures
@@ -71,6 +72,7 @@ The patches are separated by functionality:
 19. warmed parallel time/heap probes, proof fingerprints, allocator self-checks and validated resumable collection (diagnostics only)
 20. borrowed inspector access in the PCS reduction, retaining checks, operation order and native arithmetic
 21. borrowed inspector access in Full FRI matrix folding, retaining six separate operations and operand ownership
+22. negative subtranscript-context test with an actual native restart, independent required inputs and Full/Disabled controls
 
 The [metadata validation](validation/pcs-metadata-2026-12-05/summary.json)
 records the earlier 17-patch reproduction of 1,296 files, including `Cargo.lock`,
@@ -146,7 +148,7 @@ cargo test --locked -p p3-uni-stark --features fs-inspection \
 cargo test --locked -p p3-challenger --features fs-inspection,test-utils --lib fs::inspection
 ```
 
-The first command currently passes 54 tests, with two fixture generators ignored.
+The saved run before patch 0022 passed 54 tests for the first command, with two fixture generators ignored.
 It executes real prove/verify calls using BabyBear/quartic, Goldilocks/quadratic
 and KoalaBear/quartic, including current-row and multi-column next-row preprocessing.
 Tests compare Native, `Full` and `Disabled` proof bytes for PoW-zero fixtures,
@@ -374,3 +376,29 @@ per serial/parallel build (5 ignored each). It retains separate raw exports,
 source manifests, target inventories and an independent audit. These file-level
 percentages include native code and inline tests; no branch coverage or new
 performance measurements are claimed. Earlier snapshots remain unchanged.
+
+
+The [subtranscript-context validation](validation/subtranscript-context-2026-12-08/README.md)
+adds a real restart before uni-STARK `zeta` on both sides of full prove/verify.
+Independent required-input declarations survive; the old journal is not edited.
+Full rejects the missing earlier context before native sampling. The same faulty
+restart on both sides completes in Disabled, while mismatched transcripts fail.
+Correct Native/Full/Disabled controls keep identical proof bytes. The affected
+serial and parallel runs each pass 315 tests (2 ignored), including four new
+regressions. A further native Fibonacci run without inspection passes 15 tests
+(2 ignored); ordinary-library checking and Clippy also pass.
+
+Patch 0022 adds only a `test-utils` fault hook and test fixtures. It does not
+change ordinary protocol calculations, inspection rules or the public production
+API. All 22 patches were reapplied from the pinned base; the resulting 1,145
+files match the local checkout. The previous full coverage and performance
+snapshots remain unchanged. The [requirements matrix](../../REQUIREMENTS_MATRIX.md)
+records V2 as confirmed for this boundary and retains the limitation for hidden
+resets of only the native backend with its old inspector.
+
+
+The [complete 0022 coverage refresh](../../coverage/2026-12-09/README.md) now
+passes 238 core runtime tests plus 3 doctests, and 555 Plonky3 tests per
+serial/parallel build (5 ignored each). It includes all four subtranscript-context
+regressions in the full suite, verifies actual restart-site coverage and preserves
+the previous 2026-12-08 coverage/performance evidence unchanged.

@@ -1,0 +1,64 @@
+   Compiling typenum v1.20.1
+   Compiling p3-field v0.8.0 (/home/vare/projets/plonky3-fs-inspection/field)
+   Compiling getrandom v0.4.3
+   Compiling uuid v1.29.0
+   Compiling generic-array v0.14.7
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling sec1 v0.7.3
+   Compiling digest v0.10.7
+   Compiling crypto-bigint v0.5.5
+   Compiling hmac v0.12.1
+   Compiling p3-matrix v0.8.0 (/home/vare/projets/plonky3-fs-inspection/matrix)
+   Compiling p3-symmetric v0.8.0 (/home/vare/projets/plonky3-fs-inspection/symmetric)
+   Compiling rfc6979 v0.4.0
+   Compiling signature v2.2.0
+   Compiling sha2 v0.10.9
+   Compiling sha3 v0.10.9
+   Compiling p3-keccak v0.8.0 (/home/vare/projets/plonky3-fs-inspection/keccak)
+   Compiling p3-dft v0.8.0 (/home/vare/projets/plonky3-fs-inspection/dft)
+   Compiling elliptic-curve v0.13.8
+   Compiling p3-air v0.8.0 (/home/vare/projets/plonky3-fs-inspection/air)
+   Compiling ecdsa v0.16.9
+   Compiling p3-mds v0.8.0 (/home/vare/projets/plonky3-fs-inspection/mds)
+   Compiling k256 v0.13.4
+   Compiling p3-poseidon2 v0.8.0 (/home/vare/projets/plonky3-fs-inspection/poseidon2)
+   Compiling p3-poseidon1 v0.8.0 (/home/vare/projets/plonky3-fs-inspection/poseidon1)
+   Compiling p3-monty-31 v0.8.0 (/home/vare/projets/plonky3-fs-inspection/monty-31)
+   Compiling p3-goldilocks v0.8.0 (/home/vare/projets/plonky3-fs-inspection/goldilocks)
+   Compiling fs_vuln_detection v0.1.0 (/home/vare/projets/nir)
+   Compiling p3-mersenne-31 v0.8.0 (/home/vare/projets/plonky3-fs-inspection/mersenne-31)
+   Compiling p3-baby-bear v0.8.0 (/home/vare/projets/plonky3-fs-inspection/baby-bear)
+   Compiling p3-challenger v0.8.0 (/home/vare/projets/plonky3-fs-inspection/challenger)
+   Compiling p3-koala-bear v0.8.0 (/home/vare/projets/plonky3-fs-inspection/koala-bear)
+   Compiling p3-commit v0.8.0 (/home/vare/projets/plonky3-fs-inspection/commit)
+   Compiling p3-security v0.8.0 (/home/vare/projets/plonky3-fs-inspection/security)
+   Compiling p3-merkle-tree v0.8.0 (/home/vare/projets/plonky3-fs-inspection/merkle-tree)
+   Compiling p3-fri v0.8.0 (/home/vare/projets/plonky3-fs-inspection/fri)
+   Compiling p3-stir v0.8.0 (/home/vare/projets/plonky3-fs-inspection/stir)
+   Compiling p3-circle v0.8.0 (/home/vare/projets/plonky3-fs-inspection/circle)
+   Compiling p3-uni-stark v0.8.0 (/home/vare/projets/plonky3-fs-inspection/uni-stark)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 11.48s
+     Running unittests src/lib.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/subtranscript-context-2026-12-08/targets/serial/debug/deps/p3_uni_stark-f3085f8c93fb0987)
+
+running 17 tests
+test transcript::tests::a_described_preprocessed_commitment_that_never_arrives_is_rejected ... ok
+test transcript::tests::a_forged_grinding_witness_is_rejected ... ok
+test transcript::tests::a_missing_randomization_commitment_is_rejected ... ok
+test transcript::tests::a_preprocessed_commitment_nobody_described_is_rejected ... ok
+test transcript::tests::a_public_value_the_verifier_holds_reaches_the_challenges ... ok
+test transcript::tests::a_run_with_no_grinding_differs_from_one_with_a_single_bit ... ok
+test transcript::tests::inspection_preserves_native_challenges ... ok
+test transcript::tests::inspection_preserves_native_ood_errors ... ok
+test transcript::tests::inspection_rejects_missing_preprocessed_commitment ... ok
+test transcript::tests::inspection_rejects_unexpected_preprocessed_commitment ... ok
+test transcript::tests::no_two_configurations_of_the_shape_share_a_seed ... ok
+test transcript::tests::the_delegation_bracket_leaves_the_sponge_untouched ... ok
+test transcript::tests::the_grinding_vocabulary_maps_the_one_grind_this_protocol_describes ... ok
+test transcript::tests::the_out_of_domain_grind_carries_the_difficulty_the_model_credits ... ok
+test transcript::tests::the_shape_constructor_reads_the_air_it_is_given ... ok
+test transcript::tests::the_two_sides_agree_on_every_challenge ... ok
+test transcript::tests::two_airs_differing_only_in_shape_seed_differently ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 40 filtered out; finished in 0.07s
+

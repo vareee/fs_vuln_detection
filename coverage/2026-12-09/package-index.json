@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-09",
+  "accepted_scopes": [
+    "core",
+    "plonky3-serial",
+    "plonky3-parallel"
+  ],
+  "patch_series": "0001-0022",
+  "changed_runtime_or_tests_in_this_refresh": false,
+  "new_test_executions": "fresh full suites include all four pre-existing patch 0022 regressions",
+  "performance_measurements": false,
+  "expanded_exports": "coverage.json and coverage.lcov are gzip-compressed; scope hashes include both expanded and compressed bytes",
+  "coverage_limitations": [
+    "native and inline test code are included in file totals",
+    "serial and parallel are repeated executions, not a sum of unique tests",
+    "branch and MC/DC coverage are not collected",
+    "integration test files are excluded from default coverage mapping"
+  ]
+}

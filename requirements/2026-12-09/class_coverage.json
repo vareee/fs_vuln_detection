@@ -1,0 +1,372 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-09",
+  "metric": "fraction of report classes represented by validated negative and positive controls within declared observation boundaries",
+  "denominator_ids": [
+    "V0",
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6"
+  ],
+  "rule": [
+    "representative scenario mapped to the report independently of runtime outcome",
+    "specific mechanism error, not arbitrary native rejection",
+    "corrected or matched valid control succeeds without weakening the requirement",
+    "independent required inputs; actual operations changed for integration faults; no journal editing",
+    "passing saved execution with source fingerprints and explicit scope"
+  ],
+  "not_claimed": [
+    "universal vulnerability recall",
+    "precision or false-positive rate",
+    "cryptographic proof of soundness",
+    "LLVM line coverage",
+    "new vulnerabilities found in upstream Plonky3"
+  ],
+  "source_report": {
+    "path": "/home/vare/Downloads/нир_этап_1_тихонов_рв(1).pdf",
+    "sha256": "3e50e166ec9bababd066f3f506a52ac5674e2c25c7835effabd6fa01ce85c156",
+    "class_pages": [
+      17,
+      18,
+      19,
+      20
+    ],
+    "criterion_pages": [
+      22,
+      23
+    ]
+  },
+  "sources": {
+    "core": {
+      "Cargo.lock": "1466e5b8530d13cd698997ca7f0a81655c4b49ae4677b134f68055b185122332",
+      "Cargo.toml": "21796ae99b9af39484940c186f5b65c67f4f90130849e74da58f3810cfcf4bee",
+      "benches/transcript_benchmarks.rs": "1aee2da5b14fff1cdf10146b0d235ab318c31ffb031b59fd7855d43f8b39dbb7",
+      "examples/memory_usage.rs": "bc35e2a1391cdcd51f299d32397d53bff753c3c4c8e3be3828b22cb341fc7cd3",
+      "lib.rs": "b094c8952504eee8c2f4f6f34b7f821d4936fd31913c3c62085d9c1d7b13a41e",
+      "main.rs": "d9243d41407a455320c364eb70ca88c3b80a1f0b659e9655025cb08b820d26da",
+      "tests/arithmetic_constants.rs": "9c7f21b49e894046c221060e5baa512ddc28734c7c9dc22f79d24f1fd81db127",
+      "tests/automatic_arithmetic.rs": "c04b2e1946317e4e5f9ddd752dd9dcaf7c41c5683bb5e1807b1e90fe518051af",
+      "tests/compound_operations.rs": "5d0bae5775e8b4c00eeffce111b6b3657808d29fec7d87c2d6daa2f26041d3c6",
+      "tests/integer_encoding.rs": "059f35429c2c09dd06216878bb5aee4844ef981484157ad5d437af4c3eb15841",
+      "tests/modular_arithmetic.rs": "c0695a82e5f1ee71be3b0922c6585a10a680a0a7b356ee57b067d3509c853d5b",
+      "tests/native_backend.rs": "c9ed4eed7539fd2d1051a067307557830cc0cb1387130e73f663d9a8983352de",
+      "tests/protocol_binding.rs": "1882bc8b0e59c057842cdcaa84fb86b223076251d862910b5f9a7103acdb2003",
+      "tests/provenance_api.rs": "12e58cc87d285852690f7446e8508546639457a26c273f89b8c4c0f41c217418",
+      "tests/public_api.rs": "0bd388fa7aab0155a50987065e924ff008ef5d448edfc252f550e5abf5535b06",
+      "tests/response_rounds.rs": "8746345cedcc571fcca3490857f6ddb920116dad0760e4577ff60ab4067c777a",
+      "tests/support/fri_inspector_access.rs": "f829e669b5f7887eb3ea980f98522c3a9e47e47a5d395b83313c7bc610d4cc9c",
+      "tests/support/inspector_access.rs": "ce3b5b7671d8cfc10e667ec108ce2c08c9dcc184cef49efdebe1868f697b9178",
+      "tests/support/journal_storage.rs": "5e0a12e3395499fe2e50f09a1d68b4db3a57f76a6fde8e859e996e0774e525c7",
+      "tests/support/origin_identity.rs": "4085cfd9901bdcdd0d72b411cf1ebb7fda76bfea55b0ec6c18821b4c32623abb",
+      "tests/support/origin_labels.rs": "250335c5b299c01876ce4d9d1169b44f35f4cb6ffc59d1f05ae352663ca4dade",
+      "tests/support/owned_operations.rs": "9b5bbcec5398b638b69fba9176d5c9b964db9394f75626986607e08bd6b3012c",
+      "tests/support/pcs_arithmetic.rs": "ed7b172a56442618a438817e3162dbc470317f26f5d441ceabc2450281df3674",
+      "transcript.rs": "c3b32ffb48edcdf8dc4e12ed5cd14fda3547618a192bf77f840bd9dcb950e7ee",
+      "transcript_backend.rs": "00873712c6a60d956b56bed46e42bb36a9ab279eb6039c460dd5340b477e21a0",
+      "weak_bulletproofs.rs": "8817fedd4da0f9978b36d83d1686abd10435d92ede64c081114a14fbc9761d59",
+      "weak_shnorr.rs": "8342422d2d51b50e17407937845bb231b984b859e227fb8b016ed8178bb31340"
+    },
+    "plonky3": {
+      "Cargo.lock": "b6a7ee9eb08f2dc99e916de626efceba268adaccd53754c7b33132ff99317cb7",
+      "Cargo.toml": "5d88e75faa32cb9c4b15dabec9da2b980434f614244c7cc21e8c5753a55a619f",
+      "baby-bear/src/baby_bear.rs": "c807d94f76a9624d744d552ab8b188faba2446bfebb6ec626b49e7fd44047e5f",
+      "challenger/src/duplex_challenger.rs": "82d7f006d285015d358e70e3c08378cc907ebb5416a1d1ad2d03d374c56f62e9",
+      "challenger/src/fs/domain_separator.rs": "07f9d2827d62eb05946fd6df6a3b12c1c08bccb1798e175858737b17ce431d17",
+      "challenger/src/fs/inspection.rs": "d783b44997265a6e9f3dd4623a1059be6cc35bfb0ac84f7689ffe22d953fc86b",
+      "challenger/src/fs/pattern/sequence.rs": "f08c0cdba31a24d91473955413a22b1669f62ee7663fb74ff9159b32eb0996f1",
+      "challenger/src/fs/pattern/step.rs": "e6c41cbb442af75dbc0084a49e366bcf6ed8de7c63bff6c2ab0f39dd26f4d3a5",
+      "challenger/src/fs/transcript_field.rs": "8d45379a1d95e3eed314374487d3dee076ed9ec970f9bfbd506f38bc79d8c9ac",
+      "challenger/src/hash_challenger.rs": "cf98404fae51e2133938c0e1c432b8c51ef10ce39074cb5e7d2fa33fb4d40183",
+      "field/src/field.rs": "863ee8afa0bad102cf0ec572f85ef545433867ff3a4b0c3042609748286b873d",
+      "fri/src/pcs_transcript.rs": "a46e1679dd3fc8b40025de49d6345a1caf89a70bf9ccf062e1cbbb96babcfee1",
+      "fri/src/transcript.rs": "b040fa9f1e4b45b6ad57ac4f981da4727f2c9ebd1881eb9e2941e107706122cd",
+      "fri/src/two_adic_pcs.rs": "bed0f3075e69ec95ca7cd2cf218d093c99c6dff6190cc699b972981baa544cad",
+      "fri/src/verifier.rs": "108e87245bca9f4570b6011ba3b130af23733d836fcfd8d04a69f4be56468d20",
+      "goldilocks/src/extension.rs": "64bc5d9797b8eb71e22a6bfd97f3612b35d124ae7a334e66c07770111334ce95",
+      "goldilocks/src/goldilocks.rs": "bd59bea02d51616979a1bf10eb7ff70526dd68f5ba1288bf929fcdd0b86b165b",
+      "koala-bear/src/koala_bear.rs": "8abc03dd0f576d9839867d2a2f8025f5dd70f325df3c65535d498f9e3e304180",
+      "merkle-tree/src/mmcs/mod.rs": "8164c4089590055bed06739a327b4561ce4793f3bc19b730fd1c24d77dec1e4c",
+      "monty-31/src/extension.rs": "67505ce521b20ca0a2c4d49bffdd75d158af218a670f69f6ba988a720c79445f",
+      "monty-31/src/monty_31.rs": "130f4738eef4c4906b18c50dc055064fbc569fccca927cfde418c6b63f050c18",
+      "poseidon2/src/lib.rs": "cd67a753d4b08a70af0632d3552c7962926fee760171e2bd8eea76a31c08a456",
+      "uni-stark/src/config.rs": "9dc821ef8ad19591c901d537d9af1e3d078e5e736c6b75be3d590393e621e611",
+      "uni-stark/src/preprocessed.rs": "b95f2893f735f8bb134d59cc2672ce8f6164cbf41ab9e90f001362335fefdb1c",
+      "uni-stark/src/transcript.rs": "16afe363595f72c9ed70077092926c5dcbbf8e1ffd1954cb2b416602a2ea6971",
+      "uni-stark/src/verifier.rs": "f225119a94a53708da16d8363717240b46cb84e4dec25936e02d038cb20a953c",
+      "uni-stark/tests/fib_air.rs": "f3ad648f6ecec83bc808cb44709e1df69f93d47fe1de4e59951b2992b0c24c52",
+      "uni-stark/tests/grinding.rs": "b26f0540a6931e60553b18900d882584bdaf9e12923d058e297858d8a363901b",
+      "uni-stark/tests/mul_fib_pair.rs": "2141660630540492d7abf495c45e8457ee0157b826f06e1eee4ef288fb477f25",
+      "uni-stark/tests/periodic_column_shape.rs": "0f9d93270c2d837dedd7f4c6121ba5917ac65fca33e1e02b83fb147b414eb4b8",
+      "uni-stark/tests/periodic_shape_agreement.rs": "c564786b5b066905822ba54242225d048a7bcd18b0027981ffc9a036893d4bde",
+      "uni-stark/tests/preprocessed_next_row.rs": "0704a3563232744622ae74f3aab82513ecc44278bbdcdca7d288b8a900a24359",
+      "uni-stark/tests/preprocessed_no_next_row.rs": "b378cff7254474d757778ef9ac1c5a904a7f5368ed6da059304fb3bbc4a6690b",
+      "uni-stark/tests/transcript_binding.rs": "6fee2bec042c1eeb919f021d2eb62f4bbeaf0775712a58304136c4864df865eb",
+      "uni-stark/tests/support/subtranscript_context.rs": "2cfa017bef5e8179f71af5afcad9a61db3182a2868f5ed2169d6a53ef6e707b3"
+    }
+  },
+  "evidence_sha256": {
+    "coverage/2026-12-08/core/test-targets.json": "a7315b6df61a9349911455e4972ae2045e85dc86502613dd2402caabdedf1fc4",
+    "coverage/2026-12-08/core/source_sha256.json": "9a0291aeed1cbf3099b5b993f66997c88106f2128736b00a59f09db0ba46cd16",
+    "coverage/2026-12-08/core/run.log": "3d6fb5f70365d33bbff8d1592ddfaa11f2ca8d6ba92253d738d01d35919ddefc",
+    "integrations/plonky3/validation/parameter-binding-2026-12-09/tests.json": "9a3ed4bbb75df6e152a13a0f6b4a153c3a2c58c0c841eafc8a42e3740efe981e",
+    "integrations/plonky3/validation/parameter-binding-2026-12-09/summary.json": "e2fbe7ca3396f074b2684960d1d5e4410e54d7a79808d16811d2cb0f226a0555",
+    "integrations/plonky3/validation/parameter-binding-2026-12-09/run.json": "43238dfb9179c4d503a77a0c945a71128ee7e45838f418d015d43e459597e924",
+    "integrations/plonky3/validation/parameter-binding-2026-12-09/challenger-fs.log": "08d3c1955d1c6b199537ad08acbbcc97915e5fb0dda72011be37265f0cdaeb20",
+    "integrations/plonky3/validation/parameter-binding-2026-12-09/stark-integration.log": "f0cfb7cdf12cc2698e4800c38f0d3aabb8ee00cfbdcdd2baf9f4bbd5a6f1d3f7",
+    "integrations/plonky3/validation/subtranscript-context-2026-12-08/summary.json": "7e34245b29c57112066c15b23caa2008043df20a3c626625241f4c846fd880fb",
+    "requirements/2026-12-08/evidence.json": "85541a17983d3c0487383459d67d2226aea123ca02a6bd9954c24fdd27d5478f",
+    "requirements/2026-12-08/subtranscript-context.json": "35d99e3f42f0d2b819ffb739143422099d021aa6477fe5a9cdfbf13108234e73"
+  },
+  "tests": [
+    {
+      "id": "T01",
+      "repository": "core",
+      "file": "tests/native_backend.rs",
+      "line": 503,
+      "source_sha256": "c9ed4eed7539fd2d1051a067307557830cc0cb1387130e73f663d9a8983352de",
+      "inventory": "coverage/2026-12-08/core/test-targets.json",
+      "target": "tests/native_backend.rs",
+      "case": "optional_native_generator_keeps_input_validation",
+      "role": "missing statement, unchanged backend and corrected direct-equivalent sampling"
+    },
+    {
+      "id": "T02",
+      "repository": "core",
+      "file": "tests/native_backend.rs",
+      "line": 433,
+      "source_sha256": "c9ed4eed7539fd2d1051a067307557830cc0cb1387130e73f663d9a8983352de",
+      "inventory": "coverage/2026-12-08/core/test-targets.json",
+      "target": "tests/native_backend.rs",
+      "case": "native_generator_requirement_rejects_before_sampling",
+      "role": "required generator omitted, restored, direct-equivalent challenge batch"
+    },
+    {
+      "id": "T03",
+      "repository": "core",
+      "file": "tests/native_backend.rs",
+      "line": 274,
+      "source_sha256": "c9ed4eed7539fd2d1051a067307557830cc0cb1387130e73f663d9a8983352de",
+      "inventory": "coverage/2026-12-08/core/test-targets.json",
+      "target": "tests/native_backend.rs",
+      "case": "committed_rounds_are_checked_before_arithmetic",
+      "role": "stale or absent challenge rejects before callback; current challenge admits corrected formula"
+    },
+    {
+      "id": "T04",
+      "repository": "core",
+      "file": "tests/compound_operations.rs",
+      "line": 45,
+      "source_sha256": "5d0bae5775e8b4c00eeffce111b6b3657808d29fec7d87c2d6daa2f26041d3c6",
+      "inventory": "coverage/2026-12-08/core/test-targets.json",
+      "target": "tests/compound_operations.rs",
+      "case": "test_mul_sum",
+      "role": "ordinary addition rejects while matching compound expression succeeds with the expected numeric result, unchanged transcript bytes and preserved ordinary-operator rejection"
+    },
+    {
+      "id": "T05",
+      "repository": "plonky3",
+      "file": "uni-stark/tests/fib_air.rs",
+      "line": 815,
+      "source_sha256": "f3ad648f6ecec83bc808cb44709e1df69f93d47fe1de4e59951b2992b0c24c52",
+      "inventory": "integrations/plonky3/validation/parameter-binding-2026-12-09/tests.json",
+      "target": "tests/fib_air.rs",
+      "case": "fs_inspection_tests::inspection_detects_omitted_prover_inputs",
+      "role": "actual omitted transcript operations in prove"
+    },
+    {
+      "id": "T06",
+      "repository": "plonky3",
+      "file": "uni-stark/tests/fib_air.rs",
+      "line": 837,
+      "source_sha256": "f3ad648f6ecec83bc808cb44709e1df69f93d47fe1de4e59951b2992b0c24c52",
+      "inventory": "integrations/plonky3/validation/parameter-binding-2026-12-09/tests.json",
+      "target": "tests/fib_air.rs",
+      "case": "fs_inspection_tests::inspection_detects_omitted_verifier_inputs",
+      "role": "actual omitted transcript operations in verify, valid control before and after scope"
+    },
+    {
+      "id": "T07",
+      "repository": "plonky3",
+      "file": "uni-stark/tests/fib_air.rs",
+      "line": 935,
+      "source_sha256": "f3ad648f6ecec83bc808cb44709e1df69f93d47fe1de4e59951b2992b0c24c52",
+      "inventory": "integrations/plonky3/validation/parameter-binding-2026-12-09/tests.json",
+      "target": "tests/fib_air.rs",
+      "case": "fs_inspection_tests::inspection_detects_foreign_pcs_operand",
+      "role": "foreign real PCS operand, exact Full error, distinct native Disabled rejection, valid controls"
+    },
+    {
+      "id": "T08",
+      "repository": "plonky3",
+      "file": "uni-stark/tests/fib_air.rs",
+      "line": 882,
+      "source_sha256": "f3ad648f6ecec83bc808cb44709e1df69f93d47fe1de4e59951b2992b0c24c52",
+      "inventory": "integrations/plonky3/validation/parameter-binding-2026-12-09/tests.json",
+      "target": "tests/fib_air.rs",
+      "case": "fs_inspection_tests::inspection_detects_previous_round_value_in_prover",
+      "role": "real stale FRI operand, Full oracle and correct recovery"
+    },
+    {
+      "id": "T09",
+      "repository": "plonky3",
+      "file": "uni-stark/tests/fib_air.rs",
+      "line": 909,
+      "source_sha256": "f3ad648f6ecec83bc808cb44709e1df69f93d47fe1de4e59951b2992b0c24c52",
+      "inventory": "integrations/plonky3/validation/parameter-binding-2026-12-09/tests.json",
+      "target": "tests/fib_air.rs",
+      "case": "fs_inspection_tests::inspection_detects_previous_round_value_in_verifier",
+      "role": "real stale FRI operand, Full oracle, Disabled native oracle and correct recovery"
+    },
+    {
+      "id": "T10",
+      "repository": "plonky3",
+      "file": "uni-stark/tests/support/subtranscript_context.rs",
+      "line": 160,
+      "source_sha256": "2cfa017bef5e8179f71af5afcad9a61db3182a2868f5ed2169d6a53ef6e707b3",
+      "inventory": "integrations/plonky3/validation/parameter-binding-2026-12-09/tests.json",
+      "target": "tests/fib_air.rs",
+      "case": "subtranscript_context::inspection_detects_subtranscript_context_loss_in_prover",
+      "role": "real native reset, independent requirements, no sampling after Full rejection, normal and faulty Disabled controls"
+    },
+    {
+      "id": "T11",
+      "repository": "plonky3",
+      "file": "uni-stark/tests/support/subtranscript_context.rs",
+      "line": 238,
+      "source_sha256": "2cfa017bef5e8179f71af5afcad9a61db3182a2868f5ed2169d6a53ef6e707b3",
+      "inventory": "integrations/plonky3/validation/parameter-binding-2026-12-09/tests.json",
+      "target": "tests/fib_air.rs",
+      "case": "subtranscript_context::inspection_detects_subtranscript_context_loss_in_verifier",
+      "role": "real native reset, independent requirements, no sampling after Full rejection, normal and faulty Disabled controls"
+    },
+    {
+      "id": "T12",
+      "repository": "plonky3",
+      "file": "challenger/src/fs/inspection.rs",
+      "line": 577,
+      "source_sha256": "d783b44997265a6e9f3dd4623a1059be6cc35bfb0ac84f7689ffe22d953fc86b",
+      "inventory": "integrations/plonky3/validation/parameter-binding-2026-12-09/tests.json",
+      "target": "unittests src/lib.rs",
+      "case": "fs::inspection::tests::missing_declared_input_is_rejected_before_sampling",
+      "role": "independent expected input, same bytes as constant do not satisfy observe, corrected actual observation succeeds"
+    }
+  ],
+  "classes": [
+    {
+      "id": "V0",
+      "report_section": "3.1",
+      "title": "Отсутствие привязки statement — wFS",
+      "test_ids": [
+        "T01"
+      ],
+      "negative_scenario": "перед первым challenge есть commitment, но нет Message",
+      "detector_oracle": "PlaintextNotInFirstChallenge; native backend не изменён",
+      "positive_control": "после регистрации Message и полного набора входов challenge и backend совпадают с прямым вызовом",
+      "independent_expectations": "роль Message обязательна независимо от фактического списка входов",
+      "boundary": "механизм не определяет полноту семантики statement по произвольному значению Message",
+      "qualification": "observed_control",
+      "semantic_mapping_reviewed": true
+    },
+    {
+      "id": "V1",
+      "report_section": "3.1",
+      "title": "Пропуск сообщения prover",
+      "test_ids": [
+        "T05",
+        "T06"
+      ],
+      "negative_scenario": "пропуск реальных observe quotient commitment, PCS opening, FRI commitment или final polynomial",
+      "detector_oracle": "UnknownElementInChallenge с ожидаемой меткой, обёрнутый ошибкой inspection",
+      "positive_control": "корректный prove/verify и повторный verify после выхода из fault scope",
+      "independent_expectations": "required_inputs формируются фазами протокола независимо от фактических регистраций; журнал не редактируется",
+      "boundary": "только известные обязательные входы; used_names в scalar API является декларацией, а не выбором байтов для хеширования",
+      "qualification": "observed_control",
+      "semantic_mapping_reviewed": true
+    },
+    {
+      "id": "V2",
+      "report_section": "3.1",
+      "title": "Потеря контекста подтранскрипта",
+      "test_ids": [
+        "T10",
+        "T11"
+      ],
+      "negative_scenario": "новый inspector и реальный reset challenger перед quotient commitment",
+      "detector_oracle": "UnknownElementInChallenge для stark/zeta с потерянным trace commitment/public values; sampling после reset = 0",
+      "positive_control": "обычные режимы совпадают; согласованный faulty Disabled цикл проходит; корректный путь восстанавливается после scope",
+      "independent_expectations": "ранее заданные required_inputs сохраняются при замене inspector; старый журнал не переписывается",
+      "boundary": "проверенная граница перед zeta; скрытый reset только backend со старым inspector не покрывается",
+      "qualification": "observed_control",
+      "semantic_mapping_reviewed": true
+    },
+    {
+      "id": "V3",
+      "report_section": "3.1",
+      "title": "Пропуск обязательного публичного параметра",
+      "test_ids": [
+        "T02"
+      ],
+      "negative_scenario": "генератор отсутствует при требовании его включения до первого challenge",
+      "detector_oracle": "GeneratorNotInFirstChallenge до изменения backend",
+      "positive_control": "после добавления генератора тот же batch совпадает с direct native stream",
+      "independent_expectations": "require_generator по умолчанию true; тест также явно проверяет true",
+      "boundary": "заданная политика протокола; фиксированный Val::GENERATOR Plonky3 не является этим нарушением",
+      "qualification": "observed_control",
+      "semantic_mapping_reviewed": true
+    },
+    {
+      "id": "V4",
+      "report_section": "3.1",
+      "title": "Смешение независимых транскриптов",
+      "test_ids": [
+        "T07"
+      ],
+      "negative_scenario": "реальный PCS-операнд из другого proof подставлен с исходным wrapper и другим численным значением",
+      "detector_oracle": "FriError::Inspection(DifferentTranscripts) в Full; native FinalPolyMismatch в Disabled не засчитывается как детекция механизма",
+      "positive_control": "обычные доказательства проходят Native/Full/Disabled до и после scope, proof bytes сохранены",
+      "independent_expectations": "происхождение переносится вместе с реальным операндом; идентификаторы не подделываются",
+      "boundary": "отслеживаемая арифметика при сохранённой принадлежности wrapper",
+      "qualification": "observed_control",
+      "semantic_mapping_reviewed": true
+    },
+    {
+      "id": "V5",
+      "report_section": "3.1",
+      "title": "Использование не включённого в транскрипт значения",
+      "test_ids": [
+        "T12",
+        "T05",
+        "T06"
+      ],
+      "negative_scenario": "обязательные байты имеются как constant без observe; отдельно реально пропускается pcs/opening/2 в prove/verify",
+      "detector_oracle": "UnknownElementInChallenge; unit callback sampling не вызывается; интеграция проверяет точную отсутствующую метку",
+      "positive_control": "те же байты после observe_commitment допускают sampling; корректный PCS prove/verify проходит",
+      "independent_expectations": "expect_input задаётся до попытки наблюдения; наличие равных байтов как constant не удовлетворяет объявлению",
+      "boundary": "объявленное обязательное значение; неизвестные неотслеживаемые значения и скрытые операнды callback вне области; класс пересекается с V1",
+      "qualification": "observed_control",
+      "semantic_mapping_reviewed": true
+    },
+    {
+      "id": "V6",
+      "report_section": "3.1",
+      "title": "Подозрительное межраундовое взаимодействие",
+      "test_ids": [
+        "T03",
+        "T04",
+        "T08",
+        "T09"
+      ],
+      "negative_scenario": "отслеживаемые межраундовые операнды без покрывающего challenge и реальная подмена FRI-операнда",
+      "detector_oracle": "SuspiciousCrossRoundInteraction, callback в отрицательном unit-контроле не выполняется",
+      "positive_control": "свежий challenge допускает исправленную формулу; корректный FRI prove/verify проходит; mul_sum сохраняет составное выражение",
+      "independent_expectations": "раунды и происхождение формируются регистрацией и реальными операциями; журнал не редактируется",
+      "boundary": "проверено правило эвристики; нет универсального криптографического oracle, анализа сокращения зависимости или независимости от формы выражения",
+      "qualification": "heuristic_control",
+      "semantic_mapping_reviewed": true
+    }
+  ],
+  "execution_note": "no new Rust tests or new Rust test executions in this assessment; source-preserving saved core run 2026-12-08 and selected Plonky3 run 2026-12-09 reused"
+}

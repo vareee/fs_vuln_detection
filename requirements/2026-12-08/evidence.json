@@ -1,0 +1,2112 @@
+{
+  "date": "2026-12-08",
+  "core_commit": "37cfcb3d9384b416fcb65ce65347a9999408a8fe",
+  "reports_sha256": {
+    "/home/vare/Downloads/нир_этап_1_тихонов_рв(1).pdf": "3e50e166ec9bababd066f3f506a52ac5674e2c25c7835effabd6fa01ce85c156",
+    "/home/vare/Downloads/нир_этап_1_тихонов_рв-1.pdf": "3e50e166ec9bababd066f3f506a52ac5674e2c25c7835effabd6fa01ce85c156",
+    "/home/vare/Downloads/отчет_нир_2_тихонов_рв_иннофлоу.pdf": "2edfe23ef8cc1c95d4552b9519dc70d3fa24d5cb50eb0c5b93800262fbb5269b",
+    "/home/vare/Downloads/отчет_нир_2_тихонов_рв-1.pdf": "2edfe23ef8cc1c95d4552b9519dc70d3fa24d5cb50eb0c5b93800262fbb5269b"
+  },
+  "scope_note": "This is source and saved-test evidence for the matrix, not a new test run or a numerical vulnerability-class coverage result",
+  "core": {
+    "head": "37cfcb3d9384b416fcb65ce65347a9999408a8fe",
+    "source_files_match_coverage_snapshot": true,
+    "source_count": 27,
+    "test_inventory_file": "coverage/2026-12-08/core/test-targets.json",
+    "test_inventory_sha256": "a7315b6df61a9349911455e4972ae2045e85dc86502613dd2402caabdedf1fc4",
+    "new_tests_run": false,
+    "original_repo_edited": false,
+    "rows": [
+      {
+        "id": "CORE-01",
+        "requirement": "Первый challenge связан с объявленным сообщением/утверждением",
+        "report_references": [
+          "Этап1 с17,22,25,28–29",
+          "Этап2 с21,28–29"
+        ],
+        "status": "реализовано в рамках корректного объявления объектов",
+        "implementation": [
+          {
+            "file": "transcript.rs",
+            "line": 1744,
+            "symbol": "fn validate_challenge_batch(",
+            "source_sha256": "c3b32ffb48edcdf8dc4e12ed5cd14fda3547618a192bf77f840bd9dcb950e7ee"
+          },
+          {
+            "file": "transcript.rs",
+            "line": 1703,
+            "symbol": "pub fn add_message<",
+            "source_sha256": "c3b32ffb48edcdf8dc4e12ed5cd14fda3547618a192bf77f840bd9dcb950e7ee"
+          }
+        ],
+        "tests": [
+          {
+            "file": "transcript.rs",
+            "line": 2819,
+            "case": "transcript::tests::challenge_validation_reports_input_errors",
+            "target": "unittests lib.rs",
+            "status": "ok",
+            "confirms": "без Message первый challenge возвращает PlaintextNotInFirstChallenge"
+          },
+          {
+            "file": "tests/native_backend.rs",
+            "line": 412,
+            "case": "native_first_challenge_keeps_existing_requirements",
+            "target": "tests/native_backend.rs",
+            "status": "ok",
+            "confirms": "тот же отказ до изменения native backend"
+          }
+        ],
+        "limits": [
+          "Message — роль, назначенная интегратором; механизм не выводит смысл доказываемого утверждения из нативного значения",
+          "необъявленный и неотслеживаемый объект не входит в область наблюдения; это нормальная граница инструментации"
+        ]
+      },
+      {
+        "id": "CORE-02",
+        "requirement": "Полнота предыдущих публичных данных и сообщений prover, неизвестные и повторяющиеся входы challenge",
+        "report_references": [
+          "Этап1 с22–25,28–29",
+          "Этап2 с20–21,28–29"
+        ],
+        "status": "реализовано для зарегистрированных объектов и проверяемой декларации",
+        "implementation": [
+          {
+            "file": "transcript.rs",
+            "line": 1744,
+            "symbol": "fn validate_challenge_batch(",
+            "source_sha256": "c3b32ffb48edcdf8dc4e12ed5cd14fda3547618a192bf77f840bd9dcb950e7ee"
+          },
+          {
+            "file": "transcript.rs",
+            "line": 1540,
+            "symbol": "fn add<T>(",
+            "source_sha256": "c3b32ffb48edcdf8dc4e12ed5cd14fda3547618a192bf77f840bd9dcb950e7ee"
+          },
+          {
+            "file": "transcript_backend.rs",
+            "line": 73,
+            "symbol": "fn observe(&mut self, _label: &str, value: &Value)",
+            "source_sha256": "00873712c6a60d956b56bed46e42bb36a9ab279eb6039c460dd5340b477e21a0"
+          }
+        ],
+        "tests": [
+          {
+            "file": "transcript.rs",
+            "line": 2819,
+            "case": "transcript::tests::challenge_validation_reports_input_errors",
+            "target": "unittests lib.rs",
+            "status": "ok",
+            "confirms": "точные ошибки NotEveryProverMessagesIncluded, UnknownElementInChallenge, DuplicateElementsInChallenge; неизменность bytes"
+          },
+          {
+            "file": "tests/protocol_binding.rs",
+            "line": 265,
+            "case": "bulletproof_challenge_requires_late_commitments_in_declaration",
+            "target": "tests/protocol_binding.rs",
+            "status": "ok",
+            "confirms": "пропуск позднего T2 обнаружен, полный набор принят"
+          },
+          {
+            "file": "tests/native_backend.rs",
+            "line": 217,
+            "case": "local_inputs_do_not_replace_required_transcript_messages",
+            "target": "tests/native_backend.rs",
+            "status": "ok",
+            "confirms": "локальное opaque значение не заменяет обязательное Message и не удовлетворяет пропущенному commitment"
+          }
+        ],
+        "limits": [
+          "used_names — декларация для аудита, не селектор байтов ScalarTranscript; методы добавления неконстант сразу вызывают фактический observe; add_constant исключён",
+          "полнота проверяется для Commitment/Pubkey/Message/Response; Constant не хэшируется, fixed Generator нейтрален для раундов",
+          "generic backend обязан действительно выполнять observe, это доверенный контракт реализации backend"
+        ]
+      },
+      {
+        "id": "CORE-03",
+        "requirement": "Генератор в первом challenge",
+        "report_references": [
+          "Этап1 с28",
+          "Этап2 с21,29"
+        ],
+        "status": "реализовано по умолчанию с явной конфигурацией",
+        "implementation": [
+          {
+            "file": "transcript.rs",
+            "line": 1470,
+            "symbol": "pub fn require_generator(",
+            "source_sha256": "c3b32ffb48edcdf8dc4e12ed5cd14fda3547618a192bf77f840bd9dcb950e7ee"
+          },
+          {
+            "file": "transcript.rs",
+            "line": 1744,
+            "symbol": "fn validate_challenge_batch(",
+            "source_sha256": "c3b32ffb48edcdf8dc4e12ed5cd14fda3547618a192bf77f840bd9dcb950e7ee"
+          }
+        ],
+        "tests": [
+          {
+            "file": "tests/public_api.rs",
+            "line": 8,
+            "case": "generator_is_required_by_default",
+            "target": "tests/public_api.rs",
+            "status": "ok",
+            "confirms": "сам факт add_generator без включения имени в декларацию недостаточен"
+          },
+          {
+            "file": "tests/native_backend.rs",
+            "line": 433,
+            "case": "native_generator_requirement_rejects_before_sampling",
+            "target": "tests/native_backend.rs",
+            "status": "ok",
+            "confirms": "отказ до native sampling, тот же subsequent stream"
+          },
+          {
+            "file": "tests/public_api.rs",
+            "line": 35,
+            "case": "optional_generator_preserves_scalar_challenges",
+            "target": "tests/public_api.rs",
+            "status": "ok",
+            "confirms": "require_generator(false) сохраняет bytes/challenges при явном добавлении или отсутствии генератора"
+          }
+        ],
+        "limits": [
+          "require_generator(false) — согласованное расширение для протоколов без отдельного сообщения-генератора, не изменение вычислений",
+          "правильность фиксированного параметра и его роли проверяет интегратор"
+        ]
+      },
+      {
+        "id": "CORE-04",
+        "requirement": "Обнаружение взаимодействия разных транскриптов и недопустимых сырых операндов",
+        "report_references": [
+          "Этап1 с24,26–27",
+          "Этап2 с21,23–24"
+        ],
+        "status": "реализовано в Full и частично системой типов",
+        "implementation": [
+          {
+            "file": "transcript.rs",
+            "line": 232,
+            "symbol": "fn ensure_same_transcript_id<",
+            "source_sha256": "c3b32ffb48edcdf8dc4e12ed5cd14fda3547618a192bf77f840bd9dcb950e7ee"
+          },
+          {
+            "file": "transcript.rs",
+            "line": 295,
+            "symbol": "fn binary_operation<",
+            "source_sha256": "c3b32ffb48edcdf8dc4e12ed5cd14fda3547618a192bf77f840bd9dcb950e7ee"
+          },
+          {
+            "file": "transcript.rs",
+            "line": 201,
+            "symbol": "pub struct TaggedValue<",
+            "source_sha256": "c3b32ffb48edcdf8dc4e12ed5cd14fda3547618a192bf77f840bd9dcb950e7ee"
+          }
+        ],
+        "tests": [
+          {
+            "file": "transcript.rs",
+            "line": 2435,
+            "case": "transcript::tests::test_cross_transcript_error",
+            "target": "unittests lib.rs",
+            "status": "ok",
+            "confirms": "операция разных транскриптов отвергается; этот тест проверяет is_err, точную variant подтверждают соседние тесты"
+          },
+          {
+            "file": "tests/arithmetic_constants.rs",
+            "line": 118,
+            "case": "constants_retain_transcript_and_lifetime_checks",
+            "target": "tests/arithmetic_constants.rs",
+            "status": "ok",
+            "confirms": "проверяются даже арифметические константы и срок жизни инспектора"
+          },
+          {
+            "file": "tests/compound_operations.rs",
+            "line": 101,
+            "case": "test_foreign_operand",
+            "target": "tests/compound_operations.rs",
+            "status": "ok",
+            "confirms": "чужой операнд в любой позиции составной операции отвергается"
+          }
+        ],
+        "limits": [
+          "3 compile_fail doctest отдельно подтверждают запрет внешнего конструктора, сырого операнда и сырого add_response",
+          "raw extraction, доверенная регистрация нового raw value и callbacks за границами наблюдения не восстанавливают старое происхождение",
+          "Disabled намеренно не проверяет межтранскриптную принадлежность"
+        ]
+      },
+      {
+        "id": "CORE-05",
+        "requirement": "Автоматическое обнаружение подозрительных межраундовых зависимостей",
+        "report_references": [
+          "Этап1 с22,24",
+          "Этап2 с18,21,25"
+        ],
+        "status": "реализована уточнённая динамическая эвристика, не критерий soundness",
+        "implementation": [
+          {
+            "file": "transcript.rs",
+            "line": 1148,
+            "symbol": "fn check_interaction_with_challenge(",
+            "source_sha256": "c3b32ffb48edcdf8dc4e12ed5cd14fda3547618a192bf77f840bd9dcb950e7ee"
+          },
+          {
+            "file": "transcript.rs",
+            "line": 1286,
+            "symbol": "fn from_operation(",
+            "source_sha256": "c3b32ffb48edcdf8dc4e12ed5cd14fda3547618a192bf77f840bd9dcb950e7ee"
+          },
+          {
+            "file": "transcript.rs",
+            "line": 266,
+            "symbol": "fn record_origin_in<",
+            "source_sha256": "c3b32ffb48edcdf8dc4e12ed5cd14fda3547618a192bf77f840bd9dcb950e7ee"
+          }
+        ],
+        "tests": [
+          {
+            "file": "tests/automatic_arithmetic.rs",
+            "line": 34,
+            "case": "addition_checks_all_ownership_forms_immediately",
+            "target": "tests/automatic_arithmetic.rs",
+            "status": "ok",
+            "confirms": "+ проверяет до регистрации результата при owned/borrowed вариантах"
+          },
+          {
+            "file": "tests/automatic_arithmetic.rs",
+            "line": 49,
+            "case": "subtraction_checks_all_ownership_forms_immediately",
+            "target": "tests/automatic_arithmetic.rs",
+            "status": "ok",
+            "confirms": "аналогично -"
+          },
+          {
+            "file": "tests/automatic_arithmetic.rs",
+            "line": 64,
+            "case": "multiplication_checks_all_ownership_forms_immediately",
+            "target": "tests/automatic_arithmetic.rs",
+            "status": "ok",
+            "confirms": "аналогично *"
+          },
+          {
+            "file": "tests/automatic_arithmetic.rs",
+            "line": 105,
+            "case": "an_earlier_challenge_does_not_cover_a_later_message",
+            "target": "tests/automatic_arithmetic.rs",
+            "status": "ok",
+            "confirms": "устаревший challenge не разрешает смешение нового сообщения со старым"
+          },
+          {
+            "file": "tests/automatic_arithmetic.rs",
+            "line": 231,
+            "case": "unused_operations_do_not_authorize_other_values",
+            "target": "tests/automatic_arithmetic.rs",
+            "status": "ok",
+            "confirms": "неиспользуемое вычисление не переписывает origins исходных объектов"
+          },
+          {
+            "file": "transcript.rs",
+            "line": 2708,
+            "case": "transcript::tests::cross_round_check_supports_an_arbitrary_number_of_rounds",
+            "target": "unittests lib.rs",
+            "status": "ok",
+            "confirms": "цикл32раунда проверяет растущий набор раундов; это тест конечного экземпляра общего алгоритма"
+          }
+        ],
+        "limits": [
+          "когда оба операнда имеют submitted_rounds и наборы различаются, latest_challenge должен покрывать максимальный required_challenge_round; одинаковые наборы/нейтральный operand разрешены",
+          "проверка синтаксическая: не нормализует выражения, не доказывает существенное влияние challenge после сокращения или умножения на ноль",
+          "старый UnsafeCrossRoundInteraction заменён SuspiciousCrossRoundInteraction; поздний challenge может покрывать раннее сообщение, multiplication не привилегирована"
+        ]
+      },
+      {
+        "id": "CORE-06",
+        "requirement": "Составные выражения и сохранение вычислений корректного протокола",
+        "report_references": [
+          "Этап1 с22 пункт4",
+          "Этап2 с18–19,23–24"
+        ],
+        "status": "реализованы специальные составные операции; универсальная прозрачность не гарантируется",
+        "implementation": [
+          {
+            "file": "transcript.rs",
+            "line": 439,
+            "symbol": "pub fn mul_sum<",
+            "source_sha256": "c3b32ffb48edcdf8dc4e12ed5cd14fda3547618a192bf77f840bd9dcb950e7ee"
+          },
+          {
+            "file": "transcript.rs",
+            "line": 460,
+            "symbol": "pub fn sub_mul<",
+            "source_sha256": "c3b32ffb48edcdf8dc4e12ed5cd14fda3547618a192bf77f840bd9dcb950e7ee"
+          },
+          {
+            "file": "transcript.rs",
+            "line": 1286,
+            "symbol": "fn from_operation(",
+            "source_sha256": "c3b32ffb48edcdf8dc4e12ed5cd14fda3547618a192bf77f840bd9dcb950e7ee"
+          }
+        ],
+        "tests": [
+          {
+            "file": "tests/automatic_arithmetic.rs",
+            "line": 212,
+            "case": "rejected_subexpressions_are_reported_before_outer_operations",
+            "target": "tests/automatic_arithmetic.rs",
+            "status": "ok",
+            "confirms": "обычные операции отвергают a+b до будущего внешнего умножения"
+          },
+          {
+            "file": "tests/compound_operations.rs",
+            "line": 45,
+            "case": "test_mul_sum",
+            "target": "tests/compound_operations.rs",
+            "status": "ok",
+            "confirms": "e.mul_sum(a,b) принимает подходящий поздний challenge без перестановки численных операций"
+          },
+          {
+            "file": "tests/compound_operations.rs",
+            "line": 85,
+            "case": "test_missing_challenge",
+            "target": "tests/compound_operations.rs",
+            "status": "ok",
+            "confirms": "равное численное значение, константа и старый challenge не подменяют происхождение"
+          },
+          {
+            "file": "tests/support/pcs_arithmetic.rs",
+            "line": 34,
+            "case": "transcript::pcs_arithmetic_tests::test_sub_mul",
+            "target": "unittests lib.rs",
+            "status": "ok",
+            "confirms": "(a-b)*challenge записывается как1 ternary origin с тремя исходными рёбрами"
+          },
+          {
+            "file": "tests/support/pcs_arithmetic.rs",
+            "line": 62,
+            "case": "transcript::pcs_arithmetic_tests::test_sub_mul_errors",
+            "target": "unittests lib.rs",
+            "status": "ok",
+            "confirms": "чужие operands, недопустимые типы и нейтральное прикрытие не обходят проверку"
+          },
+          {
+            "file": "tests/compound_operations.rs",
+            "line": 280,
+            "case": "test_native_mul_sum_rounding",
+            "target": "tests/compound_operations.rs",
+            "status": "ok",
+            "confirms": "результат нативной арифметики отличает исходный порядок e*(a+b) от раскрытого выражения"
+          },
+          {
+            "file": "tests/compound_operations.rs",
+            "line": 318,
+            "case": "test_native_execution_order",
+            "target": "tests/compound_operations.rs",
+            "status": "ok",
+            "confirms": "callback counters подтверждают порядок addition then multiplication и отсутствие исполнения при ошибке проверки"
+          }
+        ],
+        "limits": [
+          "немедленная эвристика чувствительна к структуре выражения и может отклонять корректное математическое выражение",
+          "mul_sum/sub_mul покрывают определённые формы, а не произвольное символьное выражение",
+          "это ограничивает широкую формулировку неизменности рабочего процесса; проверенные numeric operations сохранены"
+        ]
+      },
+      {
+        "id": "CORE-07",
+        "requirement": "Независимый verifier и локальная/полученная история ответа",
+        "report_references": [
+          "Этап1 с23–25",
+          "Этап2 с24–26"
+        ],
+        "status": "реализовано различение локального и внешнего происхождения",
+        "implementation": [
+          {
+            "file": "transcript.rs",
+            "line": 2035,
+            "symbol": "pub fn add_response<",
+            "source_sha256": "c3b32ffb48edcdf8dc4e12ed5cd14fda3547618a192bf77f840bd9dcb950e7ee"
+          },
+          {
+            "file": "transcript.rs",
+            "line": 2080,
+            "symbol": "pub fn add_received_response<",
+            "source_sha256": "c3b32ffb48edcdf8dc4e12ed5cd14fda3547618a192bf77f840bd9dcb950e7ee"
+          },
+          {
+            "file": "transcript.rs",
+            "line": 1580,
+            "symbol": "fn register_with_origin<",
+            "source_sha256": "c3b32ffb48edcdf8dc4e12ed5cd14fda3547618a192bf77f840bd9dcb950e7ee"
+          }
+        ],
+        "tests": [
+          {
+            "file": "tests/protocol_binding.rs",
+            "line": 112,
+            "case": "schnorr_proof_verifies_with_independent_inspectors",
+            "target": "tests/protocol_binding.rs",
+            "status": "ok",
+            "confirms": "отдельный verifier с wire proof принимает уравнение и residual, challenge/bytes совпадают"
+          },
+          {
+            "file": "tests/response_rounds.rs",
+            "line": 32,
+            "case": "test_response_without_challenge",
+            "target": "tests/response_rounds.rs",
+            "status": "ok",
+            "confirms": "полученный ответ не приобретает фиктивную dependency, настоящий preceding challenge в expression разрешает проверку"
+          },
+          {
+            "file": "tests/response_rounds.rs",
+            "line": 62,
+            "case": "test_message_after_challenge",
+            "target": "tests/response_rounds.rs",
+            "status": "ok",
+            "confirms": "роль ответа не снижает требование нового Message/Commitment"
+          },
+          {
+            "file": "tests/public_api.rs",
+            "line": 470,
+            "case": "received_responses_do_not_inherit_local_computation_history",
+            "target": "tests/public_api.rs",
+            "status": "ok",
+            "confirms": "равный по значению полученный ответ не копирует journal prover"
+          }
+        ],
+        "limits": [
+          "verifier не обязан и не способен восстановить удалённую историю prover из raw ответа; проверяет собственные вычисления и нативное уравнение",
+          "это нормальная граница динамического трассирования, а не само по себе несоответствие"
+        ]
+      },
+      {
+        "id": "CORE-08",
+        "requirement": "Структурные нарушения, однозначность регистрации и стабильность раундов",
+        "report_references": [
+          "Этап1 с22 пункт3,23–25",
+          "Этап2 с24–28"
+        ],
+        "status": "реализовано для определённых API правил",
+        "implementation": [
+          {
+            "file": "transcript.rs",
+            "line": 1562,
+            "symbol": "fn validate_element(",
+            "source_sha256": "c3b32ffb48edcdf8dc4e12ed5cd14fda3547618a192bf77f840bd9dcb950e7ee"
+          },
+          {
+            "file": "transcript.rs",
+            "line": 1580,
+            "symbol": "fn register_with_origin<",
+            "source_sha256": "c3b32ffb48edcdf8dc4e12ed5cd14fda3547618a192bf77f840bd9dcb950e7ee"
+          },
+          {
+            "file": "transcript.rs",
+            "line": 1823,
+            "symbol": "fn generate_challenges<",
+            "source_sha256": "c3b32ffb48edcdf8dc4e12ed5cd14fda3547618a192bf77f840bd9dcb950e7ee"
+          }
+        ],
+        "tests": [
+          {
+            "file": "transcript.rs",
+            "line": 2465,
+            "case": "transcript::tests::repeated_element_label_is_rejected_without_mutation",
+            "target": "unittests lib.rs",
+            "status": "ok",
+            "confirms": "повтор имени не меняет transcript"
+          },
+          {
+            "file": "transcript.rs",
+            "line": 2482,
+            "case": "transcript::tests::empty_element_label_is_rejected_without_mutation",
+            "target": "unittests lib.rs",
+            "status": "ok",
+            "confirms": "пустая метка элемента отвергнута"
+          },
+          {
+            "file": "transcript.rs",
+            "line": 2620,
+            "case": "transcript::tests::several_challenges_can_belong_to_one_round",
+            "target": "unittests lib.rs",
+            "status": "ok",
+            "confirms": "batch имеет1раунд при нескольких последовательных sample"
+          },
+          {
+            "file": "tests/public_api.rs",
+            "line": 318,
+            "case": "equal_values_do_not_share_challenge_identity",
+            "target": "tests/public_api.rs",
+            "status": "ok",
+            "confirms": "равные numeric values сохраняют разные identities"
+          },
+          {
+            "file": "tests/native_backend.rs",
+            "line": 673,
+            "case": "invalid_native_inputs_do_not_advance_the_backend",
+            "target": "tests/native_backend.rs",
+            "status": "ok",
+            "confirms": "ошибки регистрации/декларации выявлены до изменения backend"
+          }
+        ],
+        "limits": [
+          "это не универсальная машина состояний каждого протокола; семантику phase/roles должен задать интегратор",
+          "явные уникальные метки нужны для зарегистрированных объектов; round и dependencies остаются внутри инспектора"
+        ]
+      },
+      {
+        "id": "CORE-09",
+        "requirement": "Запрет поздних заранее известных публичных параметров / поздних commitments",
+        "report_references": [
+          "Этап1 с24,27",
+          "Этап2 с20,28"
+        ],
+        "status": "часть исходной формулировки намеренно изменена",
+        "implementation": [
+          {
+            "file": "transcript.rs",
+            "line": 1562,
+            "symbol": "fn validate_element(",
+            "source_sha256": "c3b32ffb48edcdf8dc4e12ed5cd14fda3547618a192bf77f840bd9dcb950e7ee"
+          },
+          {
+            "file": "transcript.rs",
+            "line": 1744,
+            "symbol": "fn validate_challenge_batch(",
+            "source_sha256": "c3b32ffb48edcdf8dc4e12ed5cd14fda3547618a192bf77f840bd9dcb950e7ee"
+          }
+        ],
+        "tests": [
+          {
+            "file": "tests/native_backend.rs",
+            "line": 673,
+            "case": "invalid_native_inputs_do_not_advance_the_backend",
+            "target": "tests/native_backend.rs",
+            "status": "ok",
+            "confirms": "поздний Pubkey всё ещё даёт ElementAddedAfterChallenge"
+          },
+          {
+            "file": "tests/protocol_binding.rs",
+            "line": 265,
+            "case": "bulletproof_challenge_requires_late_commitments_in_declaration",
+            "target": "tests/protocol_binding.rs",
+            "status": "ok",
+            "confirms": "Commitment разрешён в следующем раунде и обязателен для следующего challenge"
+          }
+        ],
+        "limits": [
+          "буквальное правило отчёта «commitment строго до первого вызова» текущая версия не реализует",
+          "это необходимое обобщение для многораундовых протоколов, не найденный обход текущей политики; текст этапа3 должен явно отразить изменение",
+          "запрет позднего Pubkey остаётся API ограничением, а не общим законом для всех ZKP"
+        ]
+      },
+      {
+        "id": "CORE-10",
+        "requirement": "Конфигурация вплоть до отключения проверки без изменения поведения системы",
+        "report_references": [
+          "Этап1 с22 пункт5"
+        ],
+        "status": "реализовано для проверки безопасности и допустимых API вызовов",
+        "implementation": [
+          {
+            "file": "transcript.rs",
+            "line": 67,
+            "symbol": "pub enum InspectionMode",
+            "source_sha256": "c3b32ffb48edcdf8dc4e12ed5cd14fda3547618a192bf77f840bd9dcb950e7ee"
+          },
+          {
+            "file": "transcript.rs",
+            "line": 1387,
+            "symbol": "pub fn with_mode(",
+            "source_sha256": "c3b32ffb48edcdf8dc4e12ed5cd14fda3547618a192bf77f840bd9dcb950e7ee"
+          },
+          {
+            "file": "transcript.rs",
+            "line": 1914,
+            "symbol": "fn track_input<",
+            "source_sha256": "c3b32ffb48edcdf8dc4e12ed5cd14fda3547618a192bf77f840bd9dcb950e7ee"
+          }
+        ],
+        "tests": [
+          {
+            "file": "transcript.rs",
+            "line": 2307,
+            "case": "transcript::tests::disabled_mode_skips_security_checks",
+            "target": "unittests lib.rs",
+            "status": "ok",
+            "confirms": "Disabled допускает отсутствующие input declarations/late publickey"
+          },
+          {
+            "file": "transcript.rs",
+            "line": 2381,
+            "case": "transcript::tests::disabled_mode_keeps_structural_validation",
+            "target": "unittests lib.rs",
+            "status": "ok",
+            "confirms": "дублирующиеся labels и order<=1 остаются ошибками API"
+          },
+          {
+            "file": "tests/provenance_api.rs",
+            "line": 86,
+            "case": "inspection_modes_preserve_arithmetic_and_challenges",
+            "target": "tests/provenance_api.rs",
+            "status": "ok",
+            "confirms": "Full/Disabled совпадают по значениям и transcript bytes"
+          },
+          {
+            "file": "tests/native_backend.rs",
+            "line": 367,
+            "case": "native_transcript_matches_direct_execution_in_both_modes",
+            "target": "tests/native_backend.rs",
+            "status": "ok",
+            "confirms": "совпадают с прямым native исполнением по sample/result/state"
+          },
+          {
+            "file": "tests/protocol_binding.rs",
+            "line": 125,
+            "case": "schnorr_proof_and_transcript_do_not_depend_on_inspection_mode",
+            "target": "tests/protocol_binding.rs",
+            "status": "ok",
+            "confirms": "proof/challenges/bytes verifier совпадают"
+          }
+        ],
+        "limits": [
+          "«полное отключение» относится к security inspection, не к устранению контрактов API, ошибок типов, framing limits или паник nativebackend",
+          "для некорректного сценария Full намеренно возвращает диагностический отказ, Disabled может продолжить",
+          "режим задаётся при создании; переключение существующего транскрипта динамически не обещано отчётами"
+        ]
+      },
+      {
+        "id": "CORE-11",
+        "requirement": "Подключение в виде библиотеки с минимальными изменениями процесса",
+        "report_references": [
+          "Этап1 с22 пункт4,24–25",
+          "Этап2 с18–19"
+        ],
+        "status": "реализовано архитектурно; минимальность не имеет численной оценки",
+        "implementation": [
+          {
+            "file": "lib.rs",
+            "line": 6,
+            "symbol": "pub use transcript::{",
+            "source_sha256": "b094c8952504eee8c2f4f6f34b7f821d4936fd31913c3c62085d9c1d7b13a41e"
+          },
+          {
+            "file": "transcript.rs",
+            "line": 1366,
+            "symbol": "pub struct TranscriptInspector<",
+            "source_sha256": "c3b32ffb48edcdf8dc4e12ed5cd14fda3547618a192bf77f840bd9dcb950e7ee"
+          },
+          {
+            "file": "transcript.rs",
+            "line": 201,
+            "symbol": "pub struct TaggedValue<",
+            "source_sha256": "c3b32ffb48edcdf8dc4e12ed5cd14fda3547618a192bf77f840bd9dcb950e7ee"
+          },
+          {
+            "file": "transcript_backend.rs",
+            "line": 11,
+            "symbol": "pub trait TranscriptInput<T>",
+            "source_sha256": "00873712c6a60d956b56bed46e42bb36a9ab279eb6039c460dd5340b477e21a0"
+          },
+          {
+            "file": "transcript_backend.rs",
+            "line": 24,
+            "symbol": "pub trait ChallengeSource<T>",
+            "source_sha256": "00873712c6a60d956b56bed46e42bb36a9ab279eb6039c460dd5340b477e21a0"
+          }
+        ],
+        "tests": [
+          {
+            "file": "tests/native_backend.rs",
+            "line": 367,
+            "case": "native_transcript_matches_direct_execution_in_both_modes",
+            "target": "tests/native_backend.rs",
+            "status": "ok",
+            "confirms": "native encoding/types/sampling сохранены"
+          },
+          {
+            "file": "tests/native_backend.rs",
+            "line": 560,
+            "case": "mapped_backend_preserves_history_and_native_state",
+            "target": "tests/native_backend.rs",
+            "status": "ok",
+            "confirms": "инспектор переносится через backend mapping без потери истории"
+          },
+          {
+            "file": "tests/protocol_binding.rs",
+            "line": 112,
+            "case": "schnorr_proof_verifies_with_independent_inspectors",
+            "target": "tests/protocol_binding.rs",
+            "status": "ok",
+            "confirms": "публичный библиотечный API применяется по обе стороны"
+          }
+        ],
+        "limits": [
+          "интеграция требует явных точек регистрации, роли/category, declared inputs и TaggedValue arithmetic; произвольный проект автоматически не инструментируется",
+          "нет вложенного дерева публичных wrappers:1TaggedValue с value/transcript_id и служебными origin_id/Weak, journal/rounds у инспектора",
+          "нативные callback, backend и user types доверенные; библиотека не проверяет всю их реализацию"
+        ]
+      },
+      {
+        "id": "CORE-12",
+        "requirement": "Доменный разделитель и однозначное кодирование transcript",
+        "report_references": [
+          "Этап1 с25 (однозначно определённый набор)",
+          "Этап2 с26–27"
+        ],
+        "status": "реализовано с явно ограниченной ответственностью",
+        "implementation": [
+          {
+            "file": "transcript_backend.rs",
+            "line": 37,
+            "symbol": "pub fn new(protocol_label:",
+            "source_sha256": "00873712c6a60d956b56bed46e42bb36a9ab279eb6039c460dd5340b477e21a0"
+          },
+          {
+            "file": "transcript_backend.rs",
+            "line": 78,
+            "symbol": "fn serialize_value_into(",
+            "source_sha256": "00873712c6a60d956b56bed46e42bb36a9ab279eb6039c460dd5340b477e21a0"
+          },
+          {
+            "file": "transcript_backend.rs",
+            "line": 102,
+            "symbol": "fn serialize_integer_into(",
+            "source_sha256": "00873712c6a60d956b56bed46e42bb36a9ab279eb6039c460dd5340b477e21a0"
+          }
+        ],
+        "tests": [
+          {
+            "file": "transcript.rs",
+            "line": 3042,
+            "case": "transcript::tests::protocol_labels_separate_challenge_values",
+            "target": "unittests lib.rs",
+            "status": "ok",
+            "confirms": "разные непустые labels различают bytes/challenges"
+          },
+          {
+            "file": "transcript.rs",
+            "line": 2948,
+            "case": "transcript::tests::empty_protocol_label_is_allowed",
+            "target": "unittests lib.rs",
+            "status": "ok",
+            "confirms": "пустой protocol label сознательно допускается"
+          },
+          {
+            "file": "tests/integer_encoding.rs",
+            "line": 24,
+            "case": "test_integer_collision_pairs",
+            "target": "tests/integer_encoding.rs",
+            "status": "ok",
+            "confirms": "старые пары integer после modp теперь имеют различные bytes"
+          },
+          {
+            "file": "tests/integer_encoding.rs",
+            "line": 76,
+            "case": "test_value_framing",
+            "target": "tests/integer_encoding.rs",
+            "status": "ok",
+            "confirms": "границы типов/списков однозначны на контрольном наборе"
+          },
+          {
+            "file": "tests/integer_encoding.rs",
+            "line": 123,
+            "case": "test_modes_and_labels",
+            "target": "tests/integer_encoding.rs",
+            "status": "ok",
+            "confirms": "элементные metadata labels и mode не влияют на scalar transcript"
+          }
+        ],
+        "limits": [
+          "protocol label задаёт интегратор; нет автоматической проверки его непустоты/смысла/связи с версией и группой, по просьбе пользователя пустой разрешён",
+          "собственный native backend отвечает за своё разделение и encoding",
+          "формат точных BigInt отличается от старого для negative/large values; это сознательное исправление коллизий представления, не все старые proof bytes сохраняются"
+        ]
+      },
+      {
+        "id": "CORE-13",
+        "requirement": "Генерация challenge и заменяемая хэш-функция",
+        "report_references": [
+          "Этап2 с18,29–30"
+        ],
+        "status": "реализовано для scalar и native sampling",
+        "implementation": [
+          {
+            "file": "transcript.rs",
+            "line": 2153,
+            "symbol": "pub trait FSHash",
+            "source_sha256": "c3b32ffb48edcdf8dc4e12ed5cd14fda3547618a192bf77f840bd9dcb950e7ee"
+          },
+          {
+            "file": "transcript.rs",
+            "line": 2117,
+            "symbol": "pub fn record_challenges<",
+            "source_sha256": "c3b32ffb48edcdf8dc4e12ed5cd14fda3547618a192bf77f840bd9dcb950e7ee"
+          },
+          {
+            "file": "transcript_backend.rs",
+            "line": 49,
+            "symbol": "pub(crate) fn challenges<",
+            "source_sha256": "00873712c6a60d956b56bed46e42bb36a9ab279eb6039c460dd5340b477e21a0"
+          },
+          {
+            "file": "transcript.rs",
+            "line": 1861,
+            "symbol": "pub fn sample_challenges<",
+            "source_sha256": "c3b32ffb48edcdf8dc4e12ed5cd14fda3547618a192bf77f840bd9dcb950e7ee"
+          }
+        ],
+        "tests": [
+          {
+            "file": "transcript.rs",
+            "line": 2894,
+            "case": "transcript::tests::challenges_can_use_different_orders_in_one_transcript",
+            "target": "unittests lib.rs",
+            "status": "ok",
+            "confirms": "order передаётся каждой операции, не привязан к одному transcript"
+          },
+          {
+            "file": "transcript.rs",
+            "line": 2924,
+            "case": "transcript::tests::identical_transcripts_generate_identical_challenges",
+            "target": "unittests lib.rs",
+            "status": "ok",
+            "confirms": "детерминированность scalar bytes/значений"
+          },
+          {
+            "file": "tests/native_backend.rs",
+            "line": 367,
+            "case": "native_transcript_matches_direct_execution_in_both_modes",
+            "target": "tests/native_backend.rs",
+            "status": "ok",
+            "confirms": "native extension/bit challenges получаются без повторного scalar hash и observe возвращённого значения"
+          }
+        ],
+        "limits": [
+          "order>1 проверяется, принадлежность конкретной группе/полю и криптографическое качество FSHash не доказываются",
+          "scalar operation это H(transcript) mod order; metadata labels не хэшируются",
+          "native ChallengeSource и parameters сохраняют собственный алгоритм; второе независимое вычисление challenge для сравнения не производится"
+        ]
+      },
+      {
+        "id": "CORE-14",
+        "requirement": "Типы и арифметика элементов поля/группы",
+        "report_references": [
+          "Этап1 с24,26",
+          "Этап2 с20–24"
+        ],
+        "status": "реализовано для поддерживаемых value forms и native traits",
+        "implementation": [
+          {
+            "file": "transcript.rs",
+            "line": 103,
+            "symbol": "pub enum Value",
+            "source_sha256": "c3b32ffb48edcdf8dc4e12ed5cd14fda3547618a192bf77f840bd9dcb950e7ee"
+          },
+          {
+            "file": "transcript.rs",
+            "line": 800,
+            "symbol": "impl CheckedAdd for Value",
+            "source_sha256": "c3b32ffb48edcdf8dc4e12ed5cd14fda3547618a192bf77f840bd9dcb950e7ee"
+          },
+          {
+            "file": "transcript.rs",
+            "line": 701,
+            "symbol": "pub fn modulo(",
+            "source_sha256": "c3b32ffb48edcdf8dc4e12ed5cd14fda3547618a192bf77f840bd9dcb950e7ee"
+          },
+          {
+            "file": "transcript.rs",
+            "line": 716,
+            "symbol": "pub fn modpow(",
+            "source_sha256": "c3b32ffb48edcdf8dc4e12ed5cd14fda3547618a192bf77f840bd9dcb950e7ee"
+          }
+        ],
+        "tests": [
+          {
+            "file": "transcript.rs",
+            "line": 2405,
+            "case": "transcript::tests::test_scalar_mul_real_curve",
+            "target": "unittests lib.rs",
+            "status": "ok",
+            "confirms": "реальная secp256k1 point/scalar арифметика"
+          },
+          {
+            "file": "transcript.rs",
+            "line": 2414,
+            "case": "transcript::tests::test_tagged_arithmetic_points",
+            "target": "unittests lib.rs",
+            "status": "ok",
+            "confirms": "левое и правое умножение TaggedValue scalar/point дают одинаковое значение"
+          },
+          {
+            "file": "tests/compound_operations.rs",
+            "line": 172,
+            "case": "test_invalid_types",
+            "target": "tests/compound_operations.rs",
+            "status": "ok",
+            "confirms": "недопустимые типы возвращают TypeError"
+          },
+          {
+            "file": "tests/automatic_arithmetic.rs",
+            "line": 244,
+            "case": "modulo_checks_and_preserves_both_operands",
+            "target": "tests/automatic_arithmetic.rs",
+            "status": "ok",
+            "confirms": "modulo сохраняет обе зависимости"
+          },
+          {
+            "file": "tests/automatic_arithmetic.rs",
+            "line": 263,
+            "case": "raw_modpow_preserves_known_base_provenance",
+            "target": "tests/automatic_arithmetic.rs",
+            "status": "ok",
+            "confirms": "modpow сохраняет только base происхождение"
+          }
+        ],
+        "limits": [
+          "raw exponent/modulus у modpow остаются вне journal; новые зависимости из них не восстанавливаются",
+          "термин отчёта «деление по модулю» не надо выдавать за отдельный modular division: API modulo вычисляет остаток",
+          "библиотека не доказывает constant-time или общую безопасность пользовательских native типов"
+        ]
+      },
+      {
+        "id": "CORE-15",
+        "requirement": "Контрольные корректные и заведомо ошибочные примеры",
+        "report_references": [
+          "Этап1 с22–23",
+          "Этап2 с30–33"
+        ],
+        "status": "контрольные сценарии представлены; метрика покрытия классов отдельно требует определения множества",
+        "implementation": [
+          {
+            "file": "weak_shnorr.rs",
+            "line": 198,
+            "symbol": "pub fn cross_round_interaction_example(",
+            "source_sha256": "8342422d2d51b50e17407937845bb231b984b859e227fb8b016ed8178bb31340"
+          },
+          {
+            "file": "weak_bulletproofs.rs",
+            "line": 96,
+            "symbol": "pub fn forge_bulletproof(",
+            "source_sha256": "8817fedd4da0f9978b36d83d1686abd10435d92ede64c081114a14fbc9761d59"
+          },
+          {
+            "file": "tests/protocol_binding.rs",
+            "line": 46,
+            "symbol": "fn prove_schnorr(",
+            "source_sha256": "1882bc8b0e59c057842cdcaa84fb86b223076251d862910b5f9a7103acdb2003"
+          }
+        ],
+        "tests": [
+          {
+            "file": "weak_shnorr.rs",
+            "line": 303,
+            "case": "weak_shnorr::tests::safe_ok",
+            "target": "unittests lib.rs",
+            "status": "ok",
+            "confirms": "корректный демонстрационный сценарий проходит"
+          },
+          {
+            "file": "weak_shnorr.rs",
+            "line": 304,
+            "case": "weak_shnorr::tests::transcript_err",
+            "target": "unittests lib.rs",
+            "status": "ok",
+            "confirms": "поздний публичный ключ отвергнут"
+          },
+          {
+            "file": "weak_shnorr.rs",
+            "line": 305,
+            "case": "weak_shnorr::tests::cross_transcript_err",
+            "target": "unittests lib.rs",
+            "status": "ok",
+            "confirms": "чужой transcript отвергнут"
+          },
+          {
+            "file": "weak_shnorr.rs",
+            "line": 306,
+            "case": "weak_shnorr::tests::cross_round_ok",
+            "target": "unittests lib.rs",
+            "status": "ok",
+            "confirms": "поздний challenge с ранними данными сейчас корректно принят"
+          },
+          {
+            "file": "weak_bulletproofs.rs",
+            "line": 283,
+            "case": "weak_bulletproofs::tests::test_forged_bulletproofs",
+            "target": "unittests lib.rs",
+            "status": "ok",
+            "confirms": "проверяет is_err на ранней ошибке неполной декларации"
+          },
+          {
+            "file": "tests/protocol_binding.rs",
+            "line": 112,
+            "case": "schnorr_proof_verifies_with_independent_inspectors",
+            "target": "tests/protocol_binding.rs",
+            "status": "ok",
+            "confirms": "отдельный prove/verify подтверждает уравнение и replay"
+          }
+        ],
+        "limits": [
+          "старые результаты отчёта «1 из6безошибочно» не описывают текущие expectations; допустимый late challenge не считается уязвимостью",
+          "weak_bulletproofs прекращается на y/z из-за неуказанных зарегистрированных Pubkey; последующие стадии атаки не проверены полнымциклом этимtest",
+          "покрытие строк97.87% и238runtime+3doctest не равно доле покрытыхтиповуязвимостей изЭ1с22–23; нельзяпереноситьэтопроцент"
+        ]
+      },
+      {
+        "id": "CORE-16",
+        "requirement": "Сохранение проверок, численных операций и истории при оптимизации FRI",
+        "report_references": [
+          "Р1 с.22 п.2,4,5"
+        ],
+        "status": "подтверждено регрессиями и отдельным аудитом новых путей",
+        "implementation": [
+          {
+            "file": "transcript.rs",
+            "line": 1403,
+            "symbol": "pub fn add_values<",
+            "source_sha256": "c3b32ffb48edcdf8dc4e12ed5cd14fda3547618a192bf77f840bd9dcb950e7ee"
+          }
+        ],
+        "tests": [
+          {
+            "file": "tests/support/fri_inspector_access.rs",
+            "line": 57,
+            "case": "transcript::fri_inspector_access::test_fri_inspector_history",
+            "target": "unittests lib.rs",
+            "status": "ok"
+          },
+          {
+            "file": "tests/support/fri_inspector_access.rs",
+            "line": 118,
+            "case": "transcript::fri_inspector_access::test_fri_inspector_error_prefix",
+            "target": "unittests lib.rs",
+            "status": "ok"
+          },
+          {
+            "file": "tests/support/fri_inspector_access.rs",
+            "line": 292,
+            "case": "transcript::fri_inspector_access::test_fri_inspector_native_ownership",
+            "target": "unittests lib.rs",
+            "status": "ok"
+          },
+          {
+            "file": "tests/support/fri_inspector_access.rs",
+            "line": 306,
+            "case": "transcript::fri_inspector_access::test_fri_inspector_native_callbacks",
+            "target": "unittests lib.rs",
+            "status": "ok"
+          },
+          {
+            "file": "tests/support/fri_inspector_access.rs",
+            "line": 320,
+            "case": "transcript::fri_inspector_access::test_fri_inspector_legacy_ownership",
+            "target": "unittests lib.rs",
+            "status": "ok"
+          },
+          {
+            "file": "tests/support/fri_inspector_access.rs",
+            "line": 345,
+            "case": "transcript::fri_inspector_access::test_fri_inspector_lifetime",
+            "target": "unittests lib.rs",
+            "status": "ok"
+          },
+          {
+            "file": "tests/support/fri_inspector_access.rs",
+            "line": 372,
+            "case": "transcript::fri_inspector_access::test_fri_inspector_final_error",
+            "target": "unittests lib.rs",
+            "status": "ok"
+          }
+        ],
+        "limits": [
+          "оптимизация Full matrix folding; не расширяет перечень обнаруживаемых классов",
+          "состав численных операций, отказов и происхождения проверен, универсальная корректность произвольного native callback не доказывается"
+        ]
+      }
+    ],
+    "global_notes": [
+      "safe Rust/library architecture are tool choices and prevention measures, not a completed security audit of dependencies",
+      "all status values describe tested supported paths, not a universal proof of detector soundness or completeness",
+      "source page references are physical PDF pages, printed page numbers coincide in supplied extracts"
+    ]
+  },
+  "plonky3": {
+    "scope": "read-only Plonky3 integration and metrics evidence audit",
+    "core_commit": "37cfcb3d9384b416fcb65ce65347a9999408a8fe",
+    "fresh_tests_run": false,
+    "original_repositories_edited": false,
+    "rows": [
+      {
+        "id": "P01",
+        "report_requirements": [
+          "R1:4.1.1,4.1.3,4.2 (pp22–25)",
+          "R2:3.1 (p16),3.2"
+        ],
+        "implementation_and_tested_behavior": "Ожидаемые входы отдельно объявляются из структуры uni-STARK/PCS/FRI; перед native sample инспектор проверяет cumulative required_inputs. Один native callback observation/sample исполняется один раз; второй challenge не вычисляется.",
+        "code": [
+          {
+            "path": "/home/vare/projets/plonky3-fs-inspection/challenger/src/fs/inspection.rs",
+            "line": 154,
+            "symbol_or_anchor": "pub fn expect_input",
+            "sha256": "63880c6b410ad0c267564c798bfd3a9bf215fa3f2d015b34fc6e1f0251e81e42"
+          },
+          {
+            "path": "/home/vare/projets/plonky3-fs-inspection/challenger/src/fs/inspection.rs",
+            "line": 169,
+            "symbol_or_anchor": "pub fn observe_commitment",
+            "sha256": "63880c6b410ad0c267564c798bfd3a9bf215fa3f2d015b34fc6e1f0251e81e42"
+          },
+          {
+            "path": "/home/vare/projets/plonky3-fs-inspection/challenger/src/fs/inspection.rs",
+            "line": 283,
+            "symbol_or_anchor": "pub fn sample_tagged",
+            "sha256": "63880c6b410ad0c267564c798bfd3a9bf215fa3f2d015b34fc6e1f0251e81e42"
+          },
+          {
+            "path": "/home/vare/projets/plonky3-fs-inspection/uni-stark/src/transcript.rs",
+            "line": 128,
+            "symbol_or_anchor": "fn inspect_constraint_phase",
+            "sha256": "16afe363595f72c9ed70077092926c5dcbbf8e1ffd1954cb2b416602a2ea6971"
+          },
+          {
+            "path": "/home/vare/projets/plonky3-fs-inspection/uni-stark/src/transcript.rs",
+            "line": 165,
+            "symbol_or_anchor": "fn inspect_ood_commitments",
+            "sha256": "16afe363595f72c9ed70077092926c5dcbbf8e1ffd1954cb2b416602a2ea6971"
+          },
+          {
+            "path": "/home/vare/projets/plonky3-fs-inspection/fri/src/pcs_transcript.rs",
+            "line": 368,
+            "symbol_or_anchor": "inspection.expect_input(&format!(\"pcs/opening/{index}\"))",
+            "sha256": "a46e1679dd3fc8b40025de49d6345a1caf89a70bf9ccf062e1cbbb96babcfee1"
+          },
+          {
+            "path": "/home/vare/projets/plonky3-fs-inspection/fri/src/transcript.rs",
+            "line": 390,
+            "symbol_or_anchor": "inspection.expect_input(&label)",
+            "sha256": "b040fa9f1e4b45b6ad57ac4f981da4727f2c9ebd1881eb9e2941e107706122cd"
+          }
+        ],
+        "passed_tests": [
+          {
+            "target": "unittests src/lib.rs",
+            "name": "fs::inspection::tests::native_operations_run_once_across_phases",
+            "results": {
+              "plonky3-serial": {
+                "status": "ok",
+                "binary": "p3_challenger",
+                "evidence": "/home/vare/projets/nir/coverage/2026-12-08/plonky3-serial/test-targets.json"
+              },
+              "plonky3-parallel": {
+                "status": "ok",
+                "binary": "p3_challenger",
+                "evidence": "/home/vare/projets/nir/coverage/2026-12-08/plonky3-parallel/test-targets.json"
+              }
+            }
+          },
+          {
+            "target": "unittests src/lib.rs",
+            "name": "fs::inspection::tests::missing_declared_input_is_rejected_before_sampling",
+            "results": {
+              "plonky3-serial": {
+                "status": "ok",
+                "binary": "p3_challenger",
+                "evidence": "/home/vare/projets/nir/coverage/2026-12-08/plonky3-serial/test-targets.json"
+              },
+              "plonky3-parallel": {
+                "status": "ok",
+                "binary": "p3_challenger",
+                "evidence": "/home/vare/projets/nir/coverage/2026-12-08/plonky3-parallel/test-targets.json"
+              }
+            }
+          },
+          {
+            "target": "unittests src/lib.rs",
+            "name": "fs::inspection::tests::repeated_input_declarations_are_not_silently_removed",
+            "results": {
+              "plonky3-serial": {
+                "status": "ok",
+                "binary": "p3_challenger",
+                "evidence": "/home/vare/projets/nir/coverage/2026-12-08/plonky3-serial/test-targets.json"
+              },
+              "plonky3-parallel": {
+                "status": "ok",
+                "binary": "p3_challenger",
+                "evidence": "/home/vare/projets/nir/coverage/2026-12-08/plonky3-parallel/test-targets.json"
+              }
+            }
+          },
+          {
+            "target": "unittests src/lib.rs",
+            "name": "transcript::tests::inspection_preserves_native_challenges",
+            "results": {
+              "plonky3-serial": {
+                "status": "ok",
+                "binary": "p3_uni_stark",
+                "evidence": "/home/vare/projets/nir/coverage/2026-12-08/plonky3-serial/test-targets.json"
+              },
+              "plonky3-parallel": {
+                "status": "ok",
+                "binary": "p3_uni_stark",
+                "evidence": "/home/vare/projets/nir/coverage/2026-12-08/plonky3-parallel/test-targets.json"
+              }
+            }
+          }
+        ],
+        "limitations": [
+          "Механизм знает только объявленные/зарегистрированные входы и отслеживаемые значения; не выводит неизвестные обязательные сообщения из AIR автоматически",
+          "Native backend/callback обязан действительно выполнять свою операцию; сопоставление проверяет корректно инструментированный путь, не произвольный backend, скрывающий свои входы"
+        ]
+      },
+      {
+        "id": "P02",
+        "report_requirements": [
+          "R1:3.1 п1,п3 (p19);4.1.1 (p22)"
+        ],
+        "implementation_and_tested_behavior": "Полный prove/verify обнаруживает отсутствие обязательных quotient commitment, PCS opening, commitment FRI-раунда, final polynomial; ошибка UnknownElementInChallenge содержит ожидаемую метку. Подмена через scoped hooks затрагивает реальные операции, журнал не редактируется.",
+        "code": [
+          {
+            "path": "/home/vare/projets/plonky3-fs-inspection/uni-stark/tests/fib_air.rs",
+            "line": 811,
+            "symbol_or_anchor": "fn inspection_detects_omitted_prover_inputs",
+            "sha256": "d784f5d11a4e47116f180b7b5249e0a968f7c91be3ee66cc69b87e1e3924fe2c"
+          },
+          {
+            "path": "/home/vare/projets/plonky3-fs-inspection/uni-stark/tests/fib_air.rs",
+            "line": 833,
+            "symbol_or_anchor": "fn inspection_detects_omitted_verifier_inputs",
+            "sha256": "d784f5d11a4e47116f180b7b5249e0a968f7c91be3ee66cc69b87e1e3924fe2c"
+          },
+          {
+            "path": "/home/vare/projets/plonky3-fs-inspection/challenger/src/fs/inspection.rs",
+            "line": 18,
+            "symbol_or_anchor": "pub fn with_omitted_input_for_testing",
+            "sha256": "63880c6b410ad0c267564c798bfd3a9bf215fa3f2d015b34fc6e1f0251e81e42"
+          }
+        ],
+        "passed_tests": [
+          {
+            "target": "tests/fib_air.rs",
+            "name": "fs_inspection_tests::inspection_detects_omitted_prover_inputs",
+            "results": {
+              "plonky3-serial": {
+                "status": "ok",
+                "binary": "fib_air",
+                "evidence": "/home/vare/projets/nir/coverage/2026-12-08/plonky3-serial/test-targets.json"
+              },
+              "plonky3-parallel": {
+                "status": "ok",
+                "binary": "fib_air",
+                "evidence": "/home/vare/projets/nir/coverage/2026-12-08/plonky3-parallel/test-targets.json"
+              }
+            }
+          },
+          {
+            "target": "tests/fib_air.rs",
+            "name": "fs_inspection_tests::inspection_detects_omitted_verifier_inputs",
+            "results": {
+              "plonky3-serial": {
+                "status": "ok",
+                "binary": "fib_air",
+                "evidence": "/home/vare/projets/nir/coverage/2026-12-08/plonky3-serial/test-targets.json"
+              },
+              "plonky3-parallel": {
+                "status": "ok",
+                "binary": "fib_air",
+                "evidence": "/home/vare/projets/nir/coverage/2026-12-08/plonky3-parallel/test-targets.json"
+              }
+            }
+          },
+          {
+            "target": "tests/fib_air.rs",
+            "name": "fs_inspection_tests::goldilocks::inspection_detects_omitted_prover_inputs",
+            "results": {
+              "plonky3-serial": {
+                "status": "ok",
+                "binary": "fib_air",
+                "evidence": "/home/vare/projets/nir/coverage/2026-12-08/plonky3-serial/test-targets.json"
+              },
+              "plonky3-parallel": {
+                "status": "ok",
+                "binary": "fib_air",
+                "evidence": "/home/vare/projets/nir/coverage/2026-12-08/plonky3-parallel/test-targets.json"
+              }
+            }
+          },
+          {
+            "target": "tests/fib_air.rs",
+            "name": "fs_inspection_tests::koala_bear::inspection_detects_omitted_verifier_inputs",
+            "results": {
+              "plonky3-serial": {
+                "status": "ok",
+                "binary": "fib_air",
+                "evidence": "/home/vare/projets/nir/coverage/2026-12-08/plonky3-serial/test-targets.json"
+              },
+              "plonky3-parallel": {
+                "status": "ok",
+                "binary": "fib_air",
+                "evidence": "/home/vare/projets/nir/coverage/2026-12-08/plonky3-parallel/test-targets.json"
+              }
+            }
+          }
+        ],
+        "limitations": [
+          "Это специально внесённые ошибки, а не найденные дефекты исходного Plonky3",
+          "Тестовые hooks доступны через test-utils; рабочая библиотека не редактирует журнал под тест"
+        ]
+      },
+      {
+        "id": "P03",
+        "report_requirements": [
+          "R1:4.1.1,4.1.3,4.1.4,4.1.5 (p22)",
+          "R2:2.1 (pp10–11)"
+        ],
+        "implementation_and_tested_behavior": "Preprocessing commitment наблюдается до alpha; полный отрицательный сценарий сохраняет native pattern-step, но убирает фактическую абсорбцию и регистрацию. Full отказывает до alpha, Disabled создаёт изменённое доказательство, отклоняемое native verifier. Позитивные циклы сравнивают независимые setup/ключи и proof bytes.",
+        "code": [
+          {
+            "path": "/home/vare/projets/plonky3-fs-inspection/uni-stark/src/transcript.rs",
+            "line": 145,
+            "symbol_or_anchor": "inspection.expect_input(\"stark/preprocessed_commitment\")",
+            "sha256": "16afe363595f72c9ed70077092926c5dcbbf8e1ffd1954cb2b416602a2ea6971"
+          },
+          {
+            "path": "/home/vare/projets/plonky3-fs-inspection/uni-stark/tests/preprocessed_no_next_row.rs",
+            "line": 259,
+            "symbol_or_anchor": "fn inspection_detects_omitted_preprocessing_in_prover",
+            "sha256": "b378cff7254474d757778ef9ac1c5a904a7f5368ed6da059304fb3bbc4a6690b"
+          },
+          {
+            "path": "/home/vare/projets/plonky3-fs-inspection/uni-stark/tests/preprocessed_no_next_row.rs",
+            "line": 293,
+            "symbol_or_anchor": "fn inspection_detects_omitted_preprocessing_in_verifier",
+            "sha256": "b378cff7254474d757778ef9ac1c5a904a7f5368ed6da059304fb3bbc4a6690b"
+          },
+          {
+            "path": "/home/vare/projets/plonky3-fs-inspection/uni-stark/tests/preprocessed_next_row.rs",
+            "line": 235,
+            "symbol_or_anchor": "fn inspection_preserves_preprocessed_next_row",
+            "sha256": "0704a3563232744622ae74f3aab82513ecc44278bbdcdca7d288b8a900a24359"
+          }
+        ],
+        "passed_tests": [
+          {
+            "target": "tests/preprocessed_no_next_row.rs",
+            "name": "fs_inspection_tests::inspection_detects_omitted_preprocessing_in_prover",
+            "results": {
+              "plonky3-serial": {
+                "status": "ok",
+                "binary": "preprocessed_no_next_row",
+                "evidence": "/home/vare/projets/nir/coverage/2026-12-08/plonky3-serial/test-targets.json"
+              },
+              "plonky3-parallel": {
+                "status": "ok",
+                "binary": "preprocessed_no_next_row",
+                "evidence": "/home/vare/projets/nir/coverage/2026-12-08/plonky3-parallel/test-targets.json"
+              }
+            }
+          },
+          {
+            "target": "tests/preprocessed_no_next_row.rs",
+            "name": "fs_inspection_tests::inspection_detects_omitted_preprocessing_in_verifier",
+            "results": {
+              "plonky3-serial": {
+                "status": "ok",
+                "binary": "preprocessed_no_next_row",
+                "evidence": "/home/vare/projets/nir/coverage/2026-12-08/plonky3-serial/test-targets.json"
+              },
+              "plonky3-parallel": {
+                "status": "ok",
+                "binary": "preprocessed_no_next_row",
+                "evidence": "/home/vare/projets/nir/coverage/2026-12-08/plonky3-parallel/test-targets.json"
+              }
+            }
+          },
+          {
+            "target": "tests/preprocessed_no_next_row.rs",
+            "name": "fs_inspection_tests::goldilocks::inspection_detects_omitted_preprocessing_in_prover",
+            "results": {
+              "plonky3-serial": {
+                "status": "ok",
+                "binary": "preprocessed_no_next_row",
+                "evidence": "/home/vare/projets/nir/coverage/2026-12-08/plonky3-serial/test-targets.json"
+              },
+              "plonky3-parallel": {
+                "status": "ok",
+                "binary": "preprocessed_no_next_row",
+                "evidence": "/home/vare/projets/nir/coverage/2026-12-08/plonky3-parallel/test-targets.json"
+              }
+            }
+          },
+          {
+            "target": "tests/preprocessed_no_next_row.rs",
+            "name": "fs_inspection_tests::koala_bear::inspection_detects_omitted_preprocessing_in_verifier",
+            "results": {
+              "plonky3-serial": {
+                "status": "ok",
+                "binary": "preprocessed_no_next_row",
+                "evidence": "/home/vare/projets/nir/coverage/2026-12-08/plonky3-serial/test-targets.json"
+              },
+              "plonky3-parallel": {
+                "status": "ok",
+                "binary": "preprocessed_no_next_row",
+                "evidence": "/home/vare/projets/nir/coverage/2026-12-08/plonky3-parallel/test-targets.json"
+              }
+            }
+          },
+          {
+            "target": "tests/preprocessed_next_row.rs",
+            "name": "baby_bear::inspection_preserves_preprocessed_next_row",
+            "results": {
+              "plonky3-serial": {
+                "status": "ok",
+                "binary": "preprocessed_next_row",
+                "evidence": "/home/vare/projets/nir/coverage/2026-12-08/plonky3-serial/test-targets.json"
+              },
+              "plonky3-parallel": {
+                "status": "ok",
+                "binary": "preprocessed_next_row",
+                "evidence": "/home/vare/projets/nir/coverage/2026-12-08/plonky3-parallel/test-targets.json"
+              }
+            }
+          },
+          {
+            "target": "tests/preprocessed_next_row.rs",
+            "name": "goldilocks::inspection_preserves_preprocessed_next_row",
+            "results": {
+              "plonky3-serial": {
+                "status": "ok",
+                "binary": "preprocessed_next_row",
+                "evidence": "/home/vare/projets/nir/coverage/2026-12-08/plonky3-serial/test-targets.json"
+              },
+              "plonky3-parallel": {
+                "status": "ok",
+                "binary": "preprocessed_next_row",
+                "evidence": "/home/vare/projets/nir/coverage/2026-12-08/plonky3-parallel/test-targets.json"
+              }
+            }
+          },
+          {
+            "target": "tests/preprocessed_next_row.rs",
+            "name": "koala_bear::inspection_preserves_preprocessed_next_row",
+            "results": {
+              "plonky3-serial": {
+                "status": "ok",
+                "binary": "preprocessed_next_row",
+                "evidence": "/home/vare/projets/nir/coverage/2026-12-08/plonky3-serial/test-targets.json"
+              },
+              "plonky3-parallel": {
+                "status": "ok",
+                "binary": "preprocessed_next_row",
+                "evidence": "/home/vare/projets/nir/coverage/2026-12-08/plonky3-parallel/test-targets.json"
+              }
+            }
+          }
+        ],
+        "limitations": [
+          "Следующая строка проверяется на трёх столбцах, для всех [0,1,2] и подмножества [0,2]; native PCS открывает всю строку, это не выборочное открытие отдельных столбцов",
+          "Текущая coverage сборка включает FS_INSPECTION_LARGE_CASE=1 (4096 строк); это конечная матрица, а не все AIR/параметры"
+        ]
+      },
+      {
+        "id": "P04",
+        "report_requirements": [
+          "R1:3.1 п2,п4,п5,п6 (pp19–20);4.1.2 (p22)"
+        ],
+        "implementation_and_tested_behavior": "Одна цепочка инспектора передаётся через uni-STARK→PCS→FRI. PCS сохраняет provenance commitments, zeta, открываемых значений, alpha и редукций, передаёт TaggedValue в FRI. Prover сохраняет computed source при новом commitment; verifier отслеживает собственную арифметику после native MMCS-аутентификации входов.",
+        "code": [
+          {
+            "path": "/home/vare/projets/plonky3-fs-inspection/commit/src/pcs/univariate.rs",
+            "line": 18,
+            "symbol_or_anchor": "pub type PcsInputOrigins",
+            "sha256": "49c2055add410e09f901a3c6066eb5059577053a650f985be08de81d16ba74d5"
+          },
+          {
+            "path": "/home/vare/projets/plonky3-fs-inspection/fri/src/two_adic_pcs.rs",
+            "line": 1005,
+            "symbol_or_anchor": "    fn open_tracked(",
+            "sha256": "bed0f3075e69ec95ca7cd2cf218d093c99c6dff6190cc699b972981baa544cad"
+          },
+          {
+            "path": "/home/vare/projets/plonky3-fs-inspection/fri/src/two_adic_pcs.rs",
+            "line": 1194,
+            "symbol_or_anchor": "inspection, Some(tagged_inputs)",
+            "sha256": "bed0f3075e69ec95ca7cd2cf218d093c99c6dff6190cc699b972981baa544cad"
+          },
+          {
+            "path": "/home/vare/projets/plonky3-fs-inspection/fri/src/prover.rs",
+            "line": 505,
+            "symbol_or_anchor": "fn commit_phase_tracked",
+            "sha256": "509a5037c965822bd14303eeacd494f3d2c5804a36e01d348f37fef833a17cd6"
+          },
+          {
+            "path": "/home/vare/projets/plonky3-fs-inspection/fri/src/verifier.rs",
+            "line": 1920,
+            "symbol_or_anchor": "fn open_inputs_with_inspection",
+            "sha256": "108e87245bca9f4570b6011ba3b130af23733d836fcfd8d04a69f4be56468d20"
+          },
+          {
+            "path": "/home/vare/projets/plonky3-fs-inspection/fri/src/verifier.rs",
+            "line": 1542,
+            "symbol_or_anchor": "fn authenticate_input_openings",
+            "sha256": "108e87245bca9f4570b6011ba3b130af23733d836fcfd8d04a69f4be56468d20"
+          }
+        ],
+        "passed_tests": [
+          {
+            "target": "unittests src/lib.rs",
+            "name": "two_adic_pcs::tests::test_inspection_pcs_sources",
+            "results": {
+              "plonky3-serial": {
+                "status": "ok",
+                "binary": "p3_fri",
+                "evidence": "/home/vare/projets/nir/coverage/2026-12-08/plonky3-serial/test-targets.json"
+              },
+              "plonky3-parallel": {
+                "status": "ok",
+                "binary": "p3_fri",
+                "evidence": "/home/vare/projets/nir/coverage/2026-12-08/plonky3-parallel/test-targets.json"
+              }
+            }
+          },
+          {
+            "target": "unittests src/lib.rs",
+            "name": "verifier::tests::test_inspection_pcs_inputs",
+            "results": {
+              "plonky3-serial": {
+                "status": "ok",
+                "binary": "p3_fri",
+                "evidence": "/home/vare/projets/nir/coverage/2026-12-08/plonky3-serial/test-targets.json"
+              },
+              "plonky3-parallel": {
+                "status": "ok",
+                "binary": "p3_fri",
+                "evidence": "/home/vare/projets/nir/coverage/2026-12-08/plonky3-parallel/test-targets.json"
+              }
+            }
+          },
+          {
+            "target": "tests/mixed_height_inspection.rs",
+            "name": "test_inspection_mixed_heights",
+            "results": {
+              "plonky3-serial": {
+                "status": "ok",
+                "binary": "mixed_height_inspection",
+                "evidence": "/home/vare/projets/nir/coverage/2026-12-08/plonky3-serial/test-targets.json"
+              },
+              "plonky3-parallel": {
+                "status": "ok",
+                "binary": "mixed_height_inspection",
+                "evidence": "/home/vare/projets/nir/coverage/2026-12-08/plonky3-parallel/test-targets.json"
+              }
+            }
+          },
+          {
+            "target": "tests/mixed_height_inspection.rs",
+            "name": "test_inspection_mixed_heights_multiple_points",
+            "results": {
+              "plonky3-serial": {
+                "status": "ok",
+                "binary": "mixed_height_inspection",
+                "evidence": "/home/vare/projets/nir/coverage/2026-12-08/plonky3-serial/test-targets.json"
+              },
+              "plonky3-parallel": {
+                "status": "ok",
+                "binary": "mixed_height_inspection",
+                "evidence": "/home/vare/projets/nir/coverage/2026-12-08/plonky3-parallel/test-targets.json"
+              }
+            }
+          }
+        ],
+        "limitations": [
+          "Verifier не восстанавливает private prover computation history; это разные процессы/контексты и нормальная граница",
+          "Арифметика AIR/quotient и внутренности native vector kernels остаются opaque; проверяются источники и операции на границе выбранных kernels",
+          "Raw standalone FRI API имеет явно локальные opaque входы; полная история PCS есть у tracked PCS entrypoint"
+        ]
+      },
+      {
+        "id": "P05",
+        "report_requirements": [
+          "R1:3.1 п4 (p19);4.1.2 (p22)"
+        ],
+        "implementation_and_tested_behavior": "В полном verify реальный PCS dot-product operand от другого доказательства подставляется без изменения его wrapper. Значения source и target различаются. Full возвращает DifferentTranscripts; Disabled доходит до native FinalPolyMismatch. Исходные proof bytes/claims не редактируются, scope восстанавливает корректный путь.",
+        "code": [
+          {
+            "path": "/home/vare/projets/plonky3-fs-inspection/uni-stark/tests/fib_air.rs",
+            "line": 931,
+            "symbol_or_anchor": "fn inspection_detects_foreign_pcs_operand",
+            "sha256": "d784f5d11a4e47116f180b7b5249e0a968f7c91be3ee66cc69b87e1e3924fe2c"
+          },
+          {
+            "path": "/home/vare/projets/plonky3-fs-inspection/fri/src/verifier.rs",
+            "line": 33,
+            "symbol_or_anchor": "mod pcs_fault",
+            "sha256": "108e87245bca9f4570b6011ba3b130af23733d836fcfd8d04a69f4be56468d20"
+          },
+          {
+            "path": "/home/vare/projets/plonky3-fs-inspection/fri/src/verifier.rs",
+            "line": 2057,
+            "symbol_or_anchor": "let sum_at_x: TaggedValue<Challenge>",
+            "sha256": "108e87245bca9f4570b6011ba3b130af23733d836fcfd8d04a69f4be56468d20"
+          }
+        ],
+        "passed_tests": [
+          {
+            "target": "tests/fib_air.rs",
+            "name": "fs_inspection_tests::inspection_detects_foreign_pcs_operand",
+            "results": {
+              "plonky3-serial": {
+                "status": "ok",
+                "binary": "fib_air",
+                "evidence": "/home/vare/projets/nir/coverage/2026-12-08/plonky3-serial/test-targets.json"
+              },
+              "plonky3-parallel": {
+                "status": "ok",
+                "binary": "fib_air",
+                "evidence": "/home/vare/projets/nir/coverage/2026-12-08/plonky3-parallel/test-targets.json"
+              }
+            }
+          }
+        ],
+        "limitations": [
+          "Этот отрицательный full-cycle сценарий использует BabyBear; нельзя приписывать ему отдельные full-cycle проверки всех полей",
+          "Факт обнаружения конкретной подмены не означает универсальное выявление подмен, выполненных через извлечение и повторное маркирование raw значения"
+        ]
+      },
+      {
+        "id": "P06",
+        "report_requirements": [
+          "R1:3.1 п6 (pp19–20);4.1.2 (p22)"
+        ],
+        "implementation_and_tested_behavior": "Проверяется обнаружение нарушения при подмене реальных операндов FRI: устаревшие входы в свёртке и значения двух FRI-commitments вместо вычисленных операндов объединения открытий разных высот (roll-in). Журнал не редактируется; полный цикл проверяет отказ на стороне prover и verifier.",
+        "code": [
+          {
+            "path": "/home/vare/projets/plonky3-fs-inspection/fri/src/two_adic_pcs.rs",
+            "line": 285,
+            "symbol_or_anchor": "    fn fold_matrix_with_inspection(",
+            "sha256": "bed0f3075e69ec95ca7cd2cf218d093c99c6dff6190cc699b972981baa544cad"
+          },
+          {
+            "path": "/home/vare/projets/plonky3-fs-inspection/fri/src/two_adic_pcs.rs",
+            "line": 352,
+            "symbol_or_anchor": "fn fold_pair_with_inspector",
+            "sha256": "bed0f3075e69ec95ca7cd2cf218d093c99c6dff6190cc699b972981baa544cad"
+          },
+          {
+            "path": "/home/vare/projets/plonky3-fs-inspection/fri/src/verifier.rs",
+            "line": 1494,
+            "symbol_or_anchor": "let (previous, incoming) = roll_in_fault::substitute",
+            "sha256": "108e87245bca9f4570b6011ba3b130af23733d836fcfd8d04a69f4be56468d20"
+          },
+          {
+            "path": "/home/vare/projets/plonky3-fs-inspection/fri/src/two_adic_pcs.rs",
+            "line": 2385,
+            "symbol_or_anchor": "fn test_inspection_mixed_heights_fault",
+            "sha256": "bed0f3075e69ec95ca7cd2cf218d093c99c6dff6190cc699b972981baa544cad"
+          }
+        ],
+        "passed_tests": [
+          {
+            "target": "unittests src/lib.rs",
+            "name": "two_adic_pcs::tests::inspected_folding_rejects_mixed_rounds",
+            "results": {
+              "plonky3-serial": {
+                "status": "ok",
+                "binary": "p3_fri",
+                "evidence": "/home/vare/projets/nir/coverage/2026-12-08/plonky3-serial/test-targets.json"
+              },
+              "plonky3-parallel": {
+                "status": "ok",
+                "binary": "p3_fri",
+                "evidence": "/home/vare/projets/nir/coverage/2026-12-08/plonky3-parallel/test-targets.json"
+              }
+            }
+          },
+          {
+            "target": "unittests src/lib.rs",
+            "name": "two_adic_pcs::tests::test_inspection_mixed_heights_fault",
+            "results": {
+              "plonky3-serial": {
+                "status": "ok",
+                "binary": "p3_fri",
+                "evidence": "/home/vare/projets/nir/coverage/2026-12-08/plonky3-serial/test-targets.json"
+              },
+              "plonky3-parallel": {
+                "status": "ok",
+                "binary": "p3_fri",
+                "evidence": "/home/vare/projets/nir/coverage/2026-12-08/plonky3-parallel/test-targets.json"
+              }
+            }
+          },
+          {
+            "target": "tests/fib_air.rs",
+            "name": "fs_inspection_tests::inspection_detects_previous_round_value_in_prover",
+            "results": {
+              "plonky3-serial": {
+                "status": "ok",
+                "binary": "fib_air",
+                "evidence": "/home/vare/projets/nir/coverage/2026-12-08/plonky3-serial/test-targets.json"
+              },
+              "plonky3-parallel": {
+                "status": "ok",
+                "binary": "fib_air",
+                "evidence": "/home/vare/projets/nir/coverage/2026-12-08/plonky3-parallel/test-targets.json"
+              }
+            }
+          },
+          {
+            "target": "tests/fib_air.rs",
+            "name": "fs_inspection_tests::inspection_detects_previous_round_value_in_verifier",
+            "results": {
+              "plonky3-serial": {
+                "status": "ok",
+                "binary": "fib_air",
+                "evidence": "/home/vare/projets/nir/coverage/2026-12-08/plonky3-serial/test-targets.json"
+              },
+              "plonky3-parallel": {
+                "status": "ok",
+                "binary": "fib_air",
+                "evidence": "/home/vare/projets/nir/coverage/2026-12-08/plonky3-parallel/test-targets.json"
+              }
+            }
+          },
+          {
+            "target": "tests/fib_air.rs",
+            "name": "fs_inspection_tests::goldilocks::inspection_detects_previous_round_value_in_prover",
+            "results": {
+              "plonky3-serial": {
+                "status": "ok",
+                "binary": "fib_air",
+                "evidence": "/home/vare/projets/nir/coverage/2026-12-08/plonky3-serial/test-targets.json"
+              },
+              "plonky3-parallel": {
+                "status": "ok",
+                "binary": "fib_air",
+                "evidence": "/home/vare/projets/nir/coverage/2026-12-08/plonky3-parallel/test-targets.json"
+              }
+            }
+          },
+          {
+            "target": "tests/fib_air.rs",
+            "name": "fs_inspection_tests::koala_bear::inspection_detects_previous_round_value_in_verifier",
+            "results": {
+              "plonky3-serial": {
+                "status": "ok",
+                "binary": "fib_air",
+                "evidence": "/home/vare/projets/nir/coverage/2026-12-08/plonky3-serial/test-targets.json"
+              },
+              "plonky3-parallel": {
+                "status": "ok",
+                "binary": "fib_air",
+                "evidence": "/home/vare/projets/nir/coverage/2026-12-08/plonky3-parallel/test-targets.json"
+              }
+            }
+          }
+        ],
+        "limitations": [
+          "SuspiciousCrossRoundInteraction — диагностическая эвристика, не криптографическое доказательство уязвимости произвольного протокола",
+          "Включена выбранная арифметика FRI, не внутренности всех packed/native kernels; origin-preserving map/zip_map требует честного объявления операндов"
+        ]
+      },
+      {
+        "id": "P07",
+        "report_requirements": [
+          "R1:4.1.4,4.1.5 (p22)",
+          "R2:2.1 (pp10–11),3.2 (pp18–19)"
+        ],
+        "implementation_and_tested_behavior": "Config.with_transcript_inspection выбирает Full/Disabled, отсутствие настройки — Native. Нативные sampling и вычисления сохраняются. Полные циклы сравнивают proof bytes для детерминированных PoW-zero сценариев (и serial в соответствующем тесте параметров FRI) и перекрёстно проверяют доказательства между режимами. При parallel и ненулевом PoW допускается иной корректный witness, а cross-mode verification остаётся обязательной. Актуальный suite собран в serial и с Rayon parallel (4 workers).",
+        "code": [
+          {
+            "path": "/home/vare/projets/plonky3-fs-inspection/uni-stark/src/config.rs",
+            "line": 147,
+            "symbol_or_anchor": "pub const fn with_transcript_inspection",
+            "sha256": "9dc821ef8ad19591c901d537d9af1e3d078e5e736c6b75be3d590393e621e611"
+          },
+          {
+            "path": "/home/vare/projets/plonky3-fs-inspection/uni-stark/tests/fib_air.rs",
+            "line": 737,
+            "symbol_or_anchor": "fn inspection_preserves_proof_bytes",
+            "sha256": "d784f5d11a4e47116f180b7b5249e0a968f7c91be3ee66cc69b87e1e3924fe2c"
+          },
+          {
+            "path": "/home/vare/projets/plonky3-fs-inspection/uni-stark/tests/fib_air.rs",
+            "line": 768,
+            "symbol_or_anchor": "fn inspection_preserves_fri_parameters",
+            "sha256": "d784f5d11a4e47116f180b7b5249e0a968f7c91be3ee66cc69b87e1e3924fe2c"
+          },
+          {
+            "path": "/home/vare/projets/plonky3-fs-inspection/challenger/src/fs/inspection.rs",
+            "line": 449,
+            "symbol_or_anchor": "fn mode_is_preserved_across_native_operations",
+            "sha256": "63880c6b410ad0c267564c798bfd3a9bf215fa3f2d015b34fc6e1f0251e81e42"
+          }
+        ],
+        "passed_tests": [
+          {
+            "target": "tests/fib_air.rs",
+            "name": "fs_inspection_tests::inspection_preserves_proof_bytes",
+            "results": {
+              "plonky3-serial": {
+                "status": "ok",
+                "binary": "fib_air",
+                "evidence": "/home/vare/projets/nir/coverage/2026-12-08/plonky3-serial/test-targets.json"
+              },
+              "plonky3-parallel": {
+                "status": "ok",
+                "binary": "fib_air",
+                "evidence": "/home/vare/projets/nir/coverage/2026-12-08/plonky3-parallel/test-targets.json"
+              }
+            }
+          },
+          {
+            "target": "tests/fib_air.rs",
+            "name": "fs_inspection_tests::goldilocks::inspection_preserves_proof_bytes",
+            "results": {
+              "plonky3-serial": {
+                "status": "ok",
+                "binary": "fib_air",
+                "evidence": "/home/vare/projets/nir/coverage/2026-12-08/plonky3-serial/test-targets.json"
+              },
+              "plonky3-parallel": {
+                "status": "ok",
+                "binary": "fib_air",
+                "evidence": "/home/vare/projets/nir/coverage/2026-12-08/plonky3-parallel/test-targets.json"
+              }
+            }
+          },
+          {
+            "target": "tests/fib_air.rs",
+            "name": "fs_inspection_tests::koala_bear::inspection_preserves_proof_bytes",
+            "results": {
+              "plonky3-serial": {
+                "status": "ok",
+                "binary": "fib_air",
+                "evidence": "/home/vare/projets/nir/coverage/2026-12-08/plonky3-serial/test-targets.json"
+              },
+              "plonky3-parallel": {
+                "status": "ok",
+                "binary": "fib_air",
+                "evidence": "/home/vare/projets/nir/coverage/2026-12-08/plonky3-parallel/test-targets.json"
+              }
+            }
+          },
+          {
+            "target": "tests/fib_air.rs",
+            "name": "fs_inspection_tests::inspection_preserves_fri_parameters",
+            "results": {
+              "plonky3-serial": {
+                "status": "ok",
+                "binary": "fib_air",
+                "evidence": "/home/vare/projets/nir/coverage/2026-12-08/plonky3-serial/test-targets.json"
+              },
+              "plonky3-parallel": {
+                "status": "ok",
+                "binary": "fib_air",
+                "evidence": "/home/vare/projets/nir/coverage/2026-12-08/plonky3-parallel/test-targets.json"
+              }
+            }
+          },
+          {
+            "target": "unittests src/lib.rs",
+            "name": "fs::inspection::tests::mode_is_preserved_across_native_operations",
+            "results": {
+              "plonky3-serial": {
+                "status": "ok",
+                "binary": "p3_challenger",
+                "evidence": "/home/vare/projets/nir/coverage/2026-12-08/plonky3-serial/test-targets.json"
+              },
+              "plonky3-parallel": {
+                "status": "ok",
+                "binary": "p3_challenger",
+                "evidence": "/home/vare/projets/nir/coverage/2026-12-08/plonky3-parallel/test-targets.json"
+              }
+            }
+          },
+          {
+            "target": "unittests src/lib.rs",
+            "name": "two_adic_pcs::tests::inspected_folding_matches_native",
+            "results": {
+              "plonky3-serial": {
+                "status": "ok",
+                "binary": "p3_fri",
+                "evidence": "/home/vare/projets/nir/coverage/2026-12-08/plonky3-serial/test-targets.json"
+              },
+              "plonky3-parallel": {
+                "status": "ok",
+                "binary": "p3_fri",
+                "evidence": "/home/vare/projets/nir/coverage/2026-12-08/plonky3-parallel/test-targets.json"
+              }
+            }
+          },
+          {
+            "target": "tests/disabled_inspection.rs",
+            "name": "disabled_folding_matches_native",
+            "results": {
+              "plonky3-serial": {
+                "status": "ok",
+                "binary": "disabled_inspection",
+                "evidence": "/home/vare/projets/nir/coverage/2026-12-08/plonky3-serial/test-targets.json"
+              },
+              "plonky3-parallel": {
+                "status": "ok",
+                "binary": "disabled_inspection",
+                "evidence": "/home/vare/projets/nir/coverage/2026-12-08/plonky3-parallel/test-targets.json"
+              }
+            }
+          }
+        ],
+        "limitations": [
+          "Для PoW>0 parallel может выбрать другой корректный witness; требование побайтового равенства разных запусков здесь не предъявляется, cross-mode verification остаётся",
+          "Disabled отключает security inspection, но не проверки формы API/native validation, не переводит неподдерживаемый PCS в поддерживаемый и не обещает нулевые расходы",
+          "Подключение в исследованный продукт требует патчей native observe/sample/arithmetic, а не только одной строки конфигурации для исходного upstream"
+        ]
+      },
+      {
+        "id": "P08",
+        "report_requirements": [
+          "R1:4.1.3,4.1.4 (p22)",
+          "R2:2.1 (pp10–11)"
+        ],
+        "implementation_and_tested_behavior": "Поддерживаемая граница non-hiding TwoAdicFriPcs явно задана. Default Pcs inspected API возвращает Unsupported; uni-STARK отображает её в InspectionUnsupported. Проверки некорректной формы PCS metadata выдаются явно и тестируются для Full/Disabled.",
+        "code": [
+          {
+            "path": "/home/vare/projets/plonky3-fs-inspection/commit/src/pcs/univariate.rs",
+            "line": 279,
+            "symbol_or_anchor": "    fn open_with_inspection(",
+            "sha256": "49c2055add410e09f901a3c6066eb5059577053a650f985be08de81d16ba74d5"
+          },
+          {
+            "path": "/home/vare/projets/plonky3-fs-inspection/commit/src/pcs/univariate.rs",
+            "line": 294,
+            "symbol_or_anchor": "    fn verify_with_inspection(",
+            "sha256": "49c2055add410e09f901a3c6066eb5059577053a650f985be08de81d16ba74d5"
+          },
+          {
+            "path": "/home/vare/projets/plonky3-fs-inspection/uni-stark/src/prover.rs",
+            "line": 499,
+            "symbol_or_anchor": "p3_commit::InspectedPcsError::Unsupported",
+            "sha256": "b63ee4e2333e7121970f243fa3e6de7ddee4ebc4143738867c5e1583f50df288"
+          },
+          {
+            "path": "/home/vare/projets/plonky3-fs-inspection/uni-stark/src/verifier.rs",
+            "line": 786,
+            "symbol_or_anchor": "p3_commit::InspectedPcsError::Unsupported",
+            "sha256": "f225119a94a53708da16d8363717240b46cb84e4dec25936e02d038cb20a953c"
+          },
+          {
+            "path": "/home/vare/projets/plonky3-fs-inspection/fri/tests/pcs_metadata.rs",
+            "line": 225,
+            "symbol_or_anchor": "fn test_prover_pcs_metadata",
+            "sha256": "92d547150f9bcf99388cb75e2a3c4ebdee0c38857e252de9df1906e61f831194"
+          },
+          {
+            "path": "/home/vare/projets/plonky3-fs-inspection/fri/tests/pcs_metadata.rs",
+            "line": 262,
+            "symbol_or_anchor": "fn test_verifier_pcs_metadata",
+            "sha256": "92d547150f9bcf99388cb75e2a3c4ebdee0c38857e252de9df1906e61f831194"
+          }
+        ],
+        "passed_tests": [
+          {
+            "target": "tests/fib_air.rs",
+            "name": "fs_inspection_tests::unsupported_pcs_does_not_silently_skip_inspection",
+            "results": {
+              "plonky3-serial": {
+                "status": "ok",
+                "binary": "fib_air",
+                "evidence": "/home/vare/projets/nir/coverage/2026-12-08/plonky3-serial/test-targets.json"
+              },
+              "plonky3-parallel": {
+                "status": "ok",
+                "binary": "fib_air",
+                "evidence": "/home/vare/projets/nir/coverage/2026-12-08/plonky3-parallel/test-targets.json"
+              }
+            }
+          },
+          {
+            "target": "tests/pcs_metadata.rs",
+            "name": "test_prover_pcs_metadata",
+            "results": {
+              "plonky3-serial": {
+                "status": "ok",
+                "binary": "pcs_metadata",
+                "evidence": "/home/vare/projets/nir/coverage/2026-12-08/plonky3-serial/test-targets.json"
+              },
+              "plonky3-parallel": {
+                "status": "ok",
+                "binary": "pcs_metadata",
+                "evidence": "/home/vare/projets/nir/coverage/2026-12-08/plonky3-parallel/test-targets.json"
+              }
+            }
+          },
+          {
+            "target": "tests/pcs_metadata.rs",
+            "name": "test_verifier_pcs_metadata",
+            "results": {
+              "plonky3-serial": {
+                "status": "ok",
+                "binary": "pcs_metadata",
+                "evidence": "/home/vare/projets/nir/coverage/2026-12-08/plonky3-serial/test-targets.json"
+              },
+              "plonky3-parallel": {
+                "status": "ok",
+                "binary": "pcs_metadata",
+                "evidence": "/home/vare/projets/nir/coverage/2026-12-08/plonky3-parallel/test-targets.json"
+              }
+            }
+          }
+        ],
+        "limitations": [
+          "HidingFriPcs, Circle, STIR не реализуют inspected PCS API; dedicated full-cycle unsupported тест прямо проверяет Circle, не все три семейства",
+          "Native-only Circle/STIR tests в551 не означают их поддержку механизмом",
+          "На prover невернаяmetadata отвергается доnativeсэмплинга, verifier проверяетmetadata после replay/authentication: глобальный rollbacknativeсостояния не обещан"
+        ]
+      }
+    ],
+    "metric_findings": {
+      "required_metric": {
+        "source": "stage1 PDF pp22–23 §4.1; classes §3.1 pp17–20",
+        "definition": "число покрываемых типов / число рассмотренных типов",
+        "finding": "В просмотренной текущей документации и coverage summaries не найден отдельный численный результат этой метрики с фиксированной таксономией и отображением каждого типа на тест. LLVM line coverage,551cases иperf ratios не являются этой метрикой",
+        "taxonomy_caution": "§3.1 сначала описывает wFS (не включено утверждение), затем6примеров ошибок; есть перекрытие wFS с omittedpublicinputs. Нельзя молча назначить знаменатель6или7 и объявить100%. Нужно явно определить используемое прочтение и критерийзачёта",
+        "false_positive_negative": "Нет заявленной размеченной независимой базы уязвимых/безопасных протоколов для оценки общего FPR/FNR/precision/recall. Позитивные и injectednegativefixtures есть; отчётыне требуют отдельной универсальной FPR/FNRметрики"
+      },
+      "coverage": {
+        "current": "coverage/2026-12-08",
+        "runtime_per_backend": 551,
+        "ignored_per_backend": 5,
+        "scope": "3 libraries +19 integration targets; serial/parallel не складываются в число уникальных тестов",
+        "selected_line_coverage": "5454/5727=95.23%",
+        "limits": "включаетinline tests иnativeimplementation, branch/MC/DCnotcollected; неproduction-only и не долятиповуязвимостей"
+      },
+      "broad_performance": {
+        "report": "integrations/plonky3/PARALLEL_PERFORMANCE.md",
+        "date": "2026-12-06",
+        "revision": "patch0019, доPCS0020 иFRI0021",
+        "scope": "1296cases,38880timings,3888heapsamples;3fields,2scenarios,prove/verify,Native/Full/Disabled,serial/parallel;4sweeps",
+        "native_definition": "inspection unset in same integrated build, not separately built pristine upstream",
+        "cannot_claim": "полная broadматрица измерена уже на37cfcb3"
+      },
+      "current_fri_performance": {
+        "report": "integrations/plonky3/FRI_INSPECTOR_ACCESS.md",
+        "baseline": "PCS0020/core5c49cd0",
+        "candidate": "текущая FRI0021/code37cfcb3",
+        "scope": "main24cases/96pairs/1536provetimings;20Fullconfigs3fields2scenariosserial/parallel +limitedNative/DisabledBabyBearcontrols; дополнительныеtrace4096,65536/maxarity4,16 дляBabyBearFibonacci",
+        "paired_full_reductions": "parallel2.57–5.34%,serial1.01–5.95%; separateconfirmation4.65%parallel3.35%serial",
+        "limits": "isolatedBabyBearFullfold не ускорился; initialNativeparallel+23.53% не воспроизвёлсяfollow-up, обе серии сохранены; не universal guarantee",
+        "heap_scope": "BabyBearFullprove/fibonacci+currentrowpreprocessing/serial+parallel/16384rowsbinaryFRI,12пар,identicalextraheap",
+        "not_measured_here": "полная новая verify/time/heapматрица после0021"
+      },
+      "memory_definition": "requested live Rust heap/extra peak относительно phase entry, неRSS, неstack/allocatorarenas",
+      "acceptance_threshold": "Reports требуют highperformance инструментов, но не задают количественный допустимый overheadпорог. Поэтому честно указывать измеренныеcosts и ограничения, а не утверждать numericSLApass/fail."
+    },
+    "sources_unchanged_note": "current relevant Rust hashes are bound by existing coverage manifests; this audit reads test bodies/log inventories, no tests/benchmarks repeated"
+  },
+  "validation": {
+    "all_selected_tests_passed_in_saved_inventories": true,
+    "all_code_anchor_lines_and_hashes_match": true,
+    "all_current_sources_match_coverage_snapshot": true,
+    "new_tests_or_measurements_run": false,
+    "standalone_subtranscript_restart_e2e_confirmed": false
+  }
+}

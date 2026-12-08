@@ -8,7 +8,11 @@ MVP on Python is stored on python_proto dir.
 
 The complete test matrix and saved coverage measurements are documented in
 [`TESTING.md`](TESTING.md), including the refreshed
-[core and serial/parallel Plonky3 report](coverage/2026-12-08/README.md).
+[core and serial/parallel Plonky3 report](coverage/2026-12-09/README.md).
+
+The requirements from the first two research reports are mapped to the current
+implementation, passing tests and documented limits in
+[REQUIREMENTS_MATRIX.md](REQUIREMENTS_MATRIX.md).
 
 Trace-size and FRI-parameter scaling for Native, Full and Disabled, including
 serial and four-worker parallel time/heap measurements and figures, is recorded in

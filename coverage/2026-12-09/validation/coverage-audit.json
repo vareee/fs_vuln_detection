@@ -1,0 +1,391 @@
+{
+  "valid": true,
+  "verifier_sha256": "6d44ff4043ea5128c9b99fb2dad5fddb91a205f5b20cd34cb83c33963844ea3a",
+  "profiles": {
+    "core": {
+      "valid": true,
+      "target": "/home/vare/Documents/ChatGPT/Fiat-Shamir/coverage-subtranscript-2026-12-09/targets/core",
+      "mapped_json_lcov_files_checked": 5,
+      "artifact_hashes_checked": 17,
+      "source_files_checked": 27,
+      "mechanism_source_files_checked": 27,
+      "raw_profiles_checked": 14,
+      "runtime_tests": {
+        "passed": 238,
+        "failed": 0,
+        "ignored": 0,
+        "measured": 0,
+        "filtered_out": 0,
+        "targets": 14,
+        "benchmark_smoke_cases": 40
+      },
+      "aggregates": {
+        "selected": {
+          "requested_files": [
+            "main.rs",
+            "transcript.rs",
+            "transcript_backend.rs",
+            "weak_bulletproofs.rs",
+            "weak_shnorr.rs"
+          ],
+          "mapped_files": [
+            "main.rs",
+            "transcript.rs",
+            "transcript_backend.rs",
+            "weak_bulletproofs.rs",
+            "weak_shnorr.rs"
+          ],
+          "not_mapped_files": [],
+          "lines": {
+            "count": 3301,
+            "covered": 2962,
+            "uncovered": 339,
+            "percent": 89.73038473189942
+          },
+          "functions": {
+            "count": 421,
+            "covered": 295,
+            "uncovered": 126,
+            "percent": 70.07125890736341
+          },
+          "instantiations": {
+            "count": 2452,
+            "covered": 2013,
+            "uncovered": 439,
+            "percent": 82.09624796084829
+          },
+          "regions": {
+            "count": 7492,
+            "covered": 6491,
+            "uncovered": 1001,
+            "percent": 86.63908168713294
+          }
+        },
+        "core_mechanism": {
+          "requested_files": [
+            "transcript.rs",
+            "transcript_backend.rs"
+          ],
+          "mapped_files": [
+            "transcript.rs",
+            "transcript_backend.rs"
+          ],
+          "not_mapped_files": [],
+          "lines": {
+            "count": 2682,
+            "covered": 2625,
+            "uncovered": 57,
+            "percent": 97.87472035794184
+          },
+          "functions": {
+            "count": 263,
+            "covered": 259,
+            "uncovered": 4,
+            "percent": 98.47908745247149
+          },
+          "instantiations": {
+            "count": 2144,
+            "covered": 1977,
+            "uncovered": 167,
+            "percent": 92.21082089552239
+          },
+          "regions": {
+            "count": 5633,
+            "covered": 5481,
+            "uncovered": 152,
+            "percent": 97.30161548020592
+          }
+        }
+      },
+      "all_commands_passed": true,
+      "scope_commands_sequential": true
+    },
+    "plonky3-serial": {
+      "valid": true,
+      "target": "/home/vare/Documents/ChatGPT/Fiat-Shamir/coverage-subtranscript-2026-12-09/targets/plonky3-serial",
+      "mapped_json_lcov_files_checked": 46,
+      "artifact_hashes_checked": 36,
+      "source_files_checked": 1032,
+      "mechanism_source_files_checked": 27,
+      "raw_profiles_checked": 22,
+      "runtime_tests": {
+        "passed": 555,
+        "failed": 0,
+        "ignored": 5,
+        "measured": 0,
+        "filtered_out": 0,
+        "targets": 22,
+        "benchmark_smoke_cases": 0
+      },
+      "aggregates": {
+        "selected": {
+          "requested_files": [
+            "challenger/src/fs/inspection.rs",
+            "uni-stark/src/config.rs",
+            "uni-stark/src/prover.rs",
+            "uni-stark/src/verifier.rs",
+            "fri/src/prover.rs",
+            "fri/src/verifier.rs",
+            "fri/src/two_adic_pcs.rs",
+            "fri/src/lib.rs"
+          ],
+          "mapped_files": [
+            "challenger/src/fs/inspection.rs",
+            "uni-stark/src/config.rs",
+            "uni-stark/src/prover.rs",
+            "uni-stark/src/verifier.rs",
+            "fri/src/prover.rs",
+            "fri/src/verifier.rs",
+            "fri/src/two_adic_pcs.rs"
+          ],
+          "not_mapped_files": [
+            "fri/src/lib.rs"
+          ],
+          "lines": {
+            "count": 5834,
+            "covered": 5558,
+            "uncovered": 276,
+            "percent": 95.26911210147412
+          },
+          "functions": {
+            "count": 579,
+            "covered": 552,
+            "uncovered": 27,
+            "percent": 95.33678756476684
+          },
+          "instantiations": {
+            "count": 14968,
+            "covered": 7091,
+            "uncovered": 7877,
+            "percent": 47.374398717263496
+          },
+          "regions": {
+            "count": 10115,
+            "covered": 9566,
+            "uncovered": 549,
+            "percent": 94.57241720217499
+          }
+        },
+        "supplemental": {
+          "requested_files": [
+            "uni-stark/src/transcript.rs",
+            "fri/src/transcript.rs",
+            "fri/src/pcs_transcript.rs"
+          ],
+          "mapped_files": [
+            "uni-stark/src/transcript.rs",
+            "fri/src/transcript.rs",
+            "fri/src/pcs_transcript.rs"
+          ],
+          "not_mapped_files": [],
+          "lines": {
+            "count": 2103,
+            "covered": 2048,
+            "uncovered": 55,
+            "percent": 97.38468854018069
+          },
+          "functions": {
+            "count": 213,
+            "covered": 207,
+            "uncovered": 6,
+            "percent": 97.1830985915493
+          },
+          "instantiations": {
+            "count": 3455,
+            "covered": 2329,
+            "uncovered": 1126,
+            "percent": 67.4095513748191
+          },
+          "regions": {
+            "count": 3093,
+            "covered": 2987,
+            "uncovered": 106,
+            "percent": 96.57290656320724
+          }
+        },
+        "interfaces": {
+          "requested_files": [
+            "commit/src/pcs/univariate.rs"
+          ],
+          "mapped_files": [],
+          "not_mapped_files": [
+            "commit/src/pcs/univariate.rs"
+          ],
+          "lines": {
+            "count": 0,
+            "covered": 0,
+            "uncovered": 0,
+            "percent": null
+          },
+          "functions": {
+            "count": 0,
+            "covered": 0,
+            "uncovered": 0,
+            "percent": null
+          },
+          "instantiations": {
+            "count": 0,
+            "covered": 0,
+            "uncovered": 0,
+            "percent": null
+          },
+          "regions": {
+            "count": 0,
+            "covered": 0,
+            "uncovered": 0,
+            "percent": null
+          }
+        }
+      },
+      "all_commands_passed": true,
+      "scope_commands_sequential": true
+    },
+    "plonky3-parallel": {
+      "valid": true,
+      "target": "/home/vare/Documents/ChatGPT/Fiat-Shamir/coverage-subtranscript-2026-12-09/targets/plonky3-parallel",
+      "mapped_json_lcov_files_checked": 46,
+      "artifact_hashes_checked": 36,
+      "source_files_checked": 1032,
+      "mechanism_source_files_checked": 27,
+      "raw_profiles_checked": 22,
+      "runtime_tests": {
+        "passed": 555,
+        "failed": 0,
+        "ignored": 5,
+        "measured": 0,
+        "filtered_out": 0,
+        "targets": 22,
+        "benchmark_smoke_cases": 0
+      },
+      "aggregates": {
+        "selected": {
+          "requested_files": [
+            "challenger/src/fs/inspection.rs",
+            "uni-stark/src/config.rs",
+            "uni-stark/src/prover.rs",
+            "uni-stark/src/verifier.rs",
+            "fri/src/prover.rs",
+            "fri/src/verifier.rs",
+            "fri/src/two_adic_pcs.rs",
+            "fri/src/lib.rs"
+          ],
+          "mapped_files": [
+            "challenger/src/fs/inspection.rs",
+            "uni-stark/src/config.rs",
+            "uni-stark/src/prover.rs",
+            "uni-stark/src/verifier.rs",
+            "fri/src/prover.rs",
+            "fri/src/verifier.rs",
+            "fri/src/two_adic_pcs.rs"
+          ],
+          "not_mapped_files": [
+            "fri/src/lib.rs"
+          ],
+          "lines": {
+            "count": 5834,
+            "covered": 5558,
+            "uncovered": 276,
+            "percent": 95.26911210147412
+          },
+          "functions": {
+            "count": 579,
+            "covered": 552,
+            "uncovered": 27,
+            "percent": 95.33678756476684
+          },
+          "instantiations": {
+            "count": 14968,
+            "covered": 7091,
+            "uncovered": 7877,
+            "percent": 47.374398717263496
+          },
+          "regions": {
+            "count": 10115,
+            "covered": 9566,
+            "uncovered": 549,
+            "percent": 94.57241720217499
+          }
+        },
+        "supplemental": {
+          "requested_files": [
+            "uni-stark/src/transcript.rs",
+            "fri/src/transcript.rs",
+            "fri/src/pcs_transcript.rs"
+          ],
+          "mapped_files": [
+            "uni-stark/src/transcript.rs",
+            "fri/src/transcript.rs",
+            "fri/src/pcs_transcript.rs"
+          ],
+          "not_mapped_files": [],
+          "lines": {
+            "count": 2103,
+            "covered": 2050,
+            "uncovered": 53,
+            "percent": 97.47979077508322
+          },
+          "functions": {
+            "count": 213,
+            "covered": 207,
+            "uncovered": 6,
+            "percent": 97.1830985915493
+          },
+          "instantiations": {
+            "count": 3455,
+            "covered": 2329,
+            "uncovered": 1126,
+            "percent": 67.4095513748191
+          },
+          "regions": {
+            "count": 3093,
+            "covered": 2991,
+            "uncovered": 102,
+            "percent": 96.70223084384094
+          }
+        },
+        "interfaces": {
+          "requested_files": [
+            "commit/src/pcs/univariate.rs"
+          ],
+          "mapped_files": [],
+          "not_mapped_files": [
+            "commit/src/pcs/univariate.rs"
+          ],
+          "lines": {
+            "count": 0,
+            "covered": 0,
+            "uncovered": 0,
+            "percent": null
+          },
+          "functions": {
+            "count": 0,
+            "covered": 0,
+            "uncovered": 0,
+            "percent": null
+          },
+          "instantiations": {
+            "count": 0,
+            "covered": 0,
+            "uncovered": 0,
+            "percent": null
+          },
+          "regions": {
+            "count": 0,
+            "covered": 0,
+            "uncovered": 0,
+            "percent": null
+          }
+        }
+      },
+      "all_commands_passed": true,
+      "scope_commands_sequential": true
+    }
+  },
+  "limits": [
+    "line/function/region coverage, not branch or MC/DC",
+    "file totals include native implementation and inline tests",
+    "serial and parallel are repeated executions, not summed unique tests",
+    "instrumented elapsed times are not performance measurements",
+    "injected negative fixtures do not establish newly discovered Plonky3 vulnerabilities"
+  ]
+}

@@ -1,0 +1,134 @@
+   Compiling p3-uni-stark v0.8.0 (/home/vare/projets/plonky3-fs-inspection/uni-stark)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 34.46s
+     Running tests/fib_air.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/subtranscript-context-2026-12-08/targets/serial/debug/deps/fib_air-e84c1532209374c0)
+
+running 37 tests
+test circle_nonlinear_transition_extension_constraints ... ok
+test circle_nonlinear_transition_with_hint ... ok
+test circle_nonlinear_transition_without_hint ... ok
+test circle_periodic_products_use_full_trace_degree ... ok
+test fs_inspection_tests::goldilocks::inspection_detects_omitted_prover_inputs ... ok
+test fs_inspection_tests::goldilocks::inspection_detects_omitted_verifier_inputs ... ok
+test fs_inspection_tests::goldilocks::inspection_detects_previous_round_value_in_prover ... ok
+test fs_inspection_tests::goldilocks::inspection_detects_previous_round_value_in_verifier ... ok
+test fs_inspection_tests::goldilocks::inspection_preserves_proof_bytes ... ok
+test fs_inspection_tests::inspection_detects_foreign_pcs_operand ... ok
+test fs_inspection_tests::inspection_detects_omitted_prover_inputs ... ok
+test fs_inspection_tests::inspection_detects_omitted_verifier_inputs ... ok
+test fs_inspection_tests::inspection_detects_previous_round_value_in_prover ... ok
+test fs_inspection_tests::inspection_detects_previous_round_value_in_verifier ... ok
+test fs_inspection_tests::inspection_preserves_fri_parameters ... ok
+test fs_inspection_tests::inspection_preserves_proof_bytes ... ok
+test fs_inspection_tests::koala_bear::inspection_detects_omitted_prover_inputs ... ok
+test fs_inspection_tests::koala_bear::inspection_detects_omitted_verifier_inputs ... ok
+test fs_inspection_tests::koala_bear::inspection_detects_previous_round_value_in_prover ... ok
+test fs_inspection_tests::koala_bear::inspection_detects_previous_round_value_in_verifier ... ok
+test fs_inspection_tests::koala_bear::inspection_preserves_proof_bytes ... ok
+test fs_inspection_tests::unsupported_pcs_does_not_silently_skip_inspection ... ok
+test generate_circle_fixture ... ignored
+test generate_two_adic_fixture ... ignored
+test hiding_budget_failure_is_recoverable ... ok
+test subtranscript_context::inspection_detects_subtranscript_context_loss_in_prover ... ok
+test subtranscript_context::inspection_detects_subtranscript_context_loss_in_verifier ... ok
+test test_degree_bits_below_circle_pcs_minimum_rejected ... ok
+test test_degree_bits_too_large_rejected ... ok
+test test_degree_bits_too_small_for_zk_rejected ... ok
+test test_incorrect_public_value - should panic ... ok
+test test_one_row_trace ... ok
+test test_public_value ... ok
+test test_short_public_values_rejected ... ok
+test test_zk ... ok
+test verify_circle_compat_fixture ... ok
+test verify_two_adic_compat_fixture ... ok
+
+test result: ok. 35 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 6.29s
+
+     Running tests/grinding.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/subtranscript-context-2026-12-08/targets/serial/debug/deps/grinding-43f1168908ce4d5d)
+
+running 11 tests
+test a_noncanonical_ood_pow_witness_at_zero_difficulty_is_rejected ... ok
+test batch_grinding_raises_the_level_when_the_batch_round_binds ... ok
+test batch_pow_difficulty_mismatch_is_rejected ... ok
+test grinding_at_both_sites_round_trips ... ok
+test grinding_is_monotone_at_every_site ... ok
+test ood_pow_difficulty_mismatch_is_rejected ... ok
+test out_of_domain_grinding_raises_the_level_when_the_deep_round_binds ... ok
+test recorded_grinding_matches_what_the_security_model_credits ... ok
+test tampered_ood_pow_witness_is_rejected ... ok
+test the_configuration_these_tests_prove_with_is_accounted_for ... ok
+test ungrounded_config_is_the_default ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.25s
+
+     Running tests/mul_fib_pair.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/subtranscript-context-2026-12-08/targets/serial/debug/deps/mul_fib_pair-bea5b3a98574155e)
+
+running 3 tests
+test test_mul_fib_pair ... ok
+test test_mul_fib_pair_zk ... ok
+test test_tampered_preprocessed_fails ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.75s
+
+     Running tests/periodic_column_shape.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/subtranscript-context-2026-12-08/targets/serial/debug/deps/periodic_column_shape-71acc3f9c986afa7)
+
+running 4 tests
+test empty_periodic_column_is_rejected ... ok
+test every_period_dividing_the_trace_length_verifies ... ok
+test non_power_of_two_periodic_column_is_rejected ... ok
+test oversized_periodic_column_is_rejected ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.72s
+
+     Running tests/periodic_shape_agreement.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/subtranscript-context-2026-12-08/targets/serial/debug/deps/periodic_shape_agreement-3b049dd8eba59bbc)
+
+running 1 test
+test the_debug_screen_and_the_commitment_rule_agree ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/preprocessed_next_row.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/subtranscript-context-2026-12-08/targets/serial/debug/deps/preprocessed_next_row-2dd7f8a2acf39977)
+
+running 9 tests
+test baby_bear::inspection_preserves_preprocessed_next_row ... ok
+test baby_bear::native_preprocessed_next_row ... ok
+test baby_bear::preprocessed_next_row_constraints ... ok
+test goldilocks::inspection_preserves_preprocessed_next_row ... ok
+test goldilocks::native_preprocessed_next_row ... ok
+test goldilocks::preprocessed_next_row_constraints ... ok
+test koala_bear::inspection_preserves_preprocessed_next_row ... ok
+test koala_bear::native_preprocessed_next_row ... ok
+test koala_bear::preprocessed_next_row_constraints ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.06s
+
+     Running tests/preprocessed_no_next_row.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/subtranscript-context-2026-12-08/targets/serial/debug/deps/preprocessed_no_next_row-1f3ba14bbbe5e89c)
+
+running 12 tests
+test fs_inspection_tests::goldilocks::inspection_detects_omitted_preprocessing_in_prover ... ok
+test fs_inspection_tests::goldilocks::inspection_detects_omitted_preprocessing_in_verifier ... ok
+test fs_inspection_tests::goldilocks::inspection_preserves_preprocessed_proof_bytes ... ok
+test fs_inspection_tests::inspection_detects_omitted_preprocessing_in_prover ... ok
+test fs_inspection_tests::inspection_detects_omitted_preprocessing_in_verifier ... ok
+test fs_inspection_tests::inspection_preserves_preprocessed_proof_bytes ... ok
+test fs_inspection_tests::koala_bear::inspection_detects_omitted_preprocessing_in_prover ... ok
+test fs_inspection_tests::koala_bear::inspection_detects_omitted_preprocessing_in_verifier ... ok
+test fs_inspection_tests::koala_bear::inspection_preserves_preprocessed_proof_bytes ... ok
+test test_no_next_row_rejects_present_trace_next ... ok
+test test_preprocessed_no_next_row_air ... ok
+test test_preprocessed_no_next_row_rejects_present_preprocessed_next ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.86s
+
+     Running tests/transcript_binding.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/subtranscript-context-2026-12-08/targets/serial/debug/deps/transcript_binding-c48fa40d6ffcdfa0)
+
+running 7 tests
+test a_tampered_degree_bits_is_rejected ... ok
+test a_tampered_quotient_commitment_is_rejected ... ok
+test a_tampered_randomization_commitment_is_rejected ... ok
+test a_tampered_trace_commitment_is_rejected ... ok
+test an_air_of_a_different_shape_does_not_verify ... ok
+test an_air_of_a_different_shape_proves_and_verifies_on_its_own ... ok
+test an_honest_proof_verifies ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
+

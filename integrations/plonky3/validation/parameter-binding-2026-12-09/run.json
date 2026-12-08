@@ -1,0 +1,182 @@
+{
+  "environment": {
+    "CARGO_TARGET_DIR": "/home/vare/Documents/ChatGPT/Fiat-Shamir/subtranscript-context-2026-12-08/targets/serial",
+    "CARGO_BUILD_JOBS": "4",
+    "RAYON_NUM_THREADS": "1",
+    "FS_INSPECTION_EXPECT_PARALLEL": "0"
+  },
+  "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+  "steps": [
+    {
+      "name": "challenger-fs",
+      "command": [
+        "cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "-p",
+        "p3-challenger",
+        "--features",
+        "fs-inspection,test-utils",
+        "--lib",
+        "fs::",
+        "--",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 11.79260082700057,
+      "log": "challenger-fs.log",
+      "log_sha256": "08d3c1955d1c6b199537ad08acbbcc97915e5fb0dda72011be37265f0cdaeb20",
+      "totals_by_target": [
+        {
+          "passed": 144,
+          "failed": 0,
+          "ignored": 0,
+          "filtered": 79
+        }
+      ]
+    },
+    {
+      "name": "stark-transcript",
+      "command": [
+        "cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "-p",
+        "p3-uni-stark",
+        "--features",
+        "fs-inspection",
+        "--lib",
+        "transcript::",
+        "--",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 11.598492275999888,
+      "log": "stark-transcript.log",
+      "log_sha256": "ffb8ab97af9c0c8959caf74cbbf102ffe66110af776c1f4dfa7cf647da3b1d65",
+      "totals_by_target": [
+        {
+          "passed": 17,
+          "failed": 0,
+          "ignored": 0,
+          "filtered": 40
+        }
+      ]
+    },
+    {
+      "name": "fri",
+      "command": [
+        "cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "-p",
+        "p3-fri",
+        "--features",
+        "fs-inspection,test-utils",
+        "--lib",
+        "--",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 25.94564265899953,
+      "log": "fri.log",
+      "log_sha256": "bf0cb9eea4526d4f22baa91101b1634e33ab16efc49036438ab1caf9b853fa03",
+      "totals_by_target": [
+        {
+          "passed": 122,
+          "failed": 0,
+          "ignored": 0,
+          "filtered": 0
+        }
+      ]
+    },
+    {
+      "name": "stark-integration",
+      "command": [
+        "cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "-p",
+        "p3-uni-stark",
+        "--features",
+        "fs-inspection",
+        "--test",
+        "transcript_binding",
+        "--test",
+        "grinding",
+        "--test",
+        "periodic_column_shape",
+        "--test",
+        "periodic_shape_agreement",
+        "--test",
+        "mul_fib_pair",
+        "--test",
+        "fib_air",
+        "--test",
+        "preprocessed_no_next_row",
+        "--test",
+        "preprocessed_next_row",
+        "--",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 61.639226876000066,
+      "log": "stark-integration.log",
+      "log_sha256": "f0cfb7cdf12cc2698e4800c38f0d3aabb8ee00cfbdcdd2baf9f4bbd5a6f1d3f7",
+      "totals_by_target": [
+        {
+          "passed": 35,
+          "failed": 0,
+          "ignored": 2,
+          "filtered": 0
+        },
+        {
+          "passed": 11,
+          "failed": 0,
+          "ignored": 0,
+          "filtered": 0
+        },
+        {
+          "passed": 3,
+          "failed": 0,
+          "ignored": 0,
+          "filtered": 0
+        },
+        {
+          "passed": 4,
+          "failed": 0,
+          "ignored": 0,
+          "filtered": 0
+        },
+        {
+          "passed": 1,
+          "failed": 0,
+          "ignored": 0,
+          "filtered": 0
+        },
+        {
+          "passed": 9,
+          "failed": 0,
+          "ignored": 0,
+          "filtered": 0
+        },
+        {
+          "passed": 12,
+          "failed": 0,
+          "ignored": 0,
+          "filtered": 0
+        },
+        {
+          "passed": 7,
+          "failed": 0,
+          "ignored": 0,
+          "filtered": 0
+        }
+      ]
+    }
+  ]
+}

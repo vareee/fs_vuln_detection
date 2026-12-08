@@ -1,0 +1,428 @@
+{
+  "schema_version": 1,
+  "scope": "core",
+  "profile": "core",
+  "root": "/home/vare/projets/nir",
+  "measurement": "file-level LLVM source coverage, including inline tests and native implementation; not production-only or inspection-only coverage",
+  "selection_note": "selected aggregate is separate from supplemental, interface, and other report files; mapped denominators are summed before computing percentages",
+  "mapping_note": "N/A means no executable line mapping in this configured report, not 0% coverage or absence of executable source; LLVM default report exclusions may omit standalone tests, examples, and benches while their execution still contributes coverage",
+  "branch_coverage": "not collected; zero branch/MC/DC counters do not measure branch coverage",
+  "environment_file": "environment.json",
+  "environment": {
+    "started_utc": "2026-12-08T21:28:43Z",
+    "root": "/home/vare/projets/nir",
+    "target": "/home/vare/Documents/ChatGPT/Fiat-Shamir/coverage-subtranscript-2026-12-09/targets/core",
+    "fresh_target": true,
+    "branch_coverage": "not collected",
+    "steps": [
+      {
+        "command": [
+          "cargo",
+          "llvm-cov",
+          "--offline",
+          "--locked",
+          "--no-report",
+          "--all-targets"
+        ],
+        "log": "run.log",
+        "exit_code": 0,
+        "elapsed_seconds": 27.174776060999648,
+        "started_utc": "2026-12-08T21:28:46Z",
+        "finished_utc": "2026-12-08T21:29:13Z"
+      },
+      {
+        "command": [
+          "cargo",
+          "llvm-cov",
+          "report",
+          "--offline",
+          "--locked",
+          "--json",
+          "--output-path",
+          "/home/vare/Documents/ChatGPT/Fiat-Shamir/coverage-subtranscript-2026-12-09/core/coverage.json",
+          "--fail-under-lines",
+          "75"
+        ],
+        "log": "export-json.log",
+        "exit_code": 0,
+        "elapsed_seconds": 0.7085814830006711,
+        "started_utc": "2026-12-08T21:29:16Z",
+        "finished_utc": "2026-12-08T21:29:17Z"
+      },
+      {
+        "command": [
+          "cargo",
+          "llvm-cov",
+          "report",
+          "--offline",
+          "--locked",
+          "--lcov",
+          "--output-path",
+          "/home/vare/Documents/ChatGPT/Fiat-Shamir/coverage-subtranscript-2026-12-09/core/coverage.lcov"
+        ],
+        "log": "export-lcov.log",
+        "exit_code": 0,
+        "elapsed_seconds": 0.3089041690000158,
+        "started_utc": "2026-12-08T21:29:17Z",
+        "finished_utc": "2026-12-08T21:29:17Z"
+      },
+      {
+        "command": [
+          "cargo",
+          "test",
+          "--offline",
+          "--locked",
+          "--doc"
+        ],
+        "log": "doctest.log",
+        "exit_code": 0,
+        "elapsed_seconds": 16.620040896999853,
+        "started_utc": "2026-12-08T21:29:22Z",
+        "finished_utc": "2026-12-08T21:29:39Z"
+      },
+      {
+        "command": [
+          "cargo",
+          "clippy",
+          "--offline",
+          "--locked",
+          "--all-targets",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "log": "clippy.log",
+        "exit_code": 0,
+        "elapsed_seconds": 8.705997539999771,
+        "started_utc": "2026-12-08T21:29:39Z",
+        "finished_utc": "2026-12-08T21:29:48Z"
+      }
+    ],
+    "environment": {
+      "CARGO_TARGET_DIR": "/home/vare/Documents/ChatGPT/Fiat-Shamir/coverage-subtranscript-2026-12-09/targets/core",
+      "CARGO_LLVM_COV_TARGET_DIR": "/home/vare/Documents/ChatGPT/Fiat-Shamir/coverage-subtranscript-2026-12-09/targets/core",
+      "CARGO_BUILD_JOBS": "4",
+      "RUSTFLAGS": null,
+      "CARGO_ENCODED_RUSTFLAGS": null,
+      "FS_INSPECTION_EXPECT_PARALLEL": null,
+      "FS_INSPECTION_LARGE_CASE": null,
+      "RAYON_NUM_THREADS": null
+    },
+    "rustc": "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.95.0\nLLVM version: 22.1.2",
+    "cargo_llvm_cov": "cargo-llvm-cov 0.9.0",
+    "git_head": "37cfcb3d9384b416fcb65ce65347a9999408a8fe",
+    "partitioning": "one full core command",
+    "raw_profiles_unchanged_during_exports": true,
+    "raw_profiles_count": 14,
+    "finished_utc": "2026-12-08T21:29:17Z",
+    "source_files_unchanged": true,
+    "validation_environment": {
+      "CARGO_TARGET_DIR": "/home/vare/Documents/ChatGPT/Fiat-Shamir/coverage-subtranscript-2026-12-09/validation-target"
+    }
+  },
+  "source_hashes_file": "source_sha256.json",
+  "validation": {
+    "json_lcov_line_counts_match": true,
+    "lcov_da_note": "DA records can have fewer lines than JSON/LF/LH summaries; missed-lines.txt lists only zero-hit DA records and is not a reconstruction of summary totals",
+    "lcov_da_summary_differences": [
+      "transcript.rs",
+      "weak_bulletproofs.rs",
+      "weak_shnorr.rs"
+    ],
+    "validated_mapped_files": [
+      "main.rs",
+      "transcript.rs",
+      "transcript_backend.rs",
+      "weak_bulletproofs.rs",
+      "weak_shnorr.rs"
+    ],
+    "source_files_unchanged_during_run": true
+  },
+  "aggregates": {
+    "selected": {
+      "requested_files": [
+        "main.rs",
+        "transcript.rs",
+        "transcript_backend.rs",
+        "weak_bulletproofs.rs",
+        "weak_shnorr.rs"
+      ],
+      "mapped_files": [
+        "main.rs",
+        "transcript.rs",
+        "transcript_backend.rs",
+        "weak_bulletproofs.rs",
+        "weak_shnorr.rs"
+      ],
+      "not_mapped_files": [],
+      "lines": {
+        "count": 3301,
+        "covered": 2962,
+        "uncovered": 339,
+        "percent": 89.73038473189942
+      },
+      "functions": {
+        "count": 421,
+        "covered": 295,
+        "uncovered": 126,
+        "percent": 70.07125890736341
+      },
+      "instantiations": {
+        "count": 2452,
+        "covered": 2013,
+        "uncovered": 439,
+        "percent": 82.09624796084829
+      },
+      "regions": {
+        "count": 7492,
+        "covered": 6491,
+        "uncovered": 1001,
+        "percent": 86.63908168713294
+      }
+    },
+    "core_mechanism": {
+      "requested_files": [
+        "transcript.rs",
+        "transcript_backend.rs"
+      ],
+      "mapped_files": [
+        "transcript.rs",
+        "transcript_backend.rs"
+      ],
+      "not_mapped_files": [],
+      "lines": {
+        "count": 2682,
+        "covered": 2625,
+        "uncovered": 57,
+        "percent": 97.87472035794184
+      },
+      "functions": {
+        "count": 263,
+        "covered": 259,
+        "uncovered": 4,
+        "percent": 98.47908745247149
+      },
+      "instantiations": {
+        "count": 2144,
+        "covered": 1977,
+        "uncovered": 167,
+        "percent": 92.21082089552239
+      },
+      "regions": {
+        "count": 5633,
+        "covered": 5481,
+        "uncovered": 152,
+        "percent": 97.30161548020592
+      }
+    }
+  },
+  "files": [
+    {
+      "file": "main.rs",
+      "mapped": true,
+      "group": "selected",
+      "source_sha256": "d9243d41407a455320c364eb70ca88c3b80a1f0b659e9655025cb08b820d26da",
+      "lines_verified_against_lcov": true,
+      "lcov_da_lines": {
+        "count": 26,
+        "covered": 0,
+        "uncovered": 26,
+        "percent": 0.0
+      },
+      "lines": {
+        "count": 26,
+        "covered": 0,
+        "uncovered": 26,
+        "percent": 0.0
+      },
+      "functions": {
+        "count": 1,
+        "covered": 0,
+        "uncovered": 1,
+        "percent": 0.0
+      },
+      "instantiations": {
+        "count": 2,
+        "covered": 0,
+        "uncovered": 2,
+        "percent": 0.0
+      },
+      "regions": {
+        "count": 39,
+        "covered": 0,
+        "uncovered": 39,
+        "percent": 0.0
+      }
+    },
+    {
+      "file": "transcript.rs",
+      "mapped": true,
+      "group": "selected",
+      "source_sha256": "c3b32ffb48edcdf8dc4e12ed5cd14fda3547618a192bf77f840bd9dcb950e7ee",
+      "lines_verified_against_lcov": true,
+      "lcov_da_lines": {
+        "count": 2539,
+        "covered": 2502,
+        "uncovered": 37,
+        "percent": 98.54273335959039
+      },
+      "lines": {
+        "count": 2616,
+        "covered": 2559,
+        "uncovered": 57,
+        "percent": 97.8211009174312
+      },
+      "functions": {
+        "count": 256,
+        "covered": 252,
+        "uncovered": 4,
+        "percent": 98.4375
+      },
+      "instantiations": {
+        "count": 2096,
+        "covered": 1930,
+        "uncovered": 166,
+        "percent": 92.08015267175573
+      },
+      "regions": {
+        "count": 5511,
+        "covered": 5359,
+        "uncovered": 152,
+        "percent": 97.24187987661041
+      }
+    },
+    {
+      "file": "transcript_backend.rs",
+      "mapped": true,
+      "group": "selected",
+      "source_sha256": "00873712c6a60d956b56bed46e42bb36a9ab279eb6039c460dd5340b477e21a0",
+      "lines_verified_against_lcov": true,
+      "lcov_da_lines": {
+        "count": 66,
+        "covered": 66,
+        "uncovered": 0,
+        "percent": 100.0
+      },
+      "lines": {
+        "count": 66,
+        "covered": 66,
+        "uncovered": 0,
+        "percent": 100.0
+      },
+      "functions": {
+        "count": 7,
+        "covered": 7,
+        "uncovered": 0,
+        "percent": 100.0
+      },
+      "instantiations": {
+        "count": 48,
+        "covered": 47,
+        "uncovered": 1,
+        "percent": 97.91666666666667
+      },
+      "regions": {
+        "count": 122,
+        "covered": 122,
+        "uncovered": 0,
+        "percent": 100.0
+      }
+    },
+    {
+      "file": "weak_bulletproofs.rs",
+      "mapped": true,
+      "group": "selected",
+      "source_sha256": "8817fedd4da0f9978b36d83d1686abd10435d92ede64c081114a14fbc9761d59",
+      "lines_verified_against_lcov": true,
+      "lcov_da_lines": {
+        "count": 240,
+        "covered": 135,
+        "uncovered": 105,
+        "percent": 56.25
+      },
+      "lines": {
+        "count": 290,
+        "covered": 145,
+        "uncovered": 145,
+        "percent": 50.0
+      },
+      "functions": {
+        "count": 59,
+        "covered": 21,
+        "uncovered": 38,
+        "percent": 35.59322033898305
+      },
+      "instantiations": {
+        "count": 115,
+        "covered": 21,
+        "uncovered": 94,
+        "percent": 18.26086956521739
+      },
+      "regions": {
+        "count": 1010,
+        "covered": 457,
+        "uncovered": 553,
+        "percent": 45.24752475247525
+      }
+    },
+    {
+      "file": "weak_shnorr.rs",
+      "mapped": true,
+      "group": "selected",
+      "source_sha256": "8342422d2d51b50e17407937845bb231b984b859e227fb8b016ed8178bb31340",
+      "lines_verified_against_lcov": true,
+      "lcov_da_lines": {
+        "count": 219,
+        "covered": 191,
+        "uncovered": 28,
+        "percent": 87.21461187214612
+      },
+      "lines": {
+        "count": 303,
+        "covered": 192,
+        "uncovered": 111,
+        "percent": 63.366336633663366
+      },
+      "functions": {
+        "count": 98,
+        "covered": 15,
+        "uncovered": 83,
+        "percent": 15.306122448979592
+      },
+      "instantiations": {
+        "count": 191,
+        "covered": 15,
+        "uncovered": 176,
+        "percent": 7.853403141361256
+      },
+      "regions": {
+        "count": 810,
+        "covered": 553,
+        "uncovered": 257,
+        "percent": 68.27160493827161
+      }
+    }
+  ],
+  "runtime_tests": {
+    "passed": 238,
+    "failed": 0,
+    "ignored": 0,
+    "measured": 0,
+    "filtered_out": 0,
+    "targets": 14,
+    "benchmark_smoke_cases": 40
+  },
+  "doctests": {
+    "passed": 3,
+    "failed": 0,
+    "ignored": 0,
+    "measured": 0,
+    "filtered_out": 0,
+    "targets": 1,
+    "benchmark_smoke_cases": 0
+  },
+  "test_count_note": "counts are test executions within this profile only; serial and parallel profiles must not be added as unique tests",
+  "doctest_note": "doctests are reported separately and are not attributed to this instrumented coverage run",
+  "benchmark_note": "criterion smoke cases are separate from libtest passed tests and are not performance measurements",
+  "separate_validation": null
+}

@@ -1,0 +1,56 @@
+{
+  "evidence_valid": true,
+  "metric": "fraction of report classes represented by validated negative and positive controls within declared observation boundaries",
+  "numerator": 7,
+  "denominator": 7,
+  "percent": 100.0,
+  "unique_saved_test_cases_verified": 12,
+  "source_fingerprints_verified": 62,
+  "evidence_fingerprints_verified": 11,
+  "classes": [
+    {
+      "id": "V0",
+      "covered_by_controls": true,
+      "qualification": "observed_control"
+    },
+    {
+      "id": "V1",
+      "covered_by_controls": true,
+      "qualification": "observed_control"
+    },
+    {
+      "id": "V2",
+      "covered_by_controls": true,
+      "qualification": "observed_control"
+    },
+    {
+      "id": "V3",
+      "covered_by_controls": true,
+      "qualification": "observed_control"
+    },
+    {
+      "id": "V4",
+      "covered_by_controls": true,
+      "qualification": "observed_control"
+    },
+    {
+      "id": "V5",
+      "covered_by_controls": true,
+      "qualification": "observed_control"
+    },
+    {
+      "id": "V6",
+      "covered_by_controls": true,
+      "qualification": "heuristic_control"
+    }
+  ],
+  "semantic_review": "manual source review recorded in the manifest; this script checks its evidence and computes the declared metric",
+  "new_rust_test_executions": 0,
+  "not_claimed": [
+    "universal vulnerability recall",
+    "precision or false-positive rate",
+    "cryptographic proof of soundness",
+    "LLVM line coverage",
+    "new vulnerabilities found in upstream Plonky3"
+  ]
+}

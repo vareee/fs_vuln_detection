@@ -1,0 +1,14 @@
+{
+  "valid": true,
+  "packages": [
+    "p3-challenger",
+    "p3-fri",
+    "p3-uni-stark"
+  ],
+  "planned_integration_targets": 19,
+  "metadata_integration_targets": 19,
+  "inventory_matches": true,
+  "expected_plonky3_runtime_count": 555,
+  "previous_count": 551,
+  "new_tests_in_0022": 4
+}

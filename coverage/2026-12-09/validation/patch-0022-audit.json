@@ -1,0 +1,244 @@
+{
+  "validated_0022_source_manifest_sha256": "acc6baaa9a5906b5bf3f26440dcab9ae5fb08fe64f71356536eac3038e40a7b0",
+  "date": "2026-12-09",
+  "valid": true,
+  "patch": "0022-subtranscript-context-test.patch",
+  "patch_sha256": "937e6fafc2458d7838a519bf2ef6e2157de63750a4166680d1454b3cd6152a2d",
+  "new_tests": [
+    [
+      "fib_air",
+      "tests/fib_air.rs",
+      "subtranscript_context::inspection_detects_subtranscript_context_loss_in_prover"
+    ],
+    [
+      "fib_air",
+      "tests/fib_air.rs",
+      "subtranscript_context::inspection_detects_subtranscript_context_loss_in_verifier"
+    ],
+    [
+      "p3_challenger",
+      "unittests src/lib.rs",
+      "fs::inspection::tests::subtranscript_restart_is_scoped"
+    ],
+    [
+      "p3_challenger",
+      "unittests src/lib.rs",
+      "fs::inspection::tests::subtranscript_restart_retains_required_inputs"
+    ]
+  ],
+  "scopes": {
+    "core": {
+      "same_existing_test_results": true,
+      "added_passing_tests": [],
+      "removed_tests": [],
+      "changed_sources_since_0021": [],
+      "added_sources_since_0021": []
+    },
+    "plonky3-serial": {
+      "same_existing_test_results": true,
+      "added_passing_tests": [
+        [
+          "fib_air",
+          "tests/fib_air.rs",
+          "subtranscript_context::inspection_detects_subtranscript_context_loss_in_prover"
+        ],
+        [
+          "fib_air",
+          "tests/fib_air.rs",
+          "subtranscript_context::inspection_detects_subtranscript_context_loss_in_verifier"
+        ],
+        [
+          "p3_challenger",
+          "unittests src/lib.rs",
+          "fs::inspection::tests::subtranscript_restart_is_scoped"
+        ],
+        [
+          "p3_challenger",
+          "unittests src/lib.rs",
+          "fs::inspection::tests::subtranscript_restart_retains_required_inputs"
+        ]
+      ],
+      "removed_tests": [],
+      "changed_sources_since_0021": [
+        "challenger/src/fs/inspection.rs",
+        "uni-stark/tests/fib_air.rs"
+      ],
+      "added_sources_since_0021": [
+        "uni-stark/tests/support/subtranscript_context.rs"
+      ],
+      "restart_methods": [
+        {
+          "symbol": "pub fn with_restarted_subtranscript_for_testing<",
+          "line": 37,
+          "emitted_instantiations": 9,
+          "called_instantiations": 8,
+          "summed_entry_count": 9
+        },
+        {
+          "symbol": "pub fn take_subtranscript_restart_for_testing(",
+          "line": 43,
+          "emitted_instantiations": 2,
+          "called_instantiations": 2,
+          "summed_entry_count": 5006
+        },
+        {
+          "symbol": "pub(super) fn restarted_subtranscript(",
+          "line": 113,
+          "emitted_instantiations": 2,
+          "called_instantiations": 2,
+          "summed_entry_count": 1494
+        },
+        {
+          "symbol": "pub(super) fn with_restarted_subtranscript<",
+          "line": 117,
+          "emitted_instantiations": 9,
+          "called_instantiations": 8,
+          "summed_entry_count": 9
+        },
+        {
+          "symbol": "pub(super) fn restarting_native<",
+          "line": 123,
+          "emitted_instantiations": 302,
+          "called_instantiations": 5,
+          "summed_entry_count": 9
+        },
+        {
+          "symbol": "pub(super) fn take_subtranscript_restart(",
+          "line": 131,
+          "emitted_instantiations": 2,
+          "called_instantiations": 2,
+          "summed_entry_count": 5006
+        }
+      ],
+      "inspection_restart_sites": {
+        "if self.restarted_subtranscript.as_deref() == Some(label)": {
+          "line": 238,
+          "hits": 7437
+        },
+        "self.inspector = Self::new(self.mode()?).inspector;": {
+          "line": 241,
+          "hits": 7
+        },
+        "return faults::restarting_native(|| self.observe_commitment(label, value, observe));": {
+          "line": 242,
+          "hits": 7
+        }
+      },
+      "added_inspection_lines": {
+        "added_source_lines": 134,
+        "mapped_DA_lines": 89,
+        "positive_DA_lines": 89,
+        "zero_DA_lines": [],
+        "unmapped_source_lines": 45,
+        "note": "diagnostic added-line DA inventory; not a replacement for LLVM LF/LH percentages"
+      },
+      "e2e_fixture_in_default_coverage": false
+    },
+    "plonky3-parallel": {
+      "same_existing_test_results": true,
+      "added_passing_tests": [
+        [
+          "fib_air",
+          "tests/fib_air.rs",
+          "subtranscript_context::inspection_detects_subtranscript_context_loss_in_prover"
+        ],
+        [
+          "fib_air",
+          "tests/fib_air.rs",
+          "subtranscript_context::inspection_detects_subtranscript_context_loss_in_verifier"
+        ],
+        [
+          "p3_challenger",
+          "unittests src/lib.rs",
+          "fs::inspection::tests::subtranscript_restart_is_scoped"
+        ],
+        [
+          "p3_challenger",
+          "unittests src/lib.rs",
+          "fs::inspection::tests::subtranscript_restart_retains_required_inputs"
+        ]
+      ],
+      "removed_tests": [],
+      "changed_sources_since_0021": [
+        "challenger/src/fs/inspection.rs",
+        "uni-stark/tests/fib_air.rs"
+      ],
+      "added_sources_since_0021": [
+        "uni-stark/tests/support/subtranscript_context.rs"
+      ],
+      "restart_methods": [
+        {
+          "symbol": "pub fn with_restarted_subtranscript_for_testing<",
+          "line": 37,
+          "emitted_instantiations": 9,
+          "called_instantiations": 8,
+          "summed_entry_count": 9
+        },
+        {
+          "symbol": "pub fn take_subtranscript_restart_for_testing(",
+          "line": 43,
+          "emitted_instantiations": 2,
+          "called_instantiations": 2,
+          "summed_entry_count": 5006
+        },
+        {
+          "symbol": "pub(super) fn restarted_subtranscript(",
+          "line": 113,
+          "emitted_instantiations": 2,
+          "called_instantiations": 2,
+          "summed_entry_count": 1494
+        },
+        {
+          "symbol": "pub(super) fn with_restarted_subtranscript<",
+          "line": 117,
+          "emitted_instantiations": 9,
+          "called_instantiations": 8,
+          "summed_entry_count": 9
+        },
+        {
+          "symbol": "pub(super) fn restarting_native<",
+          "line": 123,
+          "emitted_instantiations": 302,
+          "called_instantiations": 5,
+          "summed_entry_count": 9
+        },
+        {
+          "symbol": "pub(super) fn take_subtranscript_restart(",
+          "line": 131,
+          "emitted_instantiations": 2,
+          "called_instantiations": 2,
+          "summed_entry_count": 5006
+        }
+      ],
+      "inspection_restart_sites": {
+        "if self.restarted_subtranscript.as_deref() == Some(label)": {
+          "line": 238,
+          "hits": 7437
+        },
+        "self.inspector = Self::new(self.mode()?).inspector;": {
+          "line": 241,
+          "hits": 7
+        },
+        "return faults::restarting_native(|| self.observe_commitment(label, value, observe));": {
+          "line": 242,
+          "hits": 7
+        }
+      },
+      "added_inspection_lines": {
+        "added_source_lines": 134,
+        "mapped_DA_lines": 89,
+        "positive_DA_lines": 89,
+        "zero_DA_lines": [],
+        "unmapped_source_lines": 45,
+        "note": "diagnostic added-line DA inventory; not a replacement for LLVM LF/LH percentages"
+      },
+      "e2e_fixture_in_default_coverage": false
+    }
+  },
+  "limits": [
+    "file totals include inline test bodies and native code",
+    "integration test files are excluded from the default LLVM report; their execution is checked in per-target logs",
+    "positive line/region hits do not establish exhaustive branch coverage",
+    "this is coverage and correctness evidence, not a performance measurement"
+  ]
+}

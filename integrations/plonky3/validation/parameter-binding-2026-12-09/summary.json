@@ -1,0 +1,90 @@
+{
+  "date": "2026-12-09",
+  "valid": true,
+  "scope": "local parameter-binding audit of uni-STARK / non-hiding TwoAdicFriPcs / FRI; existing selected serial regressions",
+  "upstream_revision": "a21e3ed42905040ad49c519e402f018381c12d0c",
+  "patch_series": "0001-0022",
+  "new_runtime_changes": false,
+  "new_tests_added": false,
+  "new_coverage_measurement": false,
+  "new_performance_measurement": false,
+  "parallel_rerun": false,
+  "totals": {
+    "passed": 365,
+    "failed": 0,
+    "ignored": 2
+  },
+  "run": "run.json",
+  "test_inventory": "tests.json",
+  "source_preservation_before_documentation": {
+    "core": {
+      "head": "37cfcb3d9384b416fcb65ce65347a9999408a8fe",
+      "previously_present_files_checked": 1888,
+      "changed_before_documentation": []
+    },
+    "plonky3": {
+      "head": "7607d4717ec00d72958a17b8e48ac6482dc5103c",
+      "previously_present_files_checked": 1591,
+      "changed_before_documentation": []
+    }
+  },
+  "plonky3_source_sha256": {
+    "Cargo.lock": "b6a7ee9eb08f2dc99e916de626efceba268adaccd53754c7b33132ff99317cb7",
+    "Cargo.toml": "5d88e75faa32cb9c4b15dabec9da2b980434f614244c7cc21e8c5753a55a619f",
+    "baby-bear/src/baby_bear.rs": "c807d94f76a9624d744d552ab8b188faba2446bfebb6ec626b49e7fd44047e5f",
+    "challenger/src/duplex_challenger.rs": "82d7f006d285015d358e70e3c08378cc907ebb5416a1d1ad2d03d374c56f62e9",
+    "challenger/src/fs/domain_separator.rs": "07f9d2827d62eb05946fd6df6a3b12c1c08bccb1798e175858737b17ce431d17",
+    "challenger/src/fs/inspection.rs": "d783b44997265a6e9f3dd4623a1059be6cc35bfb0ac84f7689ffe22d953fc86b",
+    "challenger/src/fs/pattern/sequence.rs": "f08c0cdba31a24d91473955413a22b1669f62ee7663fb74ff9159b32eb0996f1",
+    "challenger/src/fs/pattern/step.rs": "e6c41cbb442af75dbc0084a49e366bcf6ed8de7c63bff6c2ab0f39dd26f4d3a5",
+    "challenger/src/fs/transcript_field.rs": "8d45379a1d95e3eed314374487d3dee076ed9ec970f9bfbd506f38bc79d8c9ac",
+    "challenger/src/hash_challenger.rs": "cf98404fae51e2133938c0e1c432b8c51ef10ce39074cb5e7d2fa33fb4d40183",
+    "field/src/field.rs": "863ee8afa0bad102cf0ec572f85ef545433867ff3a4b0c3042609748286b873d",
+    "fri/src/pcs_transcript.rs": "a46e1679dd3fc8b40025de49d6345a1caf89a70bf9ccf062e1cbbb96babcfee1",
+    "fri/src/transcript.rs": "b040fa9f1e4b45b6ad57ac4f981da4727f2c9ebd1881eb9e2941e107706122cd",
+    "fri/src/two_adic_pcs.rs": "bed0f3075e69ec95ca7cd2cf218d093c99c6dff6190cc699b972981baa544cad",
+    "fri/src/verifier.rs": "108e87245bca9f4570b6011ba3b130af23733d836fcfd8d04a69f4be56468d20",
+    "goldilocks/src/extension.rs": "64bc5d9797b8eb71e22a6bfd97f3612b35d124ae7a334e66c07770111334ce95",
+    "goldilocks/src/goldilocks.rs": "bd59bea02d51616979a1bf10eb7ff70526dd68f5ba1288bf929fcdd0b86b165b",
+    "koala-bear/src/koala_bear.rs": "8abc03dd0f576d9839867d2a2f8025f5dd70f325df3c65535d498f9e3e304180",
+    "merkle-tree/src/mmcs/mod.rs": "8164c4089590055bed06739a327b4561ce4793f3bc19b730fd1c24d77dec1e4c",
+    "monty-31/src/extension.rs": "67505ce521b20ca0a2c4d49bffdd75d158af218a670f69f6ba988a720c79445f",
+    "monty-31/src/monty_31.rs": "130f4738eef4c4906b18c50dc055064fbc569fccca927cfde418c6b63f050c18",
+    "poseidon2/src/lib.rs": "cd67a753d4b08a70af0632d3552c7962926fee760171e2bd8eea76a31c08a456",
+    "uni-stark/src/config.rs": "9dc821ef8ad19591c901d537d9af1e3d078e5e736c6b75be3d590393e621e611",
+    "uni-stark/src/preprocessed.rs": "b95f2893f735f8bb134d59cc2672ce8f6164cbf41ab9e90f001362335fefdb1c",
+    "uni-stark/src/transcript.rs": "16afe363595f72c9ed70077092926c5dcbbf8e1ffd1954cb2b416602a2ea6971",
+    "uni-stark/src/verifier.rs": "f225119a94a53708da16d8363717240b46cb84e4dec25936e02d038cb20a953c",
+    "uni-stark/tests/fib_air.rs": "f3ad648f6ecec83bc808cb44709e1df69f93d47fe1de4e59951b2992b0c24c52",
+    "uni-stark/tests/grinding.rs": "b26f0540a6931e60553b18900d882584bdaf9e12923d058e297858d8a363901b",
+    "uni-stark/tests/mul_fib_pair.rs": "2141660630540492d7abf495c45e8457ee0157b826f06e1eee4ef288fb477f25",
+    "uni-stark/tests/periodic_column_shape.rs": "0f9d93270c2d837dedd7f4c6121ba5917ac65fca33e1e02b83fb147b414eb4b8",
+    "uni-stark/tests/periodic_shape_agreement.rs": "c564786b5b066905822ba54242225d048a7bcd18b0027981ffc9a036893d4bde",
+    "uni-stark/tests/preprocessed_next_row.rs": "0704a3563232744622ae74f3aab82513ecc44278bbdcdca7d288b8a900a24359",
+    "uni-stark/tests/preprocessed_no_next_row.rs": "b378cff7254474d757778ef9ac1c5a904a7f5368ed6da059304fb3bbc4a6690b",
+    "uni-stark/tests/transcript_binding.rs": "6fee2bec042c1eeb919f021d2eb62f4bbeaf0775712a58304136c4864df865eb"
+  },
+  "core_source_sha256": {
+    "Cargo.toml": "21796ae99b9af39484940c186f5b65c67f4f90130849e74da58f3810cfcf4bee",
+    "Cargo.lock": "1466e5b8530d13cd698997ca7f0a81655c4b49ae4677b134f68055b185122332",
+    "transcript.rs": "c3b32ffb48edcdf8dc4e12ed5cd14fda3547618a192bf77f840bd9dcb950e7ee",
+    "transcript_backend.rs": "00873712c6a60d956b56bed46e42bb36a9ab279eb6039c460dd5340b477e21a0",
+    "integrations/plonky3/series": "8fb00a07bce26056f260bed84be96bc17edd07b2ee7377f1ccf460305644d6db",
+    "integrations/plonky3/Cargo.lock.snapshot": "b6a7ee9eb08f2dc99e916de626efceba268adaccd53754c7b33132ff99317cb7"
+  },
+  "findings": {
+    "generator_absence_is_a_confirmed_vulnerability": false,
+    "native_field_and_extension_identity_in_seed": true,
+    "native_complete_air_digest_in_seed": false,
+    "native_automatic_complete_suite_id_in_seed": false,
+    "scope_limit": "fixed trusted verifier AIR/VK/config; not a universal proof of soundness or cross-context security"
+  },
+  "evidence_sha256": {
+    "run.json": "43238dfb9179c4d503a77a0c945a71128ee7e45838f418d015d43e459597e924",
+    "tests.json": "9a3ed4bbb75df6e152a13a0f6b4a153c3a2c58c0c841eafc8a42e3740efe981e",
+    "challenger-fs.log": "08d3c1955d1c6b199537ad08acbbcc97915e5fb0dda72011be37265f0cdaeb20",
+    "stark-transcript.log": "ffb8ab97af9c0c8959caf74cbbf102ffe66110af776c1f4dfa7cf647da3b1d65",
+    "fri.log": "bf0cb9eea4526d4f22baa91101b1634e33ab16efc49036438ab1caf9b853fa03",
+    "stark-integration.log": "f0cfb7cdf12cc2698e4800c38f0d3aabb8ee00cfbdcdd2baf9f4bbd5a6f1d3f7"
+  }
+}

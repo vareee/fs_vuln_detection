@@ -1,0 +1,272 @@
+{
+  "date": "2026-12-08",
+  "valid": true,
+  "core_head": "37cfcb3d9384b416fcb65ce65347a9999408a8fe",
+  "plonky3_head": "7607d4717ec00d72958a17b8e48ac6482dc5103c",
+  "scope": "targeted libraries (p3-challenger, p3-uni-stark) and full fib_air target; not a full-suite coverage refresh",
+  "new_patch": "0022-subtranscript-context-test.patch",
+  "new_tests": [
+    {
+      "file": "challenger/src/fs/inspection.rs",
+      "line": 745,
+      "case": "fs::inspection::tests::subtranscript_restart_is_scoped",
+      "target": "p3-challenger lib",
+      "sha256": "d783b44997265a6e9f3dd4623a1059be6cc35bfb0ac84f7689ffe22d953fc86b",
+      "serial": "ok",
+      "parallel": "ok"
+    },
+    {
+      "file": "challenger/src/fs/inspection.rs",
+      "line": 777,
+      "case": "fs::inspection::tests::subtranscript_restart_retains_required_inputs",
+      "target": "p3-challenger lib",
+      "sha256": "d783b44997265a6e9f3dd4623a1059be6cc35bfb0ac84f7689ffe22d953fc86b",
+      "serial": "ok",
+      "parallel": "ok"
+    },
+    {
+      "file": "uni-stark/tests/support/subtranscript_context.rs",
+      "line": 160,
+      "case": "subtranscript_context::inspection_detects_subtranscript_context_loss_in_prover",
+      "target": "fib_air",
+      "sha256": "2cfa017bef5e8179f71af5afcad9a61db3182a2868f5ed2169d6a53ef6e707b3",
+      "serial": "ok",
+      "parallel": "ok"
+    },
+    {
+      "file": "uni-stark/tests/support/subtranscript_context.rs",
+      "line": 238,
+      "case": "subtranscript_context::inspection_detects_subtranscript_context_loss_in_verifier",
+      "target": "fib_air",
+      "sha256": "2cfa017bef5e8179f71af5afcad9a61db3182a2868f5ed2169d6a53ef6e707b3",
+      "serial": "ok",
+      "parallel": "ok"
+    }
+  ],
+  "runs": {
+    "serial": {
+      "scope": "serial",
+      "environment": {
+        "CARGO_TARGET_DIR": "/home/vare/Documents/ChatGPT/Fiat-Shamir/subtranscript-context-2026-12-08/targets/serial",
+        "CARGO_BUILD_JOBS": "4",
+        "RAYON_NUM_THREADS": "1",
+        "FS_INSPECTION_EXPECT_PARALLEL": "0"
+      },
+      "steps": [
+        {
+          "command": [
+            "cargo",
+            "test",
+            "--offline",
+            "--locked",
+            "-p",
+            "p3-challenger",
+            "-p",
+            "p3-uni-stark",
+            "--features",
+            "fs-inspection,test-utils",
+            "--lib",
+            "--test",
+            "fib_air",
+            "--",
+            "--test-threads=1"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 55.07733463000022,
+          "log": "test.log"
+        }
+      ],
+      "totals_by_target": [
+        {
+          "passed": 223,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "passed": 57,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "passed": 35,
+          "failed": 0,
+          "ignored": 2
+        }
+      ],
+      "total_passed": 315,
+      "total_ignored": 2,
+      "log_sha256": "59341f6cc9e11b3f104aa06b9d8183c0a462948d8dc4a0e326be83aadf50b911"
+    },
+    "parallel": {
+      "scope": "parallel",
+      "environment": {
+        "CARGO_TARGET_DIR": "/home/vare/Documents/ChatGPT/Fiat-Shamir/subtranscript-context-2026-12-08/targets/parallel",
+        "CARGO_BUILD_JOBS": "4",
+        "RAYON_NUM_THREADS": "4",
+        "FS_INSPECTION_EXPECT_PARALLEL": "1"
+      },
+      "steps": [
+        {
+          "command": [
+            "cargo",
+            "test",
+            "--offline",
+            "--locked",
+            "-p",
+            "p3-challenger",
+            "-p",
+            "p3-uni-stark",
+            "--features",
+            "fs-inspection,test-utils,parallel",
+            "--lib",
+            "--test",
+            "fib_air",
+            "--",
+            "--test-threads=1"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 61.30848630700075,
+          "log": "test.log"
+        }
+      ],
+      "totals_by_target": [
+        {
+          "passed": 223,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "passed": 57,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "passed": 35,
+          "failed": 0,
+          "ignored": 2
+        }
+      ],
+      "total_passed": 315,
+      "total_ignored": 2,
+      "log_sha256": "c227c0d77ba68db3796080f14207e654dfc5a1fb27c6c64933acc1dcb9ff7184"
+    }
+  },
+  "extra_checks": {
+    "steps": [
+      {
+        "name": "clippy",
+        "command": [
+          "cargo",
+          "clippy",
+          "--offline",
+          "--locked",
+          "-p",
+          "p3-challenger",
+          "-p",
+          "p3-uni-stark",
+          "--features",
+          "fs-inspection,test-utils",
+          "--lib",
+          "--test",
+          "fib_air",
+          "--",
+          "-D",
+          "warnings",
+          "-A",
+          "clippy::nonminimal_bool"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 13.270762363999893,
+        "log": "clippy.log"
+      },
+      {
+        "name": "ordinary-library",
+        "command": [
+          "cargo",
+          "check",
+          "--offline",
+          "--locked",
+          "-p",
+          "p3-challenger",
+          "-p",
+          "p3-uni-stark",
+          "--features",
+          "fs-inspection",
+          "--lib"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 6.172337893999611,
+        "log": "ordinary-library.log"
+      },
+      {
+        "name": "native-fib",
+        "command": [
+          "cargo",
+          "test",
+          "--offline",
+          "--locked",
+          "-p",
+          "p3-uni-stark",
+          "--test",
+          "fib_air",
+          "--",
+          "--test-threads=1"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 16.242000118999385,
+        "log": "native-fib.log"
+      }
+    ]
+  },
+  "patch_reproduction": {
+    "base_revision": "a21e3ed42905040ad49c519e402f018381c12d0c",
+    "patches_applied": 22,
+    "reproduced_source_files": 1145,
+    "all_reproduced_files_match_working_checkout": true,
+    "patch_sha256": "937e6fafc2458d7838a519bf2ef6e2157de63750a4166680d1454b3cd6152a2d"
+  },
+  "runtime_changes_without_test_utils": false,
+  "core_runtime_or_tests_changed": false,
+  "old_journal_entries_edited": false,
+  "expected_inputs_source": "unchanged uni-STARK phase declarations before observations; required_inputs remains independent of registrations",
+  "fault_boundary": "before stark/quotient_commitment observation, after alpha and before zeta",
+  "native_state_really_restarted": true,
+  "full_failure": {
+    "error": "UnknownElementInChallenge",
+    "challenge": "stark/zeta",
+    "possible_missing_input": [
+      "stark/trace_commitment",
+      "stark/public_values"
+    ],
+    "native_samples_after_restart": 0,
+    "native_observations_after_restart": 1,
+    "restarts": 1
+  },
+  "controls": [
+    "unmodified native and wrapped Native/Full/Disabled produce identical proof bytes",
+    "all three wrapper modes cross-verify correct proofs",
+    "both parties restart in Disabled and complete prove/verify",
+    "both restart/no-restart mismatch directions reject",
+    "valid Full cycles work after fault scope",
+    "scope restores on nesting, thread separation and unwind"
+  ],
+  "fixture": {
+    "field": "BabyBear",
+    "extension_degree": 4,
+    "air": "Fibonacci",
+    "trace_rows": 32,
+    "max_log_arity": 1,
+    "pow_bits": 0
+  },
+  "limitations": [
+    "does not detect a hidden reset of only the native challenger while keeping its old inspector",
+    "requires independent earlier-input declarations; does not infer a forgotten protocol specification",
+    "one full-cycle boundary and field; not a proof of universal vulnerability-class coverage",
+    "LLVM coverage percentages and performance measurements were not refreshed"
+  ],
+  "previous_patches_0001_0021_unchanged": true,
+  "source_manifest": "source_sha256.json",
+  "source_manifest_sha256": "acc6baaa9a5906b5bf3f26440dcab9ae5fb08fe64f71356536eac3038e40a7b0",
+  "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+  "no_commit_or_push": true
+}

@@ -1,0 +1,29 @@
+test_inclusive_phases_overlap (test_cpu_classification.ClassificationTests.test_inclusive_phases_overlap) ... ok
+test_inspector_mutex (test_cpu_classification.ClassificationTests.test_inspector_mutex) ... ok
+test_integration_context_is_separate (test_cpu_classification.ClassificationTests.test_integration_context_is_separate) ... ok
+test_integration_native_callback_stays_native (test_cpu_classification.ClassificationTests.test_integration_native_callback_stays_native) ... ok
+test_journal_and_summary (test_cpu_classification.ClassificationTests.test_journal_and_summary) ... ok
+test_library_nearest_symbol_ignored (test_cpu_classification.ClassificationTests.test_library_nearest_symbol_ignored) ... ok
+test_metadata_weak (test_cpu_classification.ClassificationTests.test_metadata_weak) ... ok
+test_native_allocator_callback (test_cpu_classification.ClassificationTests.test_native_allocator_callback) ... ok
+test_native_arithmetic_trait (test_cpu_classification.ClassificationTests.test_native_arithmetic_trait) ... ok
+test_native_callback_before_outer_inspector (test_cpu_classification.ClassificationTests.test_native_callback_before_outer_inspector) ... ok
+test_native_callback_precedes_outer_drop_type (test_cpu_classification.ClassificationTests.test_native_callback_precedes_outer_drop_type) ... ok
+test_out_of_line_weak_drop_uses_concrete_caller_type (test_cpu_classification.ClassificationTests.test_out_of_line_weak_drop_uses_concrete_caller_type) ... ok
+test_outer_metadata_does_not_override_native_inline (test_cpu_classification.ClassificationTests.test_outer_metadata_does_not_override_native_inline) ... ok
+test_rayon_arc (test_cpu_classification.ClassificationTests.test_rayon_arc) ... ok
+test_unknown_pc (test_cpu_classification.ClassificationTests.test_unknown_pc) ... ok
+test_unrelated_native_arc_type (test_cpu_classification.ClassificationTests.test_unrelated_native_arc_type) ... ok
+test_binary_changed (test_cpu_parser.ParserTests.test_binary_changed) ... ok
+test_changed_mappings (test_cpu_parser.ParserTests.test_changed_mappings) ... ok
+test_clock_totals (test_cpu_parser.ParserTests.test_clock_totals) ... ok
+test_overrun_totals (test_cpu_parser.ParserTests.test_overrun_totals) ... ok
+test_truncated_stack (test_cpu_parser.ParserTests.test_truncated_stack) ... ok
+test_valid (test_cpu_parser.ParserTests.test_valid) ... ok
+test_wrong_thread (test_cpu_parser.ParserTests.test_wrong_thread) ... ok
+test_wrong_window (test_cpu_parser.ParserTests.test_wrong_window) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.007s
+
+OK

@@ -1,0 +1,95 @@
+{
+  "serial-final": {
+    "valid": true,
+    "samples": 100,
+    "threads": 1,
+    "cpu_ns": 400312382,
+    "wall_ns": 400604166,
+    "thread_samples_per_cpu_second": [
+      249.80438817579505
+    ],
+    "hot_leaf_counts": {
+      "hot_owner": 100
+    },
+    "paused_hot_samples": 0,
+    "unweighted_per_thread_cpu_share_max_error": 0.0,
+    "metadata": {
+      "kind": "metadata",
+      "sampler": "thread-cpu-timer-frame-pointer-v1",
+      "valid": true,
+      "interval_us": 1000,
+      "signal": 40,
+      "owner_tid": 14,
+      "thread_count": 1,
+      "sample_count": 100,
+      "window_count": 2,
+      "frame_limit": 64,
+      "capacity": 65536,
+      "buffer_bytes": 35127296,
+      "pending_discarded": 0,
+      "timer_overruns": 294,
+      "unexpected_signal": 0,
+      "overflow": 0,
+      "unclosed_window": 0,
+      "profiled_cpu_ns": 400312382,
+      "profiled_wall_ns": 400604166
+    }
+  },
+  "parallel-final": {
+    "valid": true,
+    "samples": 694,
+    "threads": 5,
+    "cpu_ns": 2801961703,
+    "wall_ns": 802621703,
+    "thread_samples_per_cpu_second": [
+      244.80594599869602,
+      248.6407205385179,
+      247.1974204694486,
+      248.6786419745337,
+      247.11906904405694
+    ],
+    "hot_leaf_counts": {
+      "hot_worker_a": 197,
+      "hot_owner": 96,
+      "hot_worker_b": 396,
+      "??": 5
+    },
+    "paused_hot_samples": 0,
+    "unweighted_per_thread_cpu_share_max_error": 0.001657733224941449,
+    "metadata": {
+      "kind": "metadata",
+      "sampler": "thread-cpu-timer-frame-pointer-v1",
+      "valid": true,
+      "interval_us": 1000,
+      "signal": 40,
+      "owner_tid": 15,
+      "thread_count": 5,
+      "sample_count": 694,
+      "window_count": 2,
+      "frame_limit": 64,
+      "capacity": 65536,
+      "buffer_bytes": 35127296,
+      "pending_discarded": 0,
+      "timer_overruns": 2082,
+      "unexpected_signal": 0,
+      "overflow": 0,
+      "unclosed_window": 0,
+      "profiled_cpu_ns": 2801961703,
+      "profiled_wall_ns": 802621703
+    }
+  },
+  "negative_controls": {
+    "wrong_owner_exit": 97,
+    "bounded_buffer_overflow_exit": 97,
+    "wrong_expected_thread_count_exit": 97
+  },
+  "artifacts_sha256": {
+    "cpu_sampler_parallel.c": "dbce7832dcf8b9e7088b369421aa10b8a82bfd87822d7c6121d5e00eb4c7e58c",
+    "cpu_sampler_parallel.so": "98d9bf06e22712aed3293a4829ac16151f50fe114a6e61e7f2f8fce80224a0a5",
+    "cpu_sampler_parallel_selfcheck.c": "250d282e84de20cf7062f72e1044ee5009facfb87e8b45ca93a1f99312ec740b",
+    "cpu_sampler_parallel_selfcheck": "5de60a237598a00c6dd470bf4ae7fba2a139987c2b1036e85641b4385382afd8",
+    "inspection_parallel_cpu.rs": "70d3a2654c3e2bfda2fa33c2bd6c74518f59d356e4d3a4489a969eff0fa7bb24",
+    "perf_probe.c": "3a621d97dcff82d7c8f81c9e1d632045465cb7e75c9cfa598418f7e35549dd8a",
+    "perf_probe.log": "7ab096b18897b8ed8ca0b1db41aa4f02db629ea13365844376b51478298590a2"
+  }
+}

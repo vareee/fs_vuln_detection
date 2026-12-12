@@ -1,0 +1,11 @@
+
+running 6 tests
+test tests::incomplete_window_is_rejected - should panic ... ok
+test tests::repeated_siblings_accumulate_and_windows_reset ... ok
+test tests::overlapping_windows_are_rejected - should panic ... ok
+test tests::nested_phases_are_not_counted_twice ... ok
+test tests::backwards_cpu_clock_is_rejected - should panic ... ok
+test tests::out_of_order_exit_is_rejected - should panic ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

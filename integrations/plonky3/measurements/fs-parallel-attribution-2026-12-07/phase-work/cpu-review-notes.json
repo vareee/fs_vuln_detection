@@ -1,0 +1,42 @@
+{
+  "review_scope": "parallel CPU sampler source and preserved selfchecks, before requested hardening",
+  "findings": [
+    {
+      "status": "fix requested",
+      "area": "async signal safety",
+      "detail": "replace handler sigtimedwait libc cancellation wrapper with direct Linux rt_sigtimedwait; use eager ELF binding for handler-reachable functions"
+    },
+    {
+      "status": "fix requested",
+      "area": "handler ownership",
+      "detail": "require SA_SIGINFO and reject SA_NODEFER/SA_RESETHAND at window entry"
+    },
+    {
+      "status": "test requested",
+      "area": "inventory lifetime",
+      "detail": "negative tests for late pthread_create and ordinary worker return during active sampling"
+    },
+    {
+      "status": "fix requested",
+      "area": "input validation",
+      "detail": "reject trailing characters in FS_CPU_EXPECT_THREADS"
+    }
+  ],
+  "confirmed_design": [
+    "atomic fetch_add reserves unique sample slots; only owner of each slot writes its payload",
+    "sample and control share a signal blocked during its handler, so each worker pause acknowledgement follows its completed sample writes",
+    "release/acquire acknowledgements on all threads publish payloads before owner reads final sample_count and serializes",
+    "recording gate is off while timers are armed/disarmed; rejected boundary ticks and pending discards remain metadata",
+    "thread readiness release/acquire protects registered identity and stack bounds",
+    "fixed complete thread inventory checked via both registry and procfs; late creation or missing registered threads refuses collection",
+    "samples use interrupted instruction address first and bounded monotonic frame-pointer traversal thereafter"
+  ],
+  "limits": [
+    "per-thread CPU snapshots occur sequentially and differ slightly in boundaries from process CPU snapshots; exact sum equality is not claimed",
+    "observed effective sampling frequency is about 250 Hz despite requested 1 ms; timer overrun counts do not replicate observations or establish missing instruction locations",
+    "unweighted CPU sample fractions describe observed process instructions, not a phase wall-time partition",
+    "selfchecks validate sustained unequal worker workloads, not every possible short-burst schedule",
+    "fixed warmed thread inventory only; arbitrary transient workers/cancellation are not supported",
+    "all instrumented timings include profiler overhead and need independent same-binary control"
+  ]
+}

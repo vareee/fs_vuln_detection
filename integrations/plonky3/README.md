@@ -26,6 +26,7 @@ measurement harness and recorded results.
 - [PERFORMANCE.md](PERFORMANCE.md): measurement scope, method, results and reproduction commands
 - [FINAL_PERFORMANCE.md](FINAL_PERFORMANCE.md): complete current Native/Full/Disabled prove/verify time and heap matrix after PCS/FRI inspector-access optimizations
 - [PARALLEL_PERFORMANCE.md](PARALLEL_PERFORMANCE.md): historical serial/parallel time and heap matrix after patch 0019
+- [PARALLEL_ATTRIBUTION.md](PARALLEL_ATTRIBUTION.md): separate PCS/FRI phase timings and inspector CPU attribution, with serial/parallel controls and unchanged protocol computations
 - [PCS_PERFORMANCE.md](PCS_PERFORMANCE.md): historical serial measurements after adding PCS arithmetic tracking
 - [PCS_INSPECTOR_ACCESS.md](PCS_INSPECTOR_ACCESS.md): borrowed inspector access in PCS with preserved history and paired Full prove measurements
 - [FRI_INSPECTOR_ACCESS.md](FRI_INSPECTOR_ACCESS.md): borrowed inspector access in Full matrix folding, with exact history and paired isolated/full-prove measurements

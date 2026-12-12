@@ -1,0 +1,7 @@
+{
+  "reason": "turn interrupted by client; no live collector remained",
+  "accepted_processes_preserved": 390,
+  "excluded_attempt": "0390-attempt0",
+  "no_finished_record": true,
+  "partial_stdout_rows": 6
+}

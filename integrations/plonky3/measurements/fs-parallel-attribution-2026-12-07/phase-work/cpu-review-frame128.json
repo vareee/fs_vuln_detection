@@ -1,0 +1,29 @@
+{
+  "valid": true,
+  "previous_concurrency_review": "cpu-review-final.json",
+  "changes_verified": [
+    "frame depth increases from64to128",
+    "one comment begins lowercase"
+  ],
+  "sampler_source_sha256": "ff942160d2cfc1723b714e56c04408ff1f03bb85f7c8b05f39fe28e8062543ea",
+  "selfcheck_validation_sha256": "5b0f151c5f0fb1bc550ab4b0c7f6ecbc76c4c338b1e3a7fc3a4dc12fab773d3b",
+  "positive_controls_reported": {
+    "serial": 101,
+    "one-worker": 300,
+    "parallel": 699
+  },
+  "negative_controls_reported": {
+    "wrong-owner": 97,
+    "wrong-count": 97,
+    "overflow": 97,
+    "late-thread": 97,
+    "worker-exit": 97,
+    "handler-nodefer": 97,
+    "handler-reset": 97,
+    "handler-noinfo": 97,
+    "invalid-count": 97
+  },
+  "all_artifact_hashes_match": true,
+  "recording_and_publication_logic_unchanged": true,
+  "note": "previous review independently recomputed frame64 raw controls; frame128 review checks exact source delta and new validated control manifest"
+}

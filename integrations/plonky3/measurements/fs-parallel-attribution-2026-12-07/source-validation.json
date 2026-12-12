@@ -1,0 +1,25 @@
+{
+  "core": {
+    "original_files_unchanged": 1411,
+    "head_unchanged": "a8840b1dbdd5d63f75a3f07bd2c7ad27a55fcc31"
+  },
+  "plonky3": {
+    "original_files_unchanged": 1588,
+    "head_unchanged": "7607d4717ec00d72958a17b8e48ac6482dc5103c"
+  },
+  "diagnostic": {
+    "changed": [
+      "uni-stark/Cargo.toml",
+      "fri/src/prover.rs",
+      "fri/src/two_adic_pcs.rs"
+    ],
+    "new": [
+      "uni-stark/benches/inspection_phase.rs",
+      "uni-stark/benches/inspection_parallel_cpu.rs",
+      "uni-stark/benches/inspection/phase_timeline.rs"
+    ],
+    "runtime_changes_only_tracing_guards": true,
+    "mechanism_identical": true,
+    "cargo_lock_unchanged": true
+  }
+}

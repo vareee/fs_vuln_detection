@@ -1,0 +1,25 @@
+1/72 0000 parallel cpu koala-bear disabled
+2/72 0001 serial cpu goldilocks disabled
+3/72 0002 parallel cpu koala-bear disabled
+4/72 0003 serial cpu goldilocks native
+5/72 0004 serial cpu baby-bear disabled
+6/72 0005 parallel cpu baby-bear native
+7/72 0006 serial cpu goldilocks full
+8/72 0007 serial cpu baby-bear full
+9/72 0008 parallel cpu baby-bear native
+10/72 0009 parallel cpu goldilocks native
+11/72 0010 serial cpu goldilocks disabled
+12/72 0011 serial cpu koala-bear disabled
+13/72 0012 serial cpu baby-bear native
+14/72 0013 parallel cpu goldilocks disabled
+15/72 0014 serial cpu baby-bear full
+16/72 0015 serial cpu koala-bear disabled
+17/72 0016 serial cpu koala-bear full
+18/72 0017 parallel cpu goldilocks disabled
+19/72 0018 parallel cpu baby-bear disabled
+20/72 0019 parallel cpu baby-bear native
+21/72 0020 parallel cpu goldilocks disabled
+22/72 0021 serial cpu goldilocks full
+23/72 0022 serial cpu koala-bear full
+24/72 0023 parallel cpu koala-bear full
+collected 24 of 72

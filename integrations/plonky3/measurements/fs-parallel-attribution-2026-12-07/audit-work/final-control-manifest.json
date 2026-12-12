@@ -1,0 +1,51 @@
+{
+  "complete": true,
+  "binary": "/home/vare/Documents/ChatGPT/Fiat-Shamir/parallel-attribution-2026-12-07/cpu-work/cpu_sampler_parallel_selfcheck",
+  "binary_sha256": "0bc30dee3a87aea8cc6b7a67c18241694b4f2a20161bcb5c904c8e4897447a38",
+  "sampler": "/home/vare/Documents/ChatGPT/Fiat-Shamir/parallel-attribution-2026-12-07/cpu-work/cpu_sampler_parallel.so",
+  "sampler_sha256": "b0d0a58684a45941f9397fce63ffcc84d217c8f2751a0769bbc98276113dd249",
+  "runs": [
+    {
+      "name": "serial",
+      "raw": "/home/vare/Documents/ChatGPT/Fiat-Shamir/parallel-attribution-2026-12-07/cpu-work/selfchecks/final/serial.jsonl",
+      "backend": "serial",
+      "field": "selfcheck",
+      "scenario": "known_hot_functions",
+      "mode": "native",
+      "phase": "diagnostic",
+      "log_height": 0,
+      "max_log_arity": 0,
+      "log_blowup": 0,
+      "log_final_poly_len": 0,
+      "num_queries": 0
+    },
+    {
+      "name": "one-worker",
+      "raw": "/home/vare/Documents/ChatGPT/Fiat-Shamir/parallel-attribution-2026-12-07/cpu-work/selfchecks/final/one-worker.jsonl",
+      "backend": "one-worker",
+      "field": "selfcheck",
+      "scenario": "known_hot_functions",
+      "mode": "native",
+      "phase": "diagnostic",
+      "log_height": 0,
+      "max_log_arity": 0,
+      "log_blowup": 0,
+      "log_final_poly_len": 0,
+      "num_queries": 0
+    },
+    {
+      "name": "parallel",
+      "raw": "/home/vare/Documents/ChatGPT/Fiat-Shamir/parallel-attribution-2026-12-07/cpu-work/selfchecks/final/parallel.jsonl",
+      "backend": "parallel",
+      "field": "selfcheck",
+      "scenario": "known_hot_functions",
+      "mode": "native",
+      "phase": "diagnostic",
+      "log_height": 0,
+      "max_log_arity": 0,
+      "log_blowup": 0,
+      "log_final_poly_len": 0,
+      "num_queries": 0
+    }
+  ]
+}

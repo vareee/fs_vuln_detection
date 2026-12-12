@@ -1,0 +1,66 @@
+{
+  "diagnostic_only": true,
+  "depth_truncated_samples_retained": 2,
+  "input_resolved_sha256": "5433282202f355546757a190a200e8e801d774a498b9de1dec359326af11fceb",
+  "classifier_sha256": "e3342cb3f05122ba7783a5553ebddc2bfc65f624748588e91c8d32226961919e",
+  "counts": {
+    "cpu-serial-native": {
+      "native.native_kernel": 102,
+      "unresolved_or_library": 4,
+      "native.standard_runtime": 2
+    },
+    "cpu-serial-full": {
+      "native.native_kernel": 76,
+      "inspector.inspection_wrapper": 23,
+      "inspector.mutex": 35,
+      "native.protocol_or_integration": 6,
+      "inspector.arc_weak": 46,
+      "inspector.origin_summary": 8,
+      "inspector.standard_runtime": 4,
+      "native.standard_runtime": 4,
+      "unresolved_or_library": 6
+    },
+    "cpu-serial-disabled": {
+      "native.native_kernel": 86,
+      "unresolved_or_library": 4,
+      "native.standard_runtime": 5,
+      "native.protocol_or_integration": 8,
+      "inspector.inspection_wrapper": 1,
+      "inspector.standard_runtime": 1,
+      "inspector.arc_weak": 1
+    },
+    "cpu-parallel-native": {
+      "native.native_kernel": 156,
+      "unresolved_or_library": 11,
+      "rayon.standard_runtime": 4,
+      "rayon.rayon_runtime": 3
+    },
+    "cpu-parallel-full": {
+      "native.native_kernel": 169,
+      "rayon.rayon_runtime": 3,
+      "unresolved_or_library": 17,
+      "native.standard_runtime": 11,
+      "inspector.inspection_wrapper": 45,
+      "inspector.arc_weak": 82,
+      "native.protocol_or_integration": 25,
+      "inspector.mutex": 82,
+      "inspector.origin_summary": 15,
+      "inspector.journal_append": 5,
+      "rayon.arc_weak": 1,
+      "rayon.standard_runtime": 5,
+      "inspection_integration.inspection_integration": 3,
+      "inspector.standard_runtime": 4
+    },
+    "cpu-parallel-disabled": {
+      "native.native_kernel": 190,
+      "unresolved_or_library": 12,
+      "rayon.atomic": 1,
+      "native.standard_runtime": 11,
+      "native.protocol_or_integration": 17,
+      "inspector.arc_weak": 1,
+      "rayon.standard_runtime": 2,
+      "rayon.rayon_runtime": 4,
+      "inspector.inspection_wrapper": 5
+    }
+  }
+}

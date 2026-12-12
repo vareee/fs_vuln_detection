@@ -1,0 +1,14 @@
+{
+  "fri/src/two_adic_pcs.rs": {
+    "before": "f54cbe9e760a85c6c5ad13ae6bef013acf42089e0736b465c4cf62ac1c83e164",
+    "after": "0c5b1933e09a0ec78b5076542df9d20b454404a37f539232dd75cd7e1fbc934a"
+  },
+  "fri/src/prover.rs": {
+    "before": "509a5037c965822bd14303eeacd494f3d2c5804a36e01d348f37fef833a17cd6",
+    "after": "af641dee70ae20d7218fc880c5f0690ef0df39b275a50e9439acf8096888c823"
+  },
+  "uni-stark/Cargo.toml": {
+    "before": "d85357283d8ff1212e32b3b5b7dd3ae7afbdbcb0bed5eaad0bfa6f7f8ff0148c",
+    "after": "ead751b9e7b5d34e1ebcf5c6fc3a0403ef1f8455c7f4e422f6cce08ffbaacac3"
+  }
+}

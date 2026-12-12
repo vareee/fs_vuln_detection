@@ -36,6 +36,35 @@ bash scripts/measure_memory.sh
 The coverage command requires `cargo-llvm-cov` and the `llvm-tools-preview`
 component.
 
+## Cross-round warning policy (2026-12-12)
+
+`tests/cross_round_policy.rs` adds 13 tests for the per-transcript
+`CrossRoundPolicy::Error` / `Warning` setting. Error remains the default.
+The tests cover native and scalar arithmetic, inspector helpers, compound
+operations, concurrent warning collection, explicit checks, strict errors for
+other violations, failed arithmetic, retained warnings and provenance after reading findings,
+backend mapping and the configuration boundary. Full/Warning and Disabled
+produce identical arithmetic values, transcript bytes and challenges for the
+same operation sequence. A sufficiently late challenge in a compound expression
+still avoids a finding; separate violating pairs retain separate warnings.
+
+The warning policy changes no inspection predicate. Earlier LLVM coverage and
+performance reports remain historical snapshots of their recorded revisions.
+
+## Computed messages and structural collections (2026-12-13)
+
+Five `computed_message_*` unit tests verify Message classification, a single
+native observation, preservation of computed origins, label and owner validation,
+error atomicity and poisoned-journal handling. Existing Response regressions
+continue to exercise the other registration category.
+
+Ten tests in `tests/support/collection.rs` cover ordered sources, element
+projection, a single batch observation, computed registrations, transformed and
+committed boundaries, foreign owners, invalid origins, existing warnings,
+subsequent arithmetic, empty collections, invalid indices and Disabled behavior.
+Packing itself is not arithmetic; selecting an element cannot borrow another
+member's challenge provenance.
+
 ## Coverage targets
 
 The current measurement is from 2026-12-09, including patch 0022. No runtime source,
@@ -299,6 +328,25 @@ Before the fix, five of these regressions failed and four passed, including the
 compatibility fixture. All nine pass with exact encoding. Distinct input bytes
 are the serialization guarantee; the SHA3 examples are concrete regressions,
 not a claim that arbitrary hashed or reduced challenges cannot collide.
+
+## Native initialization and fallible input validation (2026-12-11)
+
+The general mechanism API includes `initialize`, `TranscriptReader` and
+`read_message` / `read_commitment` / `read_response`. These tests validate the
+native integration contract independently of a third-party protocol.
+
+Ten new public tests in `tests/native_input.rs` compare direct native execution
+with Full and Disabled. The fixture has no `TranscriptInput` implementation;
+its ordered event stream and state detect a second absorb or sample. It covers
+context binding, unchanged default generator requirements, validation before
+reading, native errors and partial input consumption, label reuse, response
+provenance, commitment roles, reinitialization rejection and non-Clone values.
+
+Six unit tests in `tests/support/native_input.rs` additionally inspect private
+journal/index/round state after native errors, reject poisoned locks before
+native calls, and verify panic behavior without promising native rollback.
+The initializer consumes its builder on failure. Native read errors leave no
+successful registration; resuming remains subject to the native parser contract.
 
 ## Native backend and Plonky3 integration coverage
 

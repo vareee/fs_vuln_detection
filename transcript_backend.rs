@@ -15,6 +15,19 @@ pub trait TranscriptInput<T> {
     fn observe(&mut self, label: &str, value: &Self::Value);
 }
 
+/// read and include one message using the protocol's native decoder
+///
+/// a successful read must perform the actual native transcript operation exactly once
+/// the inspector records its result without calling observe or converting the value
+/// errors retain the native parser's state, including any partially consumed input
+/// implementations must not re-enter the same inspector
+/// this also excludes arithmetic on tagged values from that inspector while reading
+pub trait TranscriptReader<T> {
+    type Error;
+
+    fn read(&mut self, label: &str) -> Result<T, Self::Error>;
+}
+
 /// obtain a challenge using the protocol's native sampling procedure
 ///
 /// parameters describe the native request, such as a bit count or an empty tuple

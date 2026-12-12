@@ -10,7 +10,7 @@ use num_integer::Integer;
 use k256::{ProjectivePoint, Scalar, AffinePoint};
 use k256::elliptic_curve::sec1::ToEncodedPoint;
 use k256::elliptic_curve::PrimeField;
-use crate::transcript_backend::{ChallengeSource, ScalarTranscript, TranscriptInput};
+use crate::transcript_backend::{ChallengeSource, ScalarTranscript, TranscriptInput, TranscriptReader};
 
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -62,13 +62,75 @@ impl fmt::Display for TranscriptError {
 
 impl std::error::Error for TranscriptError {}
 
+/// preserve the original error from a native transcript operation or inspection
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum NativeTranscriptError<E> {
+    Inspection(TranscriptError),
+    Native(E),
+}
+
+impl<E> From<TranscriptError> for NativeTranscriptError<E> {
+    fn from(error: TranscriptError) -> Self {
+        Self::Inspection(error)
+    }
+}
+
+impl<E: fmt::Display> fmt::Display for NativeTranscriptError<E> {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::Inspection(error) => write!(f, "Transcript inspection failed: {error}"),
+            Self::Native(error) => write!(f, "Native transcript operation failed: {error}"),
+        }
+    }
+}
+
+impl<E: std::error::Error + 'static> std::error::Error for NativeTranscriptError<E> {
+    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
+        match self {
+            Self::Inspection(error) => Some(error),
+            Self::Native(error) => Some(error),
+        }
+    }
+}
+
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum InspectionMode {
-    /// enforce validation and stop on suspicious round-provenance patterns
+    /// enforce validation and apply the configured policy to round-provenance findings
     Full,
     /// preserve transcript operations without applying security checks
     Disabled,
+}
+
+/// select how full inspection reports suspicious cross-round interactions
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub enum CrossRoundPolicy {
+    /// reject a suspicious interaction before running its arithmetic
+    #[default]
+    Error,
+    /// retain a warning and allow arithmetic without changing its provenance
+    Warning,
+}
+
+/// a heuristic finding, not a confirmed vulnerability
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct CrossRoundWarning {
+    /// none for an explicit check that does not perform arithmetic
+    pub operation_id: Option<usize>,
+    pub left: String,
+    pub right: String,
+}
+
+impl fmt::Display for CrossRoundWarning {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        if let Some(operation_id) = self.operation_id {
+            write!(f, "Operation #{operation_id}: ")?;
+        }
+        write!(f,
+            "Suspicious interaction between '{}' and '{}': no sufficiently late challenge in the observed computation",
+            self.left, self.right
+        )
+    }
 }
 
 
@@ -664,6 +726,19 @@ impl<T> TaggedValue<T> {
 
 }
 
+impl<T: Clone> TaggedValue<Vec<T>> {
+    /// project an element without borrowing unrelated elements' challenge provenance
+    /// collections and computed registrations retain the exact original element origin
+    /// a transformed or independently tagged vector retains only its aggregate provenance
+    pub fn get(&self, index: usize) -> Result<TaggedValue<T>, TranscriptError> {
+        self.record_unary(|list| OriginOperation::ListElement { list, index }, || {
+            self.value.get(index).cloned().ok_or_else(|| TranscriptError::TypeError(
+                format!("List index {} is out of bounds", index)
+            ))
+        })
+    }
+}
+
 impl TaggedValue {
     pub fn as_bigint(&self) -> Option<&BigInt> {
         if let Value::Integer(b) = &self.value { 
@@ -1089,6 +1164,7 @@ enum OriginOperation {
     MulSum(usize, usize, usize),
     SubMul(usize, usize, usize),
     Modulo(usize, usize),
+    Collection(Arc<[usize]>),
     ListElement { list: usize, index: usize },
     ModPowUntrackedParameters(usize),
     NativeUnary(usize),
@@ -1118,6 +1194,16 @@ struct OriginJournal {
     current: Vec<ValueOrigin>,
     // only registered elements need labels, indexed by their registration order
     labels: Vec<Arc<str>>,
+    cross_round_policy: CrossRoundPolicy,
+    // keep compact references to the original operations, formatting labels only on request
+    warnings: Vec<WarningRecord>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+struct WarningRecord {
+    operation_id: Option<usize>,
+    left: usize,
+    right: usize,
 }
 
 impl OriginJournal {
@@ -1153,23 +1239,83 @@ impl OriginJournal {
         right_id: usize,
         latest_challenge: Option<usize>
     ) -> Result<(), TranscriptError> {
-        let (Some(left_rounds), Some(right_rounds)) = (&left.submitted_rounds, &right.submitted_rounds) else {
+        if self.cross_round_policy == CrossRoundPolicy::Warning
+            || !Self::suspicious_interaction(left, right, latest_challenge)
+        {
             return Ok(());
+        }
+        Err(TranscriptError::SuspiciousCrossRoundInteraction(
+            self.describe(left, left_id), self.describe(right, right_id)
+        ))
+    }
+
+    fn suspicious_interaction(
+        left: &ValueOrigin,
+        right: &ValueOrigin,
+        latest_challenge: Option<usize>
+    ) -> bool {
+        let (Some(left_rounds), Some(right_rounds)) = (&left.submitted_rounds, &right.submitted_rounds) else {
+            return false;
         };
         if Arc::ptr_eq(left_rounds, right_rounds) || left_rounds == right_rounds {
-            return Ok(());
+            return false;
         }
         let required_round = left.required_challenge_round.max(right.required_challenge_round);
         // generated challenges hash the cumulative transcript through their own round
         // this is a syntactic heuristic, not a verifier equation or a security proof
-        if latest_challenge.is_some_and(|round| round >= required_round) {
-            return Ok(());
+        latest_challenge.is_none_or(|round| round < required_round)
+    }
+
+    // a computed registration preserves the exact value and order of its collection source
+    // arbitrary unary transforms and commitment bindings establish a different projection boundary
+    fn element_origin(&self, list: usize, index: usize) -> Result<&ValueOrigin, TranscriptError> {
+        let fallback = self.get(list).ok_or(TranscriptError::InspectionUnavailable)?;
+        let mut current = list;
+        loop {
+            let origin = self.get(current).ok_or(TranscriptError::InspectionUnavailable)?;
+            match &origin.operation {
+                OriginOperation::Collection(sources) => {
+                    let source = sources.get(index).ok_or_else(|| TranscriptError::TypeError(
+                        format!("List index {} is out of bounds", index)
+                    ))?;
+                    return self.get(*source).ok_or(TranscriptError::InspectionUnavailable);
+                }
+                OriginOperation::Registered { source: Some(source), .. } => current = *source,
+                _ => return Ok(fallback)
+            }
         }
-        let describe = |origin: &ValueOrigin, id| self.label(origin).map(str::to_owned)
-            .unwrap_or_else(|| format!("operation #{id}"));
-        Err(TranscriptError::SuspiciousCrossRoundInteraction(
-            describe(left, left_id), describe(right, right_id)
-        ))
+    }
+
+    fn describe(&self, origin: &ValueOrigin, id: usize) -> String {
+        self.label(origin).map(str::to_owned)
+            .unwrap_or_else(|| format!("operation #{id}"))
+    }
+
+    fn warning(&self, warning: &WarningRecord) -> CrossRoundWarning {
+        CrossRoundWarning {
+            operation_id: warning.operation_id,
+            left: self.describe(&self[warning.left], warning.left),
+            right: self.describe(&self[warning.right], warning.right),
+        }
+    }
+
+    fn record_warnings(&mut self, operation_id: usize, origin: &ValueOrigin) {
+        let mut record = |left, right| {
+            if Self::suspicious_interaction(&self[left], &self[right], origin.latest_challenge) {
+                self.warnings.push(WarningRecord { operation_id: Some(operation_id), left, right });
+            }
+        };
+        match origin.operation {
+            OriginOperation::Add(left, right) | OriginOperation::Sub(left, right)
+                | OriginOperation::Mul(left, right) | OriginOperation::Modulo(left, right)
+                | OriginOperation::NativeBinary(left, right) => record(left, right),
+            OriginOperation::MulSum(first, second, third) | OriginOperation::SubMul(first, second, third) => {
+                record(first, second);
+                record(first, third);
+                record(second, third);
+            }
+            _ => {}
+        }
     }
 
     #[inline]
@@ -1194,6 +1340,9 @@ impl OriginJournal {
             self.add_chunk();
         }
         let id = self.len();
+        if self.cross_round_policy == CrossRoundPolicy::Warning {
+            self.record_warnings(id, &origin);
+        }
         self.current.push(origin);
         id
     }
@@ -1205,7 +1354,6 @@ impl OriginJournal {
         self.chunks.push(std::mem::replace(&mut self.current, next));
     }
 
-    #[cfg(test)]
     fn is_empty(&self) -> bool {
         self.len() == 0
     }
@@ -1323,9 +1471,21 @@ impl ValueOrigin {
                     first_origin.required_challenge_round.max(second_origin.required_challenge_round)
                         .max(third_origin.required_challenge_round))
             }
-            OriginOperation::ListElement { list, .. } => {
-                let list = get(list)?;
-                (list.submitted_rounds.clone(), list.latest_challenge, list.required_challenge_round)
+            OriginOperation::Collection(ref sources) => {
+                let mut submitted = None;
+                let mut latest = None;
+                let mut required = 0;
+                for source in sources.iter().copied() {
+                    let source = get(source)?;
+                    submitted = Self::merge_submitted_rounds(&submitted, &source.submitted_rounds);
+                    latest = latest.max(source.latest_challenge);
+                    required = required.max(source.required_challenge_round);
+                }
+                (submitted, latest, required)
+            }
+            OriginOperation::ListElement { list, index } => {
+                let source = origins.element_origin(list, index)?;
+                (source.submitted_rounds.clone(), source.latest_challenge, source.required_challenge_round)
             }
             OriginOperation::ModPowUntrackedParameters(base) | OriginOperation::NativeUnary(base) => {
                 // only the explicit operand is observed, additional raw parameters stay outside the journal
@@ -1391,6 +1551,46 @@ impl TranscriptInspector {
     /// return the original scalar transcript's bytes without inspection metadata
     pub fn transcript_bytes(&self) -> &[u8] {
         self.backend.bytes()
+    }
+}
+
+impl TranscriptInspector<()> {
+    /// initialize a native transcript and retain its already included public context
+    ///
+    /// configure inspection and generator requirements before calling this method
+    /// the inspector must have no registered elements, challenges or tracked history
+    /// the callback must construct the real native backend and bind this exact context
+    /// this is a trusted backend contract, not a check of the native encoding
+    /// validation precedes the callback, which runs once without any extra observation
+    /// the callback must not re-enter this inspector or its tracked arithmetic
+    /// errors and panics consume this initializer and do not roll back native side effects
+    pub fn initialize<T, B, E>(
+        mut self,
+        label: &str,
+        context: T,
+        initialize: impl FnOnce(&T) -> Result<B, E>
+    ) -> Result<(TranscriptInspector<B>, TaggedValue<T>), NativeTranscriptError<E>> {
+        self.validate_element(label, ObjectCategory::Message)?;
+        if self.index != 0 || self.round != 0 {
+            return Err(TranscriptError::TypeError(
+                "Native initialization requires an empty inspector".to_string()
+            ).into());
+        }
+        let inspection = self.inspections_enabled().then(|| Arc::clone(&self.inspection));
+        let mut origins = inspection.as_ref().map(|inspection| {
+            inspection.lock().map_err(|_| TranscriptError::InspectionStatePoisoned)
+        }).transpose()?;
+        if origins.as_ref().is_some_and(|origins| !origins.is_empty()) {
+            return Err(TranscriptError::TypeError(
+                "Native initialization requires an empty inspector".to_string()
+            ).into());
+        }
+        let backend = initialize(&context).map_err(NativeTranscriptError::Native)?;
+        let context = self.register_with_origin(
+            label, "verifier", ObjectCategory::Message, context, None, origins.as_deref_mut()
+        )?;
+        drop(origins);
+        Ok((self.map_backend(|()| backend), context))
     }
 }
 
@@ -1471,6 +1671,26 @@ impl<B> TranscriptInspector<B> {
         assert_eq!(self.index, 0, "configure generator requirements before registration");
         self.require_generator = required;
         self
+    }
+
+    /// configure cross-round diagnostics before registration or tracked arithmetic begins
+    /// error is the default and warning changes only this heuristic in full inspection
+    /// disabled inspection does not record warnings or arithmetic origins
+    /// panics if this inspector has already registered values or recorded origins
+    #[must_use]
+    pub fn with_cross_round_policy(self, policy: CrossRoundPolicy) -> Self {
+        assert_eq!(self.index, 0, "configure cross-round policy before registration");
+        let mut journal = self.inspection.lock().expect("inspection state is poisoned");
+        assert_eq!(journal.len(), 0, "configure cross-round policy before tracked arithmetic");
+        journal.cross_round_policy = policy;
+        drop(journal);
+        self
+    }
+
+    /// return retained cross-round warnings without changing the operation history
+    pub fn warnings(&self) -> Result<Vec<CrossRoundWarning>, TranscriptError> {
+        let journal = self.inspection.lock().map_err(|_| TranscriptError::InspectionStatePoisoned)?;
+        Ok(journal.warnings.iter().map(|warning| journal.warning(warning)).collect())
     }
 
     /// inspect the backend without providing an unchecked mutable access path
@@ -1574,6 +1794,61 @@ impl<B> TranscriptInspector<B> {
                 name.to_string(), category.to_string()));
         }
         Ok(())
+    }
+
+    // a native read already includes the message and must not be followed by observe
+    fn read<T>(
+        &mut self,
+        label: &str,
+        category: ObjectCategory
+    ) -> Result<TaggedValue<T>, NativeTranscriptError<B::Error>>
+    where
+        B: TranscriptReader<T>
+    {
+        self.validate_element(label, category)?;
+        let inspection = self.inspections_enabled().then(|| Arc::clone(&self.inspection));
+        let mut origins = inspection.as_ref().map(|inspection| {
+            inspection.lock().map_err(|_| TranscriptError::InspectionStatePoisoned)
+        }).transpose()?;
+        let value = self.backend.read(label).map_err(NativeTranscriptError::Native)?;
+        Ok(self.register_with_origin(
+            label, "prover", category, value, None, origins.as_deref_mut()
+        )?)
+    }
+
+    /// read and include a native prover message once, preserving native errors
+    /// unsuccessful reads add no element and do not roll back the native parser
+    pub fn read_message<T>(
+        &mut self,
+        label: &str
+    ) -> Result<TaggedValue<T>, NativeTranscriptError<B::Error>>
+    where
+        B: TranscriptReader<T>
+    {
+        self.read(label, ObjectCategory::Message)
+    }
+
+    /// read and include a native commitment once without another observation
+    pub fn read_commitment<T>(
+        &mut self,
+        label: &str
+    ) -> Result<TaggedValue<T>, NativeTranscriptError<B::Error>>
+    where
+        B: TranscriptReader<T>
+    {
+        self.read(label, ObjectCategory::Commitment)
+    }
+
+    /// read a native response without inventing the prover's computation history
+    /// the same response provenance rules as add_received_response apply
+    pub fn read_response<T>(
+        &mut self,
+        label: &str
+    ) -> Result<TaggedValue<T>, NativeTranscriptError<B::Error>>
+    where
+        B: TranscriptReader<T>
+    {
+        self.read(label, ObjectCategory::Response)
     }
 
     // only inspection metadata is committed here, the backend owns all cryptographic updates
@@ -1910,6 +2185,42 @@ impl<B> TranscriptInspector<B> {
         self.track_input(value, OriginOperation::LocalInput)
     }
 
+    /// pack tagged elements for one native batch observation without performing arithmetic
+    ///
+    /// full inspection validates every owner and retains the ordered element origins
+    /// this structural operation neither absorbs the values nor evaluates the round predicate
+    /// keep individual values for arithmetic or use get to recover an exact element origin
+    /// map over the complete vector retains aggregate provenance, as for other native callbacks
+    /// disabled inspection keeps current native values without recording or validating origins
+    pub fn collect_values<T>(
+        &self,
+        values: Vec<TaggedValue<T>>
+    ) -> Result<TaggedValue<Vec<T>>, TranscriptError> {
+        if !self.inspections_enabled() {
+            return Ok(TaggedValue::new(values.into_iter().map(|value| value.value).collect(), Uuid::nil()));
+        }
+        let mut sources = Vec::with_capacity(values.len());
+        for value in &values {
+            if value.transcript_id != self.transcript_id
+                || !std::ptr::eq(value.inspection.as_ptr(), Arc::as_ptr(&self.inspection))
+            {
+                return Err(TranscriptError::DifferentTranscripts);
+            }
+            sources.push(value.origin_id.ok_or(TranscriptError::InspectionUnavailable)?);
+        }
+        let mut origins = self.inspection.lock()
+            .map_err(|_| TranscriptError::InspectionStatePoisoned)?;
+        let origin = ValueOrigin::from_operation(OriginOperation::Collection(sources.into()), &origins)?;
+        let value = values.into_iter().map(|value| value.value).collect();
+        let origin_id = origins.push(origin);
+        Ok(TaggedValue {
+            value,
+            transcript_id: self.transcript_id,
+            origin_id: Some(origin_id),
+            inspection: Arc::downgrade(&self.inspection)
+        })
+    }
+
     #[inline(always)]
     fn track_input<T>(
         &self,
@@ -2029,6 +2340,19 @@ impl<B> TranscriptInspector<B> {
         })
     }
 
+    /// preserve the computation when sending a message without changing its category
+    /// the native backend observes the value once after registration preflight
+    pub fn add_computed_message<T>(
+        &mut self,
+        name: &str,
+        message: TaggedValue<T>
+    ) -> Result<TaggedValue<T>, TranscriptError>
+    where
+        B: TranscriptInput<T, Value = T>
+    {
+        self.add_computed(name, message, ObjectCategory::Message)
+    }
+
     /// preserve the computed origin when registering a prover response
     /// arithmetic has already applied the heuristic to every recorded interaction
     /// registration preserves the source provenance and does not invent new dependencies
@@ -2040,7 +2364,19 @@ impl<B> TranscriptInspector<B> {
     where
         B: TranscriptInput<T, Value = T>
     {
-        if self.inspections_enabled() && response.transcript_id != self.transcript_id {
+        self.add_computed(name, response, ObjectCategory::Response)
+    }
+
+    fn add_computed<T>(
+        &mut self,
+        name: &str,
+        value: TaggedValue<T>,
+        category: ObjectCategory
+    ) -> Result<TaggedValue<T>, TranscriptError>
+    where
+        B: TranscriptInput<T, Value = T>
+    {
+        if self.inspections_enabled() && value.transcript_id != self.transcript_id {
             return Err(TranscriptError::DifferentTranscripts);
         }
         if self.elements.contains_key(name) {
@@ -2049,15 +2385,15 @@ impl<B> TranscriptInspector<B> {
                 name,
             )));
         }
-        self.validate_element(name, ObjectCategory::Response)?;
+        self.validate_element(name, category)?;
         if !self.inspections_enabled() {
-            self.backend.observe(name, &response.value);
+            self.backend.observe(name, &value.value);
             return self.register_with_origin(
-                name, "prover", ObjectCategory::Response, response.value, None, None
+                name, "prover", category, value.value, None, None
             );
         }
-        let source = response.origin_id.ok_or(TranscriptError::InspectionUnavailable)?;
-        if !std::ptr::eq(response.inspection.as_ptr(), Arc::as_ptr(&self.inspection)) {
+        let source = value.origin_id.ok_or(TranscriptError::InspectionUnavailable)?;
+        if !std::ptr::eq(value.inspection.as_ptr(), Arc::as_ptr(&self.inspection)) {
             return Err(TranscriptError::DifferentTranscripts);
         }
         let inspection = Arc::clone(&self.inspection);
@@ -2066,9 +2402,9 @@ impl<B> TranscriptInspector<B> {
         if source >= origins.len() {
             return Err(TranscriptError::InspectionUnavailable);
         }
-        self.backend.observe(name, &response.value);
+        self.backend.observe(name, &value.value);
         self.register_with_origin(
-            name, "prover", ObjectCategory::Response, response.value,
+            name, "prover", category, value.value,
             Some(source), Some(&mut origins)
         )
     }
@@ -2090,6 +2426,7 @@ impl<B> TranscriptInspector<B> {
 
     /// optionally inspect registered operands without performing an arithmetic operation
     /// arithmetic applies the same round-provenance heuristic automatically
+    /// warning policy retains an explicit finding with no arithmetic operation id
     pub fn check_cross_round_interaction(
         &self, object1: &str, object2: &str
     ) -> Result<(), TranscriptError> {
@@ -2100,13 +2437,20 @@ impl<B> TranscriptInspector<B> {
             TranscriptError::UnknownElement(object1.into()))?;
         let info2 = self.elements.get(object2).ok_or_else(||
             TranscriptError::UnknownElement(object2.into()))?;
-        let origins = self.inspection.lock()
+        let mut origins = self.inspection.lock()
             .map_err(|_| TranscriptError::InspectionStatePoisoned)?;
         let origin1 = info1.origin_id.ok_or(TranscriptError::InspectionUnavailable)?;
         let origin2 = info2.origin_id.ok_or(TranscriptError::InspectionUnavailable)?;
         let left = origins.get(origin1).ok_or(TranscriptError::InspectionUnavailable)?;
         let right = origins.get(origin2).ok_or(TranscriptError::InspectionUnavailable)?;
-        origins.check_interaction(left, right, origin1, origin2)
+        if origins.cross_round_policy == CrossRoundPolicy::Warning
+            && OriginJournal::suspicious_interaction(left, right, left.latest_challenge.max(right.latest_challenge))
+        {
+            origins.warnings.push(WarningRecord { operation_id: None, left: origin1, right: origin2 });
+            Ok(())
+        } else {
+            origins.check_interaction(left, right, origin1, origin2)
+        }
     }
 
 }
@@ -2186,6 +2530,14 @@ mod owned_operations_tests;
 #[cfg(test)]
 #[path = "tests/support/origin_labels.rs"]
 mod origin_labels_tests;
+
+#[cfg(test)]
+#[path = "tests/support/native_input.rs"]
+mod native_input_tests;
+
+#[cfg(test)]
+#[path = "tests/support/collection.rs"]
+mod collection_tests;
 
 
 #[cfg(test)]
@@ -2569,6 +2921,176 @@ mod tests {
         let origin = &origins[response.origin_id.unwrap()];
         assert_eq!(origin.submitted_rounds.as_deref(), Some([0].as_slice()));
         assert_eq!(origin.latest_challenge, Some(0));
+    }
+
+    #[derive(Default, Debug, PartialEq, Eq)]
+    struct ComputedMessageBackend {
+        bytes: Vec<u8>,
+        observed: usize,
+        sampled: usize,
+    }
+
+    impl TranscriptInput<i64> for ComputedMessageBackend {
+        type Value = i64;
+
+        fn into_value(value: i64) -> i64 { value }
+
+        fn observe(&mut self, _: &str, value: &i64) {
+            self.observed += 1;
+            self.bytes.extend_from_slice(&value.to_le_bytes());
+        }
+    }
+
+    impl ChallengeSource<i64> for ComputedMessageBackend {
+        type Parameters = ();
+
+        fn sample(&mut self, _: &str, _: &()) -> i64 {
+            self.sampled += 1;
+            let value = self.bytes.iter().map(|byte| i64::from(*byte)).sum::<i64>() + 7;
+            self.bytes.extend_from_slice(&value.to_le_bytes());
+            value
+        }
+    }
+
+    fn computed_message_transcript(mode: InspectionMode) -> TranscriptInspector<ComputedMessageBackend> {
+        TranscriptInspector::with_backend_and_mode(ComputedMessageBackend::default(), mode)
+            .require_generator(false)
+    }
+
+    #[test]
+    fn computed_message_preserves_source_and_category() {
+        let mut transcript = computed_message_transcript(InspectionMode::Full);
+        let message = transcript.add_message("m", 3i64).unwrap();
+        let alpha = transcript.sample_challenge::<i64>("alpha", &["m"], &()).unwrap();
+        let computed = (message * alpha).unwrap();
+        let source_id = computed.origin_id.unwrap();
+        let source = transcript.inspection.lock().unwrap()[source_id].clone();
+        let index = transcript.index;
+        let round = transcript.round;
+        let before = transcript.inspection.lock().unwrap().len();
+        let registered = transcript.add_computed_message("evaluation", computed).unwrap();
+
+        assert_eq!(*registered.value(), 30);
+        assert_eq!(transcript.backend.observed, 2);
+        assert_eq!(transcript.backend.sampled, 1);
+        assert_eq!(transcript.round, round);
+        assert_eq!(transcript.index, index + 1);
+        let element = &transcript.elements["evaluation"];
+        assert_eq!(element.category, ObjectCategory::Message);
+        assert_eq!(element.subject, "prover");
+        assert_eq!(element.round, round);
+        assert_eq!(element.origin_id, registered.origin_id);
+        let journal = transcript.inspection.lock().unwrap();
+        assert_eq!(journal.len(), before + 1);
+        let origin = &journal[registered.origin_id.unwrap()];
+        assert_eq!(origin.operation, OriginOperation::Registered {
+            element_index: index, source: Some(source_id)
+        });
+        assert_eq!(origin.submitted_rounds, source.submitted_rounds);
+        assert_eq!(origin.latest_challenge, source.latest_challenge);
+        assert_eq!(origin.required_challenge_round, source.required_challenge_round);
+        assert_eq!(journal[source_id], source);
+        assert_eq!(&*journal.labels[index], "evaluation");
+    }
+
+    #[test]
+    fn computed_message_keeps_native_bytes_and_challenge() {
+        let mut native = ComputedMessageBackend::default();
+        native.observe("m", &3);
+        let alpha = native.sample("alpha", &());
+        native.observe("evaluation", &(3 * alpha));
+        let expected = native.sample("beta", &());
+        for mode in [InspectionMode::Full, InspectionMode::Disabled] {
+            let mut transcript = computed_message_transcript(mode);
+            let message = transcript.add_message("m", 3i64).unwrap();
+            let alpha = transcript.sample_challenge::<i64>("alpha", &["m"], &()).unwrap();
+            let computed = (message * alpha).unwrap();
+            let registered = transcript.add_computed_message("evaluation", computed).unwrap();
+            let beta = transcript.sample_challenge::<i64>("beta", &["m", "evaluation"], &()).unwrap();
+            assert_eq!(*beta.value(), expected);
+            assert_eq!(transcript.backend, native);
+            assert_eq!(transcript.elements["evaluation"].category, ObjectCategory::Message);
+            if mode == InspectionMode::Disabled {
+                assert!(registered.origin_id.is_none());
+                assert!(transcript.inspection.lock().unwrap().is_empty());
+            }
+        }
+    }
+
+    #[test]
+    fn computed_message_preflight_does_not_observe_or_register() {
+        for case in ["foreign", "missing", "foreign_owner", "out_of_range", "duplicate", "empty"] {
+            let mut transcript = computed_message_transcript(InspectionMode::Full);
+            transcript.add_message("taken", 3i64).unwrap();
+            let other = computed_message_transcript(InspectionMode::Full);
+            let mut value = if matches!(case, "foreign" | "foreign_owner") {
+                other.track_local_value(5i64).unwrap()
+            } else {
+                transcript.track_local_value(5i64).unwrap()
+            };
+            let name = match case {
+                "duplicate" => "taken",
+                "empty" => "",
+                _ => "evaluation",
+            };
+            match case {
+                "missing" => value.origin_id = None,
+                "foreign_owner" => value.transcript_id = transcript.transcript_id,
+                "out_of_range" => value.origin_id = Some(usize::MAX),
+                _ => {}
+            }
+            let journal = transcript.inspection.lock().unwrap().clone();
+            let bytes = transcript.backend.bytes.clone();
+            let state = (transcript.backend.observed, transcript.backend.sampled,
+                transcript.index, transcript.round, transcript.elements.len());
+            let error = transcript.add_computed_message(name, value).unwrap_err();
+            assert!(match case {
+                "foreign" | "foreign_owner" => matches!(error, TranscriptError::DifferentTranscripts),
+                "missing" | "out_of_range" => matches!(error, TranscriptError::InspectionUnavailable),
+                "duplicate" => matches!(error, TranscriptError::TypeError(_)),
+                "empty" => matches!(error, TranscriptError::EmptyElementLabel),
+                _ => unreachable!(),
+            }, "{case}: {error:?}");
+            assert_eq!(transcript.backend.bytes, bytes);
+            assert_eq!((transcript.backend.observed, transcript.backend.sampled,
+                transcript.index, transcript.round, transcript.elements.len()), state);
+            assert_eq!(*transcript.inspection.lock().unwrap(), journal);
+        }
+    }
+
+    #[test]
+    fn computed_message_disabled_still_validates_labels() {
+        let mut transcript = computed_message_transcript(InspectionMode::Disabled);
+        let value = transcript.track_local_value(5i64).unwrap();
+        transcript.add_computed_message("evaluation", value.clone()).unwrap();
+        let before = transcript.backend.bytes.clone();
+        assert!(matches!(transcript.add_computed_message("evaluation", value.clone()), Err(TranscriptError::TypeError(_))));
+        assert!(matches!(transcript.add_computed_message("", value), Err(TranscriptError::EmptyElementLabel)));
+        assert_eq!(transcript.backend.observed, 1);
+        assert_eq!(transcript.backend.bytes, before);
+        assert_eq!(transcript.elements.len(), 1);
+        assert!(transcript.inspection.lock().unwrap().is_empty());
+    }
+
+    #[test]
+    fn computed_message_checks_poison_before_observe() {
+        use std::panic::{AssertUnwindSafe, catch_unwind};
+
+        let mut transcript = computed_message_transcript(InspectionMode::Full);
+        let value = transcript.track_local_value(5i64).unwrap();
+        let inspection = Arc::clone(&transcript.inspection);
+        let before = inspection.lock().unwrap().clone();
+        assert!(catch_unwind(AssertUnwindSafe(|| {
+            let _guard = inspection.lock().unwrap();
+            panic!("poison fixture");
+        })).is_err());
+        assert!(matches!(transcript.add_computed_message("evaluation", value),
+            Err(TranscriptError::InspectionStatePoisoned)));
+        assert_eq!(transcript.backend.observed, 0);
+        assert!(transcript.backend.bytes.is_empty());
+        assert!(transcript.elements.is_empty());
+        assert_eq!(transcript.index, 0);
+        assert_eq!(*inspection.lock().unwrap_err().into_inner(), before);
     }
 
     #[test]

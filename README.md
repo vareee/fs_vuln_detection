@@ -1,5 +1,6 @@
 ## About
 
+
 This project is aimed to create mechanism which can be used to find vulnerabilities in Fiat-Shamir transfromation implementations.
 
 Main mechanism is being realised on Rust. 
@@ -128,12 +129,14 @@ encoding compatibility is described in [Scalar value encoding](#scalar-value-enc
 
 For another protocol, pass its initialized implementation to
 `with_backend(backend)` or `with_backend_and_mode(backend, mode)`. The backend
-implements two traits:
+implements the traits required by its operations:
 
 - `TranscriptInput<T>` converts an input to its stored value and includes that
   value using the actual protocol operation in `observe`
 - `ChallengeSource<T>` obtains a native challenge in `sample`; its associated
   `Parameters` describes the request, for example `()` or a bit count
+- `TranscriptReader<T>` reads and includes a native message, returning its exact
+  value or native error without a second `observe`
 
 The existing `add_*` methods validate and include values through that backend.
 Constants remain excluded. `sample_challenge::<T>(label, used_names, &parameters)`
@@ -291,9 +294,9 @@ origins. This adds neither an arithmetic wrapper nor a separate dependency graph
 Backend implementations and native value semantics are trusted integration
 code. In particular, interior mutation, an incorrect `observe`, or operations
 performed directly on raw values can bypass observation. Returned validation
-errors occur before backend calls. Backend operations are infallible at this
-interface; after a backend panic, discard the inspector rather than assuming
-rollback. Arithmetic conversion closures run outside the journal lock, so a
+errors occur before backend calls. `TranscriptInput` and `ChallengeSource` are
+infallible interfaces; `TranscriptReader` preserves native `Result` errors.
+After a backend panic, discard the inspector rather than assuming rollback. Arithmetic conversion closures run outside the journal lock, so a
 panic there does not poison the journal. The default scalar hash batch retains
 its previous state if the hash implementation panics.
 
@@ -301,6 +304,81 @@ The executable fixtures in [`tests/native_backend.rs`](tests/native_backend.rs)
 compare direct execution with inspected execution over native base/extension
 values and bit challenges. They do not constitute Plonky3 integration or a
 cryptographic challenger implementation.
+
+## Native initialization and received inputs
+
+When the native constructor already binds a public instance, `initialize` records
+that context without adding another domain separator or observing it again:
+
+```rust
+let (mut transcript, instance) = TranscriptInspector::with_backend_and_mode((), mode)
+    .require_generator(false)
+    .initialize("instance", instance, |instance| native_initialize(instance))?;
+let commitment = transcript.read_commitment::<NativeCommitment>("w1")?;
+```
+
+This is an integration sketch: `native_initialize` is the actual protocol
+constructor and `NativeCommitment` is its input type. The callback receives the
+exact context that it must bind and returns `Result<B, E>`. Successful
+initialization returns the configured inspector and `TaggedValue<T>` for that
+context as a Message. The native backend contract is trusted, like `observe`;
+the inspector does not prove that an arbitrary callback bound the supplied bytes.
+
+Configure the mode and generator requirement **before** `initialize`. The default
+still requires a generator; `false` is appropriate only when the native protocol
+specification does not require that input. First-message and completeness checks
+remain enabled in Full. Initialization checks the label and an empty inspection
+history before invoking the constructor once. It rejects reinitialization of a
+parked inspector and, in Full, prior unregistered arithmetic history too.
+`with_backend` and `map_backend` retain their existing behavior.
+
+`TranscriptReader<T>::read(label)` performs the native read, decoding and transcript
+update. `read_message`, `read_commitment` and `read_response` validate registration
+before calling it and register the successful result without `into_value` or
+`observe`. A reader need not implement `TranscriptInput`. The received-response
+role matches `add_received_response`; it does not invent the prover's calculation
+history. Locally computed responses still use `add_response`.
+
+Both initialization and reading return `NativeTranscriptError<E>` with separate
+`Inspection(TranscriptError)` and `Native(E)` variants. Native errors keep their
+original type and payload; where `E: Error + 'static`, `source()` exposes that
+cause. No `Clone`, `Display` or `Error` bound is required merely to use the API.
+
+A native read error creates no element, occupies no label and advances no inspector
+round. The native parser may already have consumed bytes: its state is not rolled
+back, and continuing is valid only when the native API supports it. Initialization
+consumes its builder on failure. In Full, these callbacks execute while the journal
+lock is held; they must not re-enter the same inspector **or its TaggedValue
+arithmetic**. A callback panic can poison the journal and does not undo native side
+effects. Disabled preserves the same native operations and errors without adding
+origins; ordinary label validation still applies.
+
+The independent fixtures in [tests/native_input.rs](tests/native_input.rs) compare
+native state, operation order and challenges against direct execution. Private
+journal tests cover error atomicity and panic/poisoned-lock handling. These tests
+validate the general API.
+
+## Computed messages and structural collections
+
+`TranscriptInspector::add_computed_message(label, value)` registers an existing
+`TaggedValue<T>` as a Message while preserving its computation origin. The native
+backend observes its payload once after registration preflight. `add_response`
+continues to register the same kind of computed origin as a Response. Neither
+method invents dependencies or repeats the arithmetic that produced the value.
+
+`TranscriptInspector::collect_values(Vec<TaggedValue<T>>)` creates a
+`TaggedValue<Vec<T>>` for a native batch observation. Packing is structural: it
+retains ordered element sources without applying the arithmetic round predicate
+or absorbing the values. Full still rejects foreign owners and invalid origins
+before appending a collection. Disabled moves the current values without
+recording or validating provenance.
+
+`TaggedValue<Vec<T>>::get(index)` recovers the selected source from a structural
+collection and its computed registrations. It does not borrow a neighbouring
+element's challenge. Independently tagged or arbitrarily transformed vectors
+retain aggregate provenance; the mechanism cannot reconstruct per-element
+history lost before the input boundary. Subsequent arithmetic still uses the
+ordinary cross-round predicate.
 
 ## Protocol domain separation
 
@@ -356,7 +434,7 @@ let unchecked = TranscriptInspector::with_mode(
 
 `Full` enables Fiat-Shamir and cross-transcript checks, records arithmetic
 origins, and applies a cross-round provenance heuristic immediately during
-arithmetic. A suspicious pattern stops the operation, but is not by itself a
+arithmetic. By default a suspicious pattern stops the operation, but is not by itself a
 demonstration of a cryptographic vulnerability.
 `Disabled` preserves transcript construction and challenge generation but skips
 inspection checks. For an operation sequence accepted in both modes, arithmetic
@@ -367,9 +445,45 @@ Structural validation remains enabled in both modes when it is required to
 perform an operation safely. Examples include an empty or duplicate element
 label, an empty challenge batch and an order less than two.
 
-A separate diagnostic mode is intentionally not included. `Full` returns
-`TranscriptError` values on the first failed check; accumulating and reporting
-multiple findings remains a separate policy decision.
+Cross-round findings can instead be retained as warnings without disabling
+`Full` inspection:
+
+```rust
+use fs_vuln_detection::{CrossRoundPolicy, TranscriptInspector};
+
+let transcript = TranscriptInspector::new(b"application/protocol/v1/group")
+    .with_cross_round_policy(CrossRoundPolicy::Warning);
+```
+
+`CrossRoundPolicy::Error` is the default. Configure the policy before registering
+values or creating local origins; changing it after inspection starts panics.
+The policy survives moves, native initialization and `map_backend` because it
+belongs to the same inspector-owned journal.
+
+`Warning` changes only the handling of `SuspiciousCrossRoundInteraction`.
+The same predicate still runs, all original dependencies are retained, and
+successful arithmetic returns its ordinary result. Missing required inputs,
+cross-transcript mixing, invalid operations and other errors remain errors.
+No tags are reassigned and no verifier equations are interpreted.
+
+`warnings()` returns a copy of the retained `CrossRoundWarning` values without
+clearing them or changing the operation history. The method returns `Result`
+to report a poisoned journal. Warnings are stored
+as compact references and formatted when read, not printed automatically.
+Each finding identifies the original operands and the completed operation via
+`operation_id: Some(id)`. An explicit `check_cross_round_interaction` in warning
+policy returns `Ok(())` and records a finding with `operation_id: None`, since
+that check performs no arithmetic. Unknown operands still cause an error.
+Failed arithmetic does not append an origin or warning. Multiple suspicious
+pairs in a compound operation produce separate findings for that operation.
+Findings are retained for the lifetime of the inspector; there is no silent cap.
+
+`Disabled` does not record warnings or arithmetic origins, regardless of this
+policy. Switching between error and warning policy changes no native transcript
+bytes, challenges or accepted arithmetic results. Warning policy permits the
+protocol to continue through a heuristic finding; it does not establish that
+the operation is cryptographically safe. Native protocol verification remains
+in place.
 
 ## Automatic computation origins and cross-round checks
 
@@ -410,7 +524,7 @@ transcript.add_response("response", response)?;
 
 The `+`, `-`, `*` and `modulo` operations check their operands before appending a
 journal record. A suspicious interaction returns
-`TranscriptError::SuspiciousCrossRoundInteraction`, even if its result would
+`TranscriptError::SuspiciousCrossRoundInteraction` under the default error policy, even if its result would
 never be registered with `add_response`. This replaces the earlier
 `UnsafeCrossRoundInteraction` diagnostic and its exact-round multiplication rule.
 Failed operations do not modify the journal, transcript bytes or round counter.
@@ -580,9 +694,11 @@ ordinary binary check. This also applies when the challenge provenance is in
 `sub_mul`'s final multiplier, such as a query-derived inverse denominator.
 A challenge generated elsewhere but absent from these operands
 cannot satisfy the check. Missing or stale challenge provenance still causes
-`SuspiciousCrossRoundInteraction`.
+`SuspiciousCrossRoundInteraction` under the default error policy, or a retained
+finding under warning policy.
 
-The checks run before numerical execution. On success, one journal record holds
+In error policy the heuristic rejects before numerical execution; warning policy
+records its findings only after successful arithmetic. On success, one journal record holds
 the operation kind and three ordered source IDs; it unions submitted-round sets
 and preserves the maximum observed challenge and required challenge boundary.
 No intermediate result is recorded. Returned validation or arithmetic errors

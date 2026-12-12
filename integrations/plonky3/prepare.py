@@ -68,7 +68,7 @@ def main():
         for patch in patches:
             git(scratch, 'apply', '--whitespace=nowarn', str(patch))
         original = 'fs_vuln_detection = { path = "../../nir", optional = true }'
-        manifests = ['challenger/Cargo.toml', 'fri/Cargo.toml', 'uni-stark/Cargo.toml']
+        manifests = ['challenger/Cargo.toml', 'dft/Cargo.toml', 'fri/Cargo.toml', 'uni-stark/Cargo.toml']
         for manifest in manifests:
             if (scratch / manifest).read_text().count(original) != 1:
                 parser.error(f'unexpected mechanism dependency in {manifest}')

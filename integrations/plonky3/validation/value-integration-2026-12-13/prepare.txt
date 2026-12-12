@@ -1,0 +1,3 @@
+applied 23 patches to /home/vare/Documents/ChatGPT/Fiat-Shamir/integration-repair-2026-12-13/reproduce-plonky3
+configured the mechanism dependency at /home/vare/Documents/ChatGPT/Fiat-Shamir/integration-repair-2026-12-13/reproduce-package
+local working-tree changes only; no commits, remote changes or network operations

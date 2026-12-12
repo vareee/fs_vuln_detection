@@ -1,0 +1,270 @@
+{
+  "source_frozen": true,
+  "workspace": "/home/vare/Documents/ChatGPT/Fiat-Shamir/integration-repair-2026-12-13/plonky3",
+  "changed_files": [
+    {
+      "path": "Cargo.lock",
+      "sha256": "4c148f0307ec5d298a549b359a76107c1552cdf0b9b0a05156cd500cf98a4be7",
+      "before_sha256": "b6a7ee9eb08f2dc99e916de626efceba268adaccd53754c7b33132ff99317cb7"
+    },
+    {
+      "path": "challenger/Cargo.toml",
+      "sha256": "15ad8c188692125b816f6d97bde07225917a13adaa0971c1d6b7320affd0115a",
+      "before_sha256": "44a96035549b5fa14907124921273c5bdc33c541e506a47cd606864820115fdd"
+    },
+    {
+      "path": "circle/src/pcs.rs",
+      "sha256": "5f7f17a018bff80e08a8fb7bc56a4a1f420642441633ab776d134c860c57f709",
+      "before_sha256": "eb0d01f987b87cfbccc187cb816547fe38316241754a53f5aeef92bebb1c89a3"
+    },
+    {
+      "path": "commit/README.md",
+      "sha256": "45c5b4e5a8a2a56620041f0dc961bb1a8689760ee6a53146032981be56193479",
+      "before_sha256": "ae3a5830014c95e33fc0b7f56dacb38916a8b9caf995124323afe89f110b59f0"
+    },
+    {
+      "path": "commit/src/pcs/univariate.rs",
+      "sha256": "fc4be87146b4600344dbf803fc14bf05bf1d056a951fa4eb6c7a8092d03d6a49",
+      "before_sha256": "49c2055add410e09f901a3c6066eb5059577053a650f985be08de81d16ba74d5"
+    },
+    {
+      "path": "commit/src/testing/pcs.rs",
+      "sha256": "9c652ee5ccdaa5f82edaefde00c12f14be5186a1903a44ae6f6ab4ad4357a5c8",
+      "before_sha256": "c75436ebb7b1d8bc01aba27aabf3340874291b1017cc470f1a4a9e007822999a"
+    },
+    {
+      "path": "commit/src/testing.rs",
+      "sha256": "1f0642d7fcd23d00c959d5955519c6bba0ee6894dd688bd89b8e821594ef86ea",
+      "before_sha256": "b76b539b2330563262866d7340961a041ddddb5e555b6b0061b0d5d4900bdd6a"
+    },
+    {
+      "path": "commit/tests/core_pcs.rs",
+      "sha256": "c5fdc7e7882747d864d18d520bad6a8894dd401b241918d0cb24dec264c9ee3b",
+      "before_sha256": "76a47c300212064f13943296ea162a7eaa210f9fd5ec8829d834e100d08f9905"
+    },
+    {
+      "path": "dft/Cargo.toml",
+      "sha256": "cecbd76bbd7c2c49f93675fb6d59b5b3b397625fe16621d864ab01d565ea5504",
+      "before_sha256": "0e7ec0c1240f6702383bfee6859f8a4d767ff5a525ca4ca1124fa829c7024c6b"
+    },
+    {
+      "path": "dft/README.md",
+      "sha256": "98a884666864a7bb7ec7cf9fd3450c26d380a5136b1a88c02efb74cbd4eb246d",
+      "before_sha256": "a8c9e69189de0057cc4720b811ceeee63d6baf0755bb0d8ad1fd3ea10b1eed08"
+    },
+    {
+      "path": "dft/src/fallible.rs",
+      "sha256": "c7ac7a0c3270fdad0171c171540b4881cdfa99fa45b20990853f2c3c1b778403",
+      "before_sha256": null
+    },
+    {
+      "path": "dft/src/lib.rs",
+      "sha256": "369f0c6965c2001ec90617dcfe81a3c81765a3d643a6f24cee7d86ecd0b58585",
+      "before_sha256": "3c9eadd589c3478d191e8d70f6c05cb3a9f8252c7789241a35801c621bc64fd7"
+    },
+    {
+      "path": "examples/examples/pcs_comparison.rs",
+      "sha256": "3c044f20851337a0dcdf7b1df76141c31798df673a9b8ac1d253413e24e16155",
+      "before_sha256": "cd9e35843dad30ebdb95f62dbcaa2774830ee1d286b57d88b3657a879593ec32"
+    },
+    {
+      "path": "fri/Cargo.toml",
+      "sha256": "9ad64274c0d38dc1cf811dc7275652e57001001b1ea871c30ebf5b8c4d621130",
+      "before_sha256": "c87344e633597c1166e09b0e6288fdf5f08b8de2857cf24f3fc4861f7899f25f"
+    },
+    {
+      "path": "fri/src/hiding_pcs.rs",
+      "sha256": "49bf7a6a4be8ede826c3173d80df5f75158932e974eddc77a2d2e01def3941c1",
+      "before_sha256": "c867e57b4f5b6a56047e9c7889be236d324d31005935fffba77430cbf261164b"
+    },
+    {
+      "path": "fri/src/pcs_transcript.rs",
+      "sha256": "b1298a02c6c15ce57d018ccef799da5bc635636af8957b78c92abc350f2f816d",
+      "before_sha256": "a46e1679dd3fc8b40025de49d6345a1caf89a70bf9ccf062e1cbbb96babcfee1"
+    },
+    {
+      "path": "fri/src/prover.rs",
+      "sha256": "8e62fdfb4dcc0d8fc4471411f056f48fdc5e1295ead5a75c4dab89fc9662aa1d",
+      "before_sha256": "509a5037c965822bd14303eeacd494f3d2c5804a36e01d348f37fef833a17cd6"
+    },
+    {
+      "path": "fri/src/transcript.rs",
+      "sha256": "0b9f9a6b5f7dcb1199c56c1c67f43cd56834b46f189a5a4001f8ef896805eca1",
+      "before_sha256": "b040fa9f1e4b45b6ad57ac4f981da4727f2c9ebd1881eb9e2941e107706122cd"
+    },
+    {
+      "path": "fri/src/two_adic_pcs.rs",
+      "sha256": "c9a19c25f0a6fb55c15680008d2c0f2a01323e5dad838cb0dd0e4d817d98bad5",
+      "before_sha256": "bed0f3075e69ec95ca7cd2cf218d093c99c6dff6190cc699b972981baa544cad"
+    },
+    {
+      "path": "fri/src/verifier.rs",
+      "sha256": "3ee3a2ec4b3d94d574958d5f72bd0f96290b13f95de707fddefee048b4e521f6",
+      "before_sha256": "108e87245bca9f4570b6011ba3b130af23733d836fcfd8d04a69f4be56468d20"
+    },
+    {
+      "path": "fri/tests/mixed_height_inspection.rs",
+      "sha256": "5f023e44be01f65ee9b54073c6cfa623ee48cc40dcf3c926227ad1e533059499",
+      "before_sha256": "4145e3dc19ed74bba4bf61cc8b2428bada1c7d7e517238851fd80800540ba07a"
+    },
+    {
+      "path": "fri/tests/pcs_metadata.rs",
+      "sha256": "320ee43b1c56064f800873d5c9eeff62cd06b463c43de9b56b7d9bca5704c662",
+      "before_sha256": "92d547150f9bcf99388cb75e2a3c4ebdee0c38857e252de9df1906e61f831194"
+    },
+    {
+      "path": "stir/benches/stir_pcs.rs",
+      "sha256": "bdefa8cf8dcb843e0168484eaede8890e82a6d0dcc81afef7433ff52d560c830",
+      "before_sha256": "3f33dd8fe5cce790d51b266fcb662c77e865cb3161ac037bfcd287fbf7cce1fe"
+    },
+    {
+      "path": "stir/src/pcs/open.rs",
+      "sha256": "26871692b5f7698578b0563e9e8f90d346678a630852033c1052d7195dfed66a",
+      "before_sha256": "c5b95dbc3e31f7468bf352693c6403140455923b95f7d2eec85ec9dfbfae374d"
+    },
+    {
+      "path": "stir/src/pcs/tests.rs",
+      "sha256": "ce2a1892f015747ada9204b3da592b752d24f3dcda2d033534092528b78490f9",
+      "before_sha256": "72153514cd2ca4bc70bcf6d26f0402ea2a2040dd6cfcca5bae43dbff18c56afa"
+    },
+    {
+      "path": "stir/src/pcs/verify.rs",
+      "sha256": "8b43e3b1fe1d231c7bd2f143689f1f2a8a1f29ffcc9feb568610b586fbf4694e",
+      "before_sha256": "cdb8fb239d145a971bc2ec545e74133b1d1b81390839d48277c008746ffb4f75"
+    },
+    {
+      "path": "stir/src/pcs_transcript.rs",
+      "sha256": "a2b2bb6e7e28f24fc16c2369bf8c3c3afd71285c3307d70e8d940778af48deac",
+      "before_sha256": "d78b4b1a7ed8ae9b1b091f39f2118c0fe436d338b497f4ef9a66d426d67d416d"
+    },
+    {
+      "path": "stir/tests/stir.rs",
+      "sha256": "d16a46428ea40a2c1d31b30a165415c4c26c539f866c78ade0b4a7b634ea3c02",
+      "before_sha256": "33a96c05e8492ee3733afb8ba259dc66924b4f52f91b1a4b940c3aed412e8239"
+    },
+    {
+      "path": "uni-stark/Cargo.toml",
+      "sha256": "640f7cfa135a0114ff76b623942bf2c15a3d0fca3c37b5e30988d63d68dc57c2",
+      "before_sha256": "d85357283d8ff1212e32b3b5b7dd3ae7afbdbcb0bed5eaad0bfa6f7f8ff0148c"
+    },
+    {
+      "path": "uni-stark/README.md",
+      "sha256": "30d0b5cbe7cf22bc077994d435f3f793352de0bc402e928da223f2cc6c8182a6",
+      "before_sha256": "18f52057e867d679f2840751e957aae42af661098c3089977dc978e617543f97"
+    },
+    {
+      "path": "uni-stark/src/prover.rs",
+      "sha256": "7e0deaaff12588fb5220a97f36b4b41b1c8a9f29cc441167b8e138f53fbda4c7",
+      "before_sha256": "b63ee4e2333e7121970f243fa3e6de7ddee4ebc4143738867c5e1583f50df288"
+    },
+    {
+      "path": "uni-stark/src/verifier.rs",
+      "sha256": "885284859a3ec206e918e8a90b121bcb2dc5363d42b0123e35619fefacaf22a0",
+      "before_sha256": "f225119a94a53708da16d8363717240b46cb84e4dec25936e02d038cb20a953c"
+    }
+  ],
+  "positive_test_count": 14,
+  "env": {
+    "CARGO_TARGET_DIR": "/home/vare/Documents/ChatGPT/Fiat-Shamir/integration-repair-2026-12-13/build/plonky3",
+    "CARGO_PROFILE_DEV_DEBUG": "0",
+    "CARGO_PROFILE_TEST_DEBUG": "0",
+    "CARGO_INCREMENTAL": "0",
+    "CARGO_BUILD_JOBS": "2"
+  },
+  "commands": [
+    {
+      "command": "cargo test --offline --locked -p p3-dft --features fs-inspection --lib inverse_transform",
+      "log": "dft-test.log",
+      "passed": 2
+    },
+    {
+      "command": "cargo test --offline --locked -p p3-fri --features fs-inspection --test pcs_metadata --test mixed_height_inspection",
+      "log": "pcs-tests.log",
+      "passed": 4
+    },
+    {
+      "command": "cargo test --offline --locked -p p3-uni-stark --features fs-inspection --test fib_air --test preprocessed_next_row inspection_preserves",
+      "log": "positive-full.log",
+      "passed": 7
+    },
+    {
+      "command": "cargo check --offline --locked -p p3-uni-stark -p p3-fri",
+      "log": "native-check.log",
+      "status": 0
+    },
+    {
+      "command": "cargo check --offline --locked -p p3-uni-stark -p p3-fri -p p3-dft --features fs-inspection --tests",
+      "log": "tests-check.log",
+      "status": 0
+    },
+    {
+      "command": "cargo check --offline --locked --workspace --all-targets --features fs-inspection",
+      "log": "workspace-all-targets.log",
+      "status": 101,
+      "reason": "pre-existing p3-sumcheck unit-test error E0107/E0109 at sumcheck/src/jagged/ingest.rs:529"
+    },
+    {
+      "command": "cargo check --offline --locked --workspace --all-targets --exclude p3-sumcheck --features fs-inspection",
+      "log": "workspace-excluding-sumcheck.log",
+      "status": 0
+    },
+    {
+      "command": "cargo check --offline --locked -p p3-commit -p p3-uni-stark -p p3-fri",
+      "log": "native-constructors.log",
+      "status": 0
+    },
+    {
+      "command": "cargo tree --offline --locked --workspace --features fs-inspection -e features -i p3-maybe-rayon",
+      "log": "feature-tree.log",
+      "status": 0,
+      "parallel_feature_enabled": false
+    },
+    {
+      "command": "cargo test --offline --locked -p p3-uni-stark --features fs-inspection,parallel --test fib_air fs_inspection_tests::inspection_preserves_proof_bytes -- --exact",
+      "env": {
+        "RAYON_NUM_THREADS": "4",
+        "FS_INSPECTION_EXPECT_PARALLEL": "1"
+      },
+      "log": "parallel-positive.log",
+      "passed": 1,
+      "parallel_feature_enabled": true,
+      "workers": 4
+    }
+  ],
+  "limits": [
+    "PCS native interpolation, packed row compression, powers and dot products still use coarse map/zip_map kernels",
+    "Native packed FRI and inspected scalar FRI remain separate kernels",
+    "Final IDFT uses shared scalar kernel in every mode; prior performance figures do not describe this revision",
+    "No negative or fault-injection tests executed",
+    "Full workspace all-targets is blocked by the unchanged p3-sumcheck unit-test syntax; all other workspace targets pass with --exclude p3-sumcheck",
+    "Parallel runtime checked on one representative BabyBear Fibonacci full cycle; the broader parallel field/preprocessing matrix and performance measurements were not rerun"
+  ],
+  "baseline_blocker": {
+    "path": "sumcheck/src/jagged/ingest.rs",
+    "line": 529,
+    "sha256": "b84660119be48ebcae46cf1c85076cbe2e78c5ce076de949ad7ce7f51b6c5465",
+    "identical_to_before": true,
+    "error": "ColumnSource::<F>::Bits omits its required lifetime parameter in a unit test; E0107/E0109",
+    "modified": false
+  },
+  "parallel_runtime_scenarios": [
+    {
+      "name": "Fibonacci BabyBear height 32 binary FRI",
+      "test": "fs_inspection_tests::inspection_preserves_proof_bytes",
+      "modes": [
+        "Native",
+        "Full",
+        "Disabled"
+      ],
+      "proofs": 3,
+      "verifications": 9,
+      "workers": 4,
+      "assert_execution": true,
+      "scope": "one representative positive full cycle; no parallel preprocessing or field matrix rerun"
+    }
+  ],
+  "compatibility_followup": "Remaining workspace struct literals use feature-independent constructors of existing OpeningRequest/CommitmentOpening; no new wrapping types or behavior changes",
+  "positive_distinct_test_count": 13,
+  "serial_positive_test_count": 13,
+  "parallel_positive_test_count": 1
+}

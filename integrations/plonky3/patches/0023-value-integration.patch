@@ -1,0 +1,2849 @@
+diff --git a/circle/src/pcs.rs b/circle/src/pcs.rs
+index 2ea6d5a..3b9fc92 100644
+--- a/circle/src/pcs.rs
++++ b/circle/src/pcs.rs
+@@ -317,6 +317,7 @@ where
+                 |OpeningRequest {
+                      prover_data: data,
+                      points: points_for_mats,
++                     ..
+                  }| {
+                     let mats = self.mmcs.get_matrices(data);
+                     assert_eq!(
+@@ -472,6 +473,7 @@ where
+                 OpeningRequest {
+                     prover_data: data,
+                     points: points_for_mats,
++                    ..
+                 },
+                 values,
+             )| {
+@@ -853,6 +855,7 @@ where
+                         CommitmentOpening {
+                             commitment: batch_commit,
+                             matrices: mats,
++                            ..
+                         },
+                     ),
+                 ) in zip_eq(input_openings, &rounds, InputError::InputShapeError)?.enumerate()
+@@ -1330,10 +1333,10 @@ mod tests {
+         let mut chal = Challenger::from_hasher(vec![], byte_hash);
+         let (values, proof) = pcs
+             .open(
+-                vec![OpeningRequest {
+-                    prover_data: &data,
+-                    points: vec![vec![zeta]],
+-                }],
++                vec![OpeningRequest::new(
++                    &data,
++                    vec![vec![zeta]]
++                )],
+                 &mut chal,
+             )
+             .unwrap();
+@@ -1347,10 +1350,10 @@ mod tests {
+             (0..matrix_count).map(|_| (d, RowMajorMatrix::new(vec![Val::ONE; d.size()], 1)));
+         let (_, data) = <TestPcs as Pcs<Challenge, Challenger>>::commit(&pcs, matrices).unwrap();
+         pcs.open(
+-            vec![OpeningRequest {
+-                prover_data: &data,
+-                points: vec![vec![zeta]; point_count],
+-            }],
++            vec![OpeningRequest::new(
++                &data,
++                vec![vec![zeta]; point_count]
++            )],
+             &mut Challenger::from_hasher(vec![], byte_hash),
+         )
+         .unwrap();
+@@ -1489,10 +1492,10 @@ mod tests {
+         let mut chal = Challenger::from_hasher(vec![], byte_hash);
+         let (values, proof) = pcs
+             .open(
+-                vec![OpeningRequest {
+-                    prover_data: &data,
+-                    points: vec![vec![zeta], vec![]],
+-                }],
++                vec![OpeningRequest::new(
++                    &data,
++                    vec![vec![zeta], vec![]]
++                )],
+                 &mut chal,
+             )
+             .unwrap();
+@@ -1687,10 +1690,10 @@ mod tests {
+         let mut chal = Challenger::from_hasher(vec![], byte_hash);
+         let _ = pcs
+             .open(
+-                vec![OpeningRequest {
+-                    prover_data: &data,
+-                    points: vec![vec![zeta]],
+-                }],
++                vec![OpeningRequest::new(
++                    &data,
++                    vec![vec![zeta]]
++                )],
+                 &mut chal,
+             )
+             .unwrap();
+@@ -1756,10 +1759,10 @@ mod tests {
+         let mut chal = Challenger::from_hasher(vec![], byte_hash);
+         let _ = pcs
+             .open(
+-                vec![OpeningRequest {
+-                    prover_data: &data,
+-                    points: vec![vec![zeta]],
+-                }],
++                vec![OpeningRequest::new(
++                    &data,
++                    vec![vec![zeta]]
++                )],
+                 &mut chal,
+             )
+             .unwrap();
+diff --git a/commit/README.md b/commit/README.md
+index b27b525..67d786d 100644
+--- a/commit/README.md
++++ b/commit/README.md
+@@ -37,19 +37,18 @@ calling both sets of methods, and change qualified references to moved members t
+ Opening batches now use named requests and claims:
+ 
+ ```rust,ignore
+-let requests = vec![OpeningRequest {
+-    prover_data: &data,
+-    points: vec![vec![zeta]], // one point vector per committed matrix
+-}];
+-let claims = vec![CommitmentOpening {
++let requests = vec![OpeningRequest::from((&data, vec![vec![zeta]]))];
++let claims = vec![CommitmentOpening::from((
+     commitment,
+-    matrices: vec![MatrixOpening {
+-        domain,
+-        points: vec![PointOpening { point: zeta, values }],
+-    }],
+-}];
++    vec![(domain, vec![(zeta, values)])]
++))];
+ ```
+ 
++`OpeningRequest::new(data, points)` and `CommitmentOpening::new(commitment, matrices)`
++construct the same types with no local inspection binding. These constructors work
++with or without `fs-inspection`, including callers built alongside another crate
++that enables the feature.
++
+ Requests borrow prover data and own their point vectors. Claims own commitments,
+ matrices and column values, as before. All ordering remains significant: requests,
+ matrices, points and columns are used in caller order. The existing
+@@ -67,3 +66,11 @@ place preprocessing at any commitment index.
+ 
+ This is a Rust API change only; commitment/proof serialization, transcript absorption
+ order and evaluation-view ownership remain unchanged. No version bump is included.
++
++When transcript inspection is enabled, the same request and claim types contain
++`TaggedValue` opening points. Use `.with_inspection_commitment(label)` to identify
++the actual commitment already observed by that inspector. Pass these structures
++directly to `open_with_inspection` / `verify_with_inspection`; no second vector of
++raw points or separate origins map is needed. The service label is local metadata,
++not a proof field. `map_points` consumes a structure when a native backend boundary
++requires unwrapped points, retaining commitment and matrix ordering.
+diff --git a/commit/src/pcs/univariate.rs b/commit/src/pcs/univariate.rs
+index ac76820..28a965e 100644
+--- a/commit/src/pcs/univariate.rs
++++ b/commit/src/pcs/univariate.rs
+@@ -13,12 +13,28 @@ use crate::{PeriodicColumns, PeriodicLdeTable, PolynomialSpace};
+ 
+ pub type Val<D> = <D as PolynomialSpace>::Val;
+ 
+-/// explicit commitment labels and opening-point origins in request, matrix and point order
++/// one protocol operand carries its value across native and inspected backend boundaries
++pub trait ProtocolValue<F>: Clone {
++    fn value(&self) -> F;
++
++    #[cfg(feature = "fs-inspection")]
++    fn tagged(&self) -> Option<&p3_challenger::fs::inspection::TaggedValue<F>> { None }
++
++    /// move an existing tagged operand without rebuilding its provenance
++    #[cfg(feature = "fs-inspection")]
++    fn into_tagged(self) -> Result<p3_challenger::fs::inspection::TaggedValue<F>, Self> { Err(self) }
++}
++
++impl<F: Copy> ProtocolValue<F> for F {
++    fn value(&self) -> F { *self }
++}
++
+ #[cfg(feature = "fs-inspection")]
+-pub type PcsInputOrigins<EF> = Vec<(
+-    alloc::string::String,
+-    Vec<Vec<p3_challenger::fs::inspection::TaggedValue<EF>>>
+-)>;
++impl<F: Copy> ProtocolValue<F> for p3_challenger::fs::inspection::TaggedValue<F> {
++    fn value(&self) -> F { *self.value() }
++    fn tagged(&self) -> Option<&Self> { Some(self) }
++    fn into_tagged(self) -> Result<Self, Self> { Ok(self) }
++}
+ 
+ /// failure of an explicitly inspected opening or an unsupported inspection path
+ #[cfg(feature = "fs-inspection")]
+@@ -273,15 +289,15 @@ where
+ 
+     /// open with the caller's ongoing inspection context and preprocessing metadata
+     ///
++    /// points carry their own provenance; no raw copy or separate origins map is supplied
+     /// unsupported implementations reject without falling back to an unchecked path
+     #[cfg(feature = "fs-inspection")]
+     #[allow(clippy::type_complexity)]
+     fn open_with_inspection(
+         &self,
+-        _requests: Vec<OpeningRequest<'_, Self::ProverData, Challenge>>,
++        _requests: Vec<OpeningRequest<'_, Self::ProverData, p3_challenger::fs::inspection::TaggedValue<Challenge>>>,
+         _challenger: &mut Challenger,
+         _preprocessed_commitment: Option<usize>,
+-        _origins: &PcsInputOrigins<Challenge>,
+         _inspection: &mut p3_challenger::fs::inspection::InspectionContext
+     ) -> Result<(OpenedValues<Challenge>, Self::Proof), InspectedPcsError<Self::ProverError>> {
+         Err(InspectedPcsError::Unsupported)
+@@ -289,15 +305,15 @@ where
+ 
+     /// verify with the caller's ongoing inspection context and preprocessing metadata
+     ///
++    /// each claim contains the actual tagged point used by its arithmetic
+     /// unsupported implementations reject without observing or sampling the challenger
+     #[cfg(feature = "fs-inspection")]
+     fn verify_with_inspection(
+         &self,
+-        _claims: Vec<CommitmentOpening<Challenge, Self::Commitment, Self::Domain>>,
++        _claims: Vec<CommitmentOpening<Challenge, Self::Commitment, Self::Domain, p3_challenger::fs::inspection::TaggedValue<Challenge>>>,
+         _proof: &Self::Proof,
+         _challenger: &mut Challenger,
+         _preprocessed_commitment: Option<usize>,
+-        _origins: &PcsInputOrigins<Challenge>,
+         _inspection: &mut p3_challenger::fs::inspection::InspectionContext
+     ) -> Result<(), InspectedPcsError<Self::Error>> {
+         Err(InspectedPcsError::Unsupported)
+@@ -388,24 +404,28 @@ where
+ /// This is the shape [`Pcs::verify`] checks an opening argument against, so it is also what
+ /// any code building that argument produces.
+ #[derive(Clone, Debug)]
+-pub struct CommitmentOpening<Challenge, Commitment, Domain> {
++pub struct CommitmentOpening<Challenge, Commitment, Domain, Point = Challenge> {
+     /// Commitment whose matrices are opened, in commitment order.
+     pub commitment: Commitment,
+     /// Claims for each matrix, in the order supplied to `commit`.
+-    pub matrices: Vec<MatrixOpening<Challenge, Domain>>,
++    pub matrices: Vec<MatrixOpening<Challenge, Domain, Point>>,
++    /// label of the actual commitment registered in the current inspector
++    /// inspection metadata is local and is not part of the proof encoding
++    #[cfg(feature = "fs-inspection")]
++    pub inspection_commitment: Option<alloc::string::String>,
+ }
+ 
+ /// Opening points and claimed column evaluations for one matrix.
+ #[derive(Clone, Debug)]
+-pub struct MatrixOpening<Challenge, Domain> {
++pub struct MatrixOpening<Challenge, Domain, Point = Challenge> {
+     pub domain: Domain,
+-    pub points: Vec<PointOpening<Challenge>>,
++    pub points: Vec<PointOpening<Challenge, Point>>,
+ }
+ 
+ /// Claimed evaluations of every column at one point, in column order.
+ #[derive(Clone, Debug)]
+-pub struct PointOpening<Challenge> {
+-    pub point: Challenge,
++pub struct PointOpening<Challenge, Point = Challenge> {
++    pub point: Point,
+     pub values: Vec<Challenge>,
+ }
+ 
+@@ -417,6 +437,10 @@ pub struct PointOpening<Challenge> {
+ pub struct OpeningRequest<'a, ProverData, Challenge> {
+     pub prover_data: &'a ProverData,
+     pub points: Vec<Vec<Challenge>>,
++    /// label of the actual commitment registered in the current inspector
++    /// inspection metadata is local and is not part of the proof encoding
++    #[cfg(feature = "fs-inspection")]
++    pub inspection_commitment: Option<alloc::string::String>,
+ }
+ 
+ impl<ProverData, Challenge: Clone> Clone for OpeningRequest<'_, ProverData, Challenge> {
+@@ -424,6 +448,8 @@ impl<ProverData, Challenge: Clone> Clone for OpeningRequest<'_, ProverData, Chal
+         Self {
+             prover_data: self.prover_data,
+             points: self.points.clone(),
++            #[cfg(feature = "fs-inspection")]
++            inspection_commitment: self.inspection_commitment.clone(),
+         }
+     }
+ }
+@@ -435,20 +461,22 @@ impl<'a, ProverData, Challenge> From<(&'a ProverData, Vec<Vec<Challenge>>)>
+         Self {
+             prover_data,
+             points,
++            #[cfg(feature = "fs-inspection")]
++            inspection_commitment: None,
+         }
+     }
+ }
+ 
+-impl<Challenge> From<(Challenge, Vec<Challenge>)> for PointOpening<Challenge> {
+-    fn from((point, values): (Challenge, Vec<Challenge>)) -> Self {
++impl<Challenge, Point> From<(Point, Vec<Challenge>)> for PointOpening<Challenge, Point> {
++    fn from((point, values): (Point, Vec<Challenge>)) -> Self {
+         Self { point, values }
+     }
+ }
+ 
+-impl<Challenge, Domain> From<(Domain, Vec<(Challenge, Vec<Challenge>)>)>
+-    for MatrixOpening<Challenge, Domain>
++impl<Challenge, Domain, Point> From<(Domain, Vec<(Point, Vec<Challenge>)>)>
++    for MatrixOpening<Challenge, Domain, Point>
+ {
+-    fn from((domain, points): (Domain, Vec<(Challenge, Vec<Challenge>)>)) -> Self {
++    fn from((domain, points): (Domain, Vec<(Point, Vec<Challenge>)>)) -> Self {
+         Self {
+             domain,
+             points: points.into_iter().map(Into::into).collect(),
+@@ -456,25 +484,94 @@ impl<Challenge, Domain> From<(Domain, Vec<(Challenge, Vec<Challenge>)>)>
+     }
+ }
+ 
+-impl<Challenge, Commitment, Domain>
+-    From<(Commitment, Vec<(Domain, Vec<(Challenge, Vec<Challenge>)>)>)>
+-    for CommitmentOpening<Challenge, Commitment, Domain>
++impl<Challenge, Commitment, Domain, Point>
++    From<(Commitment, Vec<(Domain, Vec<(Point, Vec<Challenge>)>)>)>
++    for CommitmentOpening<Challenge, Commitment, Domain, Point>
+ {
+     fn from(
+-        (commitment, matrices): (Commitment, Vec<(Domain, Vec<(Challenge, Vec<Challenge>)>)>),
++        (commitment, matrices): (Commitment, Vec<(Domain, Vec<(Point, Vec<Challenge>)>)>),
+     ) -> Self {
+         Self {
+             commitment,
+             matrices: matrices.into_iter().map(Into::into).collect(),
++            #[cfg(feature = "fs-inspection")]
++            inspection_commitment: None,
+         }
+     }
+ }
+ 
+ /// Compatibility name for the named verification claim.
+-pub type CommitmentWithOpeningPoints<Challenge, Commitment, Domain> =
+-    CommitmentOpening<Challenge, Commitment, Domain>;
++pub type CommitmentWithOpeningPoints<Challenge, Commitment, Domain, Point = Challenge> =
++    CommitmentOpening<Challenge, Commitment, Domain, Point>;
+ 
+ pub type OpenedValues<F> = Vec<OpenedValuesForRound<F>>;
+ pub type OpenedValuesForRound<F> = Vec<OpenedValuesForMatrix<F>>;
+ pub type OpenedValuesForMatrix<F> = Vec<OpenedValuesForPoint<F>>;
+ pub type OpenedValuesForPoint<F> = Vec<F>;
++
++#[cfg(feature = "fs-inspection")]
++impl<ProverData, Point> OpeningRequest<'_, ProverData, Point> {
++    /// bind this request to a known commitment without a second vector of opening points
++    pub fn with_inspection_commitment(mut self, label: impl Into<alloc::string::String>) -> Self {
++        self.inspection_commitment = Some(label.into());
++        self
++    }
++}
++
++#[cfg(feature = "fs-inspection")]
++impl<Challenge, Commitment, Domain, Point> CommitmentOpening<Challenge, Commitment, Domain, Point> {
++    /// retain the known commitment label alongside the actual tagged points
++    pub fn with_inspection_commitment(mut self, label: impl Into<alloc::string::String>) -> Self {
++        self.inspection_commitment = Some(label.into());
++        self
++    }
++}
++
++impl<'a, ProverData, Point> OpeningRequest<'a, ProverData, Point> {
++    /// create a native or tagged request with no inspection commitment binding
++    pub fn new(prover_data: &'a ProverData, points: Vec<Vec<Point>>) -> Self {
++        Self {
++            prover_data,
++            points,
++            #[cfg(feature = "fs-inspection")]
++            inspection_commitment: None,
++        }
++    }
++
++    /// convert points at the native backend boundary while retaining the request order
++    pub fn map_points<Q>(self, mut convert: impl FnMut(Point) -> Q) -> OpeningRequest<'a, ProverData, Q> {
++        OpeningRequest {
++            prover_data: self.prover_data,
++            points: self.points.into_iter().map(|points| points.into_iter().map(&mut convert).collect()).collect(),
++            #[cfg(feature = "fs-inspection")]
++            inspection_commitment: self.inspection_commitment,
++        }
++    }
++}
++
++impl<Challenge, Commitment, Domain, Point> CommitmentOpening<Challenge, Commitment, Domain, Point> {
++    /// create an opening claim with no inspection commitment binding
++    pub fn new(commitment: Commitment, matrices: Vec<MatrixOpening<Challenge, Domain, Point>>) -> Self {
++        Self {
++            commitment,
++            matrices,
++            #[cfg(feature = "fs-inspection")]
++            inspection_commitment: None,
++        }
++    }
++
++    /// convert points at the native backend boundary while retaining the request order
++    pub fn map_points<Q>(self, mut convert: impl FnMut(Point) -> Q) -> CommitmentOpening<Challenge, Commitment, Domain, Q> {
++        CommitmentOpening {
++            commitment: self.commitment,
++            matrices: self.matrices.into_iter().map(|matrix| MatrixOpening {
++                domain: matrix.domain,
++                points: matrix.points.into_iter().map(|point| PointOpening {
++                    point: convert(point.point), values: point.values,
++                }).collect(),
++            }).collect(),
++            #[cfg(feature = "fs-inspection")]
++            inspection_commitment: self.inspection_commitment,
++        }
++    }
++}
+diff --git a/commit/src/testing/pcs.rs b/commit/src/testing/pcs.rs
+index bf5f74e..82e772c 100644
+--- a/commit/src/testing/pcs.rs
++++ b/commit/src/testing/pcs.rs
+@@ -108,6 +108,8 @@ pub fn assert_pcs_opening_contract<P, Challenge, Challenger>(
+                 .map(|(prover_data, points)| OpeningRequest {
+                     prover_data,
+                     points,
++                    #[cfg(feature = "fs-inspection")]
++                    inspection_commitment: None,
+                 })
+                 .collect(),
+             &mut prover,
+@@ -146,6 +148,8 @@ pub fn assert_pcs_opening_contract<P, Challenge, Challenger>(
+             CommitmentOpening {
+                 commitment,
+                 matrices,
++                #[cfg(feature = "fs-inspection")]
++                inspection_commitment: None,
+             }
+         })
+         .collect();
+diff --git a/commit/src/testing.rs b/commit/src/testing.rs
+index b5df036..2752407 100644
+--- a/commit/src/testing.rs
++++ b/commit/src/testing.rs
+@@ -107,6 +107,7 @@ where
+                     |OpeningRequest {
+                          prover_data: coeffs_for_round,
+                          points: points_for_round,
++                         ..
+                      }| {
+                         // ensure that each matrix corresponds to a set of opening points
+                         debug_assert_eq!(coeffs_for_round.len(), points_for_round.len());
+@@ -139,6 +140,7 @@ where
+         for CommitmentOpening {
+             commitment: comm,
+             matrices: round_opening,
++            ..
+         } in rounds
+         {
+             for (
+diff --git a/commit/tests/core_pcs.rs b/commit/tests/core_pcs.rs
+index a16d1a2..3d10658 100644
+--- a/commit/tests/core_pcs.rs
++++ b/commit/tests/core_pcs.rs
+@@ -103,14 +103,14 @@ fn core_only_pcs_preserves_round_matrix_and_point_order() {
+     let (values, proof) = pcs
+         .open(
+             vec![
+-                OpeningRequest {
+-                    prover_data: &first_data,
+-                    points: vec![vec![y, x], vec![x]],
+-                },
+-                OpeningRequest {
+-                    prover_data: &second_data,
+-                    points: vec![vec![x, y]],
+-                },
++                OpeningRequest::new(
++                    &first_data,
++                    vec![vec![y, x], vec![x]]
++                ),
++                OpeningRequest::new(
++                    &second_data,
++                    vec![vec![x, y]]
++                ),
+             ],
+             &mut (),
+         )
+@@ -130,9 +130,9 @@ fn core_only_pcs_preserves_round_matrix_and_point_order() {
+         values: vec![F::from_u8(value)],
+     };
+     let mut claims = vec![
+-        CommitmentOpening {
+-            commitment: first,
+-            matrices: vec![
++        CommitmentOpening::new(
++            first,
++            vec![
+                 MatrixOpening {
+                     domain,
+                     points: vec![point(y, 21), point(x, 13)],
+@@ -141,15 +141,15 @@ fn core_only_pcs_preserves_round_matrix_and_point_order() {
+                     domain,
+                     points: vec![point(x, 2)],
+                 },
+-            ],
+-        },
+-        CommitmentOpening {
+-            commitment: second,
+-            matrices: vec![MatrixOpening {
++            ]
++        ),
++        CommitmentOpening::new(
++            second,
++            vec![MatrixOpening {
+                 domain,
+                 points: vec![point(x, 31), point(y, 47)],
+-            }],
+-        },
++            }]
++        ),
+     ];
+     assert_eq!(pcs.verify(claims.clone(), &proof, &mut ()), Ok(()));
+     claims[0].matrices.swap(0, 1);
+diff --git a/dft/Cargo.toml b/dft/Cargo.toml
+index e4b9153..ca025e8 100644
+--- a/dft/Cargo.toml
++++ b/dft/Cargo.toml
+@@ -10,9 +10,11 @@ keywords.workspace = true
+ categories.workspace = true
+ 
+ [features]
++fs-inspection = ["dep:fs_vuln_detection"]
+ parallel = ["p3-maybe-rayon/parallel"]
+ 
+ [dependencies]
++fs_vuln_detection = { path = "../../nir", optional = true }
+ p3-field.workspace = true
+ p3-matrix.workspace = true
+ p3-maybe-rayon.workspace = true
+diff --git a/dft/README.md b/dft/README.md
+index ea60d6e..803b043 100644
+--- a/dft/README.md
++++ b/dft/README.md
+@@ -8,5 +8,6 @@ Key items:
+ - `TwoAdicSubgroupDft` — the core trait: (inverse) DFTs and coset LDEs over two-adic subgroups, batched column-wise over matrices
+ - `Radix2Dit`, `Radix2DitParallel`, `Radix2Bowers`, `Radix2DFTSmallBatch` — radix-2 variants with different parallelism and cache trade-offs
+ - `NaiveDft` — a quadratic reference implementation for testing
++- `idft_fallible` / `DftValue` — one scalar radix-two inverse transform for native and fallible tagged arithmetic, used by the final FRI polynomial
+ 
+ Part of [Plonky3](https://github.com/Plonky3/Plonky3), dual-licensed under MIT and Apache 2.0.
+diff --git a/dft/src/fallible.rs b/dft/src/fallible.rs
+new file mode 100644
+index 0000000..70a8ea8
+--- /dev/null
++++ b/dft/src/fallible.rs
+@@ -0,0 +1,105 @@
++//! radix-two inverse DFT over values with fallible arithmetic
++
++use alloc::vec::Vec;
++use core::convert::Infallible;
++use p3_field::Field;
++use p3_util::reverse_slice_index_bits;
++
++/// arithmetic required by one inverse-transform butterfly
++pub trait DftValue<F>: Clone {
++    type Error;
++    fn add(self, rhs: Self) -> Result<Self, Self::Error>;
++    fn sub(self, rhs: Self) -> Result<Self, Self::Error>;
++    fn scale(self, factor: F) -> Result<Self, Self::Error>;
++}
++
++impl<F: Field> DftValue<F> for F {
++    type Error = Infallible;
++    fn add(self, rhs: Self) -> Result<Self, Self::Error> { Ok(self + rhs) }
++    fn sub(self, rhs: Self) -> Result<Self, Self::Error> { Ok(self - rhs) }
++    fn scale(self, factor: F) -> Result<Self, Self::Error> { Ok(self * factor) }
++}
++
++#[cfg(feature = "fs-inspection")]
++impl<F: Field> DftValue<F> for fs_vuln_detection::TaggedValue<F> {
++    type Error = fs_vuln_detection::TranscriptError;
++    fn add(self, rhs: Self) -> Result<Self, Self::Error> { self + rhs }
++    fn sub(self, rhs: Self) -> Result<Self, Self::Error> { self - rhs }
++    fn scale(self, factor: F) -> Result<Self, Self::Error> {
++        // the twiddle is a fixed domain constant, not another protocol operand
++        self.map(|value| *value * factor)
++    }
++}
++
++/// transform evaluations at powers of a fixed root into coefficients
++/// inverse_root and inverse_length are constants of the chosen evaluation domain
++pub fn idft_fallible<F: Field, T: DftValue<F> + Send + Sync>(
++    mut values: Vec<T>,
++    inverse_root: F,
++    inverse_length: F
++) -> Result<Vec<T>, T::Error> {
++    assert!(values.len().is_power_of_two());
++    reverse_slice_index_bits(&mut values);
++    let n = values.len();
++    let mut width = 2;
++    while width <= n {
++        let step = inverse_root.exp_u64((n / width) as u64);
++        for chunk in values.chunks_exact_mut(width) {
++            let (left, right) = chunk.split_at_mut(width / 2);
++            let mut twiddle = F::ONE;
++            for (lo, hi) in left.iter_mut().zip(right) {
++                let a = lo.clone();
++                let b = hi.clone().scale(twiddle)?;
++                *lo = a.clone().add(b.clone())?;
++                *hi = a.sub(b)?;
++                twiddle *= step;
++            }
++        }
++        if width == n { break; }
++        width *= 2;
++    }
++    values.into_iter().map(|value| value.scale(inverse_length)).collect()
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use p3_baby_bear::BabyBear;
++    use p3_field::{PrimeCharacteristicRing, TwoAdicField};
++    use crate::{Radix2DFTSmallBatch, TwoAdicSubgroupDft};
++
++    #[test]
++    fn test_inverse_transform() {
++        for log_n in 0..=8 {
++            let n = 1 << log_n;
++            let values = (0..n).map(|i| BabyBear::from_usize(i * i + 3)).collect::<Vec<_>>();
++            let expected = Radix2DFTSmallBatch::default().idft(values.clone());
++            let actual = idft_fallible(values, BabyBear::two_adic_generator(log_n).inverse(), BabyBear::from_usize(n).inverse()).unwrap();
++            assert_eq!(actual, expected);
++        }
++    }
++
++    #[test]
++    #[cfg(feature = "fs-inspection")]
++    fn test_tagged_inverse_transform() {
++        use fs_vuln_detection::{InspectionMode, TaggedValue, TranscriptInspector};
++
++        for mode in [InspectionMode::Full, InspectionMode::Disabled] {
++            let inspector = TranscriptInspector::with_backend_and_mode((), mode);
++            for log_n in 0..=8 {
++                let n = 1 << log_n;
++                let values = (0..n).map(|i| BabyBear::from_usize(i * i + 3)).collect::<Vec<_>>();
++                let expected = Radix2DFTSmallBatch::default().idft(values.clone());
++                let inputs = values.into_iter().map(|value| inspector.track_local_value(value).unwrap()).collect();
++                let outputs = idft_fallible::<BabyBear, TaggedValue<BabyBear>>(
++                    inputs,
++                    BabyBear::two_adic_generator(log_n).inverse(),
++                    BabyBear::from_usize(n).inverse()
++                ).unwrap();
++                assert_eq!(outputs.into_iter().map(TaggedValue::into_value).collect::<Vec<_>>(), expected);
++                assert!(inspector.warnings().unwrap().is_empty());
++            }
++        }
++    }
++
++}
+diff --git a/dft/src/lib.rs b/dft/src/lib.rs
+index cb3c82f..94030cd 100644
+--- a/dft/src/lib.rs
++++ b/dft/src/lib.rs
+@@ -4,6 +4,7 @@
+ extern crate alloc;
+ 
+ mod butterflies;
++mod fallible;
+ mod naive;
+ mod radix_2_bowers;
+ mod radix_2_dit;
+@@ -14,6 +15,7 @@ mod twiddle_cache;
+ mod util;
+ 
+ pub use butterflies::*;
++pub use fallible::*;
+ pub use naive::*;
+ pub use radix_2_bowers::*;
+ pub use radix_2_dit::*;
+diff --git a/examples/examples/pcs_comparison.rs b/examples/examples/pcs_comparison.rs
+index d00d02d..5446e70 100644
+--- a/examples/examples/pcs_comparison.rs
++++ b/examples/examples/pcs_comparison.rs
+@@ -270,10 +270,10 @@ where
+     let opening_points = domains.iter().map(|_| vec![zeta]).collect();
+     let (openings, proof) = pcs
+         .open(
+-            vec![p3_commit::OpeningRequest {
+-                prover_data: &prover_data,
+-                points: opening_points,
+-            }],
++            vec![p3_commit::OpeningRequest::new(
++                &prover_data,
++                opening_points
++            )],
+             &mut prover_challenger,
+         )
+         .unwrap();
+diff --git a/fri/Cargo.toml b/fri/Cargo.toml
+index 7583a9e..d1f72cd 100644
+--- a/fri/Cargo.toml
++++ b/fri/Cargo.toml
+@@ -10,7 +10,7 @@ keywords.workspace = true
+ categories.workspace = true
+ 
+ [features]
+-fs-inspection = ["dep:fs_vuln_detection", "p3-challenger/fs-inspection", "p3-commit/fs-inspection"]
++fs-inspection = ["dep:fs_vuln_detection", "p3-challenger/fs-inspection", "p3-commit/fs-inspection", "p3-dft/fs-inspection"]
+ test-utils = []
+ parallel = ["p3-maybe-rayon/parallel"]
+ 
+diff --git a/fri/src/hiding_pcs.rs b/fri/src/hiding_pcs.rs
+index 3ad821c..9e8dbae 100644
+--- a/fri/src/hiding_pcs.rs
++++ b/fri/src/hiding_pcs.rs
+@@ -668,6 +668,8 @@ where
+         let rounds = rounds
+             .into_iter()
+             .map(|round| OpeningRequest {
++                #[cfg(feature = "fs-inspection")]
++                inspection_commitment: round.inspection_commitment,
+                 prover_data: &round.prover_data.inner,
+                 points: round.points,
+             })
+@@ -888,6 +890,8 @@ mod tests {
+         let (opened_values, proof) = pcs
+             .open(
+                 vec![OpeningRequest {
++                    #[cfg(feature = "fs-inspection")]
++                    inspection_commitment: None,
+                     prover_data: &prover_data,
+                     points: vec![vec![zeta; num_points]],
+                 }],
+@@ -961,10 +965,14 @@ mod tests {
+             .open_with_preprocessing(
+                 vec![
+                     OpeningRequest {
++                        #[cfg(feature = "fs-inspection")]
++                        inspection_commitment: None,
+                         prover_data: &pre_data,
+                         points: vec![vec![zeta]],
+                     },
+                     OpeningRequest {
++                        #[cfg(feature = "fs-inspection")]
++                        inspection_commitment: None,
+                         prover_data: &trace_data,
+                         points: vec![vec![zeta]],
+                     },
+@@ -1240,6 +1248,8 @@ mod tests {
+             receiver
+                 .open(
+                     vec![OpeningRequest {
++                        #[cfg(feature = "fs-inspection")]
++                        inspection_commitment: None,
+                         prover_data: &data,
+                         points: vec![vec![zeta]],
+                     }],
+@@ -1281,6 +1291,8 @@ mod tests {
+         let before: Challenge = challenger.clone().sample_algebra_element();
+         let result = pcs.open(
+             vec![OpeningRequest {
++                #[cfg(feature = "fs-inspection")]
++                inspection_commitment: None,
+                 prover_data: &data,
+                 points: vec![points],
+             }],
+@@ -1297,6 +1309,8 @@ mod tests {
+         // Rejection did not claim the single-use mask: a smaller opening can still succeed.
+         pcs.open(
+             vec![OpeningRequest {
++                #[cfg(feature = "fs-inspection")]
++                inspection_commitment: None,
+                 prover_data: &data,
+                 points: vec![vec![Challenge::from_u8(7)]],
+             }],
+@@ -1315,6 +1329,8 @@ mod tests {
+             let zeta = challenger.sample_algebra_element::<Challenge>();
+             pcs.open(
+                 vec![OpeningRequest {
++                    #[cfg(feature = "fs-inspection")]
++                    inspection_commitment: None,
+                     prover_data: data,
+                     points: vec![vec![zeta]],
+                 }],
+@@ -1331,6 +1347,8 @@ mod tests {
+         let data = commit_opening_fixture(&pcs);
+         let zeta = challenger.sample_algebra_element::<Challenge>();
+         let request = OpeningRequest {
++            #[cfg(feature = "fs-inspection")]
++            inspection_commitment: None,
+             prover_data: &data,
+             points: vec![vec![zeta]],
+         };
+@@ -1346,6 +1364,8 @@ mod tests {
+         let zeta = challenger.sample_algebra_element::<Challenge>();
+         pcs.open_with_preprocessing(
+             vec![OpeningRequest {
++                #[cfg(feature = "fs-inspection")]
++                inspection_commitment: None,
+                 prover_data: &data,
+                 points: vec![vec![zeta]],
+             }],
+@@ -1369,6 +1389,8 @@ mod tests {
+             let (values, proof) = pcs
+                 .open_with_preprocessing(
+                     vec![OpeningRequest {
++                        #[cfg(feature = "fs-inspection")]
++                        inspection_commitment: None,
+                         prover_data: &data,
+                         points: vec![vec![zeta]],
+                     }],
+@@ -1406,6 +1428,8 @@ mod tests {
+             .inner
+             .open(
+                 vec![OpeningRequest {
++                    #[cfg(feature = "fs-inspection")]
++                    inspection_commitment: None,
+                     prover_data: &data,
+                     points: vec![points.clone()],
+                 }],
+diff --git a/fri/src/pcs_transcript.rs b/fri/src/pcs_transcript.rs
+index 4531fea..23b2166 100644
+--- a/fri/src/pcs_transcript.rs
++++ b/fri/src/pcs_transcript.rs
+@@ -148,9 +148,9 @@ impl PcsShape {
+     /// - `params`: the protocol parameters.
+     /// - `claims`: one commitment per entry, with the points and values of each of its matrices.
+     #[must_use]
+-    pub fn from_claims<EF, Com, Domain, M>(
++    pub fn from_claims<EF, Com, Domain, M, Point>(
+         params: &FriParameters<M>,
+-        claims: &[CommitmentWithOpeningPoints<EF, Com, Domain>],
++        claims: &[CommitmentWithOpeningPoints<EF, Com, Domain, Point>],
+     ) -> Self {
+         let claimed_evaluation_counts = claims
+             .iter()
+@@ -577,9 +577,9 @@ where
+     /// # Errors
+     ///
+     /// When an opening carries a count the run was not described with.
+-    pub fn claimed_openings<Com, Domain>(
++    pub fn claimed_openings<Com, Domain, Point>(
+         &mut self,
+-        claims: &[CommitmentWithOpeningPoints<EF, Com, Domain>],
++        claims: &[CommitmentWithOpeningPoints<EF, Com, Domain, Point>],
+     ) -> Result<(), PcsTranscriptFailure> {
+         #[cfg(feature = "fs-inspection")]
+         if let Some(inspection) = self.inspection.as_deref_mut() {
+diff --git a/fri/src/prover.rs b/fri/src/prover.rs
+index b4a2fda..6a12130 100644
+--- a/fri/src/prover.rs
++++ b/fri/src/prover.rs
+@@ -3,8 +3,8 @@ use alloc::vec::Vec;
+ 
+ use itertools::{Itertools, izip};
+ use p3_challenger::{CanObserve, FieldChallenger, GrindingChallenger};
+-use p3_commit::{Mmcs, OpeningRequest};
+-use p3_dft::{Radix2DFTSmallBatch, TwoAdicSubgroupDft};
++use p3_commit::{Mmcs, OpeningRequest, ProtocolValue};
++use p3_dft::idft_fallible;
+ use p3_field::{ExtensionField, Field, PrimeField64, TwoAdicField};
+ use p3_matrix::dense::RowMajorMatrix;
+ use p3_maybe_rayon::prelude::*;
+@@ -179,16 +179,15 @@ where
+     prove_fri_with_schedule_and_inspection(
+         folding, params, inputs, challenger, log_global_max_height,
+         prover_data_with_opening_points, input_mmcs, batch_pow_witness, schedule,
+-        #[cfg(feature = "fs-inspection")] None,
+         #[cfg(feature = "fs-inspection")] None
+     )
+ }
+ 
+ #[allow(clippy::too_many_arguments)]
+-pub(crate) fn prove_fri_with_schedule_and_inspection<Folding, Val, Challenge, InputMmcs, FriMmcs, Challenger>(
++pub(crate) fn prove_fri_with_schedule_and_inspection<Folding, Val, Challenge, InputMmcs, FriMmcs, Challenger, Input>(
+     folding: &Folding,
+     params: &FriParameters<FriMmcs>,
+-    inputs: Vec<Vec<Challenge>>,
++    inputs: Vec<Vec<Input>>,
+     challenger: &mut Challenger,
+     log_global_max_height: usize,
+     prover_data_with_opening_points: &[ProverDataWithOpeningPoints<
+@@ -199,12 +198,12 @@ pub(crate) fn prove_fri_with_schedule_and_inspection<Folding, Val, Challenge, In
+     input_mmcs: &InputMmcs,
+     batch_pow_witness: Challenger::Witness,
+     schedule: Option<Vec<usize>>,
+-    #[cfg(feature = "fs-inspection")] inspection: Option<&mut p3_challenger::fs::inspection::InspectionContext>,
+-    #[cfg(feature = "fs-inspection")] tagged_inputs: Option<Vec<Vec<TaggedValue<Challenge>>>>
++    #[cfg(feature = "fs-inspection")] inspection: Option<&mut p3_challenger::fs::inspection::InspectionContext>
+ ) -> Result<FriProof<Challenge, FriMmcs, Val, Folding::InputProof>, FriProverError>
+ where
+     Val: TwoAdicField + PrimeField64,
+     Challenge: ExtensionField<Val>,
++    Input: ProtocolValue<Challenge>,
+     InputMmcs: Mmcs<Val>,
+     FriMmcs: Mmcs<Challenge>,
+     Challenger:
+@@ -274,20 +273,24 @@ where
+     // Fold the inputs down until the degree reaches the final polynomial's.
+     // Every commitment and folding challenge passes through the transcript.
+     #[cfg(feature = "fs-inspection")]
+-    let computed = if let Some(tagged) = tagged_inputs {
+-        if tagged.len() != inputs.len() || tagged.iter().zip(&inputs).any(|(tagged, raw)| {
+-            tagged.len() != raw.len() || tagged.iter().zip(raw).any(|(tagged, raw)| tagged.value() != raw)
+-        }) {
+-            transcript.abort();
+-            return Err(TranscriptError::TypeError("FRI input provenance does not match its values".into()).into());
+-        }
+-        drop(inputs);
+-        commit_phase_tracked(folding, params, tagged, &log_arities, &mut transcript)
++    let computed = if let Some(context) = transcript.inspection_context() {
++        let inputs = inputs.into_iter().map(|values| {
++            values.into_iter().map(|value| match value.into_tagged() {
++                Ok(value) => Ok(value),
++                // raw callers enter at the explicit uninstrumented PCS boundary
++                Err(value) => context.track_local_value(value.value()),
++            }).collect::<Result<Vec<_>, _>>()
++        }).collect::<Result<Vec<_>, _>>()?;
++        commit_phase_tracked(folding, params, inputs, &log_arities, &mut transcript)
+     } else {
++        let inputs = inputs.into_iter().map(|values| values.into_iter().map(|value| value.value()).collect()).collect();
+         commit_phase(folding, params, inputs, &log_arities, &mut transcript)
+     };
+     #[cfg(not(feature = "fs-inspection"))]
+-    let computed = commit_phase(folding, params, inputs, &log_arities, &mut transcript);
++    let computed = {
++        let inputs = inputs.into_iter().map(|values| values.into_iter().map(|value| value.value()).collect()).collect();
++        commit_phase(folding, params, inputs, &log_arities, &mut transcript)
++    };
+     let commit_phase_result = match computed {
+         Ok(result) => result,
+         Err(error) => {
+@@ -355,7 +358,7 @@ struct CommitPhaseResult<F: Field, M: Mmcs<F>, Witness> {
+     pow_witnesses: Vec<Witness>,
+     final_poly: Vec<F>,
+     #[cfg(feature = "fs-inspection")]
+-    final_poly_origin: Option<TaggedValue<Vec<F>>>,
++    final_poly_origin: Option<Vec<TaggedValue<F>>>,
+ }
+ 
+ /// Perform the commit phase of the FRI protocol.
+@@ -460,8 +463,11 @@ where
+     // we can just truncate the folded vector, bit-reverse again and run an IDFT.
+     folded.truncate(params.final_poly_len());
+     reverse_slice_index_bits(&mut folded);
+-    let final_poly = debug_span!("idft final poly")
+-        .in_scope(|| Radix2DFTSmallBatch::default().idft_algebra(folded));
++    let inverse_root = Challenge::from(Val::two_adic_generator(log2_strict_usize(folded.len())).inverse());
++    let inverse_length = Challenge::from(Val::from_usize(folded.len()).inverse());
++    let final_poly = debug_span!("idft final poly").in_scope(|| {
++        idft_fallible(folded, inverse_root, inverse_length).unwrap_or_else(|never| match never {})
++    });
+ 
+     Ok(CommitPhaseResult {
+         commits,
+@@ -559,11 +565,10 @@ where
+ 
+     folded.truncate(params.final_poly_len());
+     reverse_slice_index_bits(&mut folded);
+-    // the native IDFT remains one explicit unary operation on the entire tracked vector
+-    let final_poly_origin = collect_tagged_values(folded)?.map(|values| {
+-        Radix2DFTSmallBatch::default().idft_algebra(values.clone())
+-    })?;
+-    let final_poly = final_poly_origin.value().clone();
++    let inverse_root = Challenge::from(Val::two_adic_generator(log2_strict_usize(folded.len())).inverse());
++    let inverse_length = Challenge::from(Val::from_usize(folded.len()).inverse());
++    let final_poly_origin = idft_fallible(folded, inverse_root, inverse_length)?;
++    let final_poly = final_poly_origin.iter().map(|value| *value.value()).collect();
+     Ok(CommitPhaseResult {
+         commits,
+         data,
+@@ -574,32 +579,6 @@ where
+     })
+ }
+ 
+-/// collect all real operands through a balanced tree of provenance-preserving operations
+-#[cfg(feature = "fs-inspection")]
+-fn collect_tagged_values<F: Clone>(
+-    values: Vec<TaggedValue<F>>
+-) -> Result<TaggedValue<Vec<F>>, TranscriptError> {
+-    let mut level = values.into_iter().map(|value| value.map(|value| vec![value.clone()]))
+-        .collect::<Result<Vec<_>, _>>()?;
+-    while level.len() > 1 {
+-        let mut next = Vec::with_capacity(level.len().div_ceil(2));
+-        let mut nodes = level.into_iter();
+-        while let Some(left) = nodes.next() {
+-            next.push(match nodes.next() {
+-                Some(right) => left.zip_map(&right, |left, right| {
+-                    let mut combined = Vec::with_capacity(left.len() + right.len());
+-                    combined.extend_from_slice(left);
+-                    combined.extend_from_slice(right);
+-                    combined
+-                })?,
+-                None => left,
+-            });
+-        }
+-        level = next;
+-    }
+-    level.pop().ok_or_else(|| TranscriptError::TypeError("empty final polynomial".into()))
+-}
+-
+ /// Given the query indices, produce a proof that every chain of folds is correct.
+ /// This is the prover's complement to the verifier's fold-and-verify pass.
+ ///
+diff --git a/fri/src/transcript.rs b/fri/src/transcript.rs
+index 5e6f588..f44f0d2 100644
+--- a/fri/src/transcript.rs
++++ b/fri/src/transcript.rs
+@@ -461,12 +461,13 @@ where
+     #[cfg(feature = "fs-inspection")]
+     pub(crate) fn query_phase_computed(
+         &mut self,
+-        final_poly: TaggedValue<Vec<EF>>
++        final_poly: Vec<TaggedValue<EF>>
+     ) -> Result<(Vec<usize>, Option<F>), crate::FriProverError> {
+         let Some(inspection) = self.inspection.as_deref_mut() else {
+             self.state.abort();
+             return Err(TranscriptError::InspectionUnavailable.into());
+         };
++        let final_poly = inspection.inspector()?.collect_values(final_poly)?;
+         inspection.expect_input("fri/final_poly");
+         if let Err(error) = inspection.observe_response("fri/final_poly", final_poly, |values| {
+             self.state.observe_extensions::<F, EF, FieldToFieldCodec<F>>(FINAL_POLY, values);
+@@ -957,8 +958,9 @@ mod tests {
+                         assert_eq!(prover.tagged_betas().iter().map(|beta| *beta.value()).collect::<Vec<_>>(), betas);
+                     }
+                     let (indices, witness) = if computed_final {
+-                        let tagged = prover.inspection_context().unwrap()
+-                            .constant(final_poly.to_vec()).unwrap();
++                        let tagged = final_poly.iter().map(|value| {
++                            prover.inspection_context().unwrap().constant(*value).unwrap()
++                        }).collect();
+                         prover.query_phase_computed(tagged).unwrap()
+                     } else {
+                         prover.query_phase_checked(&final_poly).unwrap()
+diff --git a/fri/src/two_adic_pcs.rs b/fri/src/two_adic_pcs.rs
+index 32ba5a7..740ea6b 100644
+--- a/fri/src/two_adic_pcs.rs
++++ b/fri/src/two_adic_pcs.rs
+@@ -43,8 +43,7 @@ use tracing::{debug_span, instrument};
+ use fs_vuln_detection::{InspectionMode, TaggedValue, TranscriptError, TranscriptInspector};
+ #[cfg(feature = "fs-inspection")]
+ use p3_challenger::fs::inspection::InspectionContext;
+-#[cfg(feature = "fs-inspection")]
+-use p3_commit::PcsInputOrigins;
++use p3_commit::ProtocolValue;
+ #[cfg(feature = "fs-inspection")]
+ use alloc::sync::Arc;
+ #[cfg(feature = "fs-inspection")]
+@@ -580,25 +579,22 @@ where
+         requests: Vec<OpeningRequest<'_, Self::ProverData, Challenge>>,
+         challenger: &mut Challenger,
+         #[cfg(feature = "fs-inspection")] inspection: Option<&mut p3_challenger::fs::inspection::InspectionContext>,
+-        #[cfg(feature = "fs-inspection")] origins: Option<&PcsInputOrigins<Challenge>>
+     ) -> Result<(OpenedValues<Challenge>, Self::Proof), Self::ProverError>;
+ 
+     #[cfg(feature = "fs-inspection")]
+     fn open_tracked(
+         &self,
+-        requests: Vec<OpeningRequest<'_, Self::ProverData, Challenge>>,
++        requests: Vec<OpeningRequest<'_, Self::ProverData, TaggedValue<Challenge>>>,
+         challenger: &mut Challenger,
+-        origins: &PcsInputOrigins<Challenge>,
+         inspection: &mut InspectionContext
+     ) -> Result<(OpenedValues<Challenge>, Self::Proof), Self::ProverError>;
+ 
+-    fn verify_internal(
++    fn verify_internal<Point: ProtocolValue<Challenge>>(
+         &self,
+-        claims: Vec<CommitmentOpening<Challenge, Self::Commitment, Self::Domain>>,
++        claims: Vec<CommitmentOpening<Challenge, Self::Commitment, Self::Domain, Point>>,
+         proof: &Self::Proof,
+         challenger: &mut Challenger,
+         #[cfg(feature = "fs-inspection")] inspection: Option<&mut p3_challenger::fs::inspection::InspectionContext>,
+-        #[cfg(feature = "fs-inspection")] origins: Option<&PcsInputOrigins<Challenge>>
+     ) -> Result<(), Self::Error>;
+ }
+ 
+@@ -619,13 +615,7 @@ where
+         commitment_data_with_opening_points: Vec<OpeningRequest<'_, Self::ProverData, Challenge>>,
+         challenger: &mut Challenger,
+         #[cfg(feature = "fs-inspection")] inspection: Option<&mut p3_challenger::fs::inspection::InspectionContext>,
+-        #[cfg(feature = "fs-inspection")] origins: Option<&PcsInputOrigins<Challenge>>
+     ) -> Result<(OpenedValues<Challenge>, Self::Proof), Self::ProverError> {
+-        #[cfg(feature = "fs-inspection")]
+-        if let Some(origins) = origins {
+-            let inspection = inspection.ok_or(TranscriptError::InspectionUnavailable)?;
+-            return self.open_tracked(commitment_data_with_opening_points, challenger, origins, inspection);
+-        }
+         /*
+ 
+         A quick rundown of the optimizations in this function:
+@@ -674,6 +664,7 @@ where
+                 |OpeningRequest {
+                      prover_data: data,
+                      points,
++                     ..
+                  }| {
+                     let mats = self
+                         .mmcs
+@@ -950,7 +941,7 @@ where
+                 &commitment_data_with_opening_points, &self.mmcs, batch_pow_witness,
+                 #[cfg(test)] self.forged_fold_schedule.clone(),
+                 #[cfg(not(test))] None,
+-                inspection, None
++                inspection
+             )
+         });
+         #[cfg(not(feature = "fs-inspection"))]
+@@ -1004,33 +995,26 @@ where
+     #[cfg(feature = "fs-inspection")]
+     fn open_tracked(
+         &self,
+-        requests: Vec<OpeningRequest<'_, Self::ProverData, Challenge>>,
++        requests: Vec<OpeningRequest<'_, Self::ProverData, TaggedValue<Challenge>>>,
+         challenger: &mut Challenger,
+-        origins: &PcsInputOrigins<Challenge>,
+         inspection: &mut InspectionContext
+     ) -> Result<(OpenedValues<Challenge>, Self::Proof), Self::ProverError> {
+-        let invalid = || TranscriptError::TypeError("PCS input provenance does not match the opening requests".into());
+-        if origins.len() != requests.len() {
+-            return Err(invalid().into());
+-        }
++        let invalid = || TranscriptError::TypeError("PCS opening requests have inconsistent matrix dimensions".into());
+         let mut matrices = Vec::with_capacity(requests.len());
+         let mut point_specs = Vec::new();
+         let mut max_height = 0;
+         let mut max_width = 0;
+-        for (request, (label, points)) in requests.iter().zip(origins) {
++        for request in &requests {
++            let label = request.inspection_commitment.as_deref().ok_or(TranscriptError::InspectionUnavailable)?;
++            let points = &request.points;
+             let native = self.mmcs.get_matrices(request.prover_data);
+-            if native.len() != request.points.len() || native.len() != points.len() {
++            if native.len() != points.len() {
+                 return Err(invalid().into());
+             }
+             let mut batch = Vec::with_capacity(native.len());
+-            for ((matrix, raw_points), tagged_points) in native.into_iter().zip(&request.points).zip(points) {
++            for (matrix, tagged_points) in native.into_iter().zip(points) {
+                 let height = log2_strict_usize(matrix.height());
+                 self.fri.validate_input_height(height)?;
+-                if raw_points.len() != tagged_points.len() || raw_points.iter().zip(tagged_points)
+-                    .any(|(raw, tagged)| raw != tagged.value())
+-                {
+-                    return Err(invalid().into());
+-                }
+                 max_height = max_height.max(matrix.height());
+                 max_width = max_width.max(matrix.width());
+                 let matrix = inspection.bind_committed_value(label, matrix.as_view())?;
+@@ -1083,7 +1067,8 @@ where
+         let mut computed_openings = Vec::new();
+         let mut all_opened_values = Vec::with_capacity(requests.len());
+         let mut point_index = 0;
+-        for (batch, (_, points)) in matrices.iter().zip(origins) {
++        for (batch, request) in matrices.iter().zip(&requests) {
++            let points = &request.points;
+             let mut batch_openings = Vec::with_capacity(batch.len());
+             for (matrix, points) in batch.iter().zip(points) {
+                 let mut openings = Vec::with_capacity(points.len());
+@@ -1118,7 +1103,8 @@ where
+             let mut counts = [0; 33];
+             let mut reduced: [Option<Vec<TaggedValue<Challenge>>>; 33] = core::array::from_fn(|_| None);
+             let mut point_index = 0;
+-            for (batch, (_, points)) in matrices.iter().zip(origins) {
++            for (batch, request) in matrices.iter().zip(&requests) {
++            let points = &request.points;
+                 for (matrix, points) in batch.iter().zip(points) {
+                     let height = log2_strict_usize(matrix.value().height());
+                     let width = matrix.value().width();
+@@ -1181,17 +1167,15 @@ where
+                 }
+             }
+             let tagged_inputs: Vec<_> = reduced.into_iter().rev().flatten().collect();
+-            let raw_inputs = tagged_inputs.iter().map(|values| {
+-                values.iter().map(|value| *value.value()).collect()
+-            }).collect();
+             let folding: TwoAdicFriFoldingForMmcs<Val, InputMmcs> = TwoAdicFriFolding(PhantomData);
++            let requests: Vec<_> = requests.into_iter().map(|request| request.map_points(|point| point.into_value())).collect();
+             transcript.delegate_with_inspection(|challenger, inspection| {
+                 prover::prove_fri_with_schedule_and_inspection(
+-                    &folding, &self.fri, raw_inputs, challenger, log_global_max_height,
++                    &folding, &self.fri, tagged_inputs, challenger, log_global_max_height,
+                     &requests, &self.mmcs, batch_pow_witness,
+                     #[cfg(test)] self.forged_fold_schedule.clone(),
+                     #[cfg(not(test))] None,
+-                    inspection, Some(tagged_inputs)
++                    inspection
+                 )
+             })
+         })();
+@@ -1207,16 +1191,15 @@ where
+         }
+     }
+ 
+-    fn verify_internal(
++    fn verify_internal<Point: ProtocolValue<Challenge>>(
+         &self,
+         // For each commitment:
+         commitments_with_opening_points: Vec<
+-            CommitmentOpening<Challenge, Self::Commitment, Self::Domain>,
++            CommitmentOpening<Challenge, Self::Commitment, Self::Domain, Point>,
+         >,
+         proof: &Self::Proof,
+         challenger: &mut Challenger,
+         #[cfg(feature = "fs-inspection")] inspection: Option<&mut p3_challenger::fs::inspection::InspectionContext>,
+-        #[cfg(feature = "fs-inspection")] origins: Option<&PcsInputOrigins<Challenge>>
+     ) -> Result<(), Self::Error> {
+         // A zero grinding budget leaves the witness unread, so every field is pinned here
+         // rather than by its grind.
+@@ -1263,10 +1246,7 @@ where
+         let result = {
+             let tagged_alpha = transcript.tagged_alpha().cloned();
+             let tagged_openings = transcript.tagged_openings().to_vec();
+-            let pcs_origins = origins.map(|origins| {
+-                tagged_alpha.as_ref().map(|alpha| (origins, alpha, tagged_openings.as_slice()))
+-                    .ok_or(TranscriptError::InspectionUnavailable)
+-            }).transpose()?;
++            let pcs_origins = tagged_alpha.as_ref().map(|alpha| (alpha, tagged_openings.as_slice()));
+             transcript.delegate_with_inspection(|challenger, inspection| {
+                 verifier::verify_fri_with_inspection(
+                     &folding, &self.fri, proof, challenger,
+@@ -1371,7 +1351,6 @@ where
+     ) -> Result<(OpenedValues<Challenge>, Self::Proof), Self::ProverError> {
+         self.open_internal(
+             commitment_data_with_opening_points, challenger,
+-            #[cfg(feature = "fs-inspection")] None,
+             #[cfg(feature = "fs-inspection")] None
+         )
+     }
+@@ -1387,7 +1366,6 @@ where
+     ) -> Result<(), Self::Error> {
+         self.verify_internal(
+             commitments_with_opening_points, proof, challenger,
+-            #[cfg(feature = "fs-inspection")] None,
+             #[cfg(feature = "fs-inspection")] None
+         )
+     }
+@@ -1412,27 +1390,25 @@ where
+     #[cfg(feature = "fs-inspection")]
+     fn open_with_inspection(
+         &self,
+-        requests: Vec<OpeningRequest<'_, Self::ProverData, Challenge>>,
++        requests: Vec<OpeningRequest<'_, Self::ProverData, TaggedValue<Challenge>>>,
+         challenger: &mut Challenger,
+         _preprocessed_commitment: Option<usize>,
+-        origins: &PcsInputOrigins<Challenge>,
+         inspection: &mut p3_challenger::fs::inspection::InspectionContext
+     ) -> Result<(OpenedValues<Challenge>, Self::Proof), p3_commit::InspectedPcsError<Self::ProverError>> {
+-        self.open_internal(requests, challenger, Some(inspection), Some(origins))
++        self.open_tracked(requests, challenger, inspection)
+             .map_err(p3_commit::InspectedPcsError::Native)
+     }
+ 
+     #[cfg(feature = "fs-inspection")]
+     fn verify_with_inspection(
+         &self,
+-        claims: Vec<CommitmentOpening<Challenge, Self::Commitment, Self::Domain>>,
++        claims: Vec<CommitmentOpening<Challenge, Self::Commitment, Self::Domain, TaggedValue<Challenge>>>,
+         proof: &Self::Proof,
+         challenger: &mut Challenger,
+         _preprocessed_commitment: Option<usize>,
+-        origins: &PcsInputOrigins<Challenge>,
+         inspection: &mut p3_challenger::fs::inspection::InspectionContext
+     ) -> Result<(), p3_commit::InspectedPcsError<Self::Error>> {
+-        self.verify_internal(claims, proof, challenger, Some(inspection), Some(origins))
++        self.verify_internal(claims, proof, challenger, Some(inspection))
+             .map_err(p3_commit::InspectedPcsError::Native)
+     }
+ 
+@@ -2340,8 +2316,10 @@ mod tests {
+             });
+             let requests = vec![(&data, vec![points.clone(); domains.len()]).into()];
+             let (opened, proof) = match prover_inspection.as_mut() {
+-                Some(context) => pcs.open_with_inspection(requests, &mut prover, None,
+-                    &vec![("pcs/input_commitment".into(), vec![tagged_points.unwrap(); domains.len()])], context).unwrap(),
++                Some(context) => pcs.open_with_inspection(
++                    vec![OpeningRequest::from((&data, vec![tagged_points.unwrap(); domains.len()]))
++                        .with_inspection_commitment("pcs/input_commitment")],
++                    &mut prover, None, context).unwrap(),
+                 None => pcs.open(requests, &mut prover).unwrap(),
+             };
+             assert_eq!(proof.commit_phase_commits.len(), 4);
+@@ -2358,8 +2336,13 @@ mod tests {
+                 }).collect::<Vec<_>>(),
+             ).into()];
+             match verifier_inspection.as_mut() {
+-                Some(context) => pcs.verify_with_inspection(claims, &proof, &mut verifier, None,
+-                    &vec![("pcs/input_commitment".into(), vec![tagged_points.unwrap(); domains.len()])], context).unwrap(),
++                Some(context) => pcs.verify_with_inspection(
++                    vec![CommitmentOpening::from((commitment.clone(),
++                        domains.iter().zip(&opened[0]).map(|(domain, values)| {
++                            (*domain, tagged_points.as_ref().unwrap().iter().cloned().zip(values.iter().cloned()).collect::<Vec<_>>())
++                        }).collect::<Vec<_>>()
++                    )).with_inspection_commitment("pcs/input_commitment")],
++                    &proof, &mut verifier, None, context).unwrap(),
+                 None => pcs.verify(claims, &proof, &mut verifier).unwrap(),
+             }
+             let state = (
+@@ -2453,8 +2436,12 @@ mod tests {
+             ).into()];
+             let run = || match inspection.as_mut() {
+                 Some(context) => pcs.verify_with_inspection(
+-                    claims, &proof, &mut challenger, None,
+-                    &vec![("pcs/input_commitment".into(), vec![vec![tagged_verifier_zeta.clone().unwrap()]; domains.len()])], context
++                    vec![CommitmentOpening::from((commitment.clone(),
++                        domains.iter().zip(&opened[0]).map(|(domain, values)| {
++                            (*domain, vec![(tagged_verifier_zeta.clone().unwrap(), values[0].clone())])
++                        }).collect::<Vec<_>>()
++                    )).with_inspection_commitment("pcs/input_commitment")],
++                    &proof, &mut challenger, None, context
+                 ),
+                 None => pcs.verify(claims, &proof, &mut challenger)
+                     .map_err(p3_commit::InspectedPcsError::Native),
+diff --git a/fri/src/verifier.rs b/fri/src/verifier.rs
+index ae1089c..9e312a6 100644
+--- a/fri/src/verifier.rs
++++ b/fri/src/verifier.rs
+@@ -7,8 +7,7 @@ use alloc::vec::Vec;
+ use itertools::{Itertools, izip};
+ use p3_challenger::{CanObserve, FieldChallenger, GrindingChallenger};
+ use p3_commit::{CommitmentOpening, MatrixOpening, Mmcs, PointOpening};
+-#[cfg(feature = "fs-inspection")]
+-use p3_commit::PcsInputOrigins;
++use p3_commit::ProtocolValue;
+ use p3_field::coset::TwoAdicMultiplicativeCoset;
+ use p3_field::{
+     ExtensionField, Field, HornerIter, PrimeField64, TwoAdicField, batch_multiplicative_inverse,
+@@ -695,7 +694,7 @@ pub fn verify_fri<Folding, Val, Challenge, InputMmcs, FriMmcs, Challenger>(
+     commitments_with_opening_points: &[CommitmentWithOpeningPoints<
+         Challenge,
+         InputMmcs::Commitment,
+-        TwoAdicMultiplicativeCoset<Val>,
++        TwoAdicMultiplicativeCoset<Val>, impl ProtocolValue<Challenge>,
+     >],
+     input_mmcs: &InputMmcs,
+     alpha: Challenge,
+@@ -723,7 +722,7 @@ where
+ }
+ 
+ #[allow(clippy::too_many_arguments, clippy::type_complexity)]
+-pub(crate) fn verify_fri_with_inspection<Folding, Val, Challenge, InputMmcs, FriMmcs, Challenger>(
++pub(crate) fn verify_fri_with_inspection<Folding, Val, Challenge, InputMmcs, FriMmcs, Challenger, Point: ProtocolValue<Challenge>>(
+     folding: &Folding,
+     params: &FriParameters<FriMmcs>,
+     proof: &FriProof<Challenge, FriMmcs, Challenger::Witness, Folding::InputProof>,
+@@ -731,13 +730,13 @@ pub(crate) fn verify_fri_with_inspection<Folding, Val, Challenge, InputMmcs, Fri
+     commitments_with_opening_points: &[CommitmentWithOpeningPoints<
+         Challenge,
+         InputMmcs::Commitment,
+-        TwoAdicMultiplicativeCoset<Val>,
++        TwoAdicMultiplicativeCoset<Val>, Point,
+     >],
+     input_mmcs: &InputMmcs,
+     alpha: Challenge,
+     #[cfg(feature = "fs-inspection")] mut inspection: Option<&mut InspectionContext>,
+     #[cfg(feature = "fs-inspection")]
+-    pcs_origins: Option<(&PcsInputOrigins<Challenge>, &TaggedValue<Challenge>, &[TaggedValue<Vec<Challenge>>])>
++    pcs_origins: Option<(&TaggedValue<Challenge>, &[TaggedValue<Vec<Challenge>>])>
+ ) -> Result<(), FriError<FriMmcs::Error, InputMmcs::Error>>
+ where
+     Val: TwoAdicField + PrimeField64,
+@@ -992,7 +991,7 @@ where
+     // Check all input openings against their commitments (one shared proof per
+     // batch) and combine the opened values into each query's FRI inputs.
+     #[cfg(feature = "fs-inspection")]
+-    let (reduced_openings, tagged_reduced_openings) = if let Some((origins, tagged_alpha, openings)) = pcs_origins {
++    let (reduced_openings, tagged_reduced_openings) = if let Some((tagged_alpha, openings)) = pcs_origins {
+         let context = inspection.as_deref_mut().ok_or(TranscriptError::InspectionUnavailable)?;
+         let queries = tagged_queries.as_ref().ok_or(TranscriptError::InspectionUnavailable)?;
+         if tagged_alpha.value() != &alpha || queries.value() != &indices {
+@@ -1000,7 +999,7 @@ where
+         }
+         let tracked = open_inputs_with_inspection(
+             params, log_global_max_height, queries, &proof.input_openings,
+-            tagged_alpha, input_mmcs, commitments_with_opening_points, origins, openings, context
++            tagged_alpha, input_mmcs, commitments_with_opening_points, openings, context
+         )?;
+         let values = tracked.iter().map(|query| {
+             query.iter().map(|(height, value)| (*height, *value.value())).collect()
+@@ -1539,14 +1538,14 @@ where
+ 
+ // authenticate inputs before either reduction path consumes any row values
+ #[allow(clippy::too_many_arguments, clippy::type_complexity)]
+-fn authenticate_input_openings<Val, Challenge, InputMmcs, FriMmcs>(
++fn authenticate_input_openings<Val, Challenge, InputMmcs, FriMmcs, Point: ProtocolValue<Challenge>>(
+     params: &FriParameters<FriMmcs>,
+     log_global_max_height: usize,
+     indices: &[usize],
+     input_openings: &[BatchMultiOpening<Val, InputMmcs>],
+     input_mmcs: &InputMmcs,
+     commitments_with_opening_points: &[CommitmentWithOpeningPoints<
+-        Challenge, InputMmcs::Commitment, TwoAdicMultiplicativeCoset<Val>
++        Challenge, InputMmcs::Commitment, TwoAdicMultiplicativeCoset<Val>, Point
+     >]
+ ) -> Result<(), FriError<FriMmcs::Error, InputMmcs::Error>>
+ where
+@@ -1572,6 +1571,7 @@ where
+             CommitmentOpening {
+                 commitment: batch_commit,
+                 matrices: mats,
++                ..
+             },
+         ),
+     ) in input_openings
+@@ -1698,7 +1698,7 @@ pub fn open_inputs<Val, Challenge, InputMmcs, FriMmcs>(
+     commitments_with_opening_points: &[CommitmentWithOpeningPoints<
+         Challenge,
+         InputMmcs::Commitment,
+-        TwoAdicMultiplicativeCoset<Val>,
++        TwoAdicMultiplicativeCoset<Val>, impl ProtocolValue<Challenge>,
+     >],
+ ) -> Result<Vec<FriOpenings<Challenge>>, FriError<FriMmcs::Error, InputMmcs::Error>>
+ where
+@@ -1745,7 +1745,7 @@ where
+                 for (point, PointOpening { point: z, .. }) in
+                     mat_points_and_values.iter().enumerate()
+                 {
+-                    let denominator = *z - x;
++                    let denominator = z.value() - x;
+                     if denominator.is_zero() {
+                         return Err(FriError::OpeningPointMatchesQueryPoint {
+                             batch,
+@@ -1917,7 +1917,7 @@ where
+ // retain PCS dependencies through the native batching formula and into each FRI input
+ #[cfg(feature = "fs-inspection")]
+ #[allow(clippy::too_many_arguments, clippy::type_complexity)]
+-fn open_inputs_with_inspection<Val, Challenge, InputMmcs, FriMmcs>(
++fn open_inputs_with_inspection<Val, Challenge, InputMmcs, FriMmcs, Point: ProtocolValue<Challenge>>(
+     params: &FriParameters<FriMmcs>,
+     log_global_max_height: usize,
+     indices: &TaggedValue<Vec<usize>>,
+@@ -1925,9 +1925,8 @@ fn open_inputs_with_inspection<Val, Challenge, InputMmcs, FriMmcs>(
+     alpha: &TaggedValue<Challenge>,
+     input_mmcs: &InputMmcs,
+     claims: &[CommitmentWithOpeningPoints<
+-        Challenge, InputMmcs::Commitment, TwoAdicMultiplicativeCoset<Val>
++        Challenge, InputMmcs::Commitment, TwoAdicMultiplicativeCoset<Val>, Point
+     >],
+-    origins: &PcsInputOrigins<Challenge>,
+     claimed_values: &[TaggedValue<Vec<Challenge>>],
+     context: &mut InspectionContext
+ ) -> Result<Vec<FriOpenings<TaggedValue<Challenge>>>, FriError<FriMmcs::Error, InputMmcs::Error>>
+@@ -1941,33 +1940,21 @@ where
+         params, log_global_max_height, indices.value(), input_openings, input_mmcs, claims
+     )?;
+ 
+-    // metadata follows the caller's batch/matrix/point positions, never field-value lookup
+-    let malformed = || TranscriptError::TypeError("PCS input provenance does not match the opening shape".into());
+-    if origins.len() != claims.len() {
+-        return Err(malformed().into());
+-    }
++    let malformed = || TranscriptError::TypeError("PCS claimed values do not match the observed openings".into());
+     let mut opening = 0;
+-    for ((_, points), claim) in origins.iter().zip(claims) {
+-        if points.len() != claim.matrices.len() {
+-            return Err(malformed().into());
+-        }
+-        for (points, matrix) in points.iter().zip(&claim.matrices) {
+-            if points.len() != matrix.points.len() {
+-                return Err(malformed().into());
+-            }
+-            for (point, claimed) in points.iter().zip(&matrix.points) {
+-                if point.value() != &claimed.point
+-                    || claimed_values.get(opening).is_none_or(|value| value.value() != &claimed.values)
+-                {
++    for claim in claims {
++        if claim.inspection_commitment.is_none() { return Err(TranscriptError::InspectionUnavailable.into()); }
++        for matrix in &claim.matrices {
++            for point in &matrix.points {
++                if point.point.tagged().is_none() { return Err(TranscriptError::InspectionUnavailable.into()); }
++                if claimed_values.get(opening).is_none_or(|value| value.value() != &point.values) {
+                     return Err(malformed().into());
+                 }
+                 opening += 1;
+             }
+         }
+     }
+-    if opening != claimed_values.len() {
+-        return Err(malformed().into());
+-    }
++    if opening != claimed_values.len() { return Err(malformed().into()); }
+ 
+     // every output of the one native batch inverse retains its own denominator origin
+     let mut denominators = Vec::new();
+@@ -1980,8 +1967,9 @@ where
+                     let reversed = reverse_bits_len(indices[query] >> bits_reduced, log_height);
+                     Val::GENERATOR * Val::two_adic_generator(log_height).exp_u64(reversed as u64)
+                 })?;
+-                for (point, z) in origins[batch].1[matrix].iter().enumerate() {
+-                    let denominator = z.zip_map(&x, |z, x| *z - *x)?;
++                for (point, opening) in mat.points.iter().enumerate() {
++                    let z = opening.point.tagged().ok_or(TranscriptError::InspectionUnavailable)?;
++                    let denominator = (z - &x)?;
+                     if denominator.value().is_zero() {
+                         return Err(FriError::OpeningPointMatchesQueryPoint { batch, matrix, point });
+                     }
+@@ -2042,7 +2030,7 @@ where
+             {
+                 let log_height = log2_strict_usize(mat.domain.size()) + params.log_blowup;
+                 // the shared native MMCS pass above has authenticated this exact row
+-                let row = context.bind_committed_value(&origins[batch].0, row.as_slice())?;
++                let row = context.bind_committed_value(claim.inspection_commitment.as_deref().ok_or(TranscriptError::InspectionUnavailable)?, row.as_slice())?;
+                 for (point, claimed) in mat.points.iter().enumerate() {
+                     if row.value().len() != claimed.values.len() {
+                         return Err(FriError::PointEvaluationCountMismatch {
+@@ -2334,6 +2322,8 @@ mod tests {
+         let (opened_values, proof) = pcs
+             .open(
+                 vec![p3_commit::OpeningRequest {
++                    #[cfg(feature = "fs-inspection")]
++                    inspection_commitment: None,
+                     prover_data: &prover_data,
+                     points: vec![vec![zeta]],
+                 }],
+@@ -2553,11 +2543,13 @@ mod tests {
+                 ).unwrap().unwrap();
+                 let alpha = context.sample_tagged("alpha", || f.alpha).unwrap();
+                 let queries = context.sample_tagged("queries", || indices.clone()).unwrap();
+-                let origins = vec![("input/commitment".into(), vec![vec![point]])];
++                let tagged_claims = claims.iter().cloned().map(|claim| {
++                    claim.map_points(|_| point.clone()).with_inspection_commitment("input/commitment")
++                }).collect::<Vec<_>>();
+                 let openings = [opening];
+                 let actual = open_inputs_with_inspection(
+                     &f.fri_params, height, &queries, &f.proof.input_openings,
+-                    &alpha, &f.input_mmcs, claims, &origins, &openings, &mut context
++                    &alpha, &f.input_mmcs, &tagged_claims, &openings, &mut context
+                 ).unwrap();
+                 let raw: Vec<Vec<_>> = actual.iter().map(|query| {
+                     query.iter().map(|(height, value)| (*height, *value.value())).collect()
+@@ -2580,12 +2572,12 @@ mod tests {
+                 if mode == InspectionMode::Full {
+                     // equal field values from a different inspector must not acquire the original point identity
+                     let mut foreign = InspectionContext::new(InspectionMode::Full);
+-                    let mut wrong = origins.clone();
+-                    wrong[0].1[0][0] = foreign.constant(*origins[0].1[0][0].value()).unwrap();
++                    let mut wrong = tagged_claims.clone();
++                    wrong[0].matrices[0].points[0].point = foreign.constant(*tagged_claims[0].matrices[0].points[0].point.value()).unwrap();
+                     assert!(matches!(
+                         open_inputs_with_inspection(
+                             &f.fri_params, height, &queries, &f.proof.input_openings,
+-                            &alpha, &f.input_mmcs, claims, &wrong, &openings, &mut context
++                            &alpha, &f.input_mmcs, &wrong, &openings, &mut context
+                         ),
+                         Err(FriError::Inspection(TranscriptError::DifferentTranscripts))
+                     ));
+@@ -2977,6 +2969,8 @@ mod tests {
+         let (opened_values, proof) = pcs
+             .open(
+                 vec![p3_commit::OpeningRequest {
++                    #[cfg(feature = "fs-inspection")]
++                    inspection_commitment: None,
+                     prover_data: &prover_data,
+                     points: vec![vec![zeta]],
+                 }],
+@@ -3883,6 +3877,8 @@ mod tests {
+         let _ = pcs
+             .open(
+                 vec![p3_commit::OpeningRequest {
++                    #[cfg(feature = "fs-inspection")]
++                    inspection_commitment: None,
+                     prover_data: &prover_data,
+                     points: vec![vec![zeta]],
+                 }],
+diff --git a/fri/tests/mixed_height_inspection.rs b/fri/tests/mixed_height_inspection.rs
+index bd60891..b5e450b 100644
+--- a/fri/tests/mixed_height_inspection.rs
++++ b/fri/tests/mixed_height_inspection.rs
+@@ -4,7 +4,7 @@ use fs_vuln_detection::{InspectionMode, TaggedValue};
+ use p3_baby_bear::{BabyBear, Poseidon2BabyBear};
+ use p3_challenger::fs::inspection::InspectionContext;
+ use p3_challenger::{CanObserve, DuplexChallenger, FieldChallenger};
+-use p3_commit::{ExtensionMmcs, Pcs, PcsInputOrigins, UnivariateStarkPcs};
++use p3_commit::{ExtensionMmcs, Pcs, UnivariateStarkPcs};
+ use p3_dft::Radix2Dit;
+ use p3_field::extension::BinomialExtensionField;
+ use p3_field::{Field, PrimeCharacteristicRing};
+@@ -86,12 +86,12 @@ fn check_inspection_mixed_heights(dimensions: &[(usize, usize)], multiple_points
+         };
+         (challenger, inspection, zeta, tagged_zeta)
+     };
+-    let point_origins = |zeta: &TaggedValue<EF>| -> PcsInputOrigins<EF> {
++    let opening_points = |zeta: &TaggedValue<EF>| {
+         let mut points = vec![zeta.clone()];
+         if multiple_points {
+             points.push(zeta.map(|value| *value + EF::ONE).unwrap());
+         }
+-        vec![("pcs/input_commitment".into(), vec![points; domains.len()])]
++        vec![points; domains.len()]
+     };
+     // exhaustive destructuring compares every proof field, including native multiproofs
+     let proof_contents = |proof: &MyProof| {
+@@ -126,7 +126,9 @@ fn check_inspection_mixed_heights(dimensions: &[(usize, usize)], multiple_points
+         let requests = vec![(&data, vec![points.clone(); domains.len()]).into()];
+         let (opened, proof) = match prover_inspection.as_mut() {
+             Some(context) => pcs.open_with_inspection(
+-                requests, &mut prover, None, &point_origins(prover_zeta.as_ref().unwrap()), context
++                vec![p3_commit::OpeningRequest::from((&data, opening_points(prover_zeta.as_ref().unwrap())))
++                    .with_inspection_commitment("pcs/input_commitment")],
++                &mut prover, None, context
+             ).unwrap(),
+             None => pcs.open(requests, &mut prover).unwrap(),
+         };
+@@ -154,8 +156,12 @@ fn check_inspection_mixed_heights(dimensions: &[(usize, usize)], multiple_points
+             ).into()];
+             match verifier_inspection.as_mut() {
+                 Some(context) => pcs.verify_with_inspection(
+-                    claims, &proof, &mut verifier, None,
+-                    &point_origins(tagged_zeta.as_ref().unwrap()), context
++                    vec![p3_commit::CommitmentOpening::from((commitment.clone(),
++                        domains.iter().zip(&opened[0]).zip(opening_points(tagged_zeta.as_ref().unwrap()))
++                            .map(|((domain, values), points)| (*domain, points.into_iter().zip(values.iter().cloned()).collect::<Vec<_>>()))
++                            .collect::<Vec<_>>()
++                    )).with_inspection_commitment("pcs/input_commitment")],
++                    &proof, &mut verifier, None, context
+                 ).unwrap(),
+                 None => pcs.verify(claims, &proof, &mut verifier).unwrap(),
+             }
+diff --git a/fri/tests/pcs_metadata.rs b/fri/tests/pcs_metadata.rs
+index 9774c55..16a1ed8 100644
+--- a/fri/tests/pcs_metadata.rs
++++ b/fri/tests/pcs_metadata.rs
+@@ -1,18 +1,17 @@
+ #![cfg(feature = "fs-inspection")]
+ 
+-use fs_vuln_detection::{InspectionMode, TranscriptError};
++use fs_vuln_detection::{InspectionMode, TaggedValue};
+ use p3_baby_bear::{BabyBear, Poseidon2BabyBear};
+ use p3_challenger::fs::inspection::InspectionContext;
+ use p3_challenger::{CanObserve, DuplexChallenger, FieldChallenger};
+ use p3_commit::{
+-    CommitmentOpening, ExtensionMmcs, InspectedPcsError, OpenedValues, OpeningRequest,
+-    Pcs, PcsInputOrigins, UnivariateStarkPcs,
++    CommitmentOpening, ExtensionMmcs, OpenedValues, OpeningRequest,
++    Pcs, UnivariateStarkPcs,
+ };
+ use p3_dft::Radix2Dit;
+ use p3_field::extension::BinomialExtensionField;
+ use p3_field::{Field, PrimeCharacteristicRing};
+-use p3_fri::{FriParameters, FriProof, FriProverError, TwoAdicFriPcs};
+-use p3_fri::verifier::FriError;
++use p3_fri::{FriParameters, FriProof, TwoAdicFriPcs};
+ use p3_matrix::dense::RowMajorMatrix;
+ use p3_merkle_tree::MerkleTreeMmcs;
+ use p3_symmetric::{PaddingFreeSponge, TruncatedPermutation};
+@@ -79,46 +78,46 @@ impl Fixture {
+ 
+     fn initialize(
+         &self,
+-        mode: Option<InspectionMode>
+-    ) -> (Challenger, Option<InspectionContext>, EF, Option<PcsInputOrigins<EF>>) {
++        mode: InspectionMode
++    ) -> (Challenger, InspectionContext, Vec<Vec<TaggedValue<EF>>>) {
+         let mut challenger = Challenger::new(self.perm.clone());
+-        let mut inspection = mode.map(InspectionContext::new);
++        let mut context = InspectionContext::new(mode);
+         let heights = [F::from_u32(16), F::from_u32(8)];
+-        let (zeta, origins) = if let Some(context) = inspection.as_mut() {
+-            context.expect_input("pcs/heights");
+-            context.observe_message("pcs/heights", heights, |values| {
+-                challenger.observe_slice(values);
+-            }).unwrap();
+-            context.expect_input("pcs/input_commitment");
+-            context.observe_commitment("pcs/input_commitment", self.commitment.clone(), |value| {
+-                challenger.observe(value);
+-            }).unwrap();
+-            let zeta = context.sample_tagged("pcs/zeta", || challenger.sample_algebra_element::<EF>()).unwrap();
+-            let next = zeta.map(|value| *value + EF::ONE).unwrap();
+-            let value = *zeta.value();
+-            let origins = vec![("pcs/input_commitment".into(), vec![vec![zeta, next]; self.domains.len()])];
+-            (value, Some(origins))
+-        } else {
+-            challenger.observe_slice(&heights);
+-            challenger.observe(&self.commitment);
+-            (challenger.sample_algebra_element(), None)
+-        };
+-        (challenger, inspection, zeta, origins)
++        context.expect_input("pcs/heights");
++        context.observe_message("pcs/heights", heights, |values| {
++            challenger.observe_slice(values);
++        }).unwrap();
++        context.expect_input("pcs/input_commitment");
++        context.observe_commitment("pcs/input_commitment", self.commitment.clone(), |value| {
++            challenger.observe(value);
++        }).unwrap();
++        let zeta = context.sample_tagged("pcs/zeta", || challenger.sample_algebra_element::<EF>()).unwrap();
++        let next = (&zeta + context.constant(EF::ONE).unwrap()).unwrap();
++        (challenger, context, vec![vec![zeta, next]; self.domains.len()])
+     }
+ 
+-    fn requests(&self, zeta: EF) -> Vec<OpeningRequest<'_, ProverData, EF>> {
+-        vec![(&self.data, vec![vec![zeta, zeta + EF::ONE]; self.domains.len()]).into()]
++    fn requests<Point>(&self, points: Vec<Vec<Point>>) -> Vec<OpeningRequest<'_, ProverData, Point>> {
++        vec![OpeningRequest::from((&self.data, points)).with_inspection_commitment("pcs/input_commitment")]
+     }
+ 
+-    fn claims(&self, zeta: EF, opened: &OpenedValues<EF>) -> Vec<CommitmentOpening<EF, Commitment, Domain>> {
+-        vec![(self.commitment.clone(), self.domains.iter().zip(&opened[0]).map(|(domain, values)| {
+-            (*domain, [zeta, zeta + EF::ONE].into_iter().zip(values.iter().cloned()).collect::<Vec<_>>())
+-        }).collect::<Vec<_>>()).into()]
++    fn claims<Point>(
++        &self,
++        points: Vec<Vec<Point>>,
++        opened: &OpenedValues<EF>
++    ) -> Vec<CommitmentOpening<EF, Commitment, Domain, Point>> {
++        vec![CommitmentOpening::from((self.commitment.clone(), self.domains.iter().zip(points).zip(&opened[0])
++            .map(|((domain, points), values)| {
++                (*domain, points.into_iter().zip(values.iter().cloned()).collect::<Vec<_>>())
++            }).collect::<Vec<_>>())).with_inspection_commitment("pcs/input_commitment")]
+     }
+ 
+     fn native_proof(&self) -> (OpenedValues<EF>, MyProof, Challenger) {
+-        let (mut challenger, _, zeta, _) = self.initialize(None);
+-        let (opened, proof) = self.pcs.open(self.requests(zeta), &mut challenger).unwrap();
++        let mut challenger = Challenger::new(self.perm.clone());
++        challenger.observe_slice(&[F::from_u32(16), F::from_u32(8)]);
++        challenger.observe(&self.commitment);
++        let zeta: EF = challenger.sample_algebra_element();
++        let points = vec![vec![zeta, zeta + EF::ONE]; self.domains.len()];
++        let (opened, proof) = self.pcs.open(self.requests(points), &mut challenger).unwrap();
+         assert_eq!(opened.len(), 1);
+         assert_eq!(opened[0].len(), 2);
+         assert_eq!(opened[0][0].len(), 2);
+@@ -129,63 +128,21 @@ impl Fixture {
+     }
+ 
+     fn verify_all(&self, opened: &OpenedValues<EF>, proof: &MyProof, expected: &Challenger) {
+-        for mode in [None, Some(InspectionMode::Full), Some(InspectionMode::Disabled)] {
+-            let (mut challenger, mut inspection, zeta, origins) = self.initialize(mode);
+-            match inspection.as_mut() {
+-                Some(context) => self.pcs.verify_with_inspection(
+-                    self.claims(zeta, opened), proof, &mut challenger, None,
+-                    &origins.unwrap(), context
+-                ).unwrap(),
+-                None => self.pcs.verify(self.claims(zeta, opened), proof, &mut challenger).unwrap(),
+-            }
+-            assert_eq!(inspection.as_ref().map(|context| context.mode().unwrap()), mode);
++        for mode in MODES {
++            let (mut challenger, mut context, points) = self.initialize(mode);
++            self.pcs.verify_with_inspection(
++                self.claims(points, opened), proof, &mut challenger, None, &mut context
++            ).unwrap();
++            assert_eq!(context.mode().unwrap(), mode);
+             assert_challenger(&challenger, expected);
+         }
+-    }
+-}
+-
+-#[derive(Clone, Copy, Debug)]
+-enum MetadataFault {
+-    MissingBatch,
+-    ExtraBatch,
+-    EmptyMatrices,
+-    MissingMatrix,
+-    ExtraMatrix,
+-    EmptyPoints,
+-    MissingPoint,
+-    ExtraPoint,
+-    WrongPoint,
+-    ReversedPoints,
+-}
+-
+-const FAULTS: [MetadataFault; 10] = [
+-    MetadataFault::MissingBatch, MetadataFault::ExtraBatch,
+-    MetadataFault::EmptyMatrices, MetadataFault::MissingMatrix, MetadataFault::ExtraMatrix,
+-    MetadataFault::EmptyPoints, MetadataFault::MissingPoint, MetadataFault::ExtraPoint,
+-    MetadataFault::WrongPoint, MetadataFault::ReversedPoints,
+-];
+-
+-impl MetadataFault {
+-    fn apply(self, origins: &mut PcsInputOrigins<EF>) {
+-        // only the caller's metadata changes; tags themselves keep their original history
+-        match self {
+-            Self::MissingBatch => { origins.pop(); },
+-            Self::ExtraBatch => origins.push(origins[0].clone()),
+-            Self::EmptyMatrices => origins[0].1.clear(),
+-            Self::MissingMatrix => { origins[0].1.pop(); },
+-            Self::ExtraMatrix => {
+-                let extra = origins[0].1[1].clone();
+-                origins[0].1.push(extra);
+-            },
+-            Self::EmptyPoints => origins[0].1[1].clear(),
+-            Self::MissingPoint => { origins[0].1[1].pop(); },
+-            Self::ExtraPoint => {
+-                let extra = origins[0].1[1][1].clone();
+-                origins[0].1[1].push(extra);
+-            },
+-            Self::WrongPoint => origins[0].1[1][1] = origins[0].1[1][0].clone(),
+-            Self::ReversedPoints => origins[0].1[1].swap(0, 1),
+-        }
++        let mut challenger = Challenger::new(self.perm.clone());
++        challenger.observe_slice(&[F::from_u32(16), F::from_u32(8)]);
++        challenger.observe(&self.commitment);
++        let zeta: EF = challenger.sample_algebra_element();
++        let points = vec![vec![zeta, zeta + EF::ONE]; self.domains.len()];
++        self.pcs.verify(self.claims(points, opened), proof, &mut challenger).unwrap();
++        assert_challenger(&challenger, expected);
+     }
+ }
+ 
+@@ -222,70 +179,32 @@ fn assert_proof(actual: &MyProof, expected: &MyProof) {
+ }
+ 
+ #[test]
+-fn test_prover_pcs_metadata() {
++fn test_pcs_opening_points() {
+     let fixture = Fixture::new();
+     let (opened, proof, expected) = fixture.native_proof();
+     fixture.verify_all(&opened, &proof, &expected);
+     for mode in MODES {
+-        for fault in FAULTS {
+-            let (mut challenger, mut inspection, zeta, origins) = fixture.initialize(Some(mode));
+-            let context = inspection.as_mut().unwrap();
+-            let origins = origins.unwrap();
+-            let mut wrong = origins.clone();
+-            fault.apply(&mut wrong);
+-            let before = challenger.clone();
+-            let result = fixture.pcs.open_with_inspection(
+-                fixture.requests(zeta), &mut challenger, None, &wrong, context
+-            );
+-            match result {
+-                Err(InspectedPcsError::Native(FriProverError::Inspection(TranscriptError::TypeError(message)))) => {
+-                    assert_eq!(message, "PCS input provenance does not match the opening requests", "{mode:?}, {fault:?}");
+-                },
+-                Err(error) => panic!("{mode:?}, {fault:?}: unexpected error {error:?}"),
+-                Ok(_) => panic!("{mode:?}, {fault:?}: invalid metadata was accepted"),
+-            }
+-            assert_eq!(context.mode().unwrap(), mode);
+-            assert_challenger(&challenger, &before);
+-            // retry the same context; earlier bindings may exist but native state did not advance
+-            let (recovered, recovered_proof) = fixture.pcs.open_with_inspection(
+-                fixture.requests(zeta), &mut challenger, None, &origins, context
+-            ).unwrap();
+-            assert_eq!(recovered, opened);
+-            assert_proof(&recovered_proof, &proof);
+-            assert_challenger(&challenger, &expected);
+-            fixture.verify_all(&recovered, &recovered_proof, &expected);
+-        }
++        let (mut challenger, mut context, points) = fixture.initialize(mode);
++        let (actual, actual_proof) = fixture.pcs.open_with_inspection(
++            fixture.requests(points), &mut challenger, None, &mut context
++        ).unwrap();
++        assert_eq!(actual, opened);
++        assert_proof(&actual_proof, &proof);
++        assert_challenger(&challenger, &expected);
++        fixture.verify_all(&actual, &actual_proof, &expected);
+     }
+ }
+ 
+ #[test]
+-fn test_verifier_pcs_metadata() {
++fn test_pcs_point_mapping() {
+     let fixture = Fixture::new();
+-    let (opened, proof, expected) = fixture.native_proof();
+-    fixture.verify_all(&opened, &proof, &expected);
+     for mode in MODES {
+-        for fault in FAULTS {
+-            let (mut challenger, mut inspection, zeta, origins) = fixture.initialize(Some(mode));
+-            let context = inspection.as_mut().unwrap();
+-            let mut wrong = origins.unwrap();
+-            fault.apply(&mut wrong);
+-            let before = (challenger.sponge_state, challenger.input_buffer.clone(), challenger.output_buffer.clone());
+-            let result = fixture.pcs.verify_with_inspection(
+-                fixture.claims(zeta, &opened), &proof, &mut challenger, None, &wrong, context
+-            );
+-            match result {
+-                Err(InspectedPcsError::Native(FriError::Inspection(TranscriptError::TypeError(message)))) => {
+-                    assert_eq!(message, "PCS input provenance does not match the opening shape", "{mode:?}, {fault:?}");
+-                },
+-                Err(error) => panic!("{mode:?}, {fault:?}: unexpected error {error:?}"),
+-                Ok(()) => panic!("{mode:?}, {fault:?}: invalid metadata was accepted"),
+-            }
+-            assert_eq!(context.mode().unwrap(), mode);
+-            // metadata validation follows the complete native replay and input authentication
+-            assert_challenger(&challenger, &expected);
+-            assert_ne!(before, (challenger.sponge_state, challenger.input_buffer.clone(), challenger.output_buffer.clone()));
+-            // a new verification starts from fresh state after an already consumed replay
+-            fixture.verify_all(&opened, &proof, &expected);
+-        }
++        let (_, _, points) = fixture.initialize(mode);
++        let expected = points.iter().map(|matrix| matrix.iter().map(|point| *point.value()).collect::<Vec<_>>()).collect::<Vec<_>>();
++        let request = fixture.requests(points).pop().unwrap();
++        assert_eq!(request.points.len(), fixture.domains.len());
++        let native = request.map_points(TaggedValue::into_value);
++        assert_eq!(native.points, expected);
++        assert_eq!(native.inspection_commitment.as_deref(), Some("pcs/input_commitment"));
+     }
+ }
+diff --git a/stir/benches/stir_pcs.rs b/stir/benches/stir_pcs.rs
+index f63d680..0f57f3d 100644
+--- a/stir/benches/stir_pcs.rs
++++ b/stir/benches/stir_pcs.rs
+@@ -128,10 +128,10 @@ fn bench_open(c: &mut Criterion) {
+                 |(mut challenger, points)| {
+                     <MyPcs as Pcs<Challenge, Challenger>>::open(
+                         &pcs,
+-                        vec![p3_commit::OpeningRequest {
+-                            prover_data: &data,
+-                            points,
+-                        }],
++                        vec![p3_commit::OpeningRequest::new(
++                            &data,
++                            points
++                        )],
+                         &mut challenger,
+                     )
+                     .unwrap()
+@@ -159,10 +159,10 @@ fn bench_verify(c: &mut Criterion) {
+         let points: Vec<Vec<Challenge>> = inputs.iter().map(|_| vec![zeta]).collect();
+         let (opened, proof) = <MyPcs as Pcs<Challenge, Challenger>>::open(
+             &pcs,
+-            vec![p3_commit::OpeningRequest {
+-                prover_data: &data,
+-                points,
+-            }],
++            vec![p3_commit::OpeningRequest::new(
++                &data,
++                points
++            )],
+             &mut p_challenger,
+         )
+         .unwrap();
+diff --git a/stir/src/pcs/open.rs b/stir/src/pcs/open.rs
+index af239cf..15ecbd3 100644
+--- a/stir/src/pcs/open.rs
++++ b/stir/src/pcs/open.rs
+@@ -112,6 +112,7 @@ where
+                 |OpeningRequest {
+                      prover_data: data,
+                      points,
++                     ..
+                  }| (lde_views(&self.input_mmcs, data), points),
+             )
+             .collect();
+diff --git a/stir/src/pcs/tests.rs b/stir/src/pcs/tests.rs
+index f7b5dda..c25de29 100644
+--- a/stir/src/pcs/tests.rs
++++ b/stir/src/pcs/tests.rs
+@@ -293,10 +293,10 @@ fn batch_grinding_is_enforced_across_pcs_layouts() {
+         let mut prover = base.clone();
+         let (values, proof) = pcs
+             .open(
+-                vec![OpeningRequest {
+-                    prover_data: &data,
+-                    points: vec![vec![point]; 2],
+-                }],
++                vec![OpeningRequest::new(
++                    &data,
++                    vec![vec![point]; 2]
++                )],
+                 &mut prover,
+             )
+             .unwrap();
+@@ -569,14 +569,14 @@ fn pooled_commitments_count_every_column_at_every_point() {
+     let z: EF = base.sample_algebra_element();
+     let zz: EF = base.sample_algebra_element();
+     let requests = vec![
+-        OpeningRequest {
+-            prover_data: &ad,
+-            points: vec![vec![z, zz]],
+-        },
+-        OpeningRequest {
+-            prover_data: &bd,
+-            points: vec![vec![z]],
+-        },
++        OpeningRequest::new(
++            &ad,
++            vec![vec![z, zz]]
++        ),
++        OpeningRequest::new(
++            &bd,
++            vec![vec![z]]
++        ),
+     ];
+     let mut prover = base.clone();
+     let prepared = pcs.prepare_open(&requests, &mut prover).unwrap();
+@@ -775,14 +775,14 @@ fn prover_and_verifier_derive_the_same_opening_plan() {
+         let prepared = pcs
+             .prepare_open(
+                 &[
+-                    OpeningRequest {
+-                        prover_data: &data_a,
+-                        points: points[0].clone(),
+-                    },
+-                    OpeningRequest {
+-                        prover_data: &data_b,
+-                        points: points[1].clone(),
+-                    },
++                    OpeningRequest::new(
++                        &data_a,
++                        points[0].clone()
++                    ),
++                    OpeningRequest::new(
++                        &data_b,
++                        points[1].clone()
++                    ),
+                 ],
+                 &mut challenger,
+             )
+@@ -794,9 +794,9 @@ fn prover_and_verifier_derive_the_same_opening_plan() {
+             .zip(&points)
+             .zip(&prepared.opened_values)
+             .map(
+-                |(((commitment, domains), points), values)| CommitmentOpening {
++                |(((commitment, domains), points), values)| CommitmentOpening::new(
+                     commitment,
+-                    matrices: izip!(domains, points, values)
++                    izip!(domains, points, values)
+                         .map(|(domain, points, values)| MatrixOpening {
+                             domain,
+                             points: points
+@@ -808,8 +808,8 @@ fn prover_and_verifier_derive_the_same_opening_plan() {
+                                 })
+                                 .collect(),
+                         })
+-                        .collect(),
+-                },
++                        .collect()
++                ),
+             )
+             .collect();
+         assert_eq!(pcs.claimed_opening_plan(&claims).unwrap(), prepared.plan);
+@@ -1048,10 +1048,10 @@ fn batch_grinding_reduces_serialized_pcs_proofs() {
+         let mut prover = base.clone();
+         let prepared = pcs
+             .prepare_open(
+-                &[OpeningRequest {
+-                    prover_data: &data,
+-                    points: vec![vec![z]; 3],
+-                }],
++                &[OpeningRequest::new(
++                    &data,
++                    vec![vec![z]; 3]
++                )],
+                 &mut prover,
+             )
+             .unwrap();
+@@ -1098,10 +1098,10 @@ fn opening_inside_shared_domain_is_rejected_before_inversion() {
+     );
+     let mut challenger = TestChallenger::new(TestPerm::new_from_rng_128(&mut rng));
+     pcs.prepare_open(
+-        &[OpeningRequest {
+-            prover_data: &data,
+-            points: vec![vec![EF::ZERO], vec![bad]],
+-        }],
++        &[OpeningRequest::new(
++            &data,
++            vec![vec![EF::ZERO], vec![bad]]
++        )],
+         &mut challenger,
+     )
+     .unwrap();
+@@ -1307,10 +1307,10 @@ fn pcs_rejects_infeasible_quotient_batching() {
+     ];
+     let before: EF = challenger.clone().sample_algebra_element();
+     let result = pcs.open(
+-        vec![OpeningRequest {
+-            prover_data: &data,
+-            points: vec![points],
+-        }],
++        vec![OpeningRequest::new(
++            &data,
++            vec![points]
++        )],
+         &mut challenger,
+     );
+     assert!(matches!(
+@@ -1341,10 +1341,10 @@ fn pcs_quotient_batching_reaches_the_security_target() {
+     for num_points in [1, 2] {
+         let prepared = pcs
+             .prepare_open(
+-                &[OpeningRequest {
+-                    prover_data: &data,
+-                    points: vec![points[..num_points].to_vec()],
+-                }],
++                &[OpeningRequest::new(
++                    &data,
++                    vec![points[..num_points].to_vec()]
++                )],
+                 &mut challenger.clone(),
+             )
+             .unwrap();
+@@ -1511,16 +1511,16 @@ fn early_stop_options_keep_warm_clone_caches_and_proofs_independent() {
+             let zeta: EF = base.sample_algebra_element();
+             let (values, proof) = <TestPcs as Pcs<EF, TestChallenger>>::open(
+                 &pcs,
+-                vec![OpeningRequest {
+-                    prover_data: &data,
+-                    points: vec![vec![zeta]; 3],
+-                }],
++                vec![OpeningRequest::new(
++                    &data,
++                    vec![vec![zeta]; 3]
++                )],
+                 &mut base.clone(),
+             )
+             .unwrap();
+-            let claims = vec![CommitmentOpening {
+-                commitment: commit,
+-                matrices: domains
++            let claims = vec![CommitmentOpening::new(
++                commit,
++                domains
+                     .into_iter()
+                     .enumerate()
+                     .map(|(i, domain)| MatrixOpening {
+@@ -1530,8 +1530,8 @@ fn early_stop_options_keep_warm_clone_caches_and_proofs_independent() {
+                             values: values[0][i][0].clone(),
+                         }],
+                     })
+-                    .collect(),
+-            }];
++                    .collect()
++            )];
+             <TestPcs as Pcs<EF, TestChallenger>>::verify(&pcs, claims, &proof, &mut base)
+                 .expect("ordinary and Combine proofs verify under their own options");
+         }
+@@ -1576,10 +1576,10 @@ fn compact_answers_preserve_pcs_values_and_warm_clone_transcripts() {
+             let mut full_p = base.clone();
+             let (values, full_proof) = <TestPcs as Pcs<EF, TestChallenger>>::open(
+                 &pcs,
+-                vec![OpeningRequest {
+-                    prover_data: &data,
+-                    points: vec![vec![zeta]; 3],
+-                }],
++                vec![OpeningRequest::new(
++                    &data,
++                    vec![vec![zeta]; 3]
++                )],
+                 &mut full_p,
+             )
+             .unwrap();
+@@ -1591,19 +1591,19 @@ fn compact_answers_preserve_pcs_values_and_warm_clone_transcripts() {
+             let mut compact_p = base.clone();
+             let (compact_values, compact_proof) = <TestPcs as Pcs<EF, TestChallenger>>::open(
+                 &compact,
+-                vec![OpeningRequest {
+-                    prover_data: &data,
+-                    points: vec![vec![zeta]; 3],
+-                }],
++                vec![OpeningRequest::new(
++                    &data,
++                    vec![vec![zeta]; 3]
++                )],
+                 &mut compact_p,
+             )
+             .unwrap();
+             assert_eq!(values, compact_values);
+             let next: EF = full_p.sample_algebra_element();
+             assert_eq!(next, compact_p.sample_algebra_element::<EF>());
+-            let claims = vec![CommitmentOpening {
+-                commitment: commit,
+-                matrices: domains
++            let claims = vec![CommitmentOpening::new(
++                commit,
++                domains
+                     .into_iter()
+                     .enumerate()
+                     .map(|(i, domain)| MatrixOpening {
+@@ -1613,8 +1613,8 @@ fn compact_answers_preserve_pcs_values_and_warm_clone_transcripts() {
+                             values: values[0][i][0].clone(),
+                         }],
+                     })
+-                    .collect::<Vec<_>>(),
+-            }];
++                    .collect::<Vec<_>>()
++            )];
+             for (pcs, proof) in [(&pcs, &full_proof), (&compact, &compact_proof)] {
+                 let mut v_ch = base.clone();
+                 <TestPcs as Pcs<EF, TestChallenger>>::verify(pcs, claims.clone(), proof, &mut v_ch)
+@@ -1669,10 +1669,10 @@ fn verify_rejects_a_low_degree_initial_oracle_that_is_not_the_reduced_opening()
+     let mut p_ch = challenger.clone();
+     let mut prepared = pcs
+         .prepare_open(
+-            &[OpeningRequest {
+-                prover_data: &data,
+-                points: vec![vec![zeta]],
+-            }],
++            &[OpeningRequest::new(
++                &data,
++                vec![vec![zeta]]
++            )],
+             &mut p_ch,
+         )
+         .unwrap();
+@@ -1739,10 +1739,10 @@ fn verify_rejects_a_low_degree_initial_oracle_at_a_zero_round_bucket() {
+     let mut p_ch = challenger.clone();
+     let mut prepared = pcs
+         .prepare_open(
+-            &[OpeningRequest {
+-                prover_data: &data,
+-                points: vec![vec![zeta]],
+-            }],
++            &[OpeningRequest::new(
++                &data,
++                vec![vec![zeta]]
++            )],
+             &mut p_ch,
+         )
+         .unwrap();
+@@ -1818,10 +1818,10 @@ fn lanes_are_drawn_once_per_round_zero_draw() {
+     let mut ch_full = base.clone();
+     let prepared = pcs
+         .prepare_open(
+-            &[OpeningRequest {
+-                prover_data: &data,
+-                points: vec![vec![zeta]],
+-            }],
++            &[OpeningRequest::new(
++                &data,
++                vec![vec![zeta]]
++            )],
+             &mut ch_full,
+         )
+         .unwrap();
+@@ -1840,10 +1840,10 @@ fn lanes_are_drawn_once_per_round_zero_draw() {
+         ..
+     } = pcs
+         .prepare_open(
+-            &[OpeningRequest {
+-                prover_data: &data,
+-                points: vec![vec![zeta]],
+-            }],
++            &[OpeningRequest::new(
++                &data,
++                vec![vec![zeta]]
++            )],
+             &mut ch_draws,
+         )
+         .unwrap();
+diff --git a/stir/src/pcs/verify.rs b/stir/src/pcs/verify.rs
+index 28fd6d0..f97c13c 100644
+--- a/stir/src/pcs/verify.rs
++++ b/stir/src/pcs/verify.rs
+@@ -491,6 +491,7 @@ where
+                         CommitmentOpening {
+                             commitment,
+                             matrices: domain_claims,
++                            ..
+                         },
+                         per_commit_opening,
+                     ),
+diff --git a/stir/src/pcs_transcript.rs b/stir/src/pcs_transcript.rs
+index 1a62d81..8f0adc0 100644
+--- a/stir/src/pcs_transcript.rs
++++ b/stir/src/pcs_transcript.rs
+@@ -1082,9 +1082,9 @@ mod tests {
+     fn claims_of(widths: &[Vec<Vec<usize>>]) -> Vec<Claim> {
+         widths
+             .iter()
+-            .map(|commitment| CommitmentOpening {
+-                commitment: (),
+-                matrices: commitment
++            .map(|commitment| CommitmentOpening::new(
++                (),
++                commitment
+                     .iter()
+                     .map(|matrix| MatrixOpening {
+                         domain: (),
+@@ -1097,8 +1097,8 @@ mod tests {
+                             })
+                             .collect(),
+                     })
+-                    .collect(),
+-            })
++                    .collect()
++            ))
+             .collect()
+     }
+ 
+diff --git a/stir/tests/stir.rs b/stir/tests/stir.rs
+index 05a324c..29c3ebd 100644
+--- a/stir/tests/stir.rs
++++ b/stir/tests/stir.rs
+@@ -1629,10 +1629,10 @@ mod babybear_pcs {
+         let points: Vec<Vec<Challenge>> = log_degrees.iter().map(|_| vec![zeta]).collect();
+         let (opening_values, proof) = <MyPcs as Pcs<Challenge, Challenger>>::open(
+             pcs,
+-            vec![p3_commit::OpeningRequest {
+-                prover_data: &data,
+-                points,
+-            }],
++            vec![p3_commit::OpeningRequest::new(
++                &data,
++                points
++            )],
+             &mut p_ch,
+         )
+         .unwrap();
+@@ -1800,10 +1800,10 @@ mod babybear_pcs {
+             let points: Vec<Vec<Challenge>> = log_degrees.iter().map(|_| vec![zeta]).collect();
+             let (opening_values, proof) = <MyPcs as Pcs<Challenge, Challenger>>::open(
+                 &pcs,
+-                vec![p3_commit::OpeningRequest {
+-                    prover_data: &data,
+-                    points,
+-                }],
++                vec![p3_commit::OpeningRequest::new(
++                    &data,
++                    points
++                )],
+                 &mut p_ch,
+             )
+             .unwrap();
+@@ -1976,10 +1976,10 @@ mod babybear_pcs {
+         let data_and_points: Vec<_> = datas
+             .iter()
+             .zip(&mats)
+-            .map(|(data, per_commit)| p3_commit::OpeningRequest {
+-                prover_data: data,
+-                points: per_commit.iter().map(|_| vec![zeta]).collect(),
+-            })
++            .map(|(data, per_commit)| p3_commit::OpeningRequest::new(
++                data,
++                per_commit.iter().map(|_| vec![zeta]).collect()
++            ))
+             .collect();
+         let (opening_values, proof) =
+             <MyPcs as Pcs<Challenge, Challenger>>::open(&pcs, data_and_points, &mut p_ch).unwrap();
+@@ -2062,10 +2062,10 @@ mod babybear_pcs {
+         let points: Vec<Vec<Challenge>> = log_degrees.iter().map(|_| vec![zeta]).collect();
+         let (opening_values, proof) = <MyPcs as Pcs<Challenge, Challenger>>::open(
+             &prover_pcs,
+-            vec![p3_commit::OpeningRequest {
+-                prover_data: &data,
+-                points,
+-            }],
++            vec![p3_commit::OpeningRequest::new(
++                &data,
++                points
++            )],
+             &mut p_ch,
+         )
+         .unwrap();
+@@ -2340,10 +2340,10 @@ mod babybear_pcs {
+         let zeta: Challenge = fri_p_ch.sample_algebra_element();
+         let (fri_openings, fri_proof) = <FriPcs as Pcs<Challenge, Challenger>>::open(
+             &fri_pcs,
+-            vec![p3_commit::OpeningRequest {
+-                prover_data: &fri_data,
+-                points: vec![vec![zeta]],
+-            }],
++            vec![p3_commit::OpeningRequest::new(
++                &fri_data,
++                vec![vec![zeta]]
++            )],
+             &mut fri_p_ch,
+         )
+         .unwrap();
+@@ -2374,10 +2374,10 @@ mod babybear_pcs {
+         let stir_zeta: Challenge = stir_p_ch.sample_algebra_element();
+         let (stir_openings, stir_proof) = <MyPcs as Pcs<Challenge, Challenger>>::open(
+             &stir_pcs,
+-            vec![p3_commit::OpeningRequest {
+-                prover_data: &stir_data,
+-                points: vec![vec![stir_zeta]],
+-            }],
++            vec![p3_commit::OpeningRequest::new(
++                &stir_data,
++                vec![vec![stir_zeta]]
++            )],
+             &mut stir_p_ch,
+         )
+         .unwrap();
+@@ -2802,10 +2802,10 @@ mod babybear_pcs {
+         let points: Vec<Vec<Challenge>> = prove_log_degrees.iter().map(|_| vec![zeta]).collect();
+         let (opening_values, proof) = <MyPcs as Pcs<Challenge, Challenger>>::open(
+             &pcs,
+-            vec![p3_commit::OpeningRequest {
+-                prover_data: &data,
+-                points,
+-            }],
++            vec![p3_commit::OpeningRequest::new(
++                &data,
++                points
++            )],
+             &mut p_ch,
+         )
+         .unwrap();
+@@ -3041,10 +3041,10 @@ mod babybear_pcs {
+         let zeta: Challenge = p_ch.sample_algebra_element();
+         let (_, proof) = <MyPcs as Pcs<Challenge, Challenger>>::open(
+             &pcs,
+-            vec![p3_commit::OpeningRequest {
+-                prover_data: &data,
+-                points: vec![vec![zeta]],
+-            }],
++            vec![p3_commit::OpeningRequest::new(
++                &data,
++                vec![vec![zeta]]
++            )],
+             &mut p_ch,
+         )
+         .unwrap();
+@@ -3099,10 +3099,10 @@ mod babybear_pcs {
+         let zeta: Challenge = p_ch.sample_algebra_element();
+         let (opening_values, mut proof) = <MyPcs as Pcs<Challenge, Challenger>>::open(
+             &pcs,
+-            vec![p3_commit::OpeningRequest {
+-                prover_data: &data,
+-                points: vec![vec![zeta]],
+-            }],
++            vec![p3_commit::OpeningRequest::new(
++                &data,
++                vec![vec![zeta]]
++            )],
+             &mut p_ch,
+         )
+         .unwrap();
+@@ -3157,10 +3157,10 @@ mod babybear_pcs {
+         let zeta: Challenge = p_ch.sample_algebra_element();
+         let (opening_values, mut proof) = <MyPcs as Pcs<Challenge, Challenger>>::open(
+             &pcs,
+-            vec![p3_commit::OpeningRequest {
+-                prover_data: &data,
+-                points: vec![vec![zeta]],
+-            }],
++            vec![p3_commit::OpeningRequest::new(
++                &data,
++                vec![vec![zeta]]
++            )],
+             &mut p_ch,
+         )
+         .unwrap();
+@@ -3211,10 +3211,10 @@ mod babybear_pcs {
+         let zeta: Challenge = p_ch.sample_algebra_element();
+         let (opening_values, mut proof) = <MyPcs as Pcs<Challenge, Challenger>>::open(
+             &pcs,
+-            vec![p3_commit::OpeningRequest {
+-                prover_data: &data,
+-                points: vec![vec![zeta]],
+-            }],
++            vec![p3_commit::OpeningRequest::new(
++                &data,
++                vec![vec![zeta]]
++            )],
+             &mut p_ch,
+         )
+         .unwrap();
+@@ -3295,10 +3295,10 @@ mod babybear_pcs {
+         let points: Vec<Vec<Challenge>> = prove_log_degrees.iter().map(|_| vec![zeta]).collect();
+         let (opening_values, proof) = <MyPcs as Pcs<Challenge, Challenger>>::open(
+             &pcs,
+-            vec![p3_commit::OpeningRequest {
+-                prover_data: &data,
+-                points,
+-            }],
++            vec![p3_commit::OpeningRequest::new(
++                &data,
++                points
++            )],
+             &mut p_ch,
+         )
+         .unwrap();
+@@ -3434,10 +3434,10 @@ mod babybear_pcs {
+         let points: Vec<Vec<Challenge>> = log_degrees.iter().map(|_| vec![zeta]).collect();
+         let (opening_values, proof) = <MyPcs as Pcs<Challenge, Challenger>>::open(
+             &pcs,
+-            vec![p3_commit::OpeningRequest {
+-                prover_data: &data,
+-                points,
+-            }],
++            vec![p3_commit::OpeningRequest::new(
++                &data,
++                points
++            )],
+             &mut p_ch,
+         )
+         .unwrap();
+@@ -3520,10 +3520,10 @@ mod babybear_pcs {
+         let points: Vec<Vec<Challenge>> = log_degrees.iter().map(|_| vec![zeta]).collect();
+         let (opening_values, proof) = <MyPcs as Pcs<Challenge, Challenger>>::open(
+             &pcs,
+-            vec![p3_commit::OpeningRequest {
+-                prover_data: &data,
+-                points,
+-            }],
++            vec![p3_commit::OpeningRequest::new(
++                &data,
++                points
++            )],
+             &mut p_ch,
+         )
+         .unwrap();
+@@ -3566,10 +3566,10 @@ mod babybear_pcs {
+         let zeta: Challenge = p_ch.sample_algebra_element();
+         let (opening_values, proof) = <MyPcs as Pcs<Challenge, Challenger>>::open(
+             &pcs,
+-            vec![p3_commit::OpeningRequest {
+-                prover_data: &data,
+-                points: vec![vec![zeta]],
+-            }],
++            vec![p3_commit::OpeningRequest::new(
++                &data,
++                vec![vec![zeta]]
++            )],
+             &mut p_ch,
+         )
+         .unwrap();
+@@ -3621,10 +3621,10 @@ mod babybear_pcs {
+         let zeta: Challenge = p_ch.sample_algebra_element();
+         let (opening_values, proof) = <MyPcs as Pcs<Challenge, Challenger>>::open(
+             &pcs,
+-            vec![p3_commit::OpeningRequest {
+-                prover_data: &data,
+-                points: vec![vec![zeta]],
+-            }],
++            vec![p3_commit::OpeningRequest::new(
++                &data,
++                vec![vec![zeta]]
++            )],
+             &mut p_ch,
+         )
+         .unwrap();
+@@ -3677,10 +3677,10 @@ mod babybear_pcs {
+         let zeta: Challenge = p_ch.sample_algebra_element();
+         let (opening_values, mut proof) = <MyPcs as Pcs<Challenge, Challenger>>::open(
+             &pcs,
+-            vec![p3_commit::OpeningRequest {
+-                prover_data: &data,
+-                points: vec![vec![zeta]],
+-            }],
++            vec![p3_commit::OpeningRequest::new(
++                &data,
++                vec![vec![zeta]]
++            )],
+             &mut p_ch,
+         )
+         .unwrap();
+@@ -3813,10 +3813,10 @@ mod babybear_pcs {
+         let zeta: Challenge = p_ch.sample_algebra_element();
+         let (opening_values, proof) = <MyPcs as Pcs<Challenge, Challenger>>::open(
+             &pcs,
+-            vec![p3_commit::OpeningRequest {
+-                prover_data: &data,
+-                points: vec![vec![zeta]],
+-            }],
++            vec![p3_commit::OpeningRequest::new(
++                &data,
++                vec![vec![zeta]]
++            )],
+             &mut p_ch,
+         )
+         .unwrap();
+diff --git a/uni-stark/README.md b/uni-stark/README.md
+index 53535e7..8b929e6 100644
+--- a/uni-stark/README.md
++++ b/uni-stark/README.md
+@@ -31,8 +31,8 @@ use p3_uni_stark::InspectionMode;
+ let config = config.with_transcript_inspection(InspectionMode::Full);
+ ```
+ 
+-With the feature compiled, an unmodified configuration still uses the original
+-path. For non-hiding `TwoAdicFriPcs`, both `Full` and `Disabled` route the actual
++With the feature compiled, an unmodified configuration uses native field values
++and performs no inspection. For non-hiding `TwoAdicFriPcs`, both `Full` and `Disabled` route the actual
+ transcript operations through the existing `TranscriptInspector`:
+ 
+ - uni-STARK: trace/preprocessing commitments and public values before `alpha`,
+@@ -113,8 +113,13 @@ folds, higher-arity row interpolation, reduced-polynomial roll-in and final
+ Horner evaluation use checked operators. Beta and query indices retain their
+ native sampler origins. Query-dependent subgroup coordinates also retain that
+ origin; only fixed public parameters are tagged as constants. The prover's
+-final IDFT is one explicit native unary operation on the collected tagged vector;
+-its internal butterflies are not separately instrumented.
++final IDFT uses the same scalar `idft_fallible` kernel for native fields and
++`TaggedValue` operands. Each butterfly executes real addition/subtraction on the
++individual values; multiplication by fixed domain coefficients is a unary native
++bridge. No vector-wide origin union is used for this arithmetic. Only immediately
++before the existing single `observe_extensions` call are the output coefficients
++packed with `collect_values`; that structural collection preserves their ordered
++origins without treating packing as addition.
+ 
+ The native MMCS commits the actual computed field values. Binding those values
+ to the observed commitment establishes the new codeword's submission round.
+@@ -125,12 +130,23 @@ authenticates that exact row afterwards. It does not recover prover history.
+ These bindings are trusted integration assertions, not cryptographic checks
+ performed by the inspector.
+ 
+-PCS reduction still returns raw values. `LocalInput` explicitly marks this
+-opaque entry into FRI: it claims no prior submission or challenge dependency.
+-Quotient and PCS arithmetic remain outside the tracked boundary, so violations
+-requiring their missing provenance cannot be inferred. The heuristic tracks
+-executed data operations, not arbitrary control-flow dependencies; it does not
+-guarantee detection of every omitted or wrong beta.
++The inspected PCS entry points now accept tagged opening points directly inside
++`OpeningRequest` and `CommitmentOpening`. The existing structures carry the label
++of the actual observed commitment; there is no separate `PcsInputOrigins` map and
++no second, manually reconstructed vector of native points. `ProtocolValue` provides
++a native-access boundary for these existing types without another wrapper.
++PCS passes its actual tagged reduced codewords into FRI as a single input vector,
++retaining their history. The former raw/tagged equality check at that boundary is
++removed. Low-level callers supplying raw FRI input still enter through `LocalInput`,
++which makes no claim about unavailable earlier computations.
++
++This repair is not yet a complete arithmetic integration. PCS interpolation,
++packed row compression, powers and some dot products still use coarse `map` or
++`zip_map` native kernels. Their declared operands retain provenance, but individual
++internal arithmetic operations are not visible to the inspector. Those kernels
++and the separate native/inspected folding implementations still need unification.
++Quotient arithmetic remains outside the tracked boundary. The heuristic observes
++executed data dependencies and does not guarantee detection of every protocol bug.
+ 
+ The inspected matrix path uses scalar binary folds instead of the native SIMD
+ kernel. Field results and proof bytes are preserved. Release measurements now
+@@ -138,7 +154,10 @@ compare native, Full and Disabled prove/verify on three fields, Fibonacci and
+ preprocessing, at heights 256/1024/4096. Timing and requested-heap measurements
+ use separate binaries and exclude setup; see [PERFORMANCE.md](PERFORMANCE.md)
+ for the raw data, method, results and limitations. Leaving inspection unset
+-retains the original optimized path. Grinding remains
++retains native packed folding. The final IDFT now uses the shared scalar kernel
++in all modes instead of `Radix2DFTSmallBatch`; its numeric result is checked against
++that prior implementation. This changes runtime, so the historical performance
++measurements above are not measurements of this repair. Grinding remains
+ native and its witnesses are not separately registered with the inspector.
+ Native shape, sequence and PoW failures remain native errors.
+ 
+diff --git a/uni-stark/src/prover.rs b/uni-stark/src/prover.rs
+index 8e1e7c3..9924cef 100644
+--- a/uni-stark/src/prover.rs
++++ b/uni-stark/src/prover.rs
+@@ -438,46 +438,29 @@ where
+     let pre_next = !air.preprocessed_next_row_columns().is_empty();
+     let opening_layout = crate::StarkOpeningLayout::new(SC::Pcs::ZK);
+     let opening_result = info_span!("open").in_scope(|| {
+-        let round0 = opt_r_data.as_ref().map(|r_data| (r_data, vec![vec![zeta]]));
+-        let round1_points = if main_next {
+-            vec![zeta, zeta_next]
+-        } else {
+-            vec![zeta]
+-        };
++        #[cfg(feature = "fs-inspection")]
++        let point = tagged_zeta.clone().unwrap_or_else(|| fs_vuln_detection::TranscriptInspector::with_backend_and_mode((), fs_vuln_detection::InspectionMode::Disabled).track_constant(zeta).expect("disabled native point"));
++        #[cfg(feature = "fs-inspection")]
++        let next = tagged_zeta_next.clone().unwrap_or_else(|| fs_vuln_detection::TranscriptInspector::with_backend_and_mode((), fs_vuln_detection::InspectionMode::Disabled).track_constant(zeta_next).expect("disabled native next point"));
++        #[cfg(not(feature = "fs-inspection"))]
++        let (point, next) = (zeta, zeta_next);
++        let round0 = opt_r_data.as_ref().map(|r_data| (r_data, vec![vec![point.clone()]]));
++        let round1_points = if main_next { vec![point.clone(), next.clone()] } else { vec![point.clone()] };
+         let round1 = (&trace_data, vec![round1_points]);
+-        let round2 = (&quotient_data, vec![vec![zeta]; num_quotient_chunks]); // open every chunk at zeta
++        let round2 = (&quotient_data, vec![vec![point.clone()]; num_quotient_chunks]);
+         let round3 = preprocessed_data_ref.map(|data| {
+-            let pre_points = if pre_next {
+-                vec![zeta, zeta_next]
+-            } else {
+-                vec![zeta]
+-            };
++            let pre_points = if pre_next { vec![point.clone(), next.clone()] } else { vec![point.clone()] };
+             (data, vec![pre_points])
+         });
+-
+-        let rounds = round0
+-            .into_iter()
+-            .chain([round1, round2])
+-            .chain(round3)
+-            .map(Into::into)
+-            .collect();
+-
++        let rounds = round0.into_iter().chain([round1, round2]).chain(round3)
++            .map(p3_commit::OpeningRequest::from).collect::<Vec<_>>();
+         #[cfg(feature = "fs-inspection")]
+-        let origins: Option<p3_commit::PcsInputOrigins<SC::Challenge>> = tagged_zeta.as_ref().map(|point| {
+-            let next = tagged_zeta_next.as_ref().expect("tagged next point accompanies zeta");
+-            let mut origins = Vec::new();
+-            if opt_r_data.is_some() {
+-                origins.push(("stark/randomization_commitment".into(), vec![vec![point.clone()]]));
+-            }
+-            let main_points = if main_next { vec![point.clone(), next.clone()] } else { vec![point.clone()] };
+-            origins.push(("stark/trace_commitment".into(), vec![main_points]));
+-            origins.push(("stark/quotient_commitment".into(), vec![vec![point.clone()]; num_quotient_chunks]));
+-            if preprocessed_data_ref.is_some() {
+-                let pre_points = if pre_next { vec![point.clone(), next.clone()] } else { vec![point.clone()] };
+-                origins.push(("stark/preprocessed_commitment".into(), vec![pre_points]));
+-            }
+-            origins
+-        });
++        let rounds = {
++            let labels = opt_r_data.as_ref().map(|_| "stark/randomization_commitment")
++                .into_iter().chain(["stark/trace_commitment", "stark/quotient_commitment"])
++                .chain(preprocessed_data_ref.map(|_| "stark/preprocessed_commitment"));
++            rounds.into_iter().zip(labels).map(|(request, label)| request.with_inspection_commitment(label)).collect()
++        };
+ 
+         // Run the opening argument inside the bracket, lending it the sponge.
+         //
+@@ -488,17 +471,17 @@ where
+                 let preprocessed_index = preprocessed_data_ref.map(|_| opening_layout.preprocessed);
+                 match inspection {
+                     Some(inspection) => pcs.open_with_inspection(
+-                        rounds, challenger, preprocessed_index,
+-                        origins.as_ref().ok_or(ProvingError::TranscriptInspection {
+-                            source: fs_vuln_detection::TranscriptError::InspectionUnavailable,
+-                        })?, inspection
++                        rounds, challenger, preprocessed_index, inspection
+                     ).map_err(|error| match error {
+                         p3_commit::InspectedPcsError::Native(source) => ProvingError::Pcs {
+                             phase: "opening", source,
+                         },
+                         p3_commit::InspectedPcsError::Unsupported => ProvingError::InspectionUnsupported,
+                     }),
+-                    None => pcs.open_with_preprocessing(rounds, challenger, preprocessed_index)
++                    None => pcs.open_with_preprocessing(
++                        rounds.into_iter().map(|request| request.map_points(|point| point.into_value())).collect(),
++                        challenger, preprocessed_index
++                    )
+                         .map_err(|source| ProvingError::Pcs { phase: "opening", source }),
+                 }
+             })
+diff --git a/uni-stark/src/verifier.rs b/uni-stark/src/verifier.rs
+index e7b5957..5391f9a 100644
+--- a/uni-stark/src/verifier.rs
++++ b/uni-stark/src/verifier.rs
+@@ -315,13 +315,16 @@ where
+ }
+ 
+ /// Everything the opening argument needs, once the out-of-domain point is known.
++#[cfg(feature = "fs-inspection")]
++type PcsPoint<SC> = fs_vuln_detection::TaggedValue<<SC as StarkGenericConfig>::Challenge>;
++#[cfg(not(feature = "fs-inspection"))]
++type PcsPoint<SC> = <SC as StarkGenericConfig>::Challenge;
++
+ struct OpeningClaims<SC: StarkGenericConfig> {
+     /// The AIR's periodic columns evaluated at the out-of-domain point.
+     periodic_values: Vec<SC::Challenge>,
+     /// One entry per commitment, with the points and values of each of its matrices.
+-    claims: Vec<CommitmentWithOpeningPoints<SC::Challenge, Com<SC>, Domain<SC>>>,
+-    #[cfg(feature = "fs-inspection")]
+-    origins: Option<p3_commit::PcsInputOrigins<SC::Challenge>>,
++    claims: Vec<CommitmentWithOpeningPoints<SC::Challenge, Com<SC>, Domain<SC>, PcsPoint<SC>>>,
+ }
+ 
+ /// Assemble the claims the opening argument has to answer at `zeta`.
+@@ -395,6 +398,12 @@ where
+     let zeta_next = init_trace_domain.next_point(zeta)
+         .ok_or(VerificationError::NextPointUnavailable)?;
+     #[cfg(feature = "fs-inspection")]
++    let point = tagged_zeta.cloned().unwrap_or_else(|| fs_vuln_detection::TranscriptInspector::with_backend_and_mode((), fs_vuln_detection::InspectionMode::Disabled).track_constant(zeta).expect("disabled native point"));
++    #[cfg(feature = "fs-inspection")]
++    let next = tagged_next.unwrap_or_else(|| fs_vuln_detection::TranscriptInspector::with_backend_and_mode((), fs_vuln_detection::InspectionMode::Disabled).track_constant(zeta_next).expect("disabled native next point"));
++    #[cfg(not(feature = "fs-inspection"))]
++    let (point, next) = (zeta, zeta_next);
++    #[cfg(feature = "fs-inspection")]
+     let has_preprocessing = preprocessed.is_some();
+ 
+     // A randomization commitment is present exactly when the PCS is zero-knowledge.
+@@ -406,17 +415,17 @@ where
+             .ok_or(VerificationError::RandomizationError)?;
+         vec![(
+             random_commit.clone(),
+-            vec![(trace_domain, vec![(zeta, random_values.clone())])],
++            vec![(trace_domain, vec![(point.clone(), random_values.clone())])],
+         )]
+     } else {
+         vec![]
+     };
+ 
+     let trace_round = {
+-        let mut trace_points = vec![(zeta, opened_values.trace_local.clone())];
++        let mut trace_points = vec![(point.clone(), opened_values.trace_local.clone())];
+         if !air.main_next_row_columns().is_empty() {
+             trace_points.push((
+-                zeta_next,
++                next.clone(),
+                 opened_values
+                     .trace_next
+                     .clone()
+@@ -441,7 +450,7 @@ where
+                     air: 0,
+                 }),
+             )?
+-            .map(|(domain, values)| (*domain, vec![(zeta, values.clone())]))
++            .map(|(domain, values)| (*domain, vec![(point.clone(), values.clone())]))
+             .collect_vec(),
+         ),
+     ]);
+@@ -450,43 +459,22 @@ where
+     //
+     // The shape check that produced this pair already matched the rows to the AIR.
+     if let Some((preprocessed_commit, preprocessed)) = preprocessed {
+-        let mut pre_points = vec![(zeta, preprocessed.local.clone())];
+-        if let Some(next) = &preprocessed.next {
+-            pre_points.push((zeta_next, next.clone()));
++        let mut pre_points = vec![(point.clone(), preprocessed.local.clone())];
++        if let Some(values) = &preprocessed.next {
++            pre_points.push((next.clone(), values.clone()));
+         }
+         claims.push((preprocessed_commit, vec![(trace_domain, pre_points)]));
+     }
+ 
++    let claims = claims.into_iter().map(p3_commit::CommitmentOpening::from).collect::<Vec<_>>();
+     #[cfg(feature = "fs-inspection")]
+-    let origins = tagged_zeta.map(|point| {
+-        let next = tagged_next.as_ref().expect("tagged next point accompanies zeta");
+-        let mut origins = Vec::new();
+-        if commitments.random.is_some() {
+-            origins.push(("stark/randomization_commitment".into(), vec![vec![point.clone()]]));
+-        }
+-        let main_points = if air.main_next_row_columns().is_empty() {
+-            vec![point.clone()]
+-        } else {
+-            vec![point.clone(), next.clone()]
+-        };
+-        origins.push(("stark/trace_commitment".into(), vec![main_points]));
+-        origins.push(("stark/quotient_commitment".into(), vec![vec![point.clone()]; randomized_quotient_chunks_domains.len()]));
+-        if has_preprocessing {
+-            let pre_points = if air.preprocessed_next_row_columns().is_empty() {
+-                vec![point.clone()]
+-            } else {
+-                vec![point.clone(), next.clone()]
+-            };
+-            origins.push(("stark/preprocessed_commitment".into(), vec![pre_points]));
+-        }
+-        origins
+-    });
+-    Ok(OpeningClaims {
+-        periodic_values,
+-        claims: claims.into_iter().map(Into::into).collect(),
+-        #[cfg(feature = "fs-inspection")]
+-        origins,
+-    })
++    let claims = {
++        let labels = commitments.random.as_ref().map(|_| "stark/randomization_commitment")
++            .into_iter().chain(["stark/trace_commitment", "stark/quotient_commitment"])
++            .chain(has_preprocessing.then_some("stark/preprocessed_commitment"));
++        claims.into_iter().zip(labels).map(|(claim, label)| claim.with_inspection_commitment(label)).collect()
++    };
++    Ok(OpeningClaims { periodic_values, claims })
+ }
+ 
+ #[instrument(skip_all)]
+@@ -772,20 +760,20 @@ where
+     #[cfg(feature = "fs-inspection")]
+     let checked: Result<_, VerificationError<PcsError<SC>>> = transcript.delegate_with_inspection(
+         |challenger, inspection| {
+-            let OpeningClaims { periodic_values, claims, origins } = prepared?;
++            let OpeningClaims { periodic_values, claims } = prepared?;
+             match inspection {
+                 Some(inspection) => pcs.verify_with_inspection(
+-                    claims, opening_proof, challenger, preprocessed_index,
+-                    origins.as_ref().ok_or(VerificationError::TranscriptInspection {
+-                        source: fs_vuln_detection::TranscriptError::InspectionUnavailable,
+-                    })?, inspection
++                    claims, opening_proof, challenger, preprocessed_index, inspection
+                 ).map_err(|error| match error {
+                     p3_commit::InspectedPcsError::Native(source) => {
+                         VerificationError::InvalidOpeningArgument(source)
+                     }
+                     p3_commit::InspectedPcsError::Unsupported => VerificationError::InspectionUnsupported,
+                 })?,
+-                None => pcs.verify_with_preprocessing(claims, opening_proof, challenger, preprocessed_index)
++                None => pcs.verify_with_preprocessing(
++                    claims.into_iter().map(|claim| claim.map_points(|point| point.into_value())).collect(),
++                    opening_proof, challenger, preprocessed_index
++                )
+                     .map_err(VerificationError::InvalidOpeningArgument)?,
+             }
+             Ok(periodic_values)

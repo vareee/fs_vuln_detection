@@ -1,5 +1,10 @@
 # Direct integration with Plonky3
 
+## Value-based integration repair, 2026-12-13
+
+Patch 0023 removes the PCS input-origin sidecar and the duplicate PCS-to-FRI arrays. Requests carry their actual point type, final IDFT runs one algorithm over native or TaggedValue elements, and a structural collection is created only at native batch observation. [Scope and remaining kernels](../../INTEGRATION_REPAIR.md). The [selected validation](validation/value-integration-2026-12-13/manifest.json) records commands and source fingerprints. The common scalar IDFT changes runtime costs; earlier timing, memory and coverage reports are historical.
+
+
 This directory contains the reproducible Plonky3 integration and its measured
 results as part of the mechanism's own repository. The implementation is applied
 directly to Plonky3's uni-STARK prover/verifier, non-hiding TwoAdicFriPcs and FRI.
@@ -20,7 +25,7 @@ measurement harness and recorded results.
 
 ## Package contents
 
-- `patches/`: twenty-two ordered source patches
+- `patches/`: twenty-three ordered source patches
 - `prepare.py`: applies the series to an existing clean checkout at the pinned revision
 - `Cargo.lock.snapshot`: the saved workspace lockfile used with the integration
 - [PERFORMANCE.md](PERFORMANCE.md): measurement scope, method, results and reproduction commands
@@ -404,3 +409,7 @@ passes 238 core runtime tests plus 3 doctests, and 555 Plonky3 tests per
 serial/parallel build (5 ignored each). It includes all four subtranscript-context
 regressions in the full suite, verifies actual restart-site coverage and preserves
 the previous 2026-12-08 coverage/performance evidence unchanged.
+
+## Repeated validation, 2026-12-13
+
+The [installed integration retest](validation/value-integration-retest-2026-12-13/README.md) passes 13 serial tests and all 7 full-cycle fixtures with four-worker parallel execution. Native/Full/Disabled remain compatible; 73 deterministic proof and 54 preprocessing commitment artifacts match between serial and parallel. No inspector findings occur in the tested Full paths. The selected native and inspected packages compile; source hashes are unchanged. This retest does not extend coverage to every configuration or establish absence of protocol vulnerabilities.

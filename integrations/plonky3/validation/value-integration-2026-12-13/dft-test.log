@@ -1,0 +1,125 @@
+   Compiling cfg-if v1.0.5
+   Compiling libc v0.2.191
+   Compiling zeroize v1.9.1
+   Compiling syn v2.0.119
+   Compiling typenum v1.20.1
+   Compiling generic-array v0.14.7
+   Compiling subtle v2.6.1
+   Compiling const-oid v0.9.6
+   Compiling getrandom v0.2.17
+   Compiling rand_core v0.6.4
+   Compiling zerocopy v0.8.63
+   Compiling serde_core v1.0.229
+   Compiling num-traits v0.2.19
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling rand_core v0.10.1
+   Compiling digest v0.10.7
+   Compiling zerocopy-derive v0.8.63
+   Compiling getrandom v0.4.3
+   Compiling serde v1.0.229
+   Compiling either v1.19.0
+   Compiling der v0.7.10
+   Compiling num-integer v0.1.47
+   Compiling spki v0.7.3
+   Compiling ff v0.13.1
+   Compiling base16ct v0.2.0
+   Compiling group v0.13.0
+   Compiling sec1 v0.7.3
+   Compiling pkcs8 v0.10.2
+   Compiling ppv-lite86 v0.2.21
+   Compiling rand v0.10.3
+   Compiling hmac v0.12.1
+   Compiling tracing-attributes v0.1.31
+   Compiling crypto-bigint v0.5.5
+   Compiling p3-maybe-rayon v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/integration-repair-2026-12-13/plonky3/maybe-rayon)
+   Compiling tracing-core v0.1.36
+   Compiling pin-project-lite v0.2.17
+   Compiling p3-util v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/integration-repair-2026-12-13/plonky3/util)
+   Compiling elliptic-curve v0.13.8
+   Compiling tracing v0.1.44
+   Compiling rfc6979 v0.4.0
+   Compiling rand_chacha v0.3.1
+   Compiling num-bigint v0.5.1
+   Compiling itertools v0.15.0
+   Compiling signature v2.2.0
+   Compiling cpufeatures v0.2.17
+   Compiling sha2 v0.10.9
+   Compiling p3-field v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/integration-repair-2026-12-13/plonky3/field)
+   Compiling ecdsa v0.16.9
+   Compiling rand v0.8.8
+   Compiling scopeguard v1.2.0
+   Compiling keccak v0.1.6
+   Compiling once_cell v1.21.4
+   Compiling sha3 v0.10.9
+   Compiling k256 v0.13.4
+   Compiling num-bigint v0.4.8
+   Compiling lock_api v0.4.14
+   Compiling uuid v1.29.0
+   Compiling hex v0.4.3
+   Compiling fs_vuln_detection v0.1.0 (/home/vare/projets/nir)
+   Compiling thiserror v2.0.21
+   Compiling spin v0.12.3
+   Compiling p3-matrix v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/integration-repair-2026-12-13/plonky3/matrix)
+   Compiling p3-dft v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/integration-repair-2026-12-13/plonky3/dft)
+   Compiling p3-symmetric v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/integration-repair-2026-12-13/plonky3/symmetric)
+   Compiling crossbeam-utils v0.8.23
+   Compiling crossbeam-epoch v0.9.21
+   Compiling p3-mds v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/integration-repair-2026-12-13/plonky3/mds)
+   Compiling crossbeam-deque v0.8.8
+   Compiling find-msvc-tools v0.1.15
+   Compiling zmij v1.0.23
+   Compiling shlex v2.0.1
+   Compiling cc v1.10.0
+   Compiling p3-poseidon1 v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/integration-repair-2026-12-13/plonky3/poseidon1)
+   Compiling p3-poseidon2 v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/integration-repair-2026-12-13/plonky3/poseidon2)
+   Compiling serde_json v1.0.154
+   Compiling rayon-core v1.13.0
+   Compiling regex-syntax v0.8.11
+   Compiling alloca v0.4.0
+   Compiling half v2.7.1
+   Compiling clap_lex v1.1.1
+   Compiling memchr v2.8.3
+   Compiling itoa v1.0.18
+   Compiling ciborium-io v0.2.2
+   Compiling plotters-backend v0.3.7
+   Compiling anstyle v1.0.14
+   Compiling plotters-svg v0.3.7
+   Compiling clap_builder v4.6.7
+   Compiling ciborium-ll v0.2.2
+   Compiling regex-automata v0.4.18
+   Compiling itertools v0.13.0
+   Compiling same-file v1.0.6
+   Compiling cpufeatures v0.3.1
+   Compiling cast v0.3.0
+   Compiling chacha20 v0.10.2
+   Compiling walkdir v2.5.0
+   Compiling rayon v1.12.0
+   Compiling criterion-plot v0.8.2
+   Compiling regex v1.13.1
+   Compiling clap v4.6.7
+   Compiling tinytemplate v1.2.1
+   Compiling ciborium v0.2.2
+   Compiling plotters v0.3.7
+   Compiling p3-monty-31 v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/integration-repair-2026-12-13/plonky3/monty-31)
+   Compiling rand_xorshift v0.5.0
+   Compiling page_size v0.6.0
+   Compiling core_detect v1.0.0
+   Compiling bitflags v2.13.2
+   Compiling oorandom v11.1.5
+   Compiling anes v0.1.6
+   Compiling unarray v0.1.4
+   Compiling proptest v1.12.0
+   Compiling criterion v0.8.2
+   Compiling p3-baby-bear v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/integration-repair-2026-12-13/plonky3/baby-bear)
+   Compiling p3-goldilocks v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/integration-repair-2026-12-13/plonky3/goldilocks)
+   Compiling p3-mersenne-31 v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/integration-repair-2026-12-13/plonky3/mersenne-31)
+    Finished `test` profile [unoptimized] target(s) in 35.55s
+     Running unittests src/lib.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/integration-repair-2026-12-13/build/plonky3/debug/deps/p3_dft-75ad4cfb2cf955c1)
+
+running 2 tests
+test fallible::tests::test_inverse_transform ... ok
+test fallible::tests::test_tagged_inverse_transform ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.01s
+

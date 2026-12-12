@@ -1336,6 +1336,7 @@ name = "p3-dft"
 version = "0.8.0"
 dependencies = [
  "criterion",
+ "fs_vuln_detection",
  "itertools 0.15.0",
  "p3-baby-bear",
  "p3-field",

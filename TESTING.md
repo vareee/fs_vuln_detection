@@ -1386,3 +1386,7 @@ experiments remain separate; date-to-date differences alone are not causal evide
 No protocol arithmetic, checking rules, journal representation or Rust source was
 changed for this refresh. `prepare.py` additionally installs the new report.
 This measurement task does not refresh or add to LLVM coverage or Rust test totals.
+
+## Integration repair, 2026-12-13
+
+See [the Plonky3 architecture and remaining scope](INTEGRATION_REPAIR.md) and [validation](integrations/plonky3/validation/value-integration-2026-12-13/manifest.json). This step refreshes selected correctness checks and patch reproduction, not LLVM coverage or performance measurements.

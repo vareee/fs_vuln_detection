@@ -1,5 +1,9 @@
 # Testing
 
+## PCS opening return and quotient recomposition, patch 0029 (2026-12-13)
+
+The [quotient-boundary regression](integrations/plonky3/QUOTIENT_ORIGINS.md) passes 56 selected test executions (28 serial, 28 parallel) and two package checks. Existing received openings survive PCS return and native transcript finalization; actual quotient recomposition uses their TaggedValue arithmetic and original zeta. Independent polynomial tests cover empty/single/multiple chunks and base/extension fields. Positive full cycles retain 99 proof and 80 preprocessing commitment files byte-for-byte against 0028. AIR/constraint arithmetic and prover quotient remain native. No core/ProveKit changes, protocol fault injection, LLVM coverage or performance refresh.
+
 ## Alpha origin retention, patch 0028 (2026-12-13)
 
 The [alpha-boundary regression](integrations/plonky3/ALPHA_ORIGIN.md) passes 26 selected test executions (13 serial, 13 parallel) and two package checks. Both transcript drivers retain the original sampled alpha without another sampling or observation. The tests cover live/expired handles, errors before sampling, and positive Native/Full/Disabled cycles on three fields with preprocessing and size 4096. All 99 proofs and 80 preprocessing commitments match the previous 0027 coverage run and each other. AIR/quotient production arithmetic is not newly tracked by this prerequisite. No core/ProveKit changes, protocol fault injection, coverage or performance refresh.

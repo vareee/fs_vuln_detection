@@ -1,0 +1,28 @@
+   Compiling p3-commit v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/quotient-origin-2026-12-13/plonky3/commit)
+   Compiling p3-security v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/quotient-origin-2026-12-13/plonky3/security)
+   Compiling p3-merkle-tree v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/quotient-origin-2026-12-13/plonky3/merkle-tree)
+   Compiling p3-fri v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/quotient-origin-2026-12-13/plonky3/fri)
+   Compiling p3-circle v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/quotient-origin-2026-12-13/plonky3/circle)
+    Finished `test` profile [unoptimized] target(s) in 3.95s
+     Running tests/pcs_arithmetic.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/integration-repair-2026-12-13/build/plonky3/debug/deps/pcs_arithmetic-1db36f42ff3d0a8a)
+
+running 8 tests
+test test_pcs_fri_arities ... ok
+test test_pcs_fri_roll_in ... ok
+test test_pcs_interpolation_blowup ... ok
+test test_pcs_mixed_heights ... ok
+test test_pcs_repeated_points ... ok
+test test_pcs_same_height ... ok
+test test_pcs_terminal_height ... ok
+test test_pcs_widths ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.04s
+
+     Running tests/pcs_metadata.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/integration-repair-2026-12-13/build/plonky3/debug/deps/pcs_metadata-607e60674302b75b)
+
+running 2 tests
+test test_pcs_opening_points ... ok
+test test_pcs_point_mapping ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+

@@ -68,8 +68,9 @@ operations through one inspector. The integration explicitly sets
 `require_generator(false)` and preserves native protocol computations in
 `Full` and `Disabled`. Deterministic PoW-zero fixtures retain identical proof bytes. Full-cycle omission tests exercise the mechanism's
 missing-input detection. PCS interpolation/reduction and FRI folding, roll-in and final Horner arithmetic
-use `TaggedValue`, preserving sources across the PCS/FRI boundary. Quotient/AIR
-arithmetic remains opaque, and PoW remains native-only. See
+use `TaggedValue`, preserving sources across the PCS/FRI boundary. Verifier
+quotient recomposition is tracked after 0029; internal AIR expressions and prover
+quotient remain opaque, and PoW remains native-only. See
 [PCS provenance](integrations/plonky3/PCS.md) for the tracked native kernels.
 Preprocessing runs preserve commitments and proof bytes across Native/Full/Disabled,
 and scoped omission tests detect a missing preprocessing commitment on both sides.

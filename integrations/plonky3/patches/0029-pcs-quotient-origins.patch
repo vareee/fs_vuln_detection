@@ -1,0 +1,594 @@
+diff --git a/commit/src/pcs/univariate.rs b/commit/src/pcs/univariate.rs
+--- a/commit/src/pcs/univariate.rs
++++ b/commit/src/pcs/univariate.rs
+@@ -316,6 +316,25 @@
+         _preprocessed_commitment: Option<usize>,
+         _inspection: &mut p3_challenger::fs::inspection::InspectionContext
+     ) -> Result<(), InspectedPcsError<Self::Error>> {
++        Err(InspectedPcsError::Unsupported)
++    }
++
++    /// verify once and return the received opening values with their original provenance
++    ///
++    /// the flat order is commitment, matrix, then point, matching the supplied claims
++    /// each vector contains that point's column evaluations, registered during native replay
++    /// success returns existing handles without observing or sampling again
++    /// unsupported implementations reject instead of reconstructing provenance from raw claims
++    #[cfg(feature = "fs-inspection")]
++    #[allow(clippy::type_complexity)]
++    fn verify_with_inspection_openings(
++        &self,
++        _claims: Vec<CommitmentOpening<Challenge, Self::Commitment, Self::Domain, p3_challenger::fs::inspection::TaggedValue<Challenge>>>,
++        _proof: &Self::Proof,
++        _challenger: &mut Challenger,
++        _preprocessed_commitment: Option<usize>,
++        _inspection: &mut p3_challenger::fs::inspection::InspectionContext
++    ) -> Result<Vec<p3_challenger::fs::inspection::TaggedValue<Vec<Challenge>>>, InspectedPcsError<Self::Error>> {
+         Err(InspectedPcsError::Unsupported)
+     }
+ 
+diff --git a/fri/src/pcs_transcript.rs b/fri/src/pcs_transcript.rs
+--- a/fri/src/pcs_transcript.rs
++++ b/fri/src/pcs_transcript.rs
+@@ -556,8 +556,8 @@
+     }
+ 
+     #[cfg(feature = "fs-inspection")]
+-    pub(crate) fn tagged_openings(&self) -> &[TaggedValue<Vec<EF>>] {
+-        &self.tagged_openings
++    pub(crate) fn take_tagged_openings(&mut self) -> Vec<TaggedValue<Vec<EF>>> {
++        core::mem::take(&mut self.tagged_openings)
+     }
+ 
+     /// continue the caller's inspection context without changing the native seed
+diff --git a/fri/src/two_adic_pcs.rs b/fri/src/two_adic_pcs.rs
+--- a/fri/src/two_adic_pcs.rs
++++ b/fri/src/two_adic_pcs.rs
+@@ -500,6 +500,7 @@
+         proof: &Self::Proof,
+         challenger: &mut Challenger,
+         #[cfg(feature = "fs-inspection")] inspection: Option<&mut p3_challenger::fs::inspection::InspectionContext>,
++        #[cfg(feature = "fs-inspection")] retained_openings: Option<&mut Vec<TaggedValue<Vec<Challenge>>>>
+     ) -> Result<(), Self::Error>;
+ }
+ 
+@@ -1106,6 +1107,7 @@
+         proof: &Self::Proof,
+         challenger: &mut Challenger,
+         #[cfg(feature = "fs-inspection")] inspection: Option<&mut p3_challenger::fs::inspection::InspectionContext>,
++        #[cfg(feature = "fs-inspection")] retained_openings: Option<&mut Vec<TaggedValue<Vec<Challenge>>>>
+     ) -> Result<(), Self::Error> {
+         // A zero grinding budget leaves the witness unread, so every field is pinned here
+         // rather than by its grind.
+@@ -1149,9 +1151,10 @@
+         //     finish    -> every described step replayed
+         //     rejection -> propagated afterwards, never across an unfinished driver
+         #[cfg(feature = "fs-inspection")]
++        let tagged_openings = transcript.take_tagged_openings();
++        #[cfg(feature = "fs-inspection")]
+         let result = {
+             let tagged_alpha = transcript.tagged_alpha().cloned();
+-            let tagged_openings = transcript.tagged_openings().to_vec();
+             let pcs_origins = tagged_alpha.as_ref().map(|alpha| (alpha, tagged_openings.as_slice()));
+             transcript.delegate_with_inspection(|challenger, inspection| {
+                 verifier::verify_fri_with_inspection(
+@@ -1176,7 +1179,12 @@
+         // Every described step has now been replayed.
+         transcript.finish();
+ 
+-        result
++        result?;
++        #[cfg(feature = "fs-inspection")]
++        if let Some(output) = retained_openings {
++            *output = tagged_openings;
++        }
++        Ok(())
+     }
+ }
+ 
+@@ -1272,6 +1280,7 @@
+     ) -> Result<(), Self::Error> {
+         self.verify_internal(
+             commitments_with_opening_points, proof, challenger,
++            #[cfg(feature = "fs-inspection")] None,
+             #[cfg(feature = "fs-inspection")] None
+         )
+     }
+@@ -1314,8 +1323,24 @@
+         _preprocessed_commitment: Option<usize>,
+         inspection: &mut p3_challenger::fs::inspection::InspectionContext
+     ) -> Result<(), p3_commit::InspectedPcsError<Self::Error>> {
+-        self.verify_internal(claims, proof, challenger, Some(inspection))
+-            .map_err(p3_commit::InspectedPcsError::Native)
++        self.verify_with_inspection_openings(
++            claims, proof, challenger, _preprocessed_commitment, inspection
++        ).map(|_| ())
++    }
++
++    #[cfg(feature = "fs-inspection")]
++    fn verify_with_inspection_openings(
++        &self,
++        claims: Vec<CommitmentOpening<Challenge, Self::Commitment, Self::Domain, TaggedValue<Challenge>>>,
++        proof: &Self::Proof,
++        challenger: &mut Challenger,
++        _preprocessed_commitment: Option<usize>,
++        inspection: &mut InspectionContext
++    ) -> Result<Vec<TaggedValue<Vec<Challenge>>>, p3_commit::InspectedPcsError<Self::Error>> {
++        let mut openings = Vec::new();
++        self.verify_internal(claims, proof, challenger, Some(inspection), Some(&mut openings))
++            .map_err(p3_commit::InspectedPcsError::Native)?;
++        Ok(openings)
+     }
+ 
+ 
+diff --git a/fri/tests/pcs_arithmetic.rs b/fri/tests/pcs_arithmetic.rs
+--- a/fri/tests/pcs_arithmetic.rs
++++ b/fri/tests/pcs_arithmetic.rs
+@@ -1,6 +1,6 @@
+ #![cfg(feature = "fs-inspection")]
+ 
+-use fs_vuln_detection::{InspectionMode, TaggedValue};
++use fs_vuln_detection::{InspectionMode, TaggedValue, TranscriptError};
+ use p3_baby_bear::{BabyBear, Poseidon2BabyBear};
+ use p3_challenger::fs::inspection::InspectionContext;
+ use p3_challenger::{CanObserve, DuplexChallenger, FieldChallenger};
+@@ -203,25 +203,66 @@
+                     (*domain, points.iter().copied().zip(values.iter().cloned()).collect::<Vec<_>>())
+                 }).collect::<Vec<_>>(),
+             ).into()];
+-            match verifier_inspection.as_mut() {
+-                Some(context) => pcs.verify_with_inspection(
++            let received_openings = match verifier_inspection.as_mut() {
++                Some(context) => Some(pcs.verify_with_inspection_openings(
+                     vec![p3_commit::CommitmentOpening::from((commitment.clone(),
+                         domains.iter().zip(&opened[0]).zip(opening_points(tagged_zeta.as_ref().unwrap(), context))
+                             .map(|((domain, values), points)| (*domain, points.into_iter().zip(values.iter().cloned()).collect::<Vec<_>>()))
+                             .collect::<Vec<_>>()
+                     )).with_inspection_commitment("pcs/input_commitment")],
+                     &proof, &mut verifier, None, context
+-                ).unwrap(),
+-                None => pcs.verify(claims, &proof, &mut verifier).unwrap(),
+-            }
++                ).unwrap()),
++                None => {
++                    pcs.verify(claims, &proof, &mut verifier).unwrap();
++                    None
++                }
++            };
+             assert_eq!(verifier_inspection.as_ref().map(|context| context.mode().unwrap()), verifier_mode);
+-            if let Some(context) = verifier_inspection.as_ref() {
++            let retained_opening = if let Some(context) = verifier_inspection.as_mut() {
++                let received = received_openings.as_ref().unwrap();
++                let expected = opened.iter().flatten().flatten().collect::<Vec<_>>();
++                assert_eq!(received.len(), expected.len());
++                let one = context.constant(EF::ONE).unwrap();
++                for (returned, values) in received.iter().zip(expected) {
++                    // expected values retain the prover's independent matrix and point order
++                    assert_eq!(returned.value(), values);
++                    for (column, expected) in values.iter().enumerate() {
++                        let value = returned.get(column).unwrap();
++                        assert_eq!(value.value(), expected);
++                        assert_eq!((value * &one).unwrap().value(), expected);
++                    }
++                }
++                let first = received[0].get(0).unwrap();
++                let committed = context.bind_committed_value("pcs/input_commitment", EF::ONE).unwrap();
++                // received values retain their own round, without inventing prover arithmetic
++                let mixed = &committed + &first;
++                if verifier_mode == Some(InspectionMode::Full) {
++                    assert!(matches!(mixed, Err(TranscriptError::SuspiciousCrossRoundInteraction(_, _))));
++                } else {
++                    assert_eq!(mixed.unwrap().into_value(), EF::ONE + *first.value());
++                }
++                let sampled = (tagged_zeta.as_ref().unwrap() * committed).unwrap();
++                assert_eq!((sampled + &first).unwrap().into_value(), verifier_zeta + *first.value());
+                 assert!(context.inspector().unwrap().warnings().unwrap().is_empty());
+-            }
++                Some(first)
++            } else {
++                assert!(received_openings.is_none());
++                None
++            };
+             assert_eq!(state, (
+                 verifier.sponge_state, verifier.input_buffer.clone(), verifier.output_buffer.clone()
+             ));
+             assert_eq!(next, verifier.sample_algebra_element::<EF>());
++            drop(verifier_inspection);
++            if let Some(value) = retained_opening {
++                // returned handles borrow the caller's history instead of owning another inspector
++                let doubled = &value + &value;
++                if verifier_mode == Some(InspectionMode::Full) {
++                    assert!(matches!(doubled, Err(TranscriptError::InspectionUnavailable)));
++                } else {
++                    assert_eq!(doubled.unwrap().into_value(), *value.value() + *value.value());
++                }
++            }
+         }
+         let result = (zeta, opened, proof_contents(&proof), state, next);
+         if let Some(expected) = &native {
+diff --git a/uni-stark/src/quotient_tests.rs b/uni-stark/src/quotient_tests.rs
+new file mode 100644
+--- /dev/null
++++ b/uni-stark/src/quotient_tests.rs
+@@ -0,0 +1,136 @@
++use alloc::format;
++use alloc::vec;
++use alloc::vec::Vec;
++use core::cell::Cell;
++
++use fs_vuln_detection::{InspectionMode, TaggedValue, TranscriptError};
++use p3_baby_bear::BabyBear;
++use p3_challenger::fs::inspection::InspectionContext;
++use p3_commit::PolynomialSpace;
++use p3_field::coset::TwoAdicMultiplicativeCoset;
++use p3_field::extension::BinomialExtensionField;
++use p3_field::{BasedVectorSpace, ExtensionField, Field, TwoAdicField};
++use p3_goldilocks::Goldilocks;
++
++use super::recompose_quotient_with_inspection;
++
++fn polynomial<EF: Field>(coefficients: &[EF], point: EF) -> EF {
++    coefficients.iter().rev().fold(EF::ZERO, |value, &coefficient| {
++        value * point + coefficient
++    })
++}
++
++fn chunk_openings<F: TwoAdicField, EF: ExtensionField<F>>(
++    domain: TwoAdicMultiplicativeCoset<F>,
++    coefficients: &[EF],
++    point: EF
++) -> Vec<EF> {
++    let xs: Vec<F> = domain.iter().collect();
++    let ys: Vec<EF> = xs.iter().map(|&x| polynomial(coefficients, EF::from(x))).collect();
++    // interpolate each base-field component directly from its samples
++    // this oracle does not use vanishing polynomials or quotient recomposition weights
++    (0..<EF as BasedVectorSpace<F>>::DIMENSION).map(|component| {
++        xs.iter().enumerate().fold(EF::ZERO, |sum, (i, &x_i)| {
++            let mut weight = EF::ONE;
++            for (j, &x_j) in xs.iter().enumerate() {
++                if j != i {
++                    weight *= (point - x_j) * (x_i - x_j).inverse();
++                }
++            }
++            sum + weight * ys[i].as_basis_coefficients_slice()[component]
++        })
++    }).collect()
++}
++
++fn check_point<F: TwoAdicField, EF: ExtensionField<F>>(
++    domains: &[TwoAdicMultiplicativeCoset<F>],
++    coefficients: &[EF],
++    point: EF,
++    mode: InspectionMode
++) {
++    let observations = Cell::new(0);
++    let samples = Cell::new(0);
++    let mut inspection = InspectionContext::new(mode);
++    inspection.expect_input("public");
++    let initial = inspection.observe_message_tagged("public", EF::ONE, |_| {
++        observations.set(observations.get() + 1);
++    }).unwrap().unwrap();
++    inspection.expect_input("quotient_commitment");
++    inspection.observe_commitment("quotient_commitment", [1u8; 8], |_| {
++        observations.set(observations.get() + 1);
++    }).unwrap();
++    let zeta = inspection.sample_tagged("zeta", || {
++        samples.set(samples.get() + 1);
++        point
++    }).unwrap();
++    let chunks: Vec<TaggedValue<Vec<EF>>> = domains.iter().enumerate().map(|(i, &domain)| {
++        let values = chunk_openings(domain, coefficients, point);
++        inspection.observe_received_response_tagged(&format!("opening/{i}"), values, |_| {
++            observations.set(observations.get() + 1);
++        }).unwrap().unwrap()
++    }).collect();
++    let expected = polynomial(coefficients, point);
++    let result = recompose_quotient_with_inspection(domains, &chunks, &zeta, &mut inspection).unwrap();
++    assert_eq!(*result.value(), expected);
++    assert_eq!(observations.get(), 2 + domains.len());
++    assert_eq!(samples.get(), 1);
++    assert!(inspection.inspector().unwrap().warnings().unwrap().is_empty());
++
++    if domains.len() > 1 {
++        // multi-chunk recomposition uses zeta, whose origin connects the received rows
++        // to the initial input in this isolated arithmetic fixture
++        assert_eq!((&result + &initial).unwrap().into_value(), expected + EF::ONE);
++    }
++
++    drop(inspection);
++    let square = &result * &result;
++    if mode == InspectionMode::Full {
++        assert!(matches!(square, Err(TranscriptError::InspectionUnavailable)));
++    } else {
++        assert_eq!(square.unwrap().into_value(), expected * expected);
++    }
++}
++
++fn check_field<F: TwoAdicField, EF: ExtensionField<F>>() {
++    for mode in [InspectionMode::Full, InspectionMode::Disabled] {
++        check_point::<F, EF>(&[], &[], EF::ZERO, mode);
++        check_point::<F, EF>(&[], &[], EF::ONE, mode);
++        for log_chunks in 0..=2 {
++            for log_chunk_size in [0, 2] {
++                for shift in [F::ONE, F::GENERATOR] {
++                    let domain = TwoAdicMultiplicativeCoset::new(shift, log_chunks + log_chunk_size).unwrap();
++                    let domains = domain.split_domains(1 << log_chunks);
++                    let coefficients: Vec<EF> = (0..domain.size()).map(|degree| {
++                        <EF as BasedVectorSpace<F>>::from_basis_coefficients_fn(|basis| {
++                            F::from_usize(degree * degree + 5 * degree + 7 * basis + 3)
++                        })
++                    }).collect();
++                    let mut points = vec![EF::ZERO, EF::ONE, EF::from_u32(19)];
++                    if <EF as BasedVectorSpace<F>>::DIMENSION > 1 {
++                        points.push(<EF as BasedVectorSpace<F>>::ith_basis_element(1).unwrap() + EF::from_u32(9));
++                    }
++                    // exact coset points exercise zero interpolation weights without division by zeta
++                    points.extend(domain.iter().map(EF::from));
++                    for point in points {
++                        check_point(&domains, &coefficients, point, mode);
++                    }
++                }
++            }
++        }
++    }
++}
++
++#[test]
++fn test_quotient_recomposition_base_field() {
++    check_field::<BabyBear, BabyBear>();
++}
++
++#[test]
++fn test_quotient_recomposition_baby_bear() {
++    check_field::<BabyBear, BinomialExtensionField<BabyBear, 4>>();
++}
++
++#[test]
++fn test_quotient_recomposition_goldilocks() {
++    check_field::<Goldilocks, BinomialExtensionField<Goldilocks, 2>>();
++}
+diff --git a/uni-stark/src/transcript.rs b/uni-stark/src/transcript.rs
+--- a/uni-stark/src/transcript.rs
++++ b/uni-stark/src/transcript.rs
+@@ -1021,6 +1021,16 @@
+             .finalize()
+             .expect("a uni-STARK reads an empty wire, so no bytes can remain");
+     }
++
++    /// finish native replay and retain the existing inspector for subsequent arithmetic
++    /// tagged values remain live until the returned context is dropped
++    #[cfg(feature = "fs-inspection")]
++    pub fn finish_with_inspection(self) -> Option<InspectionContext> {
++        self.state
++            .finalize()
++            .expect("a uni-STARK reads an empty wire, so no bytes can remain");
++        self.inspection
++    }
+ }
+ 
+ /// failure of inspection or a native uni-STARK transcript check
+@@ -1379,6 +1389,45 @@
+                 assert_eq!(square.unwrap().into_value(), *alpha.value() * *alpha.value());
+             }
+         }
++    }
++
++    #[cfg(feature = "fs-inspection")]
++    #[test]
++    fn inspection_preserves_finished_context() {
++        let run = |mode| {
++            let mut challenger = fresh_challenger();
++            let mut transcript = StarkVerifierTranscript::<Ch, F, EF>::new(
++                &mut challenger, plain_shape()
++            );
++            let alpha = match mode {
++                Some(mode) => transcript.constraint_phase_with_inspection(
++                    [F::ONE; 8], None, &[F::ONE], mode
++                ).unwrap(),
++                None => transcript.constraint_phase([F::ONE; 8], None, &[F::ONE]).unwrap(),
++            };
++            let zeta = match mode {
++                Some(_) => transcript.ood_phase_with_inspection([F::TWO; 8], None, F::ZERO).unwrap(),
++                None => transcript.ood_phase([F::TWO; 8], None, F::ZERO).unwrap(),
++            };
++            let tagged_alpha = transcript.tagged_alpha().cloned();
++            let tagged_zeta = transcript.tagged_zeta().cloned();
++            // even a delegated error must pass the native finish before it is propagated
++            let result = transcript.delegate(|_| Err::<(), _>("delegated result"));
++            let inspection = transcript.finish_with_inspection();
++            assert_eq!(result, Err("delegated result"));
++            assert_eq!(inspection.as_ref().map(|value| value.mode().unwrap()), mode);
++            if let Some(inspection) = inspection.as_ref() {
++                check_alpha_origin(tagged_alpha.as_ref().unwrap(), tagged_zeta.as_ref().unwrap(), inspection);
++            }
++            // the sponge borrow has ended even while the returned inspector remains live
++            let next: F = challenger.sample();
++            drop(inspection);
++            check_finished_alpha(tagged_alpha.as_ref(), mode);
++            (alpha, zeta, next)
++        };
++        let native = run(None);
++        assert_eq!(run(Some(InspectionMode::Full)), native);
++        assert_eq!(run(Some(InspectionMode::Disabled)), native);
+     }
+ 
+     #[cfg(feature = "fs-inspection")]
+diff --git a/uni-stark/src/verifier.rs b/uni-stark/src/verifier.rs
+--- a/uni-stark/src/verifier.rs
++++ b/uni-stark/src/verifier.rs
+@@ -96,8 +96,8 @@
+         })
+         .collect_vec();
+ 
+-    // valid_shape checks each ch has length <SC::Challenge as BasedVectorSpace<Val<SC>>>::DIMENSION,
+-    // so from_ext_basis_coefficients won't return None.
++    // shape validation checks that each chunk width equals the extension basis dimension
++    // so from_ext_basis_coefficients will not return None
+     quotient_chunks
+         .iter()
+         .enumerate()
+@@ -107,6 +107,63 @@
+                     .expect("quotient chunk length checked in valid_shape")
+         })
+         .sum::<SC::Challenge>()
++}
++
++/// recompose from the actual received PCS values and the original sampled point
++/// domain evaluation is unary in zeta; basis reconstruction uses scalar tagged operations
++#[cfg(feature = "fs-inspection")]
++fn recompose_quotient_with_inspection<D, EF>(
++    domains: &[D],
++    chunks: &[fs_vuln_detection::TaggedValue<Vec<EF>>],
++    zeta: &fs_vuln_detection::TaggedValue<EF>,
++    inspection: &mut p3_challenger::fs::inspection::InspectionContext
++) -> Result<fs_vuln_detection::TaggedValue<EF>, fs_vuln_detection::TranscriptError>
++where
++    D: PolynomialSpace,
++    EF: ExtensionField<D::Val>,
++{
++    use fs_vuln_detection::TranscriptError;
++
++    if domains.len() != chunks.len()
++        || chunks.iter().any(|chunk| chunk.value().len() != EF::DIMENSION)
++    {
++        return Err(TranscriptError::TypeError(
++            "Quotient openings must match the domains and extension basis width".into()
++        ));
++    }
++
++    let mut weights = Vec::with_capacity(domains.len());
++    for (i, domain) in domains.iter().enumerate() {
++        let mut weight = inspection.constant(EF::ONE)?;
++        for (j, other) in domains.iter().enumerate() {
++            if i != j {
++                let numerator = zeta.map(|point| other.vanishing_poly_at_point(*point))?;
++                let inverse = inspection.constant(
++                    other.vanishing_poly_at_point(domain.first_point()).inverse()
++                )?;
++                weight = (weight * (numerator * inverse)?)?;
++            }
++        }
++        weights.push(weight);
++    }
++
++    let mut quotient = inspection.constant(EF::ZERO)?;
++    for (weight, chunk) in weights.into_iter().zip(chunks) {
++        let value = if EF::DIMENSION == 1 {
++            chunk.get(0)?
++        } else {
++            let mut value = inspection.constant(EF::ZERO)?;
++            for index in 0..EF::DIMENSION {
++                let basis = inspection.constant(
++                    EF::ith_basis_element(index).expect("index is within the extension basis")
++                )?;
++                value = (value + (basis * chunk.get(index)?)?)?;
++            }
++            value
++        };
++        quotient = (quotient + (weight * value)?)?;
++    }
++    Ok(quotient)
+ }
+ 
+ /// Verifies that the folded constraints match the quotient polynomial at zeta.
+@@ -761,22 +818,41 @@
+     let checked: Result<_, VerificationError<PcsError<SC>>> = transcript.delegate_with_inspection(
+         |challenger, inspection| {
+             let OpeningClaims { periodic_values, claims } = prepared?;
+-            match inspection {
+-                Some(inspection) => pcs.verify_with_inspection(
+-                    claims, opening_proof, challenger, preprocessed_index, inspection
+-                ).map_err(|error| match error {
+-                    p3_commit::InspectedPcsError::Native(source) => {
+-                        VerificationError::InvalidOpeningArgument(source)
++            let openings = match inspection {
++                Some(inspection) => {
++                    // locate the quotient from the caller's claim layout before replaying PCS
++                    let quotient_index = crate::StarkOpeningLayout::new(SC::Pcs::ZK).quotient;
++                    let counts = claims.iter().map(|claim| {
++                        claim.matrices.iter().map(|matrix| matrix.points.len()).sum::<usize>()
++                    }).collect::<Vec<_>>();
++                    let start = counts[..quotient_index].iter().sum::<usize>();
++                    let count = counts[quotient_index];
++                    let received = pcs.verify_with_inspection_openings(
++                        claims, opening_proof, challenger, preprocessed_index, inspection
++                    ).map_err(|error| match error {
++                        p3_commit::InspectedPcsError::Native(source) => {
++                            VerificationError::InvalidOpeningArgument(source)
++                        }
++                        p3_commit::InspectedPcsError::Unsupported => VerificationError::InspectionUnsupported,
++                    })?;
++                    if received.len() != counts.iter().sum::<usize>() {
++                        return Err(VerificationError::TranscriptInspection {
++                            source: fs_vuln_detection::TranscriptError::TypeError(
++                                "Inspected PCS returned a different opening count".into()
++                            )
++                        });
+                     }
+-                    p3_commit::InspectedPcsError::Unsupported => VerificationError::InspectionUnsupported,
+-                })?,
+-                None => pcs.verify_with_preprocessing(
+-                    claims.into_iter().map(|claim| claim.map_points(|point| point.into_value())).collect(),
+-                    opening_proof, challenger, preprocessed_index
+-                )
+-                    .map_err(VerificationError::InvalidOpeningArgument)?,
+-            }
+-            Ok(periodic_values)
++                    Some((received, start..start + count))
++                }
++                None => {
++                    pcs.verify_with_preprocessing(
++                        claims.into_iter().map(|claim| claim.map_points(|point| point.into_value())).collect(),
++                        opening_proof, challenger, preprocessed_index
++                    ).map_err(VerificationError::InvalidOpeningArgument)?;
++                    None
++                }
++            };
++            Ok((periodic_values, openings))
+         }
+     );
+     #[cfg(not(feature = "fs-inspection"))]
+@@ -790,11 +866,34 @@
+         Ok(periodic_values)
+     });
+ 
+-    // Every described step has now been replayed.
++    // every described step is replayed before propagating a result or running more arithmetic
++    #[cfg(feature = "fs-inspection")]
++    let tagged_zeta = transcript.tagged_zeta().cloned();
++    #[cfg(feature = "fs-inspection")]
++    let mut inspection = transcript.finish_with_inspection();
++    #[cfg(not(feature = "fs-inspection"))]
+     transcript.finish();
+ 
++    #[cfg(feature = "fs-inspection")]
++    let (periodic_values, received_openings) = checked?;
++    #[cfg(not(feature = "fs-inspection"))]
+     let periodic_values = checked?;
+ 
++    #[cfg(feature = "fs-inspection")]
++    let quotient = match (inspection.as_mut(), received_openings.as_ref(), tagged_zeta.as_ref()) {
++        (Some(inspection), Some((openings, quotient_range)), Some(point)) => {
++            recompose_quotient_with_inspection(
++                &quotient_chunks_domains, &openings[quotient_range.clone()], point, inspection
++            ).map_err(|source| VerificationError::TranscriptInspection { source })?.into_value()
++        }
++        (None, None, None) => recompose_quotient_from_chunks::<SC>(
++            &quotient_chunks_domains, &opened_values.quotient_chunks, zeta
++        ),
++        _ => return Err(VerificationError::TranscriptInspection {
++            source: fs_vuln_detection::TranscriptError::InspectionUnavailable
++        }),
++    };
++    #[cfg(not(feature = "fs-inspection"))]
+     let quotient = recompose_quotient_from_chunks::<SC>(
+         &quotient_chunks_domains,
+         &opened_values.quotient_chunks,
+@@ -834,3 +933,7 @@
+ 
+     Ok(())
+ }
++
++#[cfg(all(test, feature = "fs-inspection"))]
++#[path = "quotient_tests.rs"]
++mod quotient_tests;

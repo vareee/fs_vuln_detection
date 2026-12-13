@@ -1,5 +1,9 @@
 # Direct integration with Plonky3
 
+## PCS openings and verifier quotient, patch 0029
+
+The inspected PCS can now return its actual received `TaggedValue` openings without changing the existing unit-return API. uni-STARK finalizes its native pattern while retaining the same inspector, then uses original zeta/openings in quotient recomposition arithmetic. [Implementation, independent polynomial checks, full cycles and remaining AIR boundary](QUOTIENT_ORIGINS.md).
+
 ## Alpha origin retention, patch 0028
 
 Both uni-STARK transcript drivers now retain the original `TaggedValue` returned for `stark/alpha`. The existing raw-return API is unchanged; `tagged_alpha()` borrows the original handle for further arithmetic. [Boundary tests, full cycles and remaining AIR/quotient work](ALPHA_ORIGIN.md). This prerequisite does not yet instrument production AIR/quotient expressions.
@@ -49,7 +53,7 @@ measurement harness and recorded results.
 
 ## Package contents
 
-- `patches/`: twenty-eight ordered source patches
+- `patches/`: twenty-nine ordered source patches
 - `prepare.py`: applies the series to an existing clean checkout at the pinned revision
 - `Cargo.lock.snapshot`: the saved workspace lockfile used with the integration
 - [PERFORMANCE.md](PERFORMANCE.md): measurement scope, method, results and reproduction commands
@@ -110,6 +114,7 @@ The patches are separated by functionality:
 26. shared scalar FRI binary fold, explicit tracked squaring and full arity/mixed-height roll-in validation
 27. shared FRI row Lagrange formula with preserved inversion primitives, independent polynomial tests and full serial/parallel cycles
 28. retention of the original uni-STARK alpha handle on both sides, with boundary and full-cycle regression checks
+29. return of actual PCS openings, retained verifier inspector and tagged quotient recomposition
 
 The [metadata validation](validation/pcs-metadata-2026-12-05/summary.json)
 records the earlier 17-patch reproduction of 1,296 files, including `Cargo.lock`,
@@ -355,7 +360,8 @@ remains open.
 
 The current direct integration covers non-hiding TwoAdicFriPcs, including PCS
 reduction provenance through FRI. HidingFriPcs, Circle and STIR explicitly reject
-inspection requests. Quotient/AIR arithmetic and the internal operations of native
+inspection requests. Verifier quotient recomposition is tracked after 0029.
+Internal AIR expressions, prover quotient and the internal operations of native
 vector kernels remain outside the tracked arithmetic boundary. Raw standalone FRI
 entry points retain an explicit opaque input boundary. See [PCS.md](PCS.md) for
 source mapping and the added tests. The verifier tracks

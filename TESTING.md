@@ -1,5 +1,11 @@
 # Testing
 
+## PCS interpolation (2026-12-13, patch 0025)
+
+The selected run passes **41 test executions**, plus two package checks. Native and tagged scalar interpolation agree with the existing optimized matrix implementation and standard-order interpolation. The expanded PCS cycles cover `log_blowup = 1/2/3`, mixed heights, several columns and repeated opening points in all 3 × 3 prover/verifier modes, serial and four-worker parallel.
+
+All 73 deterministic proof files and 54 preprocessing commitments match between serial/parallel and patch 0024. Full produces no warnings in the selected successful fixtures. Core, rules, ProveKit, native interpolation and verifier code are unchanged. Fault injection, full-suite coverage and performance measurements were not run for this step. [Implementation and limits](integrations/plonky3/PCS_INTERPOLATION.md); [commands and results](integrations/plonky3/validation/pcs-interpolation-2026-12-13/commands.json).
+
 ## PCS scalar arithmetic (2026-12-13, patch 0024)
 
 The selected validation passes **34 test executions** across native/inspected arithmetic, PCS, IDFT and serial/parallel uni-STARK targets, plus two package checks. Four new PCS tests cover widths around packing boundaries, repeated/mixed heights, multiple points and terminal-height inputs in all 3 × 3 prover/verifier modes. Sampled-challenge tests retain provenance without another sample or observe.

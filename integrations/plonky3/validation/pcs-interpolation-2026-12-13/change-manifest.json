@@ -1,0 +1,11 @@
+{
+  "changed_product_files": [
+    "fri/src/arithmetic.rs",
+    "fri/src/two_adic_pcs.rs",
+    "fri/tests/pcs_arithmetic.rs"
+  ],
+  "patch": "0025-pcs-interpolation.patch",
+  "patch_sha256": "69f914c67529c4919b0926f72be19993e3e663ad1d739c89a32b7b2fb80c69cd",
+  "core_source_unchanged": true,
+  "provekit_unchanged": true
+}

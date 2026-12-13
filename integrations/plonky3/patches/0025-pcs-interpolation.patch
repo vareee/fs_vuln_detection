@@ -1,0 +1,400 @@
+diff --git a/fri/src/arithmetic.rs b/fri/src/arithmetic.rs
+index 0c3e4ed..d99658f 100644
+--- a/fri/src/arithmetic.rs
++++ b/fri/src/arithmetic.rs
+@@ -9,6 +9,8 @@ pub(crate) trait Arithmetic<F, Rhs = Self>: Clone {
+ 
+     fn mul(self, rhs: &Rhs) -> Result<Self, Self::Error>;
+     fn add(self, rhs: Self) -> Result<Self, Self::Error>;
++    #[cfg(any(feature = "fs-inspection", test))]
++    fn sub(self, rhs: Self) -> Result<Self, Self::Error>;
+ }
+ 
+ impl<F, Rhs> Arithmetic<F, Rhs> for F
+@@ -20,6 +22,8 @@ where
+ 
+     fn mul(self, rhs: &Rhs) -> Result<Self, Self::Error> { Ok(self * rhs.clone()) }
+     fn add(self, rhs: Self) -> Result<Self, Self::Error> { Ok(self + rhs) }
++    #[cfg(any(feature = "fs-inspection", test))]
++    fn sub(self, rhs: Self) -> Result<Self, Self::Error> { Ok(self - rhs) }
+ }
+ 
+ #[cfg(feature = "fs-inspection")]
+@@ -32,6 +36,7 @@ where
+ 
+     fn mul(self, rhs: &fs_vuln_detection::TaggedValue<Rhs>) -> Result<Self, Self::Error> { self * rhs }
+     fn add(self, rhs: Self) -> Result<Self, Self::Error> { self + rhs }
++    fn sub(self, rhs: Self) -> Result<Self, Self::Error> { self - rhs }
+ }
+ 
+ /// return exactly the requested powers, starting with the supplied constant one
+@@ -86,6 +91,53 @@ where
+     Ok(sum)
+ }
+ 
++/// subtract the point inverse separately from each inverse denominator
++#[cfg(any(feature = "fs-inspection", test))]
++pub(crate) fn adjusted_weights<F: Field, A: Arithmetic<F>>(
++    inverse: &[A],
++    point_inverse: &A
++) -> Result<Vec<A>, A::Error> {
++    inverse.iter().map(|value| value.clone().sub(point_inverse.clone())).collect()
++}
++
++/// compute z * (z^n - g^n) / (n * g^n), with n = 2^log_height
++/// shift_power and denominator_inverse are fixed domain constants supplied by the caller
++#[cfg(any(feature = "fs-inspection", test))]
++pub(crate) fn interpolation_scale<F: Field, A: Arithmetic<F>>(
++    point: &A,
++    log_height: usize,
++    shift_power: A,
++    denominator_inverse: &A
++) -> Result<A, A::Error> {
++    let mut point_power = point.clone();
++    for _ in 0..log_height {
++        point_power = point_power.clone().mul(&point_power)?;
++    }
++    let difference = point_power.sub(shift_power)?;
++    point.clone().mul(&difference)?.mul(denominator_inverse)
++}
++
++/// evaluate each column using separate row products, sums and final scaling
++#[cfg(any(feature = "fs-inspection", test))]
++pub(crate) fn interpolate_columns<F: Field, A, B>(
++    weights: &[A],
++    scale: &A,
++    width: usize,
++    mut value: impl FnMut(usize, usize) -> Result<B, <A as Arithmetic<F>>::Error>,
++    mut zero: impl FnMut() -> Result<A, <A as Arithmetic<F>>::Error>
++) -> Result<Vec<A>, <A as Arithmetic<F>>::Error>
++where
++    A: Arithmetic<F> + Arithmetic<F, B, Error = <A as Arithmetic<F>>::Error>,
++{
++    let mut columns = Vec::with_capacity(width);
++    for column in 0..width {
++        let values = (0..weights.len()).map(|row| value(row, column));
++        let sum = dot_product::<F, A, B, _>(weights, values, &mut zero)?;
++        columns.push(<A as Arithmetic<F>>::mul(sum, scale)?);
++    }
++    Ok(columns)
++}
++
+ #[cfg(test)]
+ mod tests {
+     use super::*;
+@@ -258,4 +310,98 @@ mod tests {
+         assert!(constants.warnings().unwrap().is_empty());
+     }
+ 
++    #[test]
++    fn test_native_pcs_interpolation() {
++        use p3_field::{batch_multiplicative_inverse, coset::TwoAdicMultiplicativeCoset};
++        use p3_matrix::{Matrix, bitrev::BitReversibleMatrix, dense::RowMajorMatrix, interpolation::Interpolate};
++        use p3_util::reverse_slice_index_bits;
++
++        let point = extension_alpha();
++        let shift = BabyBear::GENERATOR;
++        let mut coset: Vec<_> = TwoAdicMultiplicativeCoset::new(shift, 4).unwrap().iter().collect();
++        reverse_slice_index_bits(&mut coset);
++        let inverse = batch_multiplicative_inverse(&coset.iter().map(|&x| point - x).collect::<Vec<_>>());
++        let weights = adjusted_weights::<EF, _>(&inverse, &point.inverse()).unwrap();
++        assert_eq!(weights, p3_matrix::interpolation::compute_adjusted_weights(point, &inverse));
++
++        for log_height in [0, 1, 3] {
++            let height = 1 << log_height;
++            let shift_power = shift.exp_power_of_2(log_height);
++            let denominator_inverse = shift_power.mul_2exp_u64(log_height as u64).inverse();
++            let scale = interpolation_scale::<EF, _>(
++                &point, log_height, EF::from(shift_power), &EF::from(denominator_inverse)
++            ).unwrap();
++            for width in [1, 3, 9] {
++                let values = (0..height * width).map(|index| BabyBear::from_usize(index * index + 3)).collect();
++                let matrix = RowMajorMatrix::new(values, width);
++                let actual = interpolate_columns::<EF, _, _>(
++                    &weights[..height], &scale, width,
++                    |row, column| Ok(matrix.get(row, column).unwrap()), || Ok(EF::ZERO)
++                ).unwrap();
++                assert_eq!(actual, matrix.interpolate_coset_with_precomputation(shift, point, &weights[..height]));
++                // the same bit-reversed prefix must agree with the independent standard-order entry point
++                assert_eq!(actual, matrix.as_view().bit_reverse_rows().interpolate_coset(shift, point));
++            }
++        }
++    }
++
++    #[test]
++    #[cfg(feature = "fs-inspection")]
++    fn test_tagged_pcs_interpolation() {
++        use fs_vuln_detection::{InspectionMode, TaggedValue, TranscriptInspector};
++        use p3_field::{batch_multiplicative_inverse, coset::TwoAdicMultiplicativeCoset};
++        use p3_matrix::{Matrix, bitrev::BitReversibleMatrix, dense::RowMajorMatrix, interpolation::Interpolate};
++        use p3_util::reverse_slice_index_bits;
++
++        let shift = BabyBear::GENERATOR;
++        let mut coset: Vec<_> = TwoAdicMultiplicativeCoset::new(shift, 4).unwrap().iter().collect();
++        reverse_slice_index_bits(&mut coset);
++        for mode in [InspectionMode::Full, InspectionMode::Disabled] {
++            let mut inspector = TranscriptInspector::with_backend_and_mode(ArithmeticBackend::default(), mode)
++                .require_generator(false);
++            inspector.add_message("matrix_context", EF::from_u64(3)).unwrap();
++            let point = inspector.sample_challenge::<EF>("point", &["matrix_context"], &()).unwrap();
++            let denominators = coset.iter().map(|&x| {
++                let x = inspector.track_constant(x)?;
++                &point - x
++            }).collect::<Result<Vec<_>, _>>().unwrap();
++            let inverse = TaggedValue::map_batch(&denominators, batch_multiplicative_inverse).unwrap();
++            let point_inverse = point.map(|point| point.inverse()).unwrap();
++            let weights = adjusted_weights::<EF, _>(&inverse, &point_inverse).unwrap();
++            let raw_weights: Vec<_> = weights.iter().map(|value| *value.value()).collect();
++            let raw_inverse: Vec<_> = inverse.iter().map(|value| *value.value()).collect();
++            assert_eq!(raw_weights, p3_matrix::interpolation::compute_adjusted_weights(*point.value(), &raw_inverse));
++
++            for log_height in [0, 1, 3] {
++                let height = 1 << log_height;
++                let shift_power = shift.exp_power_of_2(log_height);
++                let denominator_inverse = shift_power.mul_2exp_u64(log_height as u64).inverse();
++                let scale = interpolation_scale::<EF, _>(
++                    &point, log_height, inspector.track_constant(EF::from(shift_power)).unwrap(),
++                    &inspector.track_constant(EF::from(denominator_inverse)).unwrap()
++                ).unwrap();
++                for width in [1, 3, 9] {
++                    let values = (0..height * width).map(|index| BabyBear::from_usize(index * index + 3)).collect();
++                    let matrix = RowMajorMatrix::new(values, width);
++                    let tagged_matrix = inspector.track_local_value(matrix.as_view()).unwrap();
++                    let actual = interpolate_columns::<EF, _, _>(
++                        &weights[..height], &scale, width,
++                        |row, column| tagged_matrix.map(|matrix| matrix.get(row, column).unwrap()),
++                        || inspector.track_constant(EF::ZERO)
++                    ).unwrap();
++                    let raw: Vec<_> = actual.iter().map(|value| *value.value()).collect();
++                    assert_eq!(raw, matrix.interpolate_coset_with_precomputation(shift, *point.value(), &raw_weights[..height]));
++                    assert_eq!(raw, matrix.as_view().bit_reverse_rows().interpolate_coset(shift, *point.value()));
++                    let packed = inspector.collect_values(actual).unwrap();
++                    for column in 0..width {
++                        assert_eq!(*packed.get(column).unwrap().value(), raw[column]);
++                    }
++                }
++            }
++            assert!(inspector.warnings().unwrap().is_empty());
++            assert_eq!(inspector.backend().messages, 1);
++            assert_eq!(inspector.backend().samples, 1);
++        }
++    }
++
+ }
+diff --git a/fri/src/two_adic_pcs.rs b/fri/src/two_adic_pcs.rs
+index ca202f9..e2c7f4b 100644
+--- a/fri/src/two_adic_pcs.rs
++++ b/fri/src/two_adic_pcs.rs
+@@ -44,8 +44,6 @@ use fs_vuln_detection::{InspectionMode, TaggedValue, TranscriptError, Transcript
+ #[cfg(feature = "fs-inspection")]
+ use p3_challenger::fs::inspection::InspectionContext;
+ use p3_commit::ProtocolValue;
+-#[cfg(feature = "fs-inspection")]
+-use alloc::sync::Arc;
+ 
+ use crate::arithmetic;
+ use crate::periodic::build_periodic_lde_table_two_adic;
+@@ -1025,8 +1023,8 @@ where
+                 max_width = max_width.max(matrix.width());
+                 let matrix = inspection.bind_committed_value(label, matrix.as_view())?;
+                 for point in tagged_points {
+-                    // validation is tied to this request, not to numerical equality with another point
+-                    point_specs.push(point.map(|point| (*point, height))?);
++                    // retain this request's point instead of looking it up by its field value
++                    point_specs.push((point.clone(), height));
+                 }
+                 batch.push(matrix);
+             }
+@@ -1037,39 +1035,24 @@ where
+             .unwrap().iter().collect();
+         reverse_slice_index_bits(&mut coset);
+ 
+-        // numeric caches share work by point, while each request retains its own original source
+-        // each output is a function of its own point and the fixed domain parameters only
+-        let point_data = TaggedValue::map_batch(&point_specs, |specs| {
+-            let mut heights: LinearMap<Challenge, usize> = LinearMap::new();
+-            for &(point, height) in specs {
+-                if let Some(previous) = heights.get_mut(&point) {
+-                    *previous = (*previous).max(height);
+-                } else {
+-                    heights.insert(point, height);
+-                }
+-            }
+-            let cache: LinearMap<Challenge, _> = heights.into_iter().map(|(point, height)| {
+-                let inverse = batch_multiplicative_inverse(&coset[..(1 << height)].iter()
+-                    .map(|&x| point - x).collect_vec());
+-                let adjusted = compute_adjusted_weights(point, &inverse[..(inverse.len() >> self.fri.log_blowup)]);
+-                (point, (Arc::new(inverse), Arc::new(adjusted)))
+-            }).collect();
+-            let mut prefixes: LinearMap<(Challenge, usize), _> = LinearMap::new();
+-            specs.iter().map(|&(point, height)| {
+-                if prefixes.get(&(point, height)).is_none() {
+-                    let (inverse, adjusted) = cache.get(&point).expect("every requested point has a cache entry");
+-                    let length = 1 << height;
+-                    let own_inverse = if length == inverse.len() { Arc::clone(inverse) }
+-                        else { Arc::new(inverse[..length].to_vec()) };
+-                    let length = length >> self.fri.log_blowup;
+-                    let own_adjusted = if length == adjusted.len() { Arc::clone(adjusted) }
+-                        else { Arc::new(adjusted[..length].to_vec()) };
+-                    prefixes.insert((point, height), (own_inverse, own_adjusted));
+-                }
+-                let (inverse, adjusted) = prefixes.get(&(point, height)).expect("the own-height prefix exists");
+-                (point, Arc::clone(inverse), Arc::clone(adjusted))
+-            }).collect()
+-        })?;
++        // each request computes weights from its own point, even when field values coincide
++        let mut point_data = Vec::with_capacity(point_specs.len());
++        for (point, height) in &point_specs {
++            let denominators = coset[..(1 << height)].iter().map(|&x| {
++                point - inspection.constant(x)?
++            }).collect::<Result<Vec<_>, _>>()?;
++            // batch inversion is componentwise; internal products do not mix logical sources
++            let inverse = TaggedValue::map_batch(&denominators, batch_multiplicative_inverse)?;
++            assert!(
++                !point.value().is_zero(),
++                "the adjusted form divides by the evaluation point, so zero is not representable"
++            );
++            let point_inverse = point.map(|point| point.inverse())?;
++            let adjusted = arithmetic::adjusted_weights::<Challenge, _>(
++                &inverse[..(inverse.len() >> self.fri.log_blowup)], &point_inverse
++            )?;
++            point_data.push((inverse, adjusted));
++        }
+         let mut computed_openings = Vec::new();
+         let mut all_opened_values = Vec::with_capacity(requests.len());
+         let mut point_index = 0;
+@@ -1078,14 +1061,26 @@ where
+             let mut batch_openings = Vec::with_capacity(batch.len());
+             for (matrix, points) in batch.iter().zip(points) {
+                 let mut openings = Vec::with_capacity(points.len());
+-                for _ in points {
+-                    let computed = matrix.zip_map(&point_data[point_index], |matrix, (point, _, adjusted)| {
+-                        let height = matrix.height() >> self.fri.log_blowup;
+-                        let (low_coset, _) = matrix.split_rows(height);
+-                        low_coset.interpolate_coset_with_precomputation(
+-                            Val::GENERATOR, *point, &adjusted[..height]
+-                        )
+-                    })?;
++                for point in points {
++                    let height = matrix.value().height() >> self.fri.log_blowup;
++                    let log_height = log2_strict_usize(height);
++                    // only fixed domain parameters are evaluated without protocol provenance
++                    let shift_power = Val::GENERATOR.exp_power_of_2(log_height);
++                    let denominator_inverse = shift_power.mul_2exp_u64(log_height as u64).inverse();
++                    let scale = arithmetic::interpolation_scale::<Challenge, _>(
++                        point, log_height,
++                        inspection.constant(Challenge::from(shift_power))?,
++                        &inspection.constant(Challenge::from(denominator_inverse))?
++                    )?;
++                    let columns = arithmetic::interpolate_columns::<Challenge, _, _>(
++                        &point_data[point_index].1, &scale, matrix.value().width(),
++                        |row, column| matrix.map(|matrix| {
++                            matrix.get(row, column).expect("PCS interpolation coordinates are in bounds")
++                        }),
++                        || inspection.constant(Challenge::ZERO)
++                    )?;
++                    // packing is structural and preserves each column's completed arithmetic
++                    let computed = inspection.inspector()?.collect_values(columns)?;
+                     openings.push(computed.value().clone());
+                     computed_openings.push(computed);
+                     point_index += 1;
+@@ -1160,8 +1155,8 @@ where
+                                 Some(rescale) => rescale.mul_with_inspector(inspector, row_value)?,
+                                 None => row_value,
+                             };
+-                            let inverse = point_data[point_index].map_with_inspector(inspector, |(_, inverse, _)| inverse[row])?;
+-                            let contribution = weighted.sub_mul_with_inspector(inspector, &row_value, &inverse)?;
++                            let inverse = &point_data[point_index].0[row];
++                            let contribution = weighted.sub_mul_with_inspector(inspector, &row_value, inverse)?;
+                             *accumulated = accumulated.add_with_inspector(inspector, contribution)?;
+                         }
+                         counts[height] += width;
+diff --git a/fri/tests/pcs_arithmetic.rs b/fri/tests/pcs_arithmetic.rs
+index 231ddab..b18d6ad 100644
+--- a/fri/tests/pcs_arithmetic.rs
++++ b/fri/tests/pcs_arithmetic.rs
+@@ -28,6 +28,15 @@ type MyPcs = TwoAdicFriPcs<F, Radix2Dit<F>, ValMmcs, ChallengeMmcs>;
+ type MyProof = <MyPcs as Pcs<EF, Challenger>>::Proof;
+ 
+ fn check_pcs_arithmetic(dimensions: &[(usize, usize)], point_count: usize) {
++    let offsets = (0..point_count).collect::<Vec<_>>();
++    check_pcs_opening(dimensions, &offsets, 1);
++}
++
++fn check_pcs_opening(
++    dimensions: &[(usize, usize)],
++    point_offsets: &[usize],
++    log_blowup: usize
++) {
+     // explicit validation runs check the actual backend, including the serial fallback
+     if let Ok(expected) = std::env::var("FS_INSPECTION_EXPECT_PARALLEL") {
+         assert_eq!(expected, if p3_maybe_rayon::PARALLEL_ENABLED { "1" } else { "0" });
+@@ -42,7 +51,7 @@ fn check_pcs_arithmetic(dimensions: &[(usize, usize)], point_count: usize) {
+         MyHash::new(perm.clone()), MyCompress::new(perm.clone()), 0
+     );
+     let params = FriParameters {
+-        log_blowup: 1,
++        log_blowup,
+         log_final_poly_len: 0,
+         max_log_arity: 1,
+         num_queries: 2,
+@@ -87,13 +96,10 @@ fn check_pcs_arithmetic(dimensions: &[(usize, usize)], point_count: usize) {
+         (challenger, inspection, zeta, tagged_zeta)
+     };
+     let opening_points = |zeta: &TaggedValue<EF>, context: &mut InspectionContext| {
+-        let points = (0..point_count).map(|offset| {
+-            if offset == 0 {
+-                zeta.clone()
+-            } else {
+-                let offset = context.constant(EF::from_usize(offset)).unwrap();
+-                (zeta + offset).unwrap()
+-            }
++        let points = point_offsets.iter().map(|&offset| {
++            // repeated values still come from separate real additions, including zero offsets
++            let offset = context.constant(EF::from_usize(offset)).unwrap();
++            (zeta + offset).unwrap()
+         }).collect::<Vec<_>>();
+         vec![points; domains.len()]
+     };
+@@ -126,7 +132,7 @@ fn check_pcs_arithmetic(dimensions: &[(usize, usize)], point_count: usize) {
+     let mut native = None;
+     for prover_mode in modes {
+         let (mut prover, mut prover_inspection, zeta, prover_zeta) = initialize(prover_mode);
+-        let points = (0..point_count).map(|offset| zeta + EF::from_usize(offset)).collect::<Vec<_>>();
++        let points = point_offsets.iter().map(|&offset| zeta + EF::from_usize(offset)).collect::<Vec<_>>();
+         let requests = vec![(&data, vec![points.clone(); domains.len()]).into()];
+         let (opened, proof) = match prover_inspection.as_mut() {
+             Some(context) => pcs.open_with_inspection(
+@@ -147,6 +153,14 @@ fn check_pcs_arithmetic(dimensions: &[(usize, usize)], point_count: usize) {
+         for (matrix, &(_, width)) in opened[0].iter().zip(dimensions) {
+             assert_eq!(matrix.len(), points.len());
+             assert!(matrix.iter().all(|values| values.len() == width));
++            for (index, offset) in point_offsets.iter().enumerate() {
++                for (other, other_offset) in point_offsets[..index].iter().enumerate() {
++                    if offset == other_offset {
++                        assert_eq!(points[index], points[other]);
++                        assert_eq!(matrix[index], matrix[other]);
++                    }
++                }
++            }
+         }
+         let state = (
+             prover.sponge_state, prover.input_buffer.clone(), prover.output_buffer.clone()
+@@ -220,3 +234,17 @@ fn test_pcs_terminal_height() {
+     check_pcs_arithmetic(&[(1, 1), (1, 9)], 2);
+     check_pcs_arithmetic(&[(16, 7), (1, 17), (8, 1)], 2);
+ }
++
++#[test]
++fn test_pcs_interpolation_blowup() {
++    for log_blowup in [1, 2, 3] {
++        check_pcs_opening(&[(1, 3), (8, 7), (2, 1), (16, 9)], &[0, 1, 2], log_blowup);
++    }
++}
++
++#[test]
++fn test_pcs_repeated_points() {
++    for log_blowup in [1, 2, 3] {
++        check_pcs_opening(&[(1, 1), (16, 3), (4, 9), (16, 7)], &[0, 1, 0, 2, 1, 0], log_blowup);
++    }
++}

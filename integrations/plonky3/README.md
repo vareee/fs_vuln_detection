@@ -1,8 +1,12 @@
 # Direct integration with Plonky3
 
+## PCS interpolation, patch 0025
+
+The inspected prover now computes each denominator, adjusted weight, point power, column sum and final scaling through scalar `TaggedValue` operations. The native optimized interpolation remains unchanged. Each request retains its own history; output columns are structurally packed only for observation. [Implementation, complete cycles and remaining limits](PCS_INTERPOLATION.md).
+
 ## PCS scalar arithmetic, patch 0024
 
-Challenge powers, offsets, opening/query-row scalar products and inspected matrix compression now use actual scalar operations. Native and inspected paths share the scalar helpers; the native packed compression kernel remains. [Implementation, tests and remaining interpolation boundary](PCS_VALUE_ARITHMETIC.md). The selected serial/parallel artifacts match the preceding revision; earlier timing/coverage reports remain historical.
+Challenge powers, offsets, opening/query-row scalar products and inspected matrix compression now use actual scalar operations. Native and inspected paths share the scalar helpers; the native packed compression kernel remains. [Historical implementation and tests before interpolation was expanded](PCS_VALUE_ARITHMETIC.md). The selected serial/parallel artifacts match the preceding revision; earlier timing/coverage reports remain historical.
 
 ## Value-based integration repair, 2026-12-13
 
@@ -29,7 +33,7 @@ measurement harness and recorded results.
 
 ## Package contents
 
-- `patches/`: twenty-four ordered source patches
+- `patches/`: twenty-five ordered source patches
 - `prepare.py`: applies the series to an existing clean checkout at the pinned revision
 - `Cargo.lock.snapshot`: the saved workspace lockfile used with the integration
 - [PERFORMANCE.md](PERFORMANCE.md): measurement scope, method, results and reproduction commands
@@ -86,6 +90,7 @@ The patches are separated by functionality:
 22. negative subtranscript-context test with an actual native restart, independent required inputs and Full/Disabled controls
 23. value-based PCS requests, a single PCS-to-FRI value vector, structural observation and shared final IDFT
 24. shared scalar PCS powers/reductions and real tagged row compression, with positive arithmetic and full-cycle tests
+25. scalar tracked PCS interpolation and weights, with blowup/repeated-point cycles and previous-proof comparisons
 
 The [metadata validation](validation/pcs-metadata-2026-12-05/summary.json)
 records the earlier 17-patch reproduction of 1,296 files, including `Cargo.lock`,

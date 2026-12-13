@@ -1,0 +1,20 @@
+   Compiling p3-field v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/pcs-interpolation-2026-12-13/plonky3/field)
+   Compiling p3-matrix v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/pcs-interpolation-2026-12-13/plonky3/matrix)
+   Compiling p3-symmetric v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/pcs-interpolation-2026-12-13/plonky3/symmetric)
+   Compiling p3-dft v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/pcs-interpolation-2026-12-13/plonky3/dft)
+   Compiling p3-mds v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/pcs-interpolation-2026-12-13/plonky3/mds)
+   Compiling p3-poseidon1 v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/pcs-interpolation-2026-12-13/plonky3/poseidon1)
+   Compiling p3-poseidon2 v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/pcs-interpolation-2026-12-13/plonky3/poseidon2)
+   Compiling p3-monty-31 v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/pcs-interpolation-2026-12-13/plonky3/monty-31)
+   Compiling p3-goldilocks v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/pcs-interpolation-2026-12-13/plonky3/goldilocks)
+   Compiling p3-baby-bear v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/pcs-interpolation-2026-12-13/plonky3/baby-bear)
+   Compiling p3-mersenne-31 v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/pcs-interpolation-2026-12-13/plonky3/mersenne-31)
+    Finished `test` profile [unoptimized] target(s) in 3.02s
+     Running unittests src/lib.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/integration-repair-2026-12-13/build/plonky3/debug/deps/p3_dft-75ad4cfb2cf955c1)
+
+running 2 tests
+test fallible::tests::test_inverse_transform ... ok
+test fallible::tests::test_tagged_inverse_transform ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.01s
+

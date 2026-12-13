@@ -1,5 +1,7 @@
 # PCS provenance through FRI
 
+This page retains the historical patch 0011/0012 design and validation. Patch 0023 removed `PcsInputOrigins` and separate raw/tagged request arrays. [Patch 0024](PCS_VALUE_ARITHMETIC.md) replaces aggregate scalar reductions with actual value arithmetic. The historical kernel descriptions and performance figures below do not describe the current arithmetic implementation.
+
 Patch `0011-pcs-provenance.patch` extends the existing direct non-hiding
 TwoAdicFriPcs integration. It preserves the native transcript, sampled challenges,
 opening values and proof format. It does not add a separate checker or arithmetic

@@ -1,5 +1,7 @@
 ## About
 
+The next [PCS arithmetic step](integrations/plonky3/PCS_VALUE_ARITHMETIC.md) replaces aggregate challenge-power and dot-product callbacks with actual scalar `TaggedValue` operations on both sides. Selected serial/parallel cycles retain the previous deterministic proof bytes; interpolation and weight caches remain separate work.
+
 The 2026-12-13 [integration repair](INTEGRATION_REPAIR.md) moves inspected scalar expressions to the existing value operators, preserves element origins through structural containers and removes the separate PCS input-origin API. Remaining aggregate kernels are explicitly listed; prior performance/coverage reports describe earlier revisions.
 
 

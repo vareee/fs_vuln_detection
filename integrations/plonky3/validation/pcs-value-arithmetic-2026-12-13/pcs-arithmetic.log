@@ -1,0 +1,12 @@
+   Compiling p3-fri v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/pcs-value-arithmetic-2026-12-13/plonky3/fri)
+    Finished `test` profile [unoptimized] target(s) in 1.39s
+     Running tests/pcs_arithmetic.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/integration-repair-2026-12-13/build/plonky3/debug/deps/pcs_arithmetic-1db36f42ff3d0a8a)
+
+running 4 tests
+test test_pcs_terminal_height ... ok
+test test_pcs_same_height ... ok
+test test_pcs_mixed_heights ... ok
+test test_pcs_widths ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+

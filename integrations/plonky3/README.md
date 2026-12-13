@@ -1,5 +1,9 @@
 # Direct integration with Plonky3
 
+## PCS scalar arithmetic, patch 0024
+
+Challenge powers, offsets, opening/query-row scalar products and inspected matrix compression now use actual scalar operations. Native and inspected paths share the scalar helpers; the native packed compression kernel remains. [Implementation, tests and remaining interpolation boundary](PCS_VALUE_ARITHMETIC.md). The selected serial/parallel artifacts match the preceding revision; earlier timing/coverage reports remain historical.
+
 ## Value-based integration repair, 2026-12-13
 
 Patch 0023 removes the PCS input-origin sidecar and the duplicate PCS-to-FRI arrays. Requests carry their actual point type, final IDFT runs one algorithm over native or TaggedValue elements, and a structural collection is created only at native batch observation. [Scope and remaining kernels](../../INTEGRATION_REPAIR.md). The [selected validation](validation/value-integration-2026-12-13/manifest.json) records commands and source fingerprints. The common scalar IDFT changes runtime costs; earlier timing, memory and coverage reports are historical.
@@ -25,7 +29,7 @@ measurement harness and recorded results.
 
 ## Package contents
 
-- `patches/`: twenty-three ordered source patches
+- `patches/`: twenty-four ordered source patches
 - `prepare.py`: applies the series to an existing clean checkout at the pinned revision
 - `Cargo.lock.snapshot`: the saved workspace lockfile used with the integration
 - [PERFORMANCE.md](PERFORMANCE.md): measurement scope, method, results and reproduction commands
@@ -49,7 +53,7 @@ measurement harness and recorded results.
 - [PCS.md](PCS.md): retained PCS inputs, reduction arithmetic and FRI provenance
 - [PARAMETER_BINDING.md](PARAMETER_BINDING.md): local audit of verifier configuration, field/generator constants and native challenge binding, with 365 selected passing regressions
 - [PARALLEL.md](PARALLEL.md): serial/Rayon full-cycle checks and cross-build proof comparisons
-- [Current full-suite coverage](../../coverage/2026-12-09/README.md): complete core and serial/parallel challenger, FRI and uni-STARK suites including patch 0022
+- [Historical full-suite coverage](../../coverage/2026-12-09/README.md): complete core and serial/parallel challenger, FRI and uni-STARK suites including patch 0022
 - [Mixed-height library validation](validation/mixed-height-2026-12-05/summary.json): targeted ordinary-library PCS/FRI cycles and merge-path evidence
 - [PCS metadata validation](validation/pcs-metadata-2026-12-05/summary.json): malformed public metadata, exact refusals and recovery controls
 - [SCALING.md](SCALING.md): trace size/FRI parameter matrix, time/heap scaling and figures
@@ -80,6 +84,8 @@ The patches are separated by functionality:
 20. borrowed inspector access in the PCS reduction, retaining checks, operation order and native arithmetic
 21. borrowed inspector access in Full FRI matrix folding, retaining six separate operations and operand ownership
 22. negative subtranscript-context test with an actual native restart, independent required inputs and Full/Disabled controls
+23. value-based PCS requests, a single PCS-to-FRI value vector, structural observation and shared final IDFT
+24. shared scalar PCS powers/reductions and real tagged row compression, with positive arithmetic and full-cycle tests
 
 The [metadata validation](validation/pcs-metadata-2026-12-05/summary.json)
 records the earlier 17-patch reproduction of 1,296 files, including `Cargo.lock`,
@@ -121,7 +127,7 @@ already instrumented working copy does not need to run it again.
 The target must already be a clean Git checkout at the exact pinned revision.
 The helper checks the target, applies the ordered patches with `git apply`, and
 copies the report, measurements and saved lockfile into their workspace locations.
-The three Cargo path dependencies in `challenger`, `fri` and `uni-stark` are
+The four Cargo path dependencies in `challenger`, `dft`, `fri` and `uni-stark` are
 adjusted to point to this mechanism checkout. With
 the original sibling layout `nir/` and `plonky3-fs-inspection/`, the dependency
 path in Plonky3 member crates remains `../../nir`.

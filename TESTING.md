@@ -1,5 +1,11 @@
 # Testing
 
+## PCS scalar arithmetic (2026-12-13, patch 0024)
+
+The selected validation passes **34 test executions** across native/inspected arithmetic, PCS, IDFT and serial/parallel uni-STARK targets, plus two package checks. Four new PCS tests cover widths around packing boundaries, repeated/mixed heights, multiple points and terminal-height inputs in all 3 × 3 prover/verifier modes. Sampled-challenge tests retain provenance without another sample or observe.
+
+All 73 deterministic proof files and 54 preprocessing commitments match between serial/parallel and the preceding revision. This is a selected regression run, not a refreshed full-suite or LLVM coverage result. No fault injection was executed. Core and ProveKit sources are unchanged. [Scope and commands](integrations/plonky3/PCS_VALUE_ARITHMETIC.md); [saved validation](integrations/plonky3/validation/pcs-value-arithmetic-2026-12-13/summary.json).
+
 ## Commands
 
 Run the Rust test suite:

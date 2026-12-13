@@ -1,5 +1,13 @@
 # Testing
 
+## Coverage and integration scope after 0027 (2026-12-13)
+
+The refreshed defensive scope passes **274 runtime core tests**, three compile-fail doctests and Clippy lib/tests. Core mechanism/backend mapped lines: **2966/3039 (97.60%)**. Eight weak-demo library tests are filtered out, and benchmark smoke targets are not run.
+
+Each Plonky3 build passes **46 selected tests** (serial and four-worker parallel), including full Native/Full/Disabled cycles, preprocessing and size-4096 fixtures. 99 proofs and 80 preprocessing commitments match between builds; previous 0027 deterministic artifacts remain identical. JSON and LCOV were independently reconciled; common FRI arithmetic and IDFT are explicitly included. [Results, source boundaries, reproduction and limits](coverage/2026-12-13/README.md).
+
+This scope does not rerun historical protocol fault scenarios, renew the 7/7 control-class result, or measure performance. Its source denominator and selected tests differ from December 9. Remaining known alpha/zeta history gaps are in AIR/quotient arithmetic; Native SIMD unification is not an integration task.
+
 ## Shared FRI row interpolation (2026-12-13, patch 0027)
 
 The selected positive regression run passes **52 test executions**, including repeated targets in different builds, plus two package checks. Independent polynomial evaluation covers empty/singleton rows, arities 2/4/8/16, shifted bit-reversed cosets, zero/one/extension points and all interpolation points on BabyBear and Goldilocks. Tagged checks cover Full/Disabled, query provenance and unchanged native sample/observe counts. Existing PCS and uni-STARK cycles pass serially and with four Rayon workers, including preprocessing on BabyBear, Goldilocks and KoalaBear.

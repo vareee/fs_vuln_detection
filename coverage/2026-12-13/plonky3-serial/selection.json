@@ -1,0 +1,33 @@
+{
+  "integration_targets": [
+    "pcs_arithmetic",
+    "disabled_inspection",
+    "fib_air",
+    "preprocessed_next_row",
+    "preprocessed_no_next_row"
+  ],
+  "library_filters": [
+    "arithmetic::tests::",
+    "fallible::tests::",
+    "two_adic_pcs::tests::fold_row_arity_two_matches_lagrange_interpolation",
+    "two_adic_pcs::tests::fold_matrix_matches_fold_row",
+    "two_adic_pcs::tests::inspected_folding_matches_native",
+    "two_adic_pcs::tests::inspected_folding_handles_interpolation_points",
+    "two_adic_pcs::tests::inspected_folding_preserves_query_origin",
+    "two_adic_pcs::tests::test_lagrange",
+    "fs::inspection::tests::native_operations_run_once_across_phases",
+    "fs::inspection::tests::response_origins_distinguish_computation_from_receipt",
+    "fs::inspection::tests::mode_is_preserved_across_native_operations",
+    "fs::inspection::tests::disabled_binding_skips_commitment_metadata_checks",
+    "fs::inspection::tests::missing_declared_input_is_rejected_before_sampling",
+    "fs::inspection::tests::repeated_input_declarations_are_not_silently_removed",
+    "fs::inspection::tests::panicking_native_callback_makes_context_unavailable"
+  ],
+  "excluded_library_prefixes": [],
+  "full_cycle_filter": "inspection_preserves",
+  "runtime_logs": [
+    "run-lib.log",
+    "run-pcs.log",
+    "run-full-cycle.log"
+  ]
+}

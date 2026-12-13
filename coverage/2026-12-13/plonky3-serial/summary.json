@@ -1,0 +1,2600 @@
+{
+  "schema_version": 2,
+  "scope": "plonky3",
+  "profile": "plonky3-serial",
+  "root": "/home/vare/projets/plonky3-fs-inspection",
+  "measurement": "file-level LLVM source coverage, including inline tests and native implementation; not production-only or inspection-only coverage",
+  "selection_note": "legacy selected filenames are retained; supplemental files include transcript helpers, shared FRI arithmetic, and shared IDFT; interface and other files are separate",
+  "denominator_note": "only mapped files contribute counters; mapped denominators are summed before computing percentages; changed source and test selection prevent treating historical percentages as an identical-scope comparison",
+  "mapping_note": "N/A means no executable line mapping in this configured report, not 0% coverage or absence of executable source; LLVM default report exclusions may omit standalone tests, examples, and benches while their execution still contributes coverage",
+  "branch_coverage": "not collected; zero branch/MC/DC counters do not measure branch coverage",
+  "environment_file": "environment.json",
+  "environment": {
+    "started_utc": "2026-12-13T11:16:38Z",
+    "root": "/home/vare/projets/plonky3-fs-inspection",
+    "target": "/home/vare/Documents/ChatGPT/Fiat-Shamir/coverage-integration-2026-12-13/targets/plonky3-serial",
+    "fresh_target": true,
+    "steps": [
+      {
+        "command": [
+          "cargo",
+          "llvm-cov",
+          "--offline",
+          "--locked",
+          "--no-report",
+          "-p",
+          "p3-challenger",
+          "-p",
+          "p3-dft",
+          "-p",
+          "p3-fri",
+          "--features",
+          "fs-inspection,test-utils",
+          "--lib",
+          "--",
+          "arithmetic::tests::",
+          "fallible::tests::",
+          "two_adic_pcs::tests::fold_row_arity_two_matches_lagrange_interpolation",
+          "two_adic_pcs::tests::fold_matrix_matches_fold_row",
+          "two_adic_pcs::tests::inspected_folding_matches_native",
+          "two_adic_pcs::tests::inspected_folding_handles_interpolation_points",
+          "two_adic_pcs::tests::inspected_folding_preserves_query_origin",
+          "two_adic_pcs::tests::test_lagrange",
+          "fs::inspection::tests::native_operations_run_once_across_phases",
+          "fs::inspection::tests::response_origins_distinguish_computation_from_receipt",
+          "fs::inspection::tests::mode_is_preserved_across_native_operations",
+          "fs::inspection::tests::disabled_binding_skips_commitment_metadata_checks",
+          "fs::inspection::tests::missing_declared_input_is_rejected_before_sampling",
+          "fs::inspection::tests::repeated_input_declarations_are_not_silently_removed",
+          "fs::inspection::tests::panicking_native_callback_makes_context_unavailable",
+          "--test-threads=1"
+        ],
+        "log": "run-lib.log",
+        "exit_code": 0,
+        "elapsed_seconds": 70.506,
+        "started_utc": "2026-12-13T11:16:38Z",
+        "finished_utc": "2026-12-13T11:17:49Z"
+      },
+      {
+        "command": [
+          "cargo",
+          "llvm-cov",
+          "--offline",
+          "--locked",
+          "--no-clean",
+          "-p",
+          "p3-fri",
+          "--features",
+          "fs-inspection,test-utils",
+          "--test",
+          "pcs_arithmetic",
+          "--test",
+          "disabled_inspection",
+          "--",
+          "--test-threads=1"
+        ],
+        "log": "run-pcs.log",
+        "exit_code": 0,
+        "elapsed_seconds": 29.886,
+        "started_utc": "2026-12-13T11:17:49Z",
+        "finished_utc": "2026-12-13T11:18:19Z"
+      },
+      {
+        "command": [
+          "cargo",
+          "llvm-cov",
+          "--offline",
+          "--locked",
+          "--no-clean",
+          "-p",
+          "p3-challenger",
+          "-p",
+          "p3-dft",
+          "-p",
+          "p3-fri",
+          "-p",
+          "p3-uni-stark",
+          "--features",
+          "fs-inspection,test-utils",
+          "--test",
+          "fib_air",
+          "--test",
+          "preprocessed_next_row",
+          "--test",
+          "preprocessed_no_next_row",
+          "--",
+          "inspection_preserves",
+          "--test-threads=1"
+        ],
+        "log": "run-full-cycle.log",
+        "exit_code": 0,
+        "elapsed_seconds": 276.199,
+        "started_utc": "2026-12-13T11:19:35Z",
+        "finished_utc": "2026-12-13T11:24:11Z"
+      },
+      {
+        "command": [
+          "aggregate_successful_partition_logs"
+        ],
+        "source_logs": [
+          "run-lib.log",
+          "run-pcs.log",
+          "run-full-cycle.log"
+        ],
+        "log": "run.log",
+        "exit_code": 0
+      },
+      {
+        "command": [
+          "cargo",
+          "llvm-cov",
+          "report",
+          "--offline",
+          "--locked",
+          "-p",
+          "p3-challenger",
+          "-p",
+          "p3-dft",
+          "-p",
+          "p3-fri",
+          "-p",
+          "p3-uni-stark",
+          "--json",
+          "--output-path",
+          "/home/vare/Documents/ChatGPT/Fiat-Shamir/coverage-integration-2026-12-13/plonky3-serial/coverage.json"
+        ],
+        "log": "export-json.log",
+        "exit_code": 0,
+        "elapsed_seconds": 1.93,
+        "started_utc": "2026-12-13T11:24:11Z",
+        "finished_utc": "2026-12-13T11:24:13Z"
+      },
+      {
+        "command": [
+          "cargo",
+          "llvm-cov",
+          "report",
+          "--offline",
+          "--locked",
+          "-p",
+          "p3-challenger",
+          "-p",
+          "p3-dft",
+          "-p",
+          "p3-fri",
+          "-p",
+          "p3-uni-stark",
+          "--lcov",
+          "--output-path",
+          "/home/vare/Documents/ChatGPT/Fiat-Shamir/coverage-integration-2026-12-13/plonky3-serial/coverage.lcov"
+        ],
+        "log": "export-lcov.log",
+        "exit_code": 0,
+        "elapsed_seconds": 1.068,
+        "started_utc": "2026-12-13T11:24:14Z",
+        "finished_utc": "2026-12-13T11:24:15Z"
+      }
+    ],
+    "environment": {
+      "CARGO_TARGET_DIR": "/home/vare/Documents/ChatGPT/Fiat-Shamir/coverage-integration-2026-12-13/targets/plonky3-serial",
+      "CARGO_LLVM_COV_TARGET_DIR": "/home/vare/Documents/ChatGPT/Fiat-Shamir/coverage-integration-2026-12-13/targets/plonky3-serial",
+      "CARGO_BUILD_JOBS": "2",
+      "FS_INSPECTION_EXPECT_PARALLEL": "0",
+      "FS_INSPECTION_LARGE_CASE": "1",
+      "RAYON_NUM_THREADS": "1",
+      "FS_INSPECTION_PROOF_DIR": "/home/vare/Documents/ChatGPT/Fiat-Shamir/coverage-integration-2026-12-13/plonky3-serial/proofs"
+    },
+    "git_head": "7607d4717ec00d72958a17b8e48ac6482dc5103c",
+    "rustc": "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.95.0\nLLVM version: 22.1.2",
+    "cargo_llvm_cov": "cargo-llvm-cov 0.9.0",
+    "branch_coverage": "not collected",
+    "scope": "selected positive full cycles and inspector API controls; protocol fault/reproduction tests excluded",
+    "partitioning": "sequential commands within scope, isolated serial/parallel profiles",
+    "setup_attempts": [
+      {
+        "command": [
+          "cargo",
+          "llvm-cov",
+          "--offline",
+          "--locked",
+          "--no-clean",
+          "-p",
+          "p3-uni-stark",
+          "--features",
+          "fs-inspection,test-utils",
+          "--test",
+          "fib_air",
+          "--test",
+          "preprocessed_next_row",
+          "--test",
+          "preprocessed_no_next_row",
+          "--",
+          "inspection_preserves",
+          "--test-threads=1"
+        ],
+        "log": "cargo-feature-selection-attempt.log",
+        "exit_code": 101,
+        "elapsed_seconds": 0.244,
+        "started_utc": "2026-12-13T11:18:19Z",
+        "finished_utc": "2026-12-13T11:18:19Z"
+      }
+    ],
+    "setup_attempt_note": "Cargo rejected a package feature before building or running this partition; corrected package selection preserves prior successful profiles",
+    "raw_profiles_unchanged_during_exports": true,
+    "raw_profiles_count": 8,
+    "finished_utc": "2026-12-13T11:24:15Z",
+    "source_files_unchanged": true
+  },
+  "source_hashes_file": "source_sha256.json",
+  "validation": {
+    "json_lcov_line_counts_match": true,
+    "lcov_da_note": "DA records can have fewer lines than JSON/LF/LH summaries; missed-lines.txt lists only zero-hit DA records and is not a reconstruction of summary totals",
+    "lcov_da_summary_differences": [
+      "challenger/src/duplex_challenger.rs",
+      "challenger/src/fs/codecs/decode_field.rs",
+      "challenger/src/fs/codecs/extension.rs",
+      "challenger/src/fs/domain_separator.rs",
+      "challenger/src/fs/inspection.rs",
+      "challenger/src/fs/pattern/step.rs",
+      "challenger/src/fs/state/prover.rs",
+      "challenger/src/fs/state/verifier.rs",
+      "challenger/src/grinding_challenger.rs",
+      "challenger/src/hash_challenger.rs",
+      "challenger/src/lib.rs",
+      "challenger/src/multi_field_challenger.rs",
+      "challenger/src/serializing_challenger.rs",
+      "challenger/src/testing.rs",
+      "dft/src/butterflies.rs",
+      "dft/src/fallible.rs",
+      "dft/src/radix_2_bowers.rs",
+      "dft/src/radix_2_dit.rs",
+      "dft/src/radix_2_dit_parallel.rs",
+      "dft/src/radix_2_small_batch.rs",
+      "dft/src/traits.rs",
+      "dft/src/twiddle_cache.rs",
+      "dft/src/util.rs",
+      "fri/src/arithmetic.rs",
+      "fri/src/config.rs",
+      "fri/src/hiding_pcs.rs",
+      "fri/src/pcs_transcript.rs",
+      "fri/src/periodic.rs",
+      "fri/src/prover.rs",
+      "fri/src/transcript.rs",
+      "fri/src/two_adic_pcs.rs",
+      "fri/src/verifier.rs",
+      "uni-stark/src/folder.rs",
+      "uni-stark/src/preprocessed.rs",
+      "uni-stark/src/proof.rs",
+      "uni-stark/src/prover.rs",
+      "uni-stark/src/symbolic.rs",
+      "uni-stark/src/transcript.rs",
+      "uni-stark/src/verifier.rs"
+    ],
+    "validated_mapped_files": [
+      "challenger/src/duplex_challenger.rs",
+      "challenger/src/fs/bound.rs",
+      "challenger/src/fs/codecs/bytes_to_field.rs",
+      "challenger/src/fs/codecs/decode_field.rs",
+      "challenger/src/fs/codecs/extension.rs",
+      "challenger/src/fs/codecs/field_to_field.rs",
+      "challenger/src/fs/codecs/length_prefix.rs",
+      "challenger/src/fs/domain_separator.rs",
+      "challenger/src/fs/inspection.rs",
+      "challenger/src/fs/mod.rs",
+      "challenger/src/fs/pattern/mod.rs",
+      "challenger/src/fs/pattern/player.rs",
+      "challenger/src/fs/pattern/sequence.rs",
+      "challenger/src/fs/pattern/state.rs",
+      "challenger/src/fs/pattern/step.rs",
+      "challenger/src/fs/state/mod.rs",
+      "challenger/src/fs/state/prover.rs",
+      "challenger/src/fs/state/symmetric.rs",
+      "challenger/src/fs/state/verifier.rs",
+      "challenger/src/fs/transcript_field.rs",
+      "challenger/src/fs/unit.rs",
+      "challenger/src/grinding_challenger.rs",
+      "challenger/src/hash_challenger.rs",
+      "challenger/src/lib.rs",
+      "challenger/src/multi_field_challenger.rs",
+      "challenger/src/serializing_challenger.rs",
+      "challenger/src/testing.rs",
+      "dft/src/butterflies.rs",
+      "dft/src/fallible.rs",
+      "dft/src/naive.rs",
+      "dft/src/radix_2_bowers.rs",
+      "dft/src/radix_2_dit.rs",
+      "dft/src/radix_2_dit_parallel.rs",
+      "dft/src/radix_2_small_batch.rs",
+      "dft/src/traits.rs",
+      "dft/src/twiddle_cache.rs",
+      "dft/src/util.rs",
+      "fri/src/arithmetic.rs",
+      "fri/src/config.rs",
+      "fri/src/hiding_pcs.rs",
+      "fri/src/pcs_transcript.rs",
+      "fri/src/periodic.rs",
+      "fri/src/prover.rs",
+      "fri/src/transcript.rs",
+      "fri/src/two_adic_pcs.rs",
+      "fri/src/verifier.rs",
+      "uni-stark/src/config.rs",
+      "uni-stark/src/error.rs",
+      "uni-stark/src/folder.rs",
+      "uni-stark/src/preprocessed.rs",
+      "uni-stark/src/proof.rs",
+      "uni-stark/src/prover.rs",
+      "uni-stark/src/security.rs",
+      "uni-stark/src/sub_builder.rs",
+      "uni-stark/src/symbolic.rs",
+      "uni-stark/src/transcript.rs",
+      "uni-stark/src/verifier.rs"
+    ],
+    "source_files_unchanged_during_run": true
+  },
+  "aggregates": {
+    "selected": {
+      "requested_files": [
+        "challenger/src/fs/inspection.rs",
+        "uni-stark/src/config.rs",
+        "uni-stark/src/prover.rs",
+        "uni-stark/src/verifier.rs",
+        "fri/src/prover.rs",
+        "fri/src/verifier.rs",
+        "fri/src/two_adic_pcs.rs",
+        "fri/src/lib.rs"
+      ],
+      "mapped_files": [
+        "challenger/src/fs/inspection.rs",
+        "uni-stark/src/config.rs",
+        "uni-stark/src/prover.rs",
+        "uni-stark/src/verifier.rs",
+        "fri/src/prover.rs",
+        "fri/src/verifier.rs",
+        "fri/src/two_adic_pcs.rs"
+      ],
+      "not_mapped_files": [
+        "fri/src/lib.rs"
+      ],
+      "lines": {
+        "count": 5834,
+        "covered": 3193,
+        "uncovered": 2641,
+        "percent": 54.730887898525886
+      },
+      "functions": {
+        "count": 593,
+        "covered": 320,
+        "uncovered": 273,
+        "percent": 53.96290050590219
+      },
+      "instantiations": {
+        "count": 8520,
+        "covered": 3825,
+        "uncovered": 4695,
+        "percent": 44.894366197183096
+      },
+      "regions": {
+        "count": 10098,
+        "covered": 5634,
+        "uncovered": 4464,
+        "percent": 55.79322638146168
+      }
+    },
+    "supplemental": {
+      "requested_files": [
+        "uni-stark/src/transcript.rs",
+        "fri/src/transcript.rs",
+        "fri/src/pcs_transcript.rs",
+        "fri/src/arithmetic.rs",
+        "dft/src/fallible.rs"
+      ],
+      "mapped_files": [
+        "uni-stark/src/transcript.rs",
+        "fri/src/transcript.rs",
+        "fri/src/pcs_transcript.rs",
+        "fri/src/arithmetic.rs",
+        "dft/src/fallible.rs"
+      ],
+      "not_mapped_files": [],
+      "lines": {
+        "count": 2236,
+        "covered": 1564,
+        "uncovered": 672,
+        "percent": 69.94633273703042
+      },
+      "functions": {
+        "count": 294,
+        "covered": 215,
+        "uncovered": 79,
+        "percent": 73.12925170068027
+      },
+      "instantiations": {
+        "count": 3286,
+        "covered": 2206,
+        "uncovered": 1080,
+        "percent": 67.13329275715155
+      },
+      "regions": {
+        "count": 3906,
+        "covered": 2679,
+        "uncovered": 1227,
+        "percent": 68.58678955453149
+      }
+    },
+    "interfaces": {
+      "requested_files": [
+        "commit/src/pcs/univariate.rs"
+      ],
+      "mapped_files": [],
+      "not_mapped_files": [
+        "commit/src/pcs/univariate.rs"
+      ],
+      "lines": {
+        "count": 0,
+        "covered": 0,
+        "uncovered": 0,
+        "percent": null
+      },
+      "functions": {
+        "count": 0,
+        "covered": 0,
+        "uncovered": 0,
+        "percent": null
+      },
+      "instantiations": {
+        "count": 0,
+        "covered": 0,
+        "uncovered": 0,
+        "percent": null
+      },
+      "regions": {
+        "count": 0,
+        "covered": 0,
+        "uncovered": 0,
+        "percent": null
+      }
+    }
+  },
+  "files": [
+    {
+      "file": "challenger/src/fs/inspection.rs",
+      "mapped": true,
+      "group": "selected",
+      "source_sha256": "d783b44997265a6e9f3dd4623a1059be6cc35bfb0ac84f7689ffe22d953fc86b",
+      "lines_verified_against_lcov": true,
+      "lcov_da_lines": {
+        "count": 542,
+        "covered": 346,
+        "uncovered": 196,
+        "percent": 63.837638376383765
+      },
+      "lines": {
+        "count": 619,
+        "covered": 380,
+        "uncovered": 239,
+        "percent": 61.38933764135703
+      },
+      "functions": {
+        "count": 119,
+        "covered": 60,
+        "uncovered": 59,
+        "percent": 50.42016806722689
+      },
+      "instantiations": {
+        "count": 3668,
+        "covered": 1593,
+        "uncovered": 2075,
+        "percent": 43.42966194111232
+      },
+      "regions": {
+        "count": 1245,
+        "covered": 764,
+        "uncovered": 481,
+        "percent": 61.36546184738956
+      }
+    },
+    {
+      "file": "uni-stark/src/config.rs",
+      "mapped": true,
+      "group": "selected",
+      "source_sha256": "9dc821ef8ad19591c901d537d9af1e3d078e5e736c6b75be3d590393e621e611",
+      "lines_verified_against_lcov": true,
+      "lcov_da_lines": {
+        "count": 61,
+        "covered": 45,
+        "uncovered": 16,
+        "percent": 73.77049180327869
+      },
+      "lines": {
+        "count": 61,
+        "covered": 45,
+        "uncovered": 16,
+        "percent": 73.77049180327869
+      },
+      "functions": {
+        "count": 14,
+        "covered": 9,
+        "uncovered": 5,
+        "percent": 64.28571428571429
+      },
+      "instantiations": {
+        "count": 98,
+        "covered": 65,
+        "uncovered": 33,
+        "percent": 66.3265306122449
+      },
+      "regions": {
+        "count": 51,
+        "covered": 35,
+        "uncovered": 16,
+        "percent": 68.62745098039215
+      }
+    },
+    {
+      "file": "uni-stark/src/prover.rs",
+      "mapped": true,
+      "group": "selected",
+      "source_sha256": "7e0deaaff12588fb5220a97f36b4b41b1c8a9f29cc441167b8e138f53fbda4c7",
+      "lines_verified_against_lcov": true,
+      "lcov_da_lines": {
+        "count": 415,
+        "covered": 373,
+        "uncovered": 42,
+        "percent": 89.87951807228916
+      },
+      "lines": {
+        "count": 455,
+        "covered": 394,
+        "uncovered": 61,
+        "percent": 86.5934065934066
+      },
+      "functions": {
+        "count": 49,
+        "covered": 33,
+        "uncovered": 16,
+        "percent": 67.34693877551021
+      },
+      "instantiations": {
+        "count": 703,
+        "covered": 255,
+        "uncovered": 448,
+        "percent": 36.27311522048364
+      },
+      "regions": {
+        "count": 724,
+        "covered": 616,
+        "uncovered": 108,
+        "percent": 85.0828729281768
+      }
+    },
+    {
+      "file": "uni-stark/src/verifier.rs",
+      "mapped": true,
+      "group": "selected",
+      "source_sha256": "885284859a3ec206e918e8a90b121bcb2dc5363d42b0123e35619fefacaf22a0",
+      "lines_verified_against_lcov": true,
+      "lcov_da_lines": {
+        "count": 494,
+        "covered": 399,
+        "uncovered": 95,
+        "percent": 80.76923076923077
+      },
+      "lines": {
+        "count": 526,
+        "covered": 397,
+        "uncovered": 129,
+        "percent": 75.47528517110266
+      },
+      "functions": {
+        "count": 36,
+        "covered": 26,
+        "uncovered": 10,
+        "percent": 72.22222222222223
+      },
+      "instantiations": {
+        "count": 510,
+        "covered": 199,
+        "uncovered": 311,
+        "percent": 39.01960784313726
+      },
+      "regions": {
+        "count": 721,
+        "covered": 573,
+        "uncovered": 148,
+        "percent": 79.47295423023579
+      }
+    },
+    {
+      "file": "fri/src/prover.rs",
+      "mapped": true,
+      "group": "selected",
+      "source_sha256": "79219720f2f6f364465debb58eec778bf348b84b23fd78ba77b963278ec149c6",
+      "lines_verified_against_lcov": true,
+      "lcov_da_lines": {
+        "count": 470,
+        "covered": 305,
+        "uncovered": 165,
+        "percent": 64.8936170212766
+      },
+      "lines": {
+        "count": 510,
+        "covered": 329,
+        "uncovered": 181,
+        "percent": 64.50980392156863
+      },
+      "functions": {
+        "count": 49,
+        "covered": 32,
+        "uncovered": 17,
+        "percent": 65.3061224489796
+      },
+      "instantiations": {
+        "count": 732,
+        "covered": 326,
+        "uncovered": 406,
+        "percent": 44.53551912568306
+      },
+      "regions": {
+        "count": 796,
+        "covered": 519,
+        "uncovered": 277,
+        "percent": 65.20100502512562
+      }
+    },
+    {
+      "file": "fri/src/verifier.rs",
+      "mapped": true,
+      "group": "selected",
+      "source_sha256": "ba958d59ad41ac1c52db68f77ab3111a41ff30d50be331fd1fc33fe33971b777",
+      "lines_verified_against_lcov": true,
+      "lcov_da_lines": {
+        "count": 1948,
+        "covered": 619,
+        "uncovered": 1329,
+        "percent": 31.77618069815195
+      },
+      "lines": {
+        "count": 2021,
+        "covered": 644,
+        "uncovered": 1377,
+        "percent": 31.86541316180109
+      },
+      "functions": {
+        "count": 138,
+        "covered": 41,
+        "uncovered": 97,
+        "percent": 29.71014492753623
+      },
+      "instantiations": {
+        "count": 1286,
+        "covered": 484,
+        "uncovered": 802,
+        "percent": 37.636080870917574
+      },
+      "regions": {
+        "count": 3144,
+        "covered": 1082,
+        "uncovered": 2062,
+        "percent": 34.4147582697201
+      }
+    },
+    {
+      "file": "fri/src/two_adic_pcs.rs",
+      "mapped": true,
+      "group": "selected",
+      "source_sha256": "455919ebf3b5aad6b05a467d3d3110f322fffbbf6398fb221670e645ab1a4da4",
+      "lines_verified_against_lcov": true,
+      "lcov_da_lines": {
+        "count": 1503,
+        "covered": 916,
+        "uncovered": 587,
+        "percent": 60.944777112441784
+      },
+      "lines": {
+        "count": 1642,
+        "covered": 1004,
+        "uncovered": 638,
+        "percent": 61.14494518879415
+      },
+      "functions": {
+        "count": 188,
+        "covered": 119,
+        "uncovered": 69,
+        "percent": 63.297872340425535
+      },
+      "instantiations": {
+        "count": 1523,
+        "covered": 903,
+        "uncovered": 620,
+        "percent": 59.2908732764281
+      },
+      "regions": {
+        "count": 3417,
+        "covered": 2045,
+        "uncovered": 1372,
+        "percent": 59.84781972490489
+      }
+    },
+    {
+      "file": "fri/src/lib.rs",
+      "mapped": false,
+      "group": "selected",
+      "source_sha256": "b536d4c3a8b9a9aeb5ad9d88281484908ef74c53320fe318751557adba2676cb",
+      "lines_verified_against_lcov": false,
+      "reason": "no executable line mapping in this configured report; coverage is N/A, not a claim that the source contains no executable code"
+    },
+    {
+      "file": "uni-stark/src/transcript.rs",
+      "mapped": true,
+      "group": "supplemental",
+      "source_sha256": "16afe363595f72c9ed70077092926c5dcbbf8e1ffd1954cb2b416602a2ea6971",
+      "lines_verified_against_lcov": true,
+      "lcov_da_lines": {
+        "count": 486,
+        "covered": 434,
+        "uncovered": 52,
+        "percent": 89.30041152263375
+      },
+      "lines": {
+        "count": 510,
+        "covered": 441,
+        "uncovered": 69,
+        "percent": 86.47058823529412
+      },
+      "functions": {
+        "count": 43,
+        "covered": 37,
+        "uncovered": 6,
+        "percent": 86.04651162790698
+      },
+      "instantiations": {
+        "count": 631,
+        "covered": 374,
+        "uncovered": 257,
+        "percent": 59.270998415213946
+      },
+      "regions": {
+        "count": 544,
+        "covered": 453,
+        "uncovered": 91,
+        "percent": 83.2720588235294
+      }
+    },
+    {
+      "file": "fri/src/transcript.rs",
+      "mapped": true,
+      "group": "supplemental",
+      "source_sha256": "0b9f9a6b5f7dcb1199c56c1c67f43cd56834b46f189a5a4001f8ef896805eca1",
+      "lines_verified_against_lcov": true,
+      "lcov_da_lines": {
+        "count": 628,
+        "covered": 308,
+        "uncovered": 320,
+        "percent": 49.044585987261144
+      },
+      "lines": {
+        "count": 658,
+        "covered": 319,
+        "uncovered": 339,
+        "percent": 48.48024316109422
+      },
+      "functions": {
+        "count": 71,
+        "covered": 33,
+        "uncovered": 38,
+        "percent": 46.478873239436616
+      },
+      "instantiations": {
+        "count": 598,
+        "covered": 312,
+        "uncovered": 286,
+        "percent": 52.17391304347826
+      },
+      "regions": {
+        "count": 1027,
+        "covered": 403,
+        "uncovered": 624,
+        "percent": 39.24050632911393
+      }
+    },
+    {
+      "file": "fri/src/pcs_transcript.rs",
+      "mapped": true,
+      "group": "supplemental",
+      "source_sha256": "b1298a02c6c15ce57d018ccef799da5bc635636af8957b78c92abc350f2f816d",
+      "lines_verified_against_lcov": true,
+      "lcov_da_lines": {
+        "count": 525,
+        "covered": 283,
+        "uncovered": 242,
+        "percent": 53.904761904761905
+      },
+      "lines": {
+        "count": 546,
+        "covered": 289,
+        "uncovered": 257,
+        "percent": 52.93040293040293
+      },
+      "functions": {
+        "count": 66,
+        "covered": 34,
+        "uncovered": 32,
+        "percent": 51.515151515151516
+      },
+      "instantiations": {
+        "count": 647,
+        "covered": 385,
+        "uncovered": 262,
+        "percent": 59.50540958268934
+      },
+      "regions": {
+        "count": 825,
+        "covered": 363,
+        "uncovered": 462,
+        "percent": 44.0
+      }
+    },
+    {
+      "file": "fri/src/arithmetic.rs",
+      "mapped": true,
+      "group": "supplemental",
+      "source_sha256": "f1efa5e2cb881364aa6a10e033d68f5ca857b6fed2d7152241f1aaeb319c5c72",
+      "lines_verified_against_lcov": true,
+      "lcov_da_lines": {
+        "count": 430,
+        "covered": 425,
+        "uncovered": 5,
+        "percent": 98.83720930232558
+      },
+      "lines": {
+        "count": 461,
+        "covered": 454,
+        "uncovered": 7,
+        "percent": 98.48156182212581
+      },
+      "functions": {
+        "count": 100,
+        "covered": 97,
+        "uncovered": 3,
+        "percent": 97.0
+      },
+      "instantiations": {
+        "count": 1273,
+        "covered": 1041,
+        "uncovered": 232,
+        "percent": 81.77533385703063
+      },
+      "regions": {
+        "count": 1348,
+        "covered": 1301,
+        "uncovered": 47,
+        "percent": 96.513353115727
+      }
+    },
+    {
+      "file": "dft/src/fallible.rs",
+      "mapped": true,
+      "group": "supplemental",
+      "source_sha256": "c7ac7a0c3270fdad0171c171540b4881cdfa99fa45b20990853f2c3c1b778403",
+      "lines_verified_against_lcov": true,
+      "lcov_da_lines": {
+        "count": 56,
+        "covered": 56,
+        "uncovered": 0,
+        "percent": 100.0
+      },
+      "lines": {
+        "count": 61,
+        "covered": 61,
+        "uncovered": 0,
+        "percent": 100.0
+      },
+      "functions": {
+        "count": 14,
+        "covered": 14,
+        "uncovered": 0,
+        "percent": 100.0
+      },
+      "instantiations": {
+        "count": 137,
+        "covered": 94,
+        "uncovered": 43,
+        "percent": 68.61313868613139
+      },
+      "regions": {
+        "count": 162,
+        "covered": 159,
+        "uncovered": 3,
+        "percent": 98.14814814814815
+      }
+    },
+    {
+      "file": "commit/src/pcs/univariate.rs",
+      "mapped": false,
+      "group": "interfaces",
+      "source_sha256": "fc4be87146b4600344dbf803fc14bf05bf1d056a951fa4eb6c7a8092d03d6a49",
+      "lines_verified_against_lcov": false,
+      "reason": "no executable line mapping in this configured report; coverage is N/A, not a claim that the source contains no executable code"
+    },
+    {
+      "file": "challenger/src/duplex_challenger.rs",
+      "mapped": true,
+      "group": "other",
+      "source_sha256": "82d7f006d285015d358e70e3c08378cc907ebb5416a1d1ad2d03d374c56f62e9",
+      "lines_verified_against_lcov": true,
+      "lcov_da_lines": {
+        "count": 460,
+        "covered": 61,
+        "uncovered": 399,
+        "percent": 13.26086956521739
+      },
+      "lines": {
+        "count": 467,
+        "covered": 62,
+        "uncovered": 405,
+        "percent": 13.276231263383298
+      },
+      "functions": {
+        "count": 49,
+        "covered": 8,
+        "uncovered": 41,
+        "percent": 16.3265306122449
+      },
+      "instantiations": {
+        "count": 201,
+        "covered": 80,
+        "uncovered": 121,
+        "percent": 39.80099502487562
+      },
+      "regions": {
+        "count": 816,
+        "covered": 83,
+        "uncovered": 733,
+        "percent": 10.17156862745098
+      }
+    },
+    {
+      "file": "challenger/src/fs/bound.rs",
+      "mapped": true,
+      "group": "other",
+      "source_sha256": "6c6d7dc3538c39a377ba8018d67276ae0400607020741a7a097aae6bd1feadd3",
+      "lines_verified_against_lcov": true,
+      "lcov_da_lines": {
+        "count": 19,
+        "covered": 6,
+        "uncovered": 13,
+        "percent": 31.57894736842105
+      },
+      "lines": {
+        "count": 19,
+        "covered": 6,
+        "uncovered": 13,
+        "percent": 31.57894736842105
+      },
+      "functions": {
+        "count": 5,
+        "covered": 2,
+        "uncovered": 3,
+        "percent": 40.0
+      },
+      "instantiations": {
+        "count": 76,
+        "covered": 41,
+        "uncovered": 35,
+        "percent": 53.94736842105263
+      },
+      "regions": {
+        "count": 26,
+        "covered": 6,
+        "uncovered": 20,
+        "percent": 23.076923076923077
+      }
+    },
+    {
+      "file": "challenger/src/fs/codecs/bytes_to_field.rs",
+      "mapped": true,
+      "group": "other",
+      "source_sha256": "f90171b3004d491abc1676cbc1078121d9969f30a1e8e75750d9ff1fcbde7b97",
+      "lines_verified_against_lcov": true,
+      "lcov_da_lines": {
+        "count": 49,
+        "covered": 0,
+        "uncovered": 49,
+        "percent": 0.0
+      },
+      "lines": {
+        "count": 49,
+        "covered": 0,
+        "uncovered": 49,
+        "percent": 0.0
+      },
+      "functions": {
+        "count": 10,
+        "covered": 0,
+        "uncovered": 10,
+        "percent": 0.0
+      },
+      "instantiations": {
+        "count": 25,
+        "covered": 0,
+        "uncovered": 25,
+        "percent": 0.0
+      },
+      "regions": {
+        "count": 82,
+        "covered": 0,
+        "uncovered": 82,
+        "percent": 0.0
+      }
+    },
+    {
+      "file": "challenger/src/fs/codecs/decode_field.rs",
+      "mapped": true,
+      "group": "other",
+      "source_sha256": "76ac666e875515fb5e1fe7661f2fb478b2d9e61130096e2ca18f2649a97c4e00",
+      "lines_verified_against_lcov": true,
+      "lcov_da_lines": {
+        "count": 84,
+        "covered": 0,
+        "uncovered": 84,
+        "percent": 0.0
+      },
+      "lines": {
+        "count": 85,
+        "covered": 0,
+        "uncovered": 85,
+        "percent": 0.0
+      },
+      "functions": {
+        "count": 14,
+        "covered": 0,
+        "uncovered": 14,
+        "percent": 0.0
+      },
+      "instantiations": {
+        "count": 31,
+        "covered": 0,
+        "uncovered": 31,
+        "percent": 0.0
+      },
+      "regions": {
+        "count": 148,
+        "covered": 0,
+        "uncovered": 148,
+        "percent": 0.0
+      }
+    },
+    {
+      "file": "challenger/src/fs/codecs/extension.rs",
+      "mapped": true,
+      "group": "other",
+      "source_sha256": "78b3920a826a0c65cf309c077be399ea43f95821f7e23dec984f7af03b557be2",
+      "lines_verified_against_lcov": true,
+      "lcov_da_lines": {
+        "count": 74,
+        "covered": 8,
+        "uncovered": 66,
+        "percent": 10.81081081081081
+      },
+      "lines": {
+        "count": 75,
+        "covered": 9,
+        "uncovered": 66,
+        "percent": 12.0
+      },
+      "functions": {
+        "count": 12,
+        "covered": 3,
+        "uncovered": 9,
+        "percent": 25.0
+      },
+      "instantiations": {
+        "count": 75,
+        "covered": 30,
+        "uncovered": 45,
+        "percent": 40.0
+      },
+      "regions": {
+        "count": 127,
+        "covered": 12,
+        "uncovered": 115,
+        "percent": 9.448818897637794
+      }
+    },
+    {
+      "file": "challenger/src/fs/codecs/field_to_field.rs",
+      "mapped": true,
+      "group": "other",
+      "source_sha256": "6ff3034987d8d2ea92e3b55cd99bee2141cd1baa7dd61328be71634ccffe322e",
+      "lines_verified_against_lcov": true,
+      "lcov_da_lines": {
+        "count": 48,
+        "covered": 6,
+        "uncovered": 42,
+        "percent": 12.5
+      },
+      "lines": {
+        "count": 48,
+        "covered": 6,
+        "uncovered": 42,
+        "percent": 12.5
+      },
+      "functions": {
+        "count": 10,
+        "covered": 2,
+        "uncovered": 8,
+        "percent": 20.0
+      },
+      "instantiations": {
+        "count": 65,
+        "covered": 20,
+        "uncovered": 45,
+        "percent": 30.76923076923077
+      },
+      "regions": {
+        "count": 83,
+        "covered": 9,
+        "uncovered": 74,
+        "percent": 10.843373493975903
+      }
+    },
+    {
+      "file": "challenger/src/fs/codecs/length_prefix.rs",
+      "mapped": true,
+      "group": "other",
+      "source_sha256": "bd168ca475eacbfcd1a285116153efa710e96b00188d81c2fe38de9a2a1c393f",
+      "lines_verified_against_lcov": true,
+      "lcov_da_lines": {
+        "count": 80,
+        "covered": 0,
+        "uncovered": 80,
+        "percent": 0.0
+      },
+      "lines": {
+        "count": 80,
+        "covered": 0,
+        "uncovered": 80,
+        "percent": 0.0
+      },
+      "functions": {
+        "count": 11,
+        "covered": 0,
+        "uncovered": 11,
+        "percent": 0.0
+      },
+      "instantiations": {
+        "count": 11,
+        "covered": 0,
+        "uncovered": 11,
+        "percent": 0.0
+      },
+      "regions": {
+        "count": 127,
+        "covered": 0,
+        "uncovered": 127,
+        "percent": 0.0
+      }
+    },
+    {
+      "file": "challenger/src/fs/domain_separator.rs",
+      "mapped": true,
+      "group": "other",
+      "source_sha256": "07f9d2827d62eb05946fd6df6a3b12c1c08bccb1798e175858737b17ce431d17",
+      "lines_verified_against_lcov": true,
+      "lcov_da_lines": {
+        "count": 153,
+        "covered": 39,
+        "uncovered": 114,
+        "percent": 25.49019607843137
+      },
+      "lines": {
+        "count": 155,
+        "covered": 39,
+        "uncovered": 116,
+        "percent": 25.161290322580644
+      },
+      "functions": {
+        "count": 21,
+        "covered": 5,
+        "uncovered": 16,
+        "percent": 23.80952380952381
+      },
+      "instantiations": {
+        "count": 106,
+        "covered": 50,
+        "uncovered": 56,
+        "percent": 47.16981132075472
+      },
+      "regions": {
+        "count": 361,
+        "covered": 65,
+        "uncovered": 296,
+        "percent": 18.005540166204987
+      }
+    },
+    {
+      "file": "challenger/src/fs/mod.rs",
+      "mapped": true,
+      "group": "other",
+      "source_sha256": "103fb406cb137b32cc5690135ce86c1e9b741adf46f99d78dcf40b6c231c6d63",
+      "lines_verified_against_lcov": true,
+      "lcov_da_lines": {
+        "count": 3,
+        "covered": 3,
+        "uncovered": 0,
+        "percent": 100.0
+      },
+      "lines": {
+        "count": 3,
+        "covered": 3,
+        "uncovered": 0,
+        "percent": 100.0
+      },
+      "functions": {
+        "count": 1,
+        "covered": 1,
+        "uncovered": 0,
+        "percent": 100.0
+      },
+      "instantiations": {
+        "count": 3,
+        "covered": 2,
+        "uncovered": 1,
+        "percent": 66.66666666666667
+      },
+      "regions": {
+        "count": 3,
+        "covered": 3,
+        "uncovered": 0,
+        "percent": 100.0
+      }
+    },
+    {
+      "file": "challenger/src/fs/pattern/mod.rs",
+      "mapped": true,
+      "group": "other",
+      "source_sha256": "9f710b9dfb057fd8a7f1f575c2340da201cdaab7f5ea3b0c230117df0ea71eba",
+      "lines_verified_against_lcov": true,
+      "lcov_da_lines": {
+        "count": 12,
+        "covered": 0,
+        "uncovered": 12,
+        "percent": 0.0
+      },
+      "lines": {
+        "count": 12,
+        "covered": 0,
+        "uncovered": 12,
+        "percent": 0.0
+      },
+      "functions": {
+        "count": 4,
+        "covered": 0,
+        "uncovered": 4,
+        "percent": 0.0
+      },
+      "instantiations": {
+        "count": 20,
+        "covered": 0,
+        "uncovered": 20,
+        "percent": 0.0
+      },
+      "regions": {
+        "count": 28,
+        "covered": 0,
+        "uncovered": 28,
+        "percent": 0.0
+      }
+    },
+    {
+      "file": "challenger/src/fs/pattern/player.rs",
+      "mapped": true,
+      "group": "other",
+      "source_sha256": "509b8d40ef38a25ce5d6eff25bd8c2de5c1d27aba78ea2e9a18926da7b070a9b",
+      "lines_verified_against_lcov": true,
+      "lcov_da_lines": {
+        "count": 134,
+        "covered": 36,
+        "uncovered": 98,
+        "percent": 26.865671641791046
+      },
+      "lines": {
+        "count": 134,
+        "covered": 36,
+        "uncovered": 98,
+        "percent": 26.865671641791046
+      },
+      "functions": {
+        "count": 24,
+        "covered": 8,
+        "uncovered": 16,
+        "percent": 33.333333333333336
+      },
+      "instantiations": {
+        "count": 50,
+        "covered": 16,
+        "uncovered": 34,
+        "percent": 32.0
+      },
+      "regions": {
+        "count": 225,
+        "covered": 43,
+        "uncovered": 182,
+        "percent": 19.11111111111111
+      }
+    },
+    {
+      "file": "challenger/src/fs/pattern/sequence.rs",
+      "mapped": true,
+      "group": "other",
+      "source_sha256": "f08c0cdba31a24d91473955413a22b1669f62ee7663fb74ff9159b32eb0996f1",
+      "lines_verified_against_lcov": true,
+      "lcov_da_lines": {
+        "count": 241,
+        "covered": 56,
+        "uncovered": 185,
+        "percent": 23.236514522821576
+      },
+      "lines": {
+        "count": 241,
+        "covered": 56,
+        "uncovered": 185,
+        "percent": 23.236514522821576
+      },
+      "functions": {
+        "count": 23,
+        "covered": 6,
+        "uncovered": 17,
+        "percent": 26.08695652173913
+      },
+      "instantiations": {
+        "count": 39,
+        "covered": 12,
+        "uncovered": 27,
+        "percent": 30.76923076923077
+      },
+      "regions": {
+        "count": 389,
+        "covered": 86,
+        "uncovered": 303,
+        "percent": 22.10796915167095
+      }
+    },
+    {
+      "file": "challenger/src/fs/pattern/state.rs",
+      "mapped": true,
+      "group": "other",
+      "source_sha256": "fc49f8c7179ef915f0b4d17b2df0054e77739d4a8950305d88e4c8df2600a277",
+      "lines_verified_against_lcov": true,
+      "lcov_da_lines": {
+        "count": 115,
+        "covered": 0,
+        "uncovered": 115,
+        "percent": 0.0
+      },
+      "lines": {
+        "count": 115,
+        "covered": 0,
+        "uncovered": 115,
+        "percent": 0.0
+      },
+      "functions": {
+        "count": 18,
+        "covered": 0,
+        "uncovered": 18,
+        "percent": 0.0
+      },
+      "instantiations": {
+        "count": 40,
+        "covered": 0,
+        "uncovered": 40,
+        "percent": 0.0
+      },
+      "regions": {
+        "count": 193,
+        "covered": 0,
+        "uncovered": 193,
+        "percent": 0.0
+      }
+    },
+    {
+      "file": "challenger/src/fs/pattern/step.rs",
+      "mapped": true,
+      "group": "other",
+      "source_sha256": "e6c41cbb442af75dbc0084a49e366bcf6ed8de7c63bff6c2ab0f39dd26f4d3a5",
+      "lines_verified_against_lcov": true,
+      "lcov_da_lines": {
+        "count": 319,
+        "covered": 103,
+        "uncovered": 216,
+        "percent": 32.288401253918494
+      },
+      "lines": {
+        "count": 323,
+        "covered": 103,
+        "uncovered": 220,
+        "percent": 31.888544891640866
+      },
+      "functions": {
+        "count": 38,
+        "covered": 12,
+        "uncovered": 26,
+        "percent": 31.57894736842105
+      },
+      "instantiations": {
+        "count": 117,
+        "covered": 46,
+        "uncovered": 71,
+        "percent": 39.31623931623932
+      },
+      "regions": {
+        "count": 461,
+        "covered": 110,
+        "uncovered": 351,
+        "percent": 23.86117136659436
+      }
+    },
+    {
+      "file": "challenger/src/fs/state/mod.rs",
+      "mapped": true,
+      "group": "other",
+      "source_sha256": "077528c63db2973e09c5c22b77c637507c9e01f787c8e2a77ac1a82243ab2cf5",
+      "lines_verified_against_lcov": true,
+      "lcov_da_lines": {
+        "count": 2,
+        "covered": 2,
+        "uncovered": 0,
+        "percent": 100.0
+      },
+      "lines": {
+        "count": 2,
+        "covered": 2,
+        "uncovered": 0,
+        "percent": 100.0
+      },
+      "functions": {
+        "count": 1,
+        "covered": 1,
+        "uncovered": 0,
+        "percent": 100.0
+      },
+      "instantiations": {
+        "count": 20,
+        "covered": 10,
+        "uncovered": 10,
+        "percent": 50.0
+      },
+      "regions": {
+        "count": 2,
+        "covered": 2,
+        "uncovered": 0,
+        "percent": 100.0
+      }
+    },
+    {
+      "file": "challenger/src/fs/state/prover.rs",
+      "mapped": true,
+      "group": "other",
+      "source_sha256": "095432fd7edb78f203d2a57f46a4b5183bfb04a9e7fcba96bc16ba79ffd40338",
+      "lines_verified_against_lcov": true,
+      "lcov_da_lines": {
+        "count": 1101,
+        "covered": 140,
+        "uncovered": 961,
+        "percent": 12.715712988192552
+      },
+      "lines": {
+        "count": 1128,
+        "covered": 143,
+        "uncovered": 985,
+        "percent": 12.677304964539006
+      },
+      "functions": {
+        "count": 102,
+        "covered": 17,
+        "uncovered": 85,
+        "percent": 16.666666666666668
+      },
+      "instantiations": {
+        "count": 517,
+        "covered": 189,
+        "uncovered": 328,
+        "percent": 36.55705996131528
+      },
+      "regions": {
+        "count": 2072,
+        "covered": 154,
+        "uncovered": 1918,
+        "percent": 7.4324324324324325
+      }
+    },
+    {
+      "file": "challenger/src/fs/state/symmetric.rs",
+      "mapped": true,
+      "group": "other",
+      "source_sha256": "f5bdae4b8ab888549d5af9b044f787c18caa62a496961bf40a57a7641f340c84",
+      "lines_verified_against_lcov": true,
+      "lcov_da_lines": {
+        "count": 199,
+        "covered": 26,
+        "uncovered": 173,
+        "percent": 13.06532663316583
+      },
+      "lines": {
+        "count": 199,
+        "covered": 26,
+        "uncovered": 173,
+        "percent": 13.06532663316583
+      },
+      "functions": {
+        "count": 21,
+        "covered": 4,
+        "uncovered": 17,
+        "percent": 19.047619047619047
+      },
+      "instantiations": {
+        "count": 99,
+        "covered": 36,
+        "uncovered": 63,
+        "percent": 36.36363636363637
+      },
+      "regions": {
+        "count": 275,
+        "covered": 22,
+        "uncovered": 253,
+        "percent": 8.0
+      }
+    },
+    {
+      "file": "challenger/src/fs/state/verifier.rs",
+      "mapped": true,
+      "group": "other",
+      "source_sha256": "d87a78c8b10555a74054951bc7b0ea4705d5960bda3188c781be70f475c958af",
+      "lines_verified_against_lcov": true,
+      "lcov_da_lines": {
+        "count": 719,
+        "covered": 154,
+        "uncovered": 565,
+        "percent": 21.418636995827537
+      },
+      "lines": {
+        "count": 729,
+        "covered": 157,
+        "uncovered": 572,
+        "percent": 21.536351165980797
+      },
+      "functions": {
+        "count": 66,
+        "covered": 17,
+        "uncovered": 49,
+        "percent": 25.757575757575758
+      },
+      "instantiations": {
+        "count": 532,
+        "covered": 189,
+        "uncovered": 343,
+        "percent": 35.526315789473685
+      },
+      "regions": {
+        "count": 1037,
+        "covered": 165,
+        "uncovered": 872,
+        "percent": 15.911282545805207
+      }
+    },
+    {
+      "file": "challenger/src/fs/transcript_field.rs",
+      "mapped": true,
+      "group": "other",
+      "source_sha256": "8d45379a1d95e3eed314374487d3dee076ed9ec970f9bfbd506f38bc79d8c9ac",
+      "lines_verified_against_lcov": true,
+      "lcov_da_lines": {
+        "count": 31,
+        "covered": 21,
+        "uncovered": 10,
+        "percent": 67.74193548387096
+      },
+      "lines": {
+        "count": 31,
+        "covered": 21,
+        "uncovered": 10,
+        "percent": 67.74193548387096
+      },
+      "functions": {
+        "count": 5,
+        "covered": 2,
+        "uncovered": 3,
+        "percent": 40.0
+      },
+      "instantiations": {
+        "count": 46,
+        "covered": 20,
+        "uncovered": 26,
+        "percent": 43.47826086956522
+      },
+      "regions": {
+        "count": 52,
+        "covered": 38,
+        "uncovered": 14,
+        "percent": 73.07692307692308
+      }
+    },
+    {
+      "file": "challenger/src/fs/unit.rs",
+      "mapped": true,
+      "group": "other",
+      "source_sha256": "2c19be5c505207325e64f783340aa2ffd3602c12fa3e2ae3db5ee4e8447c4466",
+      "lines_verified_against_lcov": true,
+      "lcov_da_lines": {
+        "count": 39,
+        "covered": 7,
+        "uncovered": 32,
+        "percent": 17.94871794871795
+      },
+      "lines": {
+        "count": 39,
+        "covered": 7,
+        "uncovered": 32,
+        "percent": 17.94871794871795
+      },
+      "functions": {
+        "count": 8,
+        "covered": 2,
+        "uncovered": 6,
+        "percent": 25.0
+      },
+      "instantiations": {
+        "count": 45,
+        "covered": 20,
+        "uncovered": 25,
+        "percent": 44.44444444444444
+      },
+      "regions": {
+        "count": 82,
+        "covered": 10,
+        "uncovered": 72,
+        "percent": 12.195121951219512
+      }
+    },
+    {
+      "file": "challenger/src/grinding_challenger.rs",
+      "mapped": true,
+      "group": "other",
+      "source_sha256": "80072b2448c23cdfc0caaabc915fbb29f18f697c03a5219caf2b14deefc437b0",
+      "lines_verified_against_lcov": true,
+      "lcov_da_lines": {
+        "count": 146,
+        "covered": 58,
+        "uncovered": 88,
+        "percent": 39.726027397260275
+      },
+      "lines": {
+        "count": 156,
+        "covered": 62,
+        "uncovered": 94,
+        "percent": 39.743589743589745
+      },
+      "functions": {
+        "count": 23,
+        "covered": 8,
+        "uncovered": 15,
+        "percent": 34.78260869565217
+      },
+      "instantiations": {
+        "count": 413,
+        "covered": 8,
+        "uncovered": 405,
+        "percent": 1.937046004842615
+      },
+      "regions": {
+        "count": 229,
+        "covered": 101,
+        "uncovered": 128,
+        "percent": 44.10480349344978
+      }
+    },
+    {
+      "file": "challenger/src/hash_challenger.rs",
+      "mapped": true,
+      "group": "other",
+      "source_sha256": "cf98404fae51e2133938c0e1c432b8c51ef10ce39074cb5e7d2fa33fb4d40183",
+      "lines_verified_against_lcov": true,
+      "lcov_da_lines": {
+        "count": 461,
+        "covered": 0,
+        "uncovered": 461,
+        "percent": 0.0
+      },
+      "lines": {
+        "count": 477,
+        "covered": 0,
+        "uncovered": 477,
+        "percent": 0.0
+      },
+      "functions": {
+        "count": 60,
+        "covered": 0,
+        "uncovered": 60,
+        "percent": 0.0
+      },
+      "instantiations": {
+        "count": 1094,
+        "covered": 0,
+        "uncovered": 1094,
+        "percent": 0.0
+      },
+      "regions": {
+        "count": 949,
+        "covered": 0,
+        "uncovered": 949,
+        "percent": 0.0
+      }
+    },
+    {
+      "file": "challenger/src/lib.rs",
+      "mapped": true,
+      "group": "other",
+      "source_sha256": "a225006855451f7de8fcceb307f6990e3e93a4cfbec32cfc6ed6b93c7f1cbcce",
+      "lines_verified_against_lcov": true,
+      "lcov_da_lines": {
+        "count": 63,
+        "covered": 24,
+        "uncovered": 39,
+        "percent": 38.095238095238095
+      },
+      "lines": {
+        "count": 66,
+        "covered": 25,
+        "uncovered": 41,
+        "percent": 37.878787878787875
+      },
+      "functions": {
+        "count": 19,
+        "covered": 7,
+        "uncovered": 12,
+        "percent": 36.8421052631579
+      },
+      "instantiations": {
+        "count": 247,
+        "covered": 62,
+        "uncovered": 185,
+        "percent": 25.101214574898787
+      },
+      "regions": {
+        "count": 86,
+        "covered": 31,
+        "uncovered": 55,
+        "percent": 36.04651162790697
+      }
+    },
+    {
+      "file": "challenger/src/multi_field_challenger.rs",
+      "mapped": true,
+      "group": "other",
+      "source_sha256": "19b0537f39bef5043d8b9cba6d1b7bf5509cc81dde7c025e5e0906b258f62c67",
+      "lines_verified_against_lcov": true,
+      "lcov_da_lines": {
+        "count": 429,
+        "covered": 0,
+        "uncovered": 429,
+        "percent": 0.0
+      },
+      "lines": {
+        "count": 436,
+        "covered": 0,
+        "uncovered": 436,
+        "percent": 0.0
+      },
+      "functions": {
+        "count": 49,
+        "covered": 0,
+        "uncovered": 49,
+        "percent": 0.0
+      },
+      "instantiations": {
+        "count": 125,
+        "covered": 0,
+        "uncovered": 125,
+        "percent": 0.0
+      },
+      "regions": {
+        "count": 796,
+        "covered": 0,
+        "uncovered": 796,
+        "percent": 0.0
+      }
+    },
+    {
+      "file": "challenger/src/serializing_challenger.rs",
+      "mapped": true,
+      "group": "other",
+      "source_sha256": "7399cf8ed81d8e35fae3f70950d88fd7f78613dde4c067ef57f4c85da1c269a9",
+      "lines_verified_against_lcov": true,
+      "lcov_da_lines": {
+        "count": 349,
+        "covered": 0,
+        "uncovered": 349,
+        "percent": 0.0
+      },
+      "lines": {
+        "count": 359,
+        "covered": 0,
+        "uncovered": 359,
+        "percent": 0.0
+      },
+      "functions": {
+        "count": 70,
+        "covered": 0,
+        "uncovered": 70,
+        "percent": 0.0
+      },
+      "instantiations": {
+        "count": 315,
+        "covered": 0,
+        "uncovered": 315,
+        "percent": 0.0
+      },
+      "regions": {
+        "count": 579,
+        "covered": 0,
+        "uncovered": 579,
+        "percent": 0.0
+      }
+    },
+    {
+      "file": "challenger/src/testing.rs",
+      "mapped": true,
+      "group": "other",
+      "source_sha256": "9d45e790972cfa74a8d66862d7adf193676639e19a3f87b616305fce45b6ba4d",
+      "lines_verified_against_lcov": true,
+      "lcov_da_lines": {
+        "count": 98,
+        "covered": 0,
+        "uncovered": 98,
+        "percent": 0.0
+      },
+      "lines": {
+        "count": 101,
+        "covered": 0,
+        "uncovered": 101,
+        "percent": 0.0
+      },
+      "functions": {
+        "count": 19,
+        "covered": 0,
+        "uncovered": 19,
+        "percent": 0.0
+      },
+      "instantiations": {
+        "count": 49,
+        "covered": 0,
+        "uncovered": 49,
+        "percent": 0.0
+      },
+      "regions": {
+        "count": 177,
+        "covered": 0,
+        "uncovered": 177,
+        "percent": 0.0
+      }
+    },
+    {
+      "file": "dft/src/butterflies.rs",
+      "mapped": true,
+      "group": "other",
+      "source_sha256": "cff56ba54b5dc4f83e259deb33e52e4357fab1e95a086751ed49f9eb804537dc",
+      "lines_verified_against_lcov": true,
+      "lcov_da_lines": {
+        "count": 259,
+        "covered": 191,
+        "uncovered": 68,
+        "percent": 73.74517374517374
+      },
+      "lines": {
+        "count": 261,
+        "covered": 191,
+        "uncovered": 70,
+        "percent": 73.1800766283525
+      },
+      "functions": {
+        "count": 16,
+        "covered": 8,
+        "uncovered": 8,
+        "percent": 50.0
+      },
+      "instantiations": {
+        "count": 146,
+        "covered": 60,
+        "uncovered": 86,
+        "percent": 41.0958904109589
+      },
+      "regions": {
+        "count": 606,
+        "covered": 433,
+        "uncovered": 173,
+        "percent": 71.45214521452145
+      }
+    },
+    {
+      "file": "dft/src/naive.rs",
+      "mapped": true,
+      "group": "other",
+      "source_sha256": "82248bdb623cff1abe6e76c88ad29090aac13d0e4d69e140cc05b4ac764051bc",
+      "lines_verified_against_lcov": true,
+      "lcov_da_lines": {
+        "count": 42,
+        "covered": 0,
+        "uncovered": 42,
+        "percent": 0.0
+      },
+      "lines": {
+        "count": 42,
+        "covered": 0,
+        "uncovered": 42,
+        "percent": 0.0
+      },
+      "functions": {
+        "count": 4,
+        "covered": 0,
+        "uncovered": 4,
+        "percent": 0.0
+      },
+      "instantiations": {
+        "count": 5,
+        "covered": 0,
+        "uncovered": 5,
+        "percent": 0.0
+      },
+      "regions": {
+        "count": 97,
+        "covered": 0,
+        "uncovered": 97,
+        "percent": 0.0
+      }
+    },
+    {
+      "file": "dft/src/radix_2_bowers.rs",
+      "mapped": true,
+      "group": "other",
+      "source_sha256": "03fa64ffaa97d11d749d98fa59602bf1a70e59f955c9796e4c2dd001f13b3df8",
+      "lines_verified_against_lcov": true,
+      "lcov_da_lines": {
+        "count": 106,
+        "covered": 0,
+        "uncovered": 106,
+        "percent": 0.0
+      },
+      "lines": {
+        "count": 113,
+        "covered": 0,
+        "uncovered": 113,
+        "percent": 0.0
+      },
+      "functions": {
+        "count": 15,
+        "covered": 0,
+        "uncovered": 15,
+        "percent": 0.0
+      },
+      "instantiations": {
+        "count": 28,
+        "covered": 0,
+        "uncovered": 28,
+        "percent": 0.0
+      },
+      "regions": {
+        "count": 204,
+        "covered": 0,
+        "uncovered": 204,
+        "percent": 0.0
+      }
+    },
+    {
+      "file": "dft/src/radix_2_dit.rs",
+      "mapped": true,
+      "group": "other",
+      "source_sha256": "8c826077bdc300fd258a3dab046d5536182e7132314549345094070b617f2f1b",
+      "lines_verified_against_lcov": true,
+      "lcov_da_lines": {
+        "count": 63,
+        "covered": 63,
+        "uncovered": 0,
+        "percent": 100.0
+      },
+      "lines": {
+        "count": 66,
+        "covered": 66,
+        "uncovered": 0,
+        "percent": 100.0
+      },
+      "functions": {
+        "count": 7,
+        "covered": 7,
+        "uncovered": 0,
+        "percent": 100.0
+      },
+      "instantiations": {
+        "count": 21,
+        "covered": 7,
+        "uncovered": 14,
+        "percent": 33.333333333333336
+      },
+      "regions": {
+        "count": 110,
+        "covered": 110,
+        "uncovered": 0,
+        "percent": 100.0
+      }
+    },
+    {
+      "file": "dft/src/radix_2_dit_parallel.rs",
+      "mapped": true,
+      "group": "other",
+      "source_sha256": "af2437aa5aa0ce1c6d08a52f6f2cf4fb0bebc16914f683908117f6ca8221e53c",
+      "lines_verified_against_lcov": true,
+      "lcov_da_lines": {
+        "count": 605,
+        "covered": 447,
+        "uncovered": 158,
+        "percent": 73.88429752066116
+      },
+      "lines": {
+        "count": 624,
+        "covered": 464,
+        "uncovered": 160,
+        "percent": 74.35897435897436
+      },
+      "functions": {
+        "count": 48,
+        "covered": 34,
+        "uncovered": 14,
+        "percent": 70.83333333333333
+      },
+      "instantiations": {
+        "count": 464,
+        "covered": 306,
+        "uncovered": 158,
+        "percent": 65.94827586206897
+      },
+      "regions": {
+        "count": 1028,
+        "covered": 727,
+        "uncovered": 301,
+        "percent": 70.71984435797665
+      }
+    },
+    {
+      "file": "dft/src/radix_2_small_batch.rs",
+      "mapped": true,
+      "group": "other",
+      "source_sha256": "5303accad76c67752199a044d2a52b56eaa24cb8abc528c318097797044b08f1",
+      "lines_verified_against_lcov": true,
+      "lcov_da_lines": {
+        "count": 592,
+        "covered": 130,
+        "uncovered": 462,
+        "percent": 21.95945945945946
+      },
+      "lines": {
+        "count": 623,
+        "covered": 137,
+        "uncovered": 486,
+        "percent": 21.990369181380416
+      },
+      "functions": {
+        "count": 61,
+        "covered": 17,
+        "uncovered": 44,
+        "percent": 27.868852459016395
+      },
+      "instantiations": {
+        "count": 321,
+        "covered": 17,
+        "uncovered": 304,
+        "percent": 5.29595015576324
+      },
+      "regions": {
+        "count": 969,
+        "covered": 226,
+        "uncovered": 743,
+        "percent": 23.323013415892675
+      }
+    },
+    {
+      "file": "dft/src/traits.rs",
+      "mapped": true,
+      "group": "other",
+      "source_sha256": "1537f55435215e9321615904525435f4326d45cee0f43dfa5ece2f4dcde273e2",
+      "lines_verified_against_lcov": true,
+      "lcov_da_lines": {
+        "count": 213,
+        "covered": 20,
+        "uncovered": 193,
+        "percent": 9.389671361502348
+      },
+      "lines": {
+        "count": 214,
+        "covered": 21,
+        "uncovered": 193,
+        "percent": 9.813084112149532
+      },
+      "functions": {
+        "count": 26,
+        "covered": 4,
+        "uncovered": 22,
+        "percent": 15.384615384615385
+      },
+      "instantiations": {
+        "count": 70,
+        "covered": 22,
+        "uncovered": 48,
+        "percent": 31.428571428571427
+      },
+      "regions": {
+        "count": 291,
+        "covered": 32,
+        "uncovered": 259,
+        "percent": 10.996563573883162
+      }
+    },
+    {
+      "file": "dft/src/twiddle_cache.rs",
+      "mapped": true,
+      "group": "other",
+      "source_sha256": "df1aea59f7f43fb2b181147efa2c8207ae661b3e1783894fb424ab72f1c84d6a",
+      "lines_verified_against_lcov": true,
+      "lcov_da_lines": {
+        "count": 70,
+        "covered": 14,
+        "uncovered": 56,
+        "percent": 20.0
+      },
+      "lines": {
+        "count": 77,
+        "covered": 14,
+        "uncovered": 63,
+        "percent": 18.181818181818183
+      },
+      "functions": {
+        "count": 14,
+        "covered": 2,
+        "uncovered": 12,
+        "percent": 14.285714285714286
+      },
+      "instantiations": {
+        "count": 74,
+        "covered": 38,
+        "uncovered": 36,
+        "percent": 51.351351351351354
+      },
+      "regions": {
+        "count": 142,
+        "covered": 22,
+        "uncovered": 120,
+        "percent": 15.492957746478874
+      }
+    },
+    {
+      "file": "dft/src/util.rs",
+      "mapped": true,
+      "group": "other",
+      "source_sha256": "d325cfb9c00f0b84cbe2bb80a007f8cc1f532934321f50e82ff1fc5092189c81",
+      "lines_verified_against_lcov": true,
+      "lcov_da_lines": {
+        "count": 89,
+        "covered": 24,
+        "uncovered": 65,
+        "percent": 26.96629213483146
+      },
+      "lines": {
+        "count": 90,
+        "covered": 25,
+        "uncovered": 65,
+        "percent": 27.77777777777778
+      },
+      "functions": {
+        "count": 9,
+        "covered": 3,
+        "uncovered": 6,
+        "percent": 33.333333333333336
+      },
+      "instantiations": {
+        "count": 36,
+        "covered": 3,
+        "uncovered": 33,
+        "percent": 8.333333333333334
+      },
+      "regions": {
+        "count": 157,
+        "covered": 46,
+        "uncovered": 111,
+        "percent": 29.29936305732484
+      }
+    },
+    {
+      "file": "fri/src/config.rs",
+      "mapped": true,
+      "group": "other",
+      "source_sha256": "9ee59267a711ec57c73b3a2e77fb61b95d889cb74c38ef26980d6a0a7716a3c1",
+      "lines_verified_against_lcov": true,
+      "lcov_da_lines": {
+        "count": 268,
+        "covered": 78,
+        "uncovered": 190,
+        "percent": 29.104477611940297
+      },
+      "lines": {
+        "count": 272,
+        "covered": 80,
+        "uncovered": 192,
+        "percent": 29.41176470588235
+      },
+      "functions": {
+        "count": 26,
+        "covered": 7,
+        "uncovered": 19,
+        "percent": 26.923076923076923
+      },
+      "instantiations": {
+        "count": 90,
+        "covered": 27,
+        "uncovered": 63,
+        "percent": 30.0
+      },
+      "regions": {
+        "count": 213,
+        "covered": 81,
+        "uncovered": 132,
+        "percent": 38.028169014084504
+      }
+    },
+    {
+      "file": "fri/src/hiding_pcs.rs",
+      "mapped": true,
+      "group": "other",
+      "source_sha256": "49bf7a6a4be8ede826c3173d80df5f75158932e974eddc77a2d2e01def3941c1",
+      "lines_verified_against_lcov": true,
+      "lcov_da_lines": {
+        "count": 1145,
+        "covered": 0,
+        "uncovered": 1145,
+        "percent": 0.0
+      },
+      "lines": {
+        "count": 1175,
+        "covered": 0,
+        "uncovered": 1175,
+        "percent": 0.0
+      },
+      "functions": {
+        "count": 94,
+        "covered": 0,
+        "uncovered": 94,
+        "percent": 0.0
+      },
+      "instantiations": {
+        "count": 279,
+        "covered": 0,
+        "uncovered": 279,
+        "percent": 0.0
+      },
+      "regions": {
+        "count": 1770,
+        "covered": 0,
+        "uncovered": 1770,
+        "percent": 0.0
+      }
+    },
+    {
+      "file": "fri/src/periodic.rs",
+      "mapped": true,
+      "group": "other",
+      "source_sha256": "bf24cc859c62ee886bae4e5c3ffbd007e07716af390d75fc38dc0dd464b1f3a9",
+      "lines_verified_against_lcov": true,
+      "lcov_da_lines": {
+        "count": 146,
+        "covered": 36,
+        "uncovered": 110,
+        "percent": 24.65753424657534
+      },
+      "lines": {
+        "count": 150,
+        "covered": 36,
+        "uncovered": 114,
+        "percent": 24.0
+      },
+      "functions": {
+        "count": 14,
+        "covered": 2,
+        "uncovered": 12,
+        "percent": 14.285714285714286
+      },
+      "instantiations": {
+        "count": 68,
+        "covered": 18,
+        "uncovered": 50,
+        "percent": 26.470588235294116
+      },
+      "regions": {
+        "count": 260,
+        "covered": 39,
+        "uncovered": 221,
+        "percent": 15.0
+      }
+    },
+    {
+      "file": "uni-stark/src/error.rs",
+      "mapped": true,
+      "group": "other",
+      "source_sha256": "9e27c45f8364ea55709069426f0acc760062c95ed8fcb14df558b6bcef4684e3",
+      "lines_verified_against_lcov": true,
+      "lcov_da_lines": {
+        "count": 6,
+        "covered": 0,
+        "uncovered": 6,
+        "percent": 0.0
+      },
+      "lines": {
+        "count": 6,
+        "covered": 0,
+        "uncovered": 6,
+        "percent": 0.0
+      },
+      "functions": {
+        "count": 1,
+        "covered": 0,
+        "uncovered": 1,
+        "percent": 0.0
+      },
+      "instantiations": {
+        "count": 5,
+        "covered": 0,
+        "uncovered": 5,
+        "percent": 0.0
+      },
+      "regions": {
+        "count": 7,
+        "covered": 0,
+        "uncovered": 7,
+        "percent": 0.0
+      }
+    },
+    {
+      "file": "uni-stark/src/folder.rs",
+      "mapped": true,
+      "group": "other",
+      "source_sha256": "37214789b1b2860805ddaafa857cb7b5100aff4c146a8ef6a7e3ade6152f6ff3",
+      "lines_verified_against_lcov": true,
+      "lcov_da_lines": {
+        "count": 133,
+        "covered": 56,
+        "uncovered": 77,
+        "percent": 42.10526315789474
+      },
+      "lines": {
+        "count": 135,
+        "covered": 57,
+        "uncovered": 78,
+        "percent": 42.22222222222222
+      },
+      "functions": {
+        "count": 33,
+        "covered": 16,
+        "uncovered": 17,
+        "percent": 48.484848484848484
+      },
+      "instantiations": {
+        "count": 169,
+        "covered": 90,
+        "uncovered": 79,
+        "percent": 53.25443786982248
+      },
+      "regions": {
+        "count": 161,
+        "covered": 68,
+        "uncovered": 93,
+        "percent": 42.2360248447205
+      }
+    },
+    {
+      "file": "uni-stark/src/preprocessed.rs",
+      "mapped": true,
+      "group": "other",
+      "source_sha256": "b95f2893f735f8bb134d59cc2672ce8f6164cbf41ab9e90f001362335fefdb1c",
+      "lines_verified_against_lcov": true,
+      "lcov_da_lines": {
+        "count": 43,
+        "covered": 39,
+        "uncovered": 4,
+        "percent": 90.69767441860465
+      },
+      "lines": {
+        "count": 45,
+        "covered": 40,
+        "uncovered": 5,
+        "percent": 88.88888888888889
+      },
+      "functions": {
+        "count": 3,
+        "covered": 2,
+        "uncovered": 1,
+        "percent": 66.66666666666667
+      },
+      "instantiations": {
+        "count": 21,
+        "covered": 12,
+        "uncovered": 9,
+        "percent": 57.142857142857146
+      },
+      "regions": {
+        "count": 50,
+        "covered": 45,
+        "uncovered": 5,
+        "percent": 90.0
+      }
+    },
+    {
+      "file": "uni-stark/src/proof.rs",
+      "mapped": true,
+      "group": "other",
+      "source_sha256": "73aa8cd250bdd7ebc8045bbdbcea883d79a391dd44a22be46a733765e3932aec",
+      "lines_verified_against_lcov": true,
+      "lcov_da_lines": {
+        "count": 54,
+        "covered": 17,
+        "uncovered": 37,
+        "percent": 31.48148148148148
+      },
+      "lines": {
+        "count": 56,
+        "covered": 19,
+        "uncovered": 37,
+        "percent": 33.92857142857143
+      },
+      "functions": {
+        "count": 9,
+        "covered": 5,
+        "uncovered": 4,
+        "percent": 55.55555555555556
+      },
+      "instantiations": {
+        "count": 61,
+        "covered": 39,
+        "uncovered": 22,
+        "percent": 63.9344262295082
+      },
+      "regions": {
+        "count": 75,
+        "covered": 29,
+        "uncovered": 46,
+        "percent": 38.666666666666664
+      }
+    },
+    {
+      "file": "uni-stark/src/security.rs",
+      "mapped": true,
+      "group": "other",
+      "source_sha256": "d3b692c49faad781971a9fba002153f01b899daaa20170cbe3b77bf568117510",
+      "lines_verified_against_lcov": true,
+      "lcov_da_lines": {
+        "count": 50,
+        "covered": 0,
+        "uncovered": 50,
+        "percent": 0.0
+      },
+      "lines": {
+        "count": 50,
+        "covered": 0,
+        "uncovered": 50,
+        "percent": 0.0
+      },
+      "functions": {
+        "count": 3,
+        "covered": 0,
+        "uncovered": 3,
+        "percent": 0.0
+      },
+      "instantiations": {
+        "count": 3,
+        "covered": 0,
+        "uncovered": 3,
+        "percent": 0.0
+      },
+      "regions": {
+        "count": 49,
+        "covered": 0,
+        "uncovered": 49,
+        "percent": 0.0
+      }
+    },
+    {
+      "file": "uni-stark/src/sub_builder.rs",
+      "mapped": true,
+      "group": "other",
+      "source_sha256": "b1197fb2bfa2cb5630fe8649f7ee67aa0fa43704fb08dd725bdeee089c28be17",
+      "lines_verified_against_lcov": true,
+      "lcov_da_lines": {
+        "count": 41,
+        "covered": 0,
+        "uncovered": 41,
+        "percent": 0.0
+      },
+      "lines": {
+        "count": 41,
+        "covered": 0,
+        "uncovered": 41,
+        "percent": 0.0
+      },
+      "functions": {
+        "count": 11,
+        "covered": 0,
+        "uncovered": 11,
+        "percent": 0.0
+      },
+      "instantiations": {
+        "count": 11,
+        "covered": 0,
+        "uncovered": 11,
+        "percent": 0.0
+      },
+      "regions": {
+        "count": 45,
+        "covered": 0,
+        "uncovered": 45,
+        "percent": 0.0
+      }
+    },
+    {
+      "file": "uni-stark/src/symbolic.rs",
+      "mapped": true,
+      "group": "other",
+      "source_sha256": "90ce20474452923f9be11f14a8b25216b4f19f0f138d95f04ccc97c629cc9182",
+      "lines_verified_against_lcov": true,
+      "lcov_da_lines": {
+        "count": 54,
+        "covered": 40,
+        "uncovered": 14,
+        "percent": 74.07407407407408
+      },
+      "lines": {
+        "count": 56,
+        "covered": 40,
+        "uncovered": 16,
+        "percent": 71.42857142857143
+      },
+      "functions": {
+        "count": 5,
+        "covered": 3,
+        "uncovered": 2,
+        "percent": 60.0
+      },
+      "instantiations": {
+        "count": 65,
+        "covered": 27,
+        "uncovered": 38,
+        "percent": 41.53846153846154
+      },
+      "regions": {
+        "count": 64,
+        "covered": 37,
+        "uncovered": 27,
+        "percent": 57.8125
+      }
+    }
+  ],
+  "runtime_tests": {
+    "passed": 46,
+    "failed": 0,
+    "ignored": 0,
+    "measured": 0,
+    "filtered_out": 398,
+    "targets": 8,
+    "benchmark_smoke_cases": 0
+  },
+  "doctests": null,
+  "test_count_note": "counts are test executions within this profile only; serial and parallel profiles must not be added as unique tests",
+  "doctest_note": "doctests are reported separately and are not attributed to this instrumented coverage run",
+  "test_scope_note": "declared positive-regression partitions only; filtered-out tests are reported separately and are not passed tests or coverage claims; each runtime binary executes once per scope",
+  "benchmark_note": "criterion smoke cases are separate from libtest passed tests and are not performance measurements",
+  "separate_validation": null
+}

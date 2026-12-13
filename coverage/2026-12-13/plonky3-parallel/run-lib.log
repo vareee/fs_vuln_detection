@@ -1,0 +1,192 @@
+info: cargo-llvm-cov currently setting cfg(coverage); you can opt-out it by passing --no-cfg-coverage
+   Compiling cfg-if v1.0.5
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling libc v0.2.191
+   Compiling typenum v1.20.1
+   Compiling syn v2.0.119
+   Compiling zeroize v1.9.1
+   Compiling autocfg v1.5.1
+   Compiling version_check v0.9.5
+   Compiling generic-array v0.14.7
+   Compiling num-traits v0.2.19
+   Compiling crossbeam-utils v0.8.23
+   Compiling syn v3.0.9
+   Compiling serde_core v1.0.229
+   Compiling crossbeam-epoch v0.9.21
+   Compiling either v1.19.0
+   Compiling const-oid v0.9.6
+   Compiling crossbeam-deque v0.8.8
+   Compiling rand_core v0.10.1
+   Compiling subtle v2.6.1
+   Compiling rayon-core v1.13.0
+   Compiling serde v1.0.229
+   Compiling getrandom v0.4.3
+   Compiling serde_derive v1.0.229
+   Compiling getrandom v0.2.17
+   Compiling cpufeatures v0.3.1
+   Compiling rand_core v0.6.4
+   Compiling zerocopy v0.8.63
+   Compiling rayon v1.12.0
+   Compiling num-integer v0.1.47
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling zerocopy-derive v0.8.63
+   Compiling digest v0.10.7
+   Compiling chacha20 v0.10.2
+   Compiling paste v1.0.15
+   Compiling rand v0.10.3
+   Compiling p3-maybe-rayon v0.8.0 (/home/vare/projets/plonky3-fs-inspection/maybe-rayon)
+   Compiling tracing-attributes v0.1.31
+   Compiling pin-project-lite v0.2.17
+   Compiling tracing-core v0.1.36
+   Compiling tracing v0.1.44
+   Compiling p3-util v0.8.0 (/home/vare/projets/plonky3-fs-inspection/util)
+   Compiling num-bigint v0.5.1
+   Compiling itertools v0.15.0
+   Compiling der v0.7.10
+   Compiling p3-field v0.8.0 (/home/vare/projets/plonky3-fs-inspection/field)
+   Compiling thiserror v2.0.21
+   Compiling spki v0.7.3
+   Compiling ff v0.13.1
+   Compiling thiserror-impl v2.0.21
+   Compiling base16ct v0.2.0
+   Compiling sec1 v0.7.3
+   Compiling group v0.13.0
+   Compiling pkcs8 v0.10.2
+   Compiling ppv-lite86 v0.2.21
+   Compiling hmac v0.12.1
+   Compiling crypto-bigint v0.5.5
+   Compiling rfc6979 v0.4.0
+   Compiling rand_chacha v0.3.1
+   Compiling signature v2.2.0
+   Compiling cpufeatures v0.2.17
+   Compiling sha2 v0.10.9
+   Compiling elliptic-curve v0.13.8
+   Compiling rand v0.8.8
+   Compiling ecdsa v0.16.9
+   Compiling p3-symmetric v0.8.0 (/home/vare/projets/plonky3-fs-inspection/symmetric)
+   Compiling keccak v0.1.6
+   Compiling once_cell v1.21.4
+   Compiling sha3 v0.10.9
+   Compiling k256 v0.13.4
+   Compiling num-bigint v0.4.8
+   Compiling uuid v1.29.0
+   Compiling scopeguard v1.2.0
+   Compiling hex v0.4.3
+   Compiling fs_vuln_detection v0.1.0 (/home/vare/projets/nir)
+   Compiling lock_api v0.4.14
+   Compiling p3-matrix v0.8.0 (/home/vare/projets/plonky3-fs-inspection/matrix)
+   Compiling spin v0.12.3
+   Compiling p3-dft v0.8.0 (/home/vare/projets/plonky3-fs-inspection/dft)
+   Compiling crunchy v0.2.4
+   Compiling find-msvc-tools v0.1.15
+   Compiling shlex v2.0.1
+   Compiling p3-mds v0.8.0 (/home/vare/projets/plonky3-fs-inspection/mds)
+   Compiling cc v1.10.0
+   Compiling tiny-keccak v2.0.2
+   Compiling p3-poseidon2 v0.8.0 (/home/vare/projets/plonky3-fs-inspection/poseidon2)
+   Compiling p3-keccak v0.8.0 (/home/vare/projets/plonky3-fs-inspection/keccak)
+   Compiling p3-poseidon1 v0.8.0 (/home/vare/projets/plonky3-fs-inspection/poseidon1)
+   Compiling regex-syntax v0.8.11
+   Compiling zmij v1.0.23
+   Compiling p3-challenger v0.8.0 (/home/vare/projets/plonky3-fs-inspection/challenger)
+   Compiling hybrid-array v0.4.15
+   Compiling serde_json v1.0.154
+   Compiling libm v0.2.16
+   Compiling p3-commit v0.8.0 (/home/vare/projets/plonky3-fs-inspection/commit)
+   Compiling alloca v0.4.0
+   Compiling p3-monty-31 v0.8.0 (/home/vare/projets/plonky3-fs-inspection/monty-31)
+   Compiling half v2.7.1
+   Compiling memchr v2.8.3
+   Compiling clap_lex v1.1.1
+   Compiling itoa v1.0.18
+   Compiling ciborium-io v0.2.2
+   Compiling plotters-backend v0.3.7
+   Compiling anstyle v1.0.14
+   Compiling clap_builder v4.6.7
+   Compiling plotters-svg v0.3.7
+   Compiling ciborium-ll v0.2.2
+   Compiling block-buffer v0.12.1
+   Compiling crypto-common v0.2.2
+   Compiling regex-automata v0.4.18
+   Compiling blake3 v1.8.7
+   Compiling p3-air v0.8.0 (/home/vare/projets/plonky3-fs-inspection/air)
+   Compiling itertools v0.13.0
+   Compiling cast v0.3.0
+   Compiling same-file v1.0.6
+   Compiling criterion-plot v0.8.2
+   Compiling walkdir v2.5.0
+   Compiling regex v1.13.1
+   Compiling p3-security v0.8.0 (/home/vare/projets/plonky3-fs-inspection/security)
+   Compiling digest v0.11.3
+   Compiling clap v4.6.7
+   Compiling tinytemplate v1.2.1
+   Compiling ciborium v0.2.2
+   Compiling plotters v0.3.7
+   Compiling p3-baby-bear v0.8.0 (/home/vare/projets/plonky3-fs-inspection/baby-bear)
+   Compiling p3-goldilocks v0.8.0 (/home/vare/projets/plonky3-fs-inspection/goldilocks)
+   Compiling rand_xorshift v0.5.0
+   Compiling page_size v0.6.0
+   Compiling unarray v0.1.4
+   Compiling oorandom v11.1.5
+   Compiling constant_time_eq v0.4.2
+   Compiling core_detect v1.0.0
+   Compiling bitflags v2.13.2
+   Compiling anes v0.1.6
+   Compiling arrayvec v0.7.8
+   Compiling criterion v0.8.2
+   Compiling proptest v1.12.0
+   Compiling sha2 v0.11.1
+   Compiling p3-fri v0.8.0 (/home/vare/projets/plonky3-fs-inspection/fri)
+   Compiling p3-mersenne-31 v0.8.0 (/home/vare/projets/plonky3-fs-inspection/mersenne-31)
+   Compiling p3-circle v0.8.0 (/home/vare/projets/plonky3-fs-inspection/circle)
+   Compiling p3-sha256 v0.8.0 (/home/vare/projets/plonky3-fs-inspection/sha256)
+   Compiling p3-blake3 v0.8.0 (/home/vare/projets/plonky3-fs-inspection/blake3)
+   Compiling p3-koala-bear v0.8.0 (/home/vare/projets/plonky3-fs-inspection/koala-bear)
+   Compiling p3-merkle-tree v0.8.0 (/home/vare/projets/plonky3-fs-inspection/merkle-tree)
+   Compiling p3-bn254 v0.8.0 (/home/vare/projets/plonky3-fs-inspection/bn254)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 24s
+     Running unittests src/lib.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/coverage-integration-2026-12-13/targets/plonky3-parallel/debug/deps/p3_challenger-a3069d4920897f6c)
+
+running 7 tests
+test fs::inspection::tests::disabled_binding_skips_commitment_metadata_checks ... ok
+test fs::inspection::tests::missing_declared_input_is_rejected_before_sampling ... ok
+test fs::inspection::tests::mode_is_preserved_across_native_operations ... ok
+test fs::inspection::tests::native_operations_run_once_across_phases ... ok
+test fs::inspection::tests::panicking_native_callback_makes_context_unavailable ... ok
+test fs::inspection::tests::repeated_input_declarations_are_not_silently_removed ... ok
+test fs::inspection::tests::response_origins_distinguish_computation_from_receipt ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 216 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/coverage-integration-2026-12-13/targets/plonky3-parallel/debug/deps/p3_dft-e86c88a0ff65b3f1)
+
+running 2 tests
+test fallible::tests::test_inverse_transform ... ok
+test fallible::tests::test_tagged_inverse_transform ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.01s
+
+     Running unittests src/lib.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/coverage-integration-2026-12-13/targets/plonky3-parallel/debug/deps/p3_fri-e097edbc6e48086c)
+
+running 15 tests
+test arithmetic::tests::test_native_fri_arithmetic ... ok
+test arithmetic::tests::test_native_pcs_arithmetic ... ok
+test arithmetic::tests::test_native_pcs_interpolation ... ok
+test arithmetic::tests::test_pcs_empty_dot_product ... ok
+test arithmetic::tests::test_pcs_sampled_challenge_history ... ok
+test arithmetic::tests::test_tagged_fri_arithmetic ... ok
+test arithmetic::tests::test_tagged_pcs_arithmetic ... ok
+test arithmetic::tests::test_tagged_pcs_interpolation ... ok
+test two_adic_pcs::tests::fold_matrix_matches_fold_row ... ok
+test two_adic_pcs::tests::fold_row_arity_two_matches_lagrange_interpolation ... ok
+test two_adic_pcs::tests::inspected_folding_handles_interpolation_points ... ok
+test two_adic_pcs::tests::inspected_folding_matches_native ... ok
+test two_adic_pcs::tests::inspected_folding_preserves_query_origin ... ok
+test two_adic_pcs::tests::test_lagrange_inspection ... ok
+test two_adic_pcs::tests::test_lagrange_interpolation ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 117 filtered out; finished in 0.22s
+

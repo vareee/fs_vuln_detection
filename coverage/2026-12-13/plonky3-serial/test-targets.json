@@ -1,0 +1,366 @@
+{
+  "scope": "plonky3",
+  "profile": "plonky3-serial",
+  "counting_note": "counts are test executions within this profile only; serial and parallel profiles must not be added as unique tests",
+  "selection_note": "declared positive-regression partitions only; filtered-out tests are reported separately and are not passed tests or coverage claims; each runtime binary executes once per scope",
+  "runtime": {
+    "totals": {
+      "passed": 46,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 398,
+      "targets": 8,
+      "benchmark_smoke_cases": 0
+    },
+    "targets": [
+      {
+        "target": "unittests src/lib.rs",
+        "executable": "/home/vare/Documents/ChatGPT/Fiat-Shamir/coverage-integration-2026-12-13/targets/plonky3-serial/debug/deps/p3_challenger-099ff1a2b0412a60",
+        "package_or_binary": "p3_challenger",
+        "log": "run.log",
+        "kind": "runtime",
+        "test_cases": [
+          {
+            "name": "fs::inspection::tests::disabled_binding_skips_commitment_metadata_checks",
+            "status": "ok"
+          },
+          {
+            "name": "fs::inspection::tests::missing_declared_input_is_rejected_before_sampling",
+            "status": "ok"
+          },
+          {
+            "name": "fs::inspection::tests::mode_is_preserved_across_native_operations",
+            "status": "ok"
+          },
+          {
+            "name": "fs::inspection::tests::native_operations_run_once_across_phases",
+            "status": "ok"
+          },
+          {
+            "name": "fs::inspection::tests::panicking_native_callback_makes_context_unavailable",
+            "status": "ok"
+          },
+          {
+            "name": "fs::inspection::tests::repeated_input_declarations_are_not_silently_removed",
+            "status": "ok"
+          },
+          {
+            "name": "fs::inspection::tests::response_origins_distinguish_computation_from_receipt",
+            "status": "ok"
+          }
+        ],
+        "benchmark_cases": [],
+        "declared_tests": 7,
+        "result": {
+          "status": "ok",
+          "passed": 7,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered_out": 216,
+          "elapsed": "0.00s"
+        }
+      },
+      {
+        "target": "unittests src/lib.rs",
+        "executable": "/home/vare/Documents/ChatGPT/Fiat-Shamir/coverage-integration-2026-12-13/targets/plonky3-serial/debug/deps/p3_dft-948464368e958cac",
+        "package_or_binary": "p3_dft",
+        "log": "run.log",
+        "kind": "runtime",
+        "test_cases": [
+          {
+            "name": "fallible::tests::test_inverse_transform",
+            "status": "ok"
+          },
+          {
+            "name": "fallible::tests::test_tagged_inverse_transform",
+            "status": "ok"
+          }
+        ],
+        "benchmark_cases": [],
+        "declared_tests": 2,
+        "result": {
+          "status": "ok",
+          "passed": 2,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered_out": 17,
+          "elapsed": "0.01s"
+        }
+      },
+      {
+        "target": "unittests src/lib.rs",
+        "executable": "/home/vare/Documents/ChatGPT/Fiat-Shamir/coverage-integration-2026-12-13/targets/plonky3-serial/debug/deps/p3_fri-8bc5231cd9010b95",
+        "package_or_binary": "p3_fri",
+        "log": "run.log",
+        "kind": "runtime",
+        "test_cases": [
+          {
+            "name": "arithmetic::tests::test_native_fri_arithmetic",
+            "status": "ok"
+          },
+          {
+            "name": "arithmetic::tests::test_native_pcs_arithmetic",
+            "status": "ok"
+          },
+          {
+            "name": "arithmetic::tests::test_native_pcs_interpolation",
+            "status": "ok"
+          },
+          {
+            "name": "arithmetic::tests::test_pcs_empty_dot_product",
+            "status": "ok"
+          },
+          {
+            "name": "arithmetic::tests::test_pcs_sampled_challenge_history",
+            "status": "ok"
+          },
+          {
+            "name": "arithmetic::tests::test_tagged_fri_arithmetic",
+            "status": "ok"
+          },
+          {
+            "name": "arithmetic::tests::test_tagged_pcs_arithmetic",
+            "status": "ok"
+          },
+          {
+            "name": "arithmetic::tests::test_tagged_pcs_interpolation",
+            "status": "ok"
+          },
+          {
+            "name": "two_adic_pcs::tests::fold_matrix_matches_fold_row",
+            "status": "ok"
+          },
+          {
+            "name": "two_adic_pcs::tests::fold_row_arity_two_matches_lagrange_interpolation",
+            "status": "ok"
+          },
+          {
+            "name": "two_adic_pcs::tests::inspected_folding_handles_interpolation_points",
+            "status": "ok"
+          },
+          {
+            "name": "two_adic_pcs::tests::inspected_folding_matches_native",
+            "status": "ok"
+          },
+          {
+            "name": "two_adic_pcs::tests::inspected_folding_preserves_query_origin",
+            "status": "ok"
+          },
+          {
+            "name": "two_adic_pcs::tests::test_lagrange_inspection",
+            "status": "ok"
+          },
+          {
+            "name": "two_adic_pcs::tests::test_lagrange_interpolation",
+            "status": "ok"
+          }
+        ],
+        "benchmark_cases": [],
+        "declared_tests": 15,
+        "result": {
+          "status": "ok",
+          "passed": 15,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered_out": 117,
+          "elapsed": "0.17s"
+        }
+      },
+      {
+        "target": "tests/disabled_inspection.rs",
+        "executable": "/home/vare/Documents/ChatGPT/Fiat-Shamir/coverage-integration-2026-12-13/targets/plonky3-serial/debug/deps/disabled_inspection-d03e54b3b30e9004",
+        "package_or_binary": "disabled_inspection",
+        "log": "run.log",
+        "kind": "runtime",
+        "test_cases": [
+          {
+            "name": "disabled_folding_keeps_shape_errors",
+            "status": "ok"
+          },
+          {
+            "name": "disabled_folding_matches_native",
+            "status": "ok"
+          },
+          {
+            "name": "disabled_folding_preserves_foreign_operand_errors",
+            "status": "ok"
+          },
+          {
+            "name": "disabled_folding_rejects_unavailable_context",
+            "status": "ok"
+          }
+        ],
+        "benchmark_cases": [],
+        "declared_tests": 4,
+        "result": {
+          "status": "ok",
+          "passed": 4,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered_out": 0,
+          "elapsed": "0.06s"
+        }
+      },
+      {
+        "target": "tests/pcs_arithmetic.rs",
+        "executable": "/home/vare/Documents/ChatGPT/Fiat-Shamir/coverage-integration-2026-12-13/targets/plonky3-serial/debug/deps/pcs_arithmetic-b5b4fc1c60a9c07f",
+        "package_or_binary": "pcs_arithmetic",
+        "log": "run.log",
+        "kind": "runtime",
+        "test_cases": [
+          {
+            "name": "test_pcs_fri_arities",
+            "status": "ok"
+          },
+          {
+            "name": "test_pcs_fri_roll_in",
+            "status": "ok"
+          },
+          {
+            "name": "test_pcs_interpolation_blowup",
+            "status": "ok"
+          },
+          {
+            "name": "test_pcs_mixed_heights",
+            "status": "ok"
+          },
+          {
+            "name": "test_pcs_repeated_points",
+            "status": "ok"
+          },
+          {
+            "name": "test_pcs_same_height",
+            "status": "ok"
+          },
+          {
+            "name": "test_pcs_terminal_height",
+            "status": "ok"
+          },
+          {
+            "name": "test_pcs_widths",
+            "status": "ok"
+          }
+        ],
+        "benchmark_cases": [],
+        "declared_tests": 8,
+        "result": {
+          "status": "ok",
+          "passed": 8,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered_out": 0,
+          "elapsed": "4.70s"
+        }
+      },
+      {
+        "target": "tests/fib_air.rs",
+        "executable": "/home/vare/Documents/ChatGPT/Fiat-Shamir/coverage-integration-2026-12-13/targets/plonky3-serial/debug/deps/fib_air-9486107656bbf7af",
+        "package_or_binary": "fib_air",
+        "log": "run.log",
+        "kind": "runtime",
+        "test_cases": [
+          {
+            "name": "fs_inspection_tests::goldilocks::inspection_preserves_proof_bytes",
+            "status": "ok"
+          },
+          {
+            "name": "fs_inspection_tests::inspection_preserves_fri_parameters",
+            "status": "ok"
+          },
+          {
+            "name": "fs_inspection_tests::inspection_preserves_proof_bytes",
+            "status": "ok"
+          },
+          {
+            "name": "fs_inspection_tests::koala_bear::inspection_preserves_proof_bytes",
+            "status": "ok"
+          }
+        ],
+        "benchmark_cases": [],
+        "declared_tests": 4,
+        "result": {
+          "status": "ok",
+          "passed": 4,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered_out": 33,
+          "elapsed": "7.42s"
+        }
+      },
+      {
+        "target": "tests/preprocessed_next_row.rs",
+        "executable": "/home/vare/Documents/ChatGPT/Fiat-Shamir/coverage-integration-2026-12-13/targets/plonky3-serial/debug/deps/preprocessed_next_row-36c6639b65661ac3",
+        "package_or_binary": "preprocessed_next_row",
+        "log": "run.log",
+        "kind": "runtime",
+        "test_cases": [
+          {
+            "name": "baby_bear::inspection_preserves_preprocessed_next_row",
+            "status": "ok"
+          },
+          {
+            "name": "goldilocks::inspection_preserves_preprocessed_next_row",
+            "status": "ok"
+          },
+          {
+            "name": "koala_bear::inspection_preserves_preprocessed_next_row",
+            "status": "ok"
+          }
+        ],
+        "benchmark_cases": [],
+        "declared_tests": 3,
+        "result": {
+          "status": "ok",
+          "passed": 3,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered_out": 6,
+          "elapsed": "208.23s"
+        }
+      },
+      {
+        "target": "tests/preprocessed_no_next_row.rs",
+        "executable": "/home/vare/Documents/ChatGPT/Fiat-Shamir/coverage-integration-2026-12-13/targets/plonky3-serial/debug/deps/preprocessed_no_next_row-3c5dd0932fd2a7c2",
+        "package_or_binary": "preprocessed_no_next_row",
+        "log": "run.log",
+        "kind": "runtime",
+        "test_cases": [
+          {
+            "name": "fs_inspection_tests::goldilocks::inspection_preserves_preprocessed_proof_bytes",
+            "status": "ok"
+          },
+          {
+            "name": "fs_inspection_tests::inspection_preserves_preprocessed_proof_bytes",
+            "status": "ok"
+          },
+          {
+            "name": "fs_inspection_tests::koala_bear::inspection_preserves_preprocessed_proof_bytes",
+            "status": "ok"
+          }
+        ],
+        "benchmark_cases": [],
+        "declared_tests": 3,
+        "result": {
+          "status": "ok",
+          "passed": 3,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered_out": 9,
+          "elapsed": "8.82s"
+        }
+      }
+    ]
+  },
+  "doctests": null,
+  "doctest_note": "doctests are reported separately and are not attributed to this instrumented coverage run",
+  "benchmark_note": "criterion smoke cases are separate from libtest passed tests and are not performance measurements"
+}

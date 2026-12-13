@@ -1,5 +1,7 @@
 ## About
 
+The [coverage and scope refresh after 0027](coverage/2026-12-13/README.md) records 274 defensive core tests and 46 selected Plonky3 tests per serial/parallel build. It explicitly covers the new FRI arithmetic and IDFT files and identifies the remaining alpha/zeta history boundary in AIR/quotient arithmetic. Native SIMD refactoring is outside the integration plan.
+
 The [shared FRI scalar step](integrations/plonky3/FRI_SCALAR_KERNELS.md) uses one binary-fold formula for Native and both inspected access paths, preserving borrowed inspector access in Full. Tracked challenge powers now record individual squarings. The subsequent [row Lagrange step](integrations/plonky3/FRI_ROW_LAGRANGE.md) also shares the interpolation formula while retaining native batch inversion and the existing tracked scalar inversion sequence. The packed folding kernel remains separate.
 
 The next [PCS arithmetic step](integrations/plonky3/PCS_VALUE_ARITHMETIC.md) replaces aggregate challenge-power and dot-product callbacks with actual scalar `TaggedValue` operations on both sides. Selected serial/parallel cycles retain the previous deterministic proof bytes; the subsequent [interpolation step](integrations/plonky3/PCS_INTERPOLATION.md) now computes denominators, weights, column sums and scaling through `TaggedValue`, preserving each request's own source. Native interpolation and the inspection rules are unchanged.

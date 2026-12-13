@@ -1,5 +1,9 @@
 # Direct integration with Plonky3
 
+## Coverage and boundary refresh after 0027
+
+The [current selected-scope report](../../coverage/2026-12-13/README.md) refreshes defensive core checks, positive full cycles and LLVM coverage with explicit common FRI/IDFT files. Known alpha/zeta history still stops at AIR/quotient arithmetic; raw-entry boundaries are distinguished from lost known origins. Native SIMD refactoring is outside the integration scope. No Rust source or protocol rules changed in this refresh.
+
 ## Shared row Lagrange interpolation, patch 0027
 
 Native and inspected FRI rows now use one barycentric formula, including empty and exact-point returns. The low-level backend preserves native optimized batch inversion and the existing tagged scalar Montgomery sequence, ownership variants and checked operation order. [Independent polynomial checks, full cycles and limits](FRI_ROW_LAGRANGE.md). Packed folding remains separate.

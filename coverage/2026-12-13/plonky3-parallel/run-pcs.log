@@ -1,0 +1,81 @@
+info: cargo-llvm-cov currently setting cfg(coverage); you can opt-out it by passing --no-cfg-coverage
+   Compiling typenum v1.20.1
+   Compiling rand v0.10.3
+   Compiling p3-field v0.8.0 (/home/vare/projets/plonky3-fs-inspection/field)
+   Compiling generic-array v0.14.7
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling digest v0.10.7
+   Compiling hmac v0.12.1
+   Compiling sec1 v0.7.3
+   Compiling crypto-bigint v0.5.5
+   Compiling getrandom v0.4.3
+   Compiling rfc6979 v0.4.0
+   Compiling signature v2.2.0
+   Compiling sha2 v0.10.9
+   Compiling elliptic-curve v0.13.8
+   Compiling sha3 v0.10.9
+   Compiling ecdsa v0.16.9
+   Compiling uuid v1.29.0
+   Compiling k256 v0.13.4
+   Compiling p3-symmetric v0.8.0 (/home/vare/projets/plonky3-fs-inspection/symmetric)
+   Compiling fs_vuln_detection v0.1.0 (/home/vare/projets/nir)
+   Compiling p3-matrix v0.8.0 (/home/vare/projets/plonky3-fs-inspection/matrix)
+   Compiling p3-keccak v0.8.0 (/home/vare/projets/plonky3-fs-inspection/keccak)
+   Compiling p3-dft v0.8.0 (/home/vare/projets/plonky3-fs-inspection/dft)
+   Compiling p3-mds v0.8.0 (/home/vare/projets/plonky3-fs-inspection/mds)
+   Compiling p3-challenger v0.8.0 (/home/vare/projets/plonky3-fs-inspection/challenger)
+   Compiling p3-poseidon2 v0.8.0 (/home/vare/projets/plonky3-fs-inspection/poseidon2)
+   Compiling p3-poseidon1 v0.8.0 (/home/vare/projets/plonky3-fs-inspection/poseidon1)
+   Compiling p3-air v0.8.0 (/home/vare/projets/plonky3-fs-inspection/air)
+   Compiling p3-commit v0.8.0 (/home/vare/projets/plonky3-fs-inspection/commit)
+   Compiling regex-syntax v0.8.11
+   Compiling p3-security v0.8.0 (/home/vare/projets/plonky3-fs-inspection/security)
+   Compiling regex-automata v0.4.18
+   Compiling p3-fri v0.8.0 (/home/vare/projets/plonky3-fs-inspection/fri)
+   Compiling regex v1.13.1
+   Compiling p3-monty-31 v0.8.0 (/home/vare/projets/plonky3-fs-inspection/monty-31)
+   Compiling criterion v0.8.2
+   Compiling p3-baby-bear v0.8.0 (/home/vare/projets/plonky3-fs-inspection/baby-bear)
+   Compiling p3-circle v0.8.0 (/home/vare/projets/plonky3-fs-inspection/circle)
+   Compiling p3-merkle-tree v0.8.0 (/home/vare/projets/plonky3-fs-inspection/merkle-tree)
+   Compiling p3-goldilocks v0.8.0 (/home/vare/projets/plonky3-fs-inspection/goldilocks)
+   Compiling p3-mersenne-31 v0.8.0 (/home/vare/projets/plonky3-fs-inspection/mersenne-31)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 26.96s
+     Running tests/disabled_inspection.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/coverage-integration-2026-12-13/targets/plonky3-parallel/debug/deps/disabled_inspection-744adc1968ff6787)
+
+running 4 tests
+test disabled_folding_keeps_shape_errors ... ok
+test disabled_folding_matches_native ... ok
+test disabled_folding_preserves_foreign_operand_errors ... ok
+test disabled_folding_rejects_unavailable_context ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+     Running tests/pcs_arithmetic.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/coverage-integration-2026-12-13/targets/plonky3-parallel/debug/deps/pcs_arithmetic-ca1f0083509d6173)
+
+running 8 tests
+test test_pcs_fri_arities ... ok
+test test_pcs_fri_roll_in ... ok
+test test_pcs_interpolation_blowup ... ok
+test test_pcs_mixed_heights ... ok
+test test_pcs_repeated_points ... ok
+test test_pcs_same_height ... ok
+test test_pcs_terminal_height ... ok
+test test_pcs_widths ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.19s
+
+Filename                      Regions    Missed Regions     Cover   Functions  Missed Functions  Executed       Lines      Missed Lines     Cover    Branches   Missed Branches     Cover
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+arithmetic.rs                    1348                47    96.51%         100                 3    97.00%         461                 7    98.48%           0                 0         -
+config.rs                         213               145    31.92%          26                20    23.08%         272               214    21.32%           0                 0         -
+hiding_pcs.rs                    1770              1770     0.00%          94                94     0.00%        1175              1175     0.00%           0                 0         -
+pcs_transcript.rs                 825               477    42.18%          66                33    50.00%         546               268    50.92%           0                 0         -
+periodic.rs                       260               260     0.00%          14                14     0.00%         150               150     0.00%           0                 0         -
+prover.rs                         796               277    65.20%          49                17    65.31%         510               181    64.51%           0                 0         -
+transcript.rs                    1027               654    36.32%          71                40    43.66%         658               361    45.14%           0                 0         -
+two_adic_pcs.rs                  3417              1432    58.09%         188                76    59.57%        1642               690    57.98%           0                 0         -
+verifier.rs                      3144              2062    34.41%         138                97    29.71%        2021              1377    31.87%           0                 0         -
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+TOTAL                           12800              7124    44.34%         746               394    47.18%        7435              4423    40.51%           0                 0         -

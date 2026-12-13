@@ -1,0 +1,144 @@
+{
+  "started_utc": "2026-12-13T11:16:27Z",
+  "root": "/home/vare/projets/nir",
+  "target": "/home/vare/Documents/ChatGPT/Fiat-Shamir/coverage-integration-2026-12-13/targets/core",
+  "fresh_target": true,
+  "steps": [
+    {
+      "command": [
+        "cargo",
+        "llvm-cov",
+        "--offline",
+        "--locked",
+        "--no-report",
+        "--lib",
+        "--test",
+        "arithmetic_constants",
+        "--test",
+        "automatic_arithmetic",
+        "--test",
+        "compound_operations",
+        "--test",
+        "cross_round_policy",
+        "--test",
+        "integer_encoding",
+        "--test",
+        "modular_arithmetic",
+        "--test",
+        "native_backend",
+        "--test",
+        "native_input",
+        "--test",
+        "protocol_binding",
+        "--test",
+        "provenance_api",
+        "--test",
+        "public_api",
+        "--test",
+        "response_rounds",
+        "--",
+        "--test-threads=1",
+        "--skip",
+        "weak_shnorr::",
+        "--skip",
+        "weak_bulletproofs::"
+      ],
+      "log": "run-core.log",
+      "exit_code": 0,
+      "elapsed_seconds": 44.743,
+      "started_utc": "2026-12-13T11:16:28Z",
+      "finished_utc": "2026-12-13T11:17:12Z"
+    },
+    {
+      "command": [
+        "cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "--doc"
+      ],
+      "log": "doctest.log",
+      "exit_code": 0,
+      "elapsed_seconds": 31.411,
+      "started_utc": "2026-12-13T11:17:12Z",
+      "finished_utc": "2026-12-13T11:17:44Z"
+    },
+    {
+      "command": [
+        "cargo",
+        "clippy",
+        "--offline",
+        "--locked",
+        "--lib",
+        "--tests",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "log": "clippy.log",
+      "exit_code": 0,
+      "elapsed_seconds": 15.816,
+      "started_utc": "2026-12-13T11:17:44Z",
+      "finished_utc": "2026-12-13T11:17:59Z"
+    },
+    {
+      "command": [
+        "aggregate_successful_partition_logs"
+      ],
+      "source_logs": [
+        "run-core.log"
+      ],
+      "log": "run.log",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "cargo",
+        "llvm-cov",
+        "report",
+        "--offline",
+        "--locked",
+        "--json",
+        "--output-path",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/coverage-integration-2026-12-13/core/coverage.json"
+      ],
+      "log": "export-json.log",
+      "exit_code": 0,
+      "elapsed_seconds": 0.491,
+      "started_utc": "2026-12-13T11:18:00Z",
+      "finished_utc": "2026-12-13T11:18:00Z"
+    },
+    {
+      "command": [
+        "cargo",
+        "llvm-cov",
+        "report",
+        "--offline",
+        "--locked",
+        "--lcov",
+        "--output-path",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/coverage-integration-2026-12-13/core/coverage.lcov"
+      ],
+      "log": "export-lcov.log",
+      "exit_code": 0,
+      "elapsed_seconds": 0.327,
+      "started_utc": "2026-12-13T11:18:00Z",
+      "finished_utc": "2026-12-13T11:18:00Z"
+    }
+  ],
+  "environment": {
+    "CARGO_TARGET_DIR": "/home/vare/Documents/ChatGPT/Fiat-Shamir/coverage-integration-2026-12-13/targets/core",
+    "CARGO_LLVM_COV_TARGET_DIR": "/home/vare/Documents/ChatGPT/Fiat-Shamir/coverage-integration-2026-12-13/targets/core",
+    "CARGO_BUILD_JOBS": "2"
+  },
+  "git_head": "35d5c529a01654e1023ffe604d2c093c8a30fc2b",
+  "rustc": "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.95.0\nLLVM version: 22.1.2",
+  "cargo_llvm_cov": "cargo-llvm-cov 0.9.0",
+  "branch_coverage": "not collected",
+  "scope": "defensive inspector tests; demonstration modules excluded",
+  "partitioning": "sequential commands within scope, isolated serial/parallel profiles",
+  "raw_profiles_unchanged_during_exports": true,
+  "raw_profiles_count": 13,
+  "finished_utc": "2026-12-13T11:18:00Z",
+  "source_files_unchanged": true
+}

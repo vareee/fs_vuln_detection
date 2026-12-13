@@ -1,8 +1,11 @@
 # Testing
 
+Обновлено [LLVM-покрытие после 0028–0029 с отрицательными тестами](coverage/2026-12-13-0029-negative/README.md): в serial и parallel под LLVM прошли по **450 тестов**. В набор входят прежние 419 тестов и 31 дополнительный контроль: 24 отрицательных теста обнаружения и 7 проверок тестовой инфраструктуры. Покрытие строк перечисленных файлов интеграции: **7551/8877 (85.06%) / 7553/8877 (85.09%)** (serial / parallel). Учтены встроенные unit-тесты и нативный код этих файлов. JSON/LCOV, профили, бинарники и точный состав тестов сверены; 99 proof и 80 preprocessing commitments совпали с предыдущим срезом. Исходники и правила не менялись. LLVM-покрытие ядра отдельно не пересобиралось; его прежнее значение 97.60% остаётся результатом предыдущего прогона
+
 ## Общий регресс и LLVM-покрытие после 0029
 
 Обновлён [объявленный набор проверок](coverage/2026-12-13-0029/README.md): 274 runtime-теста ядра и по 419 тестов Plonky3 в serial/parallel; те же тесты прошли при сборе LLVM-покрытия. Отдельно прошли три compile-fail doctest и Clippy. Включены новые unit-тесты alpha, времени жизни инспектора и quotient recomposition. 99 proof и 80 preprocessing commitments совпали с 0029 и между четырьмя интеграционными прогонами. JSON/LCOV, профили, mapping objects и бинарники проверены отдельно. Это не весь workspace и не повтор исторических сценариев подделки/нарушений протокола; показатель 7/7 классов не обновлялся. Исходники и правила не менялись; время/память этим прогоном не измерялись.
+
 
 ## PCS opening return and quotient recomposition, patch 0029 (2026-12-13)
 
@@ -111,7 +114,7 @@ member's challenge provenance.
 
 ## Coverage targets
 
-The current measurement is from 2026-12-09, including patch 0022. No runtime source,
+The historical full-target measurement below is from 2026-12-09, including patch 0022. The current declared-scope refresh is linked above. No runtime source,
 tests, inspection rules or protocol calculations are changed by this refresh.
 
 | Scope | Target | Measured | Status |
@@ -136,7 +139,7 @@ is **2625/2682 (97.87%)**. File totals include inline tests; standalone test,
 benchmark and example files are outside the default denominator. `main` is not
 executed and the negative Bulletproof example stops at its first violation.
 
-The [current coverage report](coverage/2026-12-09/README.md) preserves commands,
+The [historical coverage report](coverage/2026-12-09/README.md) preserves commands,
 compressed raw exports, source hashes and independent checks. The complete
 selected challenger/FRI/uni-STARK scope passes **555 tests with 5 ignored per
 build**, separately in serial and four-worker parallel. All nineteen integration

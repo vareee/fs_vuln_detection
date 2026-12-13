@@ -1,6 +1,10 @@
 ## About
 
+Обновлено [LLVM-покрытие после 0028–0029 с отрицательными тестами](coverage/2026-12-13-0029-negative/README.md): в serial и parallel под LLVM прошли по **450 тестов**. В набор входят прежние 419 тестов и 31 дополнительный контроль: 24 отрицательных теста обнаружения и 7 проверок тестовой инфраструктуры. Покрытие строк перечисленных файлов интеграции: **7551/8877 (85.06%) / 7553/8877 (85.09%)** (serial / parallel). Учтены встроенные unit-тесты и нативный код этих файлов. JSON/LCOV, профили, бинарники и точный состав тестов сверены; 99 proof и 80 preprocessing commitments совпали с предыдущим срезом. Исходники и правила не менялись. LLVM-покрытие ядра отдельно не пересобиралось; его прежнее значение 97.60% остаётся результатом предыдущего прогона
+
 The [regression and LLVM refresh after 0029](coverage/2026-12-13-0029/README.md) passes 274 core tests and 419 declared Plonky3 tests in each serial/parallel build, both ordinarily and under coverage. The new alpha/lifetime/quotient unit tests are included. All 99 proofs and 80 preprocessing commitments match the 0029 baseline. Coverage includes verified executable/object/profile mappings; excluded protocol-fault scenarios and historical class-detection results are stated separately. Rust sources and inspection rules are unchanged. Current time/heap measurements remain the next step.
+
+The [updated implementation plan](INTEGRATION_REPAIR.md#план) records the completed validation/coverage refresh through 0029 and prioritizes new time/heap measurements. A full AIR rewrite and preparatory tagging without additional detection are deferred; raw AIR/prover quotient remain documented limits. ProveKit continues as a separate assessment.
 
 The [coverage and scope refresh after 0027](coverage/2026-12-13/README.md) records 274 defensive core tests and 46 selected Plonky3 tests per serial/parallel build. It explicitly covers the new FRI arithmetic and IDFT files and identifies the remaining alpha/zeta history boundary in AIR/quotient arithmetic. Native SIMD refactoring is outside the integration plan.
 
@@ -18,8 +22,8 @@ Main mechanism is being realised on Rust.
 MVP on Python is stored on python_proto dir.
 
 The complete test matrix and saved coverage measurements are documented in
-[`TESTING.md`](TESTING.md), including the refreshed
-[core and serial/parallel Plonky3 report](coverage/2026-12-09/README.md).
+[`TESTING.md`](TESTING.md), including the [current declared-scope report](coverage/2026-12-13-0029/README.md)
+and the [historical full-target report](coverage/2026-12-09/README.md).
 
 The requirements from the first two research reports are mapped to the current
 implementation, passing tests and documented limits in

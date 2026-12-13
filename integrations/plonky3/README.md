@@ -1,8 +1,14 @@
 # Direct integration with Plonky3
 
+Обновлено [LLVM-покрытие после 0028–0029 с отрицательными тестами](../../coverage/2026-12-13-0029-negative/README.md): в serial и parallel под LLVM прошли по **450 тестов**. В набор входят прежние 419 тестов и 31 дополнительный контроль: 24 отрицательных теста обнаружения и 7 проверок тестовой инфраструктуры. Покрытие строк перечисленных файлов интеграции: **7551/8877 (85.06%) / 7553/8877 (85.09%)** (serial / parallel). Учтены встроенные unit-тесты и нативный код этих файлов. JSON/LCOV, профили, бинарники и точный состав тестов сверены; 99 proof и 80 preprocessing commitments совпали с предыдущим срезом. Исходники и правила не менялись. LLVM-покрытие ядра отдельно не пересобиралось; его прежнее значение 97.60% остаётся результатом предыдущего прогона
+
 ## Regression and LLVM coverage after 0029
 
 The [current report](../../coverage/2026-12-13-0029/README.md) records 419 tests per serial/parallel build in ordinary and instrumented runs, including the new alpha/lifetime/quotient unit tests. Deterministic proof and commitment bytes match 0029. Exact scope, excluded scenarios, test-only coverage, mapping objects and source hashes are provided; this is not a full-workspace or refreshed vulnerability-class result. Time/heap measurements remain pending.
+
+## Current plan after the AIR scope review
+
+Validation and LLVM coverage of the declared integration scope through 0029 have been refreshed; the next step is to repeat time/heap measurements. A full AirBuilder rewrite and preparatory tagging without an inspected consumer are deferred: neither is automatically required by the reports, and keeping more handles alone does not detect more Fiat–Shamir errors. AIR and prover quotient remain explicit coverage limits. Further instrumentation needs a concrete interaction with authentic operand origins and a demonstrable additional check. [Updated checklist](../../INTEGRATION_REPAIR.md#план).
 
 ## PCS openings and verifier quotient, patch 0029
 
@@ -355,7 +361,7 @@ Performance runs do not refresh the full-suite counts or LLVM percentages in the
 [2026-12-09 coverage report](../../coverage/2026-12-09/README.md).
 
 Cost attribution, owned-Weak transfer, label-table optimization, cache rejection,
-coverage refresh and the broader serial/parallel measurement matrix are complete.
+historical coverage refresh and the broader serial/parallel measurement matrix describe their recorded revisions. The current selected-scope coverage refresh is linked above.
 Further optimization requires a separate measured before/after experiment with
 unchanged checks and native values. The separately planned ProveKit assessment
 remains open.

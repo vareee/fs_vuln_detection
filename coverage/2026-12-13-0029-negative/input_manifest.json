@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-13",
+  "scope": "LLVM coverage of the union of previous 419 and reviewed 31 tests; 450 in each build",
+  "roots": {
+    "mechanism": "/home/vare/projets/nir",
+    "plonky3": "/home/vare/projets/plonky3-fs-inspection"
+  },
+  "heads": {
+    "mechanism": "35d5c529a01654e1023ffe604d2c093c8a30fc2b",
+    "plonky3": "7607d4717ec00d72958a17b8e48ac6482dc5103c"
+  },
+  "status": {
+    "mechanism": " M INTEGRATION_REPAIR.md\n M README.md\n M REQUIREMENTS_MATRIX.md\n M TESTING.md\n M integrations/plonky3/FRI_ROW_LAGRANGE.md\n M integrations/plonky3/FRI_SCALAR_KERNELS.md\n M integrations/plonky3/README.md\n M integrations/plonky3/series\n?? coverage/2026-12-13-0029/\n?? coverage/2026-12-13/\n?? integrations/plonky3/ALPHA_ORIGIN.md\n?? integrations/plonky3/QUOTIENT_ORIGINS.md\n?? integrations/plonky3/patches/0028-stark-alpha-origin.patch\n?? integrations/plonky3/patches/0029-pcs-quotient-origins.patch\n?? integrations/plonky3/validation/alpha-origin-2026-12-13/\n?? integrations/plonky3/validation/negative-after-0029-2026-12-13/\n?? integrations/plonky3/validation/quotient-origin-2026-12-13/\n?? integrations/provekit/\n",
+    "plonky3": " M challenger/src/fs/inspection.rs\n M circle/src/pcs.rs\n M commit/README.md\n M commit/src/pcs/univariate.rs\n M commit/src/testing.rs\n M commit/src/testing/pcs.rs\n M commit/tests/core_pcs.rs\n M dft/Cargo.toml\n M dft/README.md\n M dft/src/lib.rs\n M examples/examples/pcs_comparison.rs\n M fri/Cargo.toml\n M fri/src/hiding_pcs.rs\n M fri/src/lib.rs\n M fri/src/pcs_transcript.rs\n M fri/src/prover.rs\n M fri/src/transcript.rs\n M fri/src/two_adic_pcs.rs\n M fri/src/verifier.rs\n M stir/benches/stir_pcs.rs\n M stir/src/pcs/open.rs\n M stir/src/pcs/tests.rs\n M stir/src/pcs/verify.rs\n M stir/src/pcs_transcript.rs\n M stir/tests/stir.rs\n M uni-stark/Cargo.toml\n M uni-stark/README.md\n M uni-stark/benches/inspection/check_memory.rs\n M uni-stark/benches/inspection/common.rs\n M uni-stark/benches/inspection/memory.rs\n M uni-stark/scripts/measure_inspection.py\n M uni-stark/src/prover.rs\n M uni-stark/src/transcript.rs\n M uni-stark/src/verifier.rs\n M uni-stark/tests/fib_air.rs\n M uni-stark/tests/preprocessed_no_next_row.rs\n?? dft/src/fallible.rs\n?? fri/src/arithmetic.rs\n?? fri/tests/disabled_inspection.rs\n?? fri/tests/mixed_height_inspection.rs\n?? fri/tests/pcs_arithmetic.rs\n?? fri/tests/pcs_metadata.rs\n?? uni-stark/DISABLED.md\n?? uni-stark/FRI_INSPECTOR_ACCESS.md\n?? uni-stark/FULL.md\n?? uni-stark/JOURNAL.md\n?? uni-stark/JOURNAL_LABELS.md\n?? uni-stark/JOURNAL_SPEED.md\n?? uni-stark/OPTIMIZATION.md\n?? uni-stark/OWNED_ARITHMETIC.md\n?? uni-stark/PCS_INSPECTOR_ACCESS.md\n?? uni-stark/PCS_PERFORMANCE.md\n?? uni-stark/PCS_PROFILING.md\n?? uni-stark/PROFILING.md\n?? uni-stark/SCALING.md\n?? uni-stark/benches/inspection/check_profile.rs\n?? uni-stark/benches/inspection/cpu_sampler.c\n?? uni-stark/benches/inspection/cpu_sampler_selfcheck.c\n?? uni-stark/benches/inspection/profile.rs\n?? uni-stark/benches/inspection_cpu.rs\n?? uni-stark/benches/inspection_fold.rs\n?? uni-stark/benches/inspection_profile.rs\n?? uni-stark/measurements/fs-constants-2026-11-29/\n?? uni-stark/measurements/fs-disabled-2026-12-01/\n?? uni-stark/measurements/fs-full-2026-12-01/\n?? uni-stark/measurements/fs-journal-2026-11-29/\n?? uni-stark/measurements/fs-journal-speed-2026-11-29/\n?? uni-stark/measurements/fs-label-table-2026-12-06/\n?? uni-stark/measurements/fs-overhead-2026-11-29/\n?? uni-stark/measurements/fs-owned-link-2026-12-06/\n?? uni-stark/measurements/fs-pcs-profile-2026-12-06/\n?? uni-stark/measurements/fs-scaling-2026-12-01/\n?? uni-stark/scripts/analyze_inspection_cpu.py\n?? uni-stark/scripts/check_inspection_parallel.py\n?? uni-stark/scripts/collect_inspection_cpu.py\n?? uni-stark/scripts/compare_inspection.py\n?? uni-stark/scripts/profile_inspection.py\n?? uni-stark/scripts/summarize_inspection_cpu.py\n?? uni-stark/scripts/summarize_profile.py\n?? uni-stark/scripts/test_measure_inspection.py\n?? uni-stark/src/quotient_tests.rs\n?? uni-stark/tests/preprocessed_next_row.rs\n?? uni-stark/tests/support/\n"
+  },
+  "patch_sha256": {
+    "0001-transcript-inspection.patch": "9e0b052b077119a1c4aad475fa50fb4ddf25af9ad4b40c7518a6cb94ce6e4899",
+    "0002-preprocessing-tests.patch": "a7084513c112f1194b6f4f7606eee5a828f36d8bd38123d120b397b5daf1545d",
+    "0003-field-tests.patch": "d9ff5f219c948792c137eb673be7491ae1ad53dffa0de99ec70fcd4ee2462380",
+    "0004-benchmarks.patch": "7a4abc605bf90754b87374dd4bd622ee465165ffdd867a2328f5bd1a5d1f5415",
+    "0005-profiling.patch": "f9eedd4809ca9f7a829aeeacb86faf91fa220d0bca6d9817e38bde5db92b5d98",
+    "0006-arithmetic-constants.patch": "d399a2db537cbbae5c52c0720fd15957ee32b121df66acdaa0453bacdeb64361",
+    "0007-disabled-overhead.patch": "3492dbc774f61db7e0bff3f23898004b53fd6191479a2ad98106396c3445b137",
+    "0008-scaling-measurements.patch": "d0dfd14e6dc8ea954b3d39fa6305e7ea509d1b1edb0ef1bfa422d4c076ede9e1",
+    "0009-mixed-height-inspection-test.patch": "6e020bbf55961af842faafb1846518d17e5a0d788c0207541e5a14a3eadb4412",
+    "0010-mixed-height-fault-test.patch": "73d7b2acf3c60b382a1cf5698304fbe842812bd83e5d2225200a2e69439bc066",
+    "0011-pcs-provenance.patch": "92fd3bbf18fd137f89cc0f0f6f7983ce189076152fb9933b5cd1906cf1111758",
+    "0012-pcs-arithmetic-fault-test.patch": "a44e0df10bc783b263f1a9f60a99bffaffb2f6fa4192bfaa06ad812055bf8155",
+    "0013-preprocessed-next-row-tests.patch": "74a613e4cda071ba227c42f7941ccfd0e715feb4612a3aec9270c8e55ee962a5",
+    "0014-parallel-validation.patch": "9b377c9660093b9be82e1bb2b2ce754e5449e3f500d1ef10e420e032b0c98c20",
+    "0015-parallel-transcript-tests.patch": "eeb3c4719d6b07902d63e8a0577f641352c930cd1a30b19e3a520ac062cac22a",
+    "0016-mixed-height-integration-test.patch": "07738180f4228d5e3527f94dcfb166ef6e3c68f0b716428ce4f02d37789164e4",
+    "0017-pcs-metadata-tests.patch": "ed1f37f19137bcc27554f9d432b326d2115f4a3f6917b03bf0021d9143c930aa",
+    "0018-pcs-profiling.patch": "c21852aedde98a168aeb79c2982afb540c2e2ef9a378290207a78c2b2c5ca61c",
+    "0019-parallel-measurements.patch": "53895cf699389071a6fcdc773c9a324b9c7d9477a451c77d8b99cced8c76b72b",
+    "0020-pcs-inspector-access.patch": "0d32d49931628e992ccfb3ac3aec67fa8d14ada560b7a7c2a2c20e9520aee99d",
+    "0021-fri-inspector-access.patch": "d5361847113021b653c683dcf2cd49eb5adc587a4fcd530d2cdc1ca12fd27be1",
+    "0022-subtranscript-context-test.patch": "937e6fafc2458d7838a519bf2ef6e2157de63750a4166680d1454b3cd6152a2d",
+    "0023-value-integration.patch": "d9cc272675db6703a629226d422efc11d28a51aaa4e3c373818b888114634b19",
+    "0024-pcs-value-arithmetic.patch": "35033572d7b36c6394782e130a240acd78530b8a60db82772f95d6e7fde688ca",
+    "0025-pcs-interpolation.patch": "69f914c67529c4919b0926f72be19993e3e663ad1d739c89a32b7b2fb80c69cd",
+    "0026-fri-scalar-kernels.patch": "54c19f70f24109157622a8ed3f2ec65e255d2827cf662fc14a40df5d53c07039",
+    "0027-fri-row-lagrange.patch": "615eae5455ca94c834aee1db837a148624a7e35de4d1fa964a49564b59da7489",
+    "0028-stark-alpha-origin.patch": "f54de1e1a39c2e9e5781811ce480ace7dcae7410542ff346d2aeb70d4f357a1c",
+    "0029-pcs-quotient-origins.patch": "64c0af09ee2aed98ac9dbdcf008886a71669a15ea73bd8abe3c2a560945e6f3b"
+  },
+  "source_snapshots": {
+    "mechanism": "44916caa4fe82cc8a5b1d77bdd4afb4028b0906d7d7546a63b7ec78a7d45a28d",
+    "plonky3": "cd767fed6281425df5e049311af3ae3af0ac61a98f819ff8c9055bd1ee47e01a"
+  },
+  "selection_sha256": "f57f3ad21c04d5c9fa99ad771c23fe0b7810802fc17b5366263dce91bd6b6f54",
+  "baseline_regression": "/home/vare/Documents/ChatGPT/Fiat-Shamir/regression-coverage-0029-2026-12-13",
+  "baseline_negative": "/home/vare/Documents/ChatGPT/Fiat-Shamir/negative-regression-0029-2026-12-13",
+  "selection_sha256_at_launch": "9e10662b8d94e5eeaabc4f5d71f2148b4d4df6b466c00099b9463884fd3ef647",
+  "metadata_corrections": [
+    {
+      "field": "exclusion_note",
+      "before": "previous protocol-fault results remain historical; this run does not renew the seven-class detection rate",
+      "after": "the 31 reviewed inspector and fault-infrastructure controls are included; other excluded native scenarios remain historical; this run does not renew the seven-class detection rate",
+      "test_commands_unchanged": true
+    }
+  ],
+  "timezone": "Europe/Moscow"
+}

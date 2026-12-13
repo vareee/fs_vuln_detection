@@ -1,0 +1,9 @@
+    Finished `test` profile [unoptimized] target(s) in 0.16s
+     Running unittests src/lib.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/regression-coverage-0029-2026-12-13/targets/regression/plonky3-serial/debug/deps/p3_fri-976dadcb263ed031)
+
+running 2 tests
+test two_adic_pcs::tests::inspected_folding_rejects_mixed_rounds ... ok
+test verifier::tests::test_inspection_pcs_inputs ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 130 filtered out; finished in 0.02s
+

@@ -1,0 +1,126 @@
+info: cargo-llvm-cov currently setting cfg(coverage); you can opt-out it by passing --no-cfg-coverage
+   Compiling p3-uni-stark v0.8.0 (/home/vare/projets/plonky3-fs-inspection/uni-stark)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 35.42s
+     Running tests/no_next_row.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/coverage-negative-0029-2026-12-13/targets/coverage/plonky3-parallel/debug/deps/no_next_row-12aa18d8b40363d0)
+
+running 2 tests
+test test_no_next_row_air ... ok
+test test_no_next_row_rejects_present_trace_next ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+
+     Running tests/periodic_air.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/coverage-negative-0029-2026-12-13/targets/coverage/plonky3-parallel/debug/deps/periodic_air-e74499b1b5a9b050)
+
+running 5 tests
+test periodic_air_circle_prove_verify ... ok
+test periodic_air_two_adic_prove_verify ... ok
+test periodic_air_two_adic_tiny_quotient_prove_verify ... ok
+test periodic_air_two_adic_wide_period_range_prove_verify ... ok
+test periodic_air_two_adic_zk_prove_verify ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.26s
+
+     Running tests/periodic_column_shape.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/coverage-negative-0029-2026-12-13/targets/coverage/plonky3-parallel/debug/deps/periodic_column_shape-595365d3cbf62f1b)
+
+running 4 tests
+test empty_periodic_column_is_rejected ... ok
+test every_period_dividing_the_trace_length_verifies ... ok
+test non_power_of_two_periodic_column_is_rejected ... ok
+test oversized_periodic_column_is_rejected ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.56s
+
+     Running tests/periodic_shape_agreement.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/coverage-negative-0029-2026-12-13/targets/coverage/plonky3-parallel/debug/deps/periodic_shape_agreement-efb7e58c16e24969)
+
+running 1 test
+test the_debug_screen_and_the_commitment_rule_agree ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/rc_sub_builder.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/coverage-negative-0029-2026-12-13/targets/coverage/plonky3-parallel/debug/deps/rc_sub_builder-5bc88b73e91a53bc)
+
+running 1 test
+test range_checked_sub_builder ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/security_params.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/coverage-negative-0029-2026-12-13/targets/coverage/plonky3-parallel/debug/deps/security_params-64f990884b6647e4)
+
+running 4 tests
+test circle_transition_cubic_security_counts_all_committed_quotient_chunks ... ok
+test opening_count_matches_circle_batching_degree ... ok
+test opening_count_matches_hiding_proof ... ok
+test opening_count_matches_proof_with_overestimated_degree_hint ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.35s
+
+warning: 3 functions have mismatched data
+Filename                                       Regions    Missed Regions     Cover   Functions  Missed Functions  Executed       Lines      Missed Lines     Cover    Branches   Missed Branches     Cover
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+challenger/src/duplex_challenger.rs                816                72    91.18%          49                 3    93.88%         467                52    88.87%           0                 0         -
+challenger/src/fs/bound.rs                          26                 0   100.00%           5                 0   100.00%          19                 0   100.00%           0                 0         -
+challenger/src/fs/codecs/bytes_to_field.rs          82                 0   100.00%          10                 0   100.00%          49                 0   100.00%           0                 0         -
+challenger/src/fs/codecs/decode_field.rs           148                 2    98.65%          14                 0   100.00%          85                 1    98.82%           0                 0         -
+challenger/src/fs/codecs/extension.rs              127                 1    99.21%          12                 0   100.00%          75                 0   100.00%           0                 0         -
+challenger/src/fs/codecs/field_to_field.rs          83                 0   100.00%          10                 0   100.00%          48                 0   100.00%           0                 0         -
+challenger/src/fs/codecs/length_prefix.rs          127                 3    97.64%          11                 0   100.00%          80                 2    97.50%           0                 0         -
+challenger/src/fs/domain_separator.rs              361                 0   100.00%          21                 0   100.00%         155                 0   100.00%           0                 0         -
+challenger/src/fs/inspection.rs                   1245                43    96.55%         119                 4    96.64%         619                13    97.90%           0                 0         -
+challenger/src/fs/mod.rs                             3                 0   100.00%           1                 0   100.00%           3                 0   100.00%           0                 0         -
+challenger/src/fs/pattern/mod.rs                    28                 0   100.00%           4                 0   100.00%          12                 0   100.00%           0                 0         -
+challenger/src/fs/pattern/player.rs                225                10    95.56%          24                 3    87.50%         134                 9    93.28%           0                 0         -
+challenger/src/fs/pattern/sequence.rs              389                17    95.63%          23                 0   100.00%         241                 6    97.51%           0                 0         -
+challenger/src/fs/pattern/state.rs                 193                 5    97.41%          18                 1    94.44%         115                 4    96.52%           0                 0         -
+challenger/src/fs/pattern/step.rs                  461                52    88.72%          38                 6    84.21%         323                33    89.78%           0                 0         -
+challenger/src/fs/state/mod.rs                       2                 0   100.00%           1                 0   100.00%           2                 0   100.00%           0                 0         -
+challenger/src/fs/state/prover.rs                 2072                58    97.20%         102                 5    95.10%        1128                43    96.19%           0                 0         -
+challenger/src/fs/state/symmetric.rs               275                 0   100.00%          21                 0   100.00%         199                 0   100.00%           0                 0         -
+challenger/src/fs/state/verifier.rs               1037                84    91.90%          66                 4    93.94%         729                65    91.08%           0                 0         -
+challenger/src/fs/transcript_field.rs               52                 2    96.15%           5                 0   100.00%          31                 1    96.77%           0                 0         -
+challenger/src/fs/unit.rs                           82                 0   100.00%           8                 0   100.00%          39                 0   100.00%           0                 0         -
+challenger/src/grinding_challenger.rs              229                50    78.17%          23                 5    78.26%         156                30    80.77%           0                 0         -
+challenger/src/hash_challenger.rs                  949                32    96.63%          60                 4    93.33%         477                19    96.02%           0                 0         -
+challenger/src/lib.rs                               86                20    76.74%          19                 4    78.95%          66                14    78.79%           0                 0         -
+challenger/src/multi_field_challenger.rs           796                31    96.11%          49                 5    89.80%         436                28    93.58%           0                 0         -
+challenger/src/serializing_challenger.rs           579               117    79.79%          70                18    74.29%         359                82    77.16%           0                 0         -
+challenger/src/testing.rs                          177                 4    97.74%          19                 0   100.00%         101                 2    98.02%           0                 0         -
+commit/src/adapters/extension_mmcs.rs              110                41    62.73%          13                 3    76.92%         101                38    62.38%           0                 0         -
+commit/src/domain.rs                               410                20    95.12%          32                 3    90.62%         209                13    93.78%           0                 0         -
+commit/src/encoder.rs                               86                 0   100.00%           8                 0   100.00%          51                 0   100.00%           0                 0         -
+commit/src/mmcs.rs                                  92                70    23.91%          17                13    23.53%          93                77    17.20%           0                 0         -
+commit/src/pcs/univariate.rs                       240                93    61.25%          33                11    66.67%         220                74    66.36%           0                 0         -
+commit/src/periodic.rs                             278                19    93.17%          27                 4    85.19%         166                25    84.94%           0                 0         -
+commit/src/testing.rs                              182                 5    97.25%          17                 2    88.24%         136                11    91.91%           0                 0         -
+commit/src/testing/pcs.rs                          264               264     0.00%          12                12     0.00%         163               163     0.00%           0                 0         -
+dft/src/butterflies.rs                             606               173    71.45%          16                 8    50.00%         261                70    73.18%           0                 0         -
+dft/src/fallible.rs                                162                 3    98.15%          14                 0   100.00%          61                 0   100.00%           0                 0         -
+dft/src/naive.rs                                    97                 0   100.00%           4                 0   100.00%          42                 0   100.00%           0                 0         -
+dft/src/radix_2_bowers.rs                          204               204     0.00%          15                15     0.00%         113               113     0.00%           0                 0         -
+dft/src/radix_2_dit.rs                             110                 0   100.00%           7                 0   100.00%          66                 0   100.00%           0                 0         -
+dft/src/radix_2_dit_parallel.rs                   1028                78    92.41%          48                 3    93.75%         624                48    92.31%           0                 0         -
+dft/src/radix_2_small_batch.rs                     969               652    32.71%          61                40    34.43%         623               441    29.21%           0                 0         -
+dft/src/traits.rs                                  291               232    20.27%          26                19    26.92%         214               179    16.36%           0                 0         -
+dft/src/twiddle_cache.rs                           142                 4    97.18%          14                 1    92.86%          77                 2    97.40%           0                 0         -
+dft/src/util.rs                                    157                 0   100.00%           9                 0   100.00%          90                 0   100.00%           0                 0         -
+fri/src/arithmetic.rs                             1348                47    96.51%         100                 3    97.00%         461                 7    98.48%           0                 0         -
+fri/src/config.rs                                  213                12    94.37%          26                 4    84.62%         272                30    88.97%           0                 0         -
+fri/src/hiding_pcs.rs                             1770              1280    27.68%          94                60    36.17%        1175               807    31.32%           0                 0         -
+fri/src/pcs_transcript.rs                          826                54    93.46%          66                 4    93.94%         546                28    94.87%           0                 0         -
+fri/src/periodic.rs                                260                24    90.77%          14                 2    85.71%         150                16    89.33%           0                 0         -
+fri/src/prover.rs                                  796               220    72.36%          49                10    79.59%         510               101    80.20%           0                 0         -
+fri/src/transcript.rs                             1027                45    95.62%          71                 4    94.37%         658                24    96.35%           0                 0         -
+fri/src/two_adic_pcs.rs                           3439               209    93.92%         189                 9    95.24%        1662                78    95.31%           0                 0         -
+fri/src/verifier.rs                               3144              1198    61.90%         138                38    72.46%        2021               814    59.72%           0                 0         -
+uni-stark/src/config.rs                             51                16    68.63%          14                 5    64.29%          61                16    73.77%           0                 0         -
+uni-stark/src/error.rs                               7                 7     0.00%           1                 1     0.00%           6                 6     0.00%           0                 0         -
+uni-stark/src/folder.rs                            161                87    45.96%          33                15    54.55%         135                72    46.67%           0                 0         -
+uni-stark/src/preprocessed.rs                       50                 5    90.00%           3                 1    66.67%          45                 5    88.89%           0                 0         -
+uni-stark/src/proof.rs                             229                16    93.01%          18                 3    83.33%         159                 9    94.34%           0                 0         -
+uni-stark/src/prover.rs                            724                73    89.92%          49                 8    83.67%         455                39    91.43%           0                 0         -
+uni-stark/src/security.rs                          706                 5    99.29%          57                 0   100.00%         578                 6    98.96%           0                 0         -
+uni-stark/src/sub_builder.rs                        45                25    44.44%          11                 7    36.36%          41                21    48.78%           0                 0         -
+uni-stark/src/symbolic.rs                          219                 9    95.89%          22                 1    95.45%         173                 2    98.84%           0                 0         -
+uni-stark/src/transcript.rs                       1503                16    98.94%          89                 1    98.88%        1007                 8    99.21%           0                 0         -
+uni-stark/src/verifier.rs                          878               144    83.60%          42                 6    85.71%         596               122    79.53%           0                 0         -
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+TOTAL                                            33474              5953    82.22%        2261               378    83.28%       20169              3869    80.82%           0                 0         -

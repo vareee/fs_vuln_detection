@@ -1,0 +1,13 @@
+    Finished `test` profile [unoptimized] target(s) in 0.16s
+     Running tests/preprocessed_no_next_row.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/regression-coverage-0029-2026-12-13/targets/regression/plonky3-serial/debug/deps/preprocessed_no_next_row-8680ec71f0757072)
+
+running 6 tests
+test fs_inspection_tests::goldilocks::inspection_detects_omitted_preprocessing_in_prover ... ok
+test fs_inspection_tests::goldilocks::inspection_detects_omitted_preprocessing_in_verifier ... ok
+test fs_inspection_tests::inspection_detects_omitted_preprocessing_in_prover ... ok
+test fs_inspection_tests::inspection_detects_omitted_preprocessing_in_verifier ... ok
+test fs_inspection_tests::koala_bear::inspection_detects_omitted_preprocessing_in_prover ... ok
+test fs_inspection_tests::koala_bear::inspection_detects_omitted_preprocessing_in_verifier ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.71s
+

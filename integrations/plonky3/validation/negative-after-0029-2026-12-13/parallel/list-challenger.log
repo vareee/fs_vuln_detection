@@ -1,0 +1,53 @@
+   Compiling libc v0.2.191
+   Compiling either v1.19.0
+   Compiling rayon v1.12.0
+   Compiling getrandom v0.4.3
+   Compiling serde_core v1.0.229
+   Compiling p3-maybe-rayon v0.8.0 (/home/vare/projets/plonky3-fs-inspection/maybe-rayon)
+   Compiling rand v0.10.3
+   Compiling tracing v0.1.44
+   Compiling itertools v0.15.0
+   Compiling serde v1.0.229
+   Compiling p3-util v0.8.0 (/home/vare/projets/plonky3-fs-inspection/util)
+   Compiling getrandom v0.2.17
+   Compiling p3-field v0.8.0 (/home/vare/projets/plonky3-fs-inspection/field)
+   Compiling rand_core v0.6.4
+   Compiling zerocopy v0.8.63
+   Compiling p3-symmetric v0.8.0 (/home/vare/projets/plonky3-fs-inspection/symmetric)
+   Compiling p3-matrix v0.8.0 (/home/vare/projets/plonky3-fs-inspection/matrix)
+   Compiling p3-dft v0.8.0 (/home/vare/projets/plonky3-fs-inspection/dft)
+   Compiling p3-mds v0.8.0 (/home/vare/projets/plonky3-fs-inspection/mds)
+   Compiling p3-poseidon2 v0.8.0 (/home/vare/projets/plonky3-fs-inspection/poseidon2)
+   Compiling ff v0.13.1
+   Compiling group v0.13.0
+   Compiling p3-poseidon1 v0.8.0 (/home/vare/projets/plonky3-fs-inspection/poseidon1)
+   Compiling crypto-bigint v0.5.5
+   Compiling ppv-lite86 v0.2.21
+   Compiling rand_chacha v0.3.1
+   Compiling signature v2.2.0
+   Compiling rand v0.8.8
+   Compiling elliptic-curve v0.13.8
+   Compiling ecdsa v0.16.9
+   Compiling p3-monty-31 v0.8.0 (/home/vare/projets/plonky3-fs-inspection/monty-31)
+   Compiling k256 v0.13.4
+   Compiling num-bigint v0.4.8
+   Compiling uuid v1.29.0
+   Compiling proptest v1.12.0
+   Compiling fs_vuln_detection v0.1.0 (/home/vare/projets/nir)
+   Compiling p3-sha256 v0.8.0 (/home/vare/projets/plonky3-fs-inspection/sha256)
+   Compiling p3-keccak v0.8.0 (/home/vare/projets/plonky3-fs-inspection/keccak)
+   Compiling p3-baby-bear v0.8.0 (/home/vare/projets/plonky3-fs-inspection/baby-bear)
+   Compiling p3-koala-bear v0.8.0 (/home/vare/projets/plonky3-fs-inspection/koala-bear)
+   Compiling p3-blake3 v0.8.0 (/home/vare/projets/plonky3-fs-inspection/blake3)
+   Compiling p3-goldilocks v0.8.0 (/home/vare/projets/plonky3-fs-inspection/goldilocks)
+   Compiling p3-bn254 v0.8.0 (/home/vare/projets/plonky3-fs-inspection/bn254)
+   Compiling p3-challenger v0.8.0 (/home/vare/projets/plonky3-fs-inspection/challenger)
+    Finished `test` profile [unoptimized] target(s) in 24.67s
+     Running unittests src/lib.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/regression-coverage-0029-2026-12-13/targets/regression/plonky3-parallel/debug/deps/p3_challenger-e438cb641f824e8b)
+fs::inspection::tests::fault_injection_skips_the_whole_observation_once: test
+fs::inspection::tests::fault_scope_is_thread_local_and_restored_after_unwind: test
+fs::inspection::tests::subtranscript_restart_is_scoped: test
+fs::inspection::tests::subtranscript_restart_retains_required_inputs: test
+fs::inspection::tests::unabsorbed_commitment_fault_is_scoped: test
+
+5 tests, 0 benchmarks

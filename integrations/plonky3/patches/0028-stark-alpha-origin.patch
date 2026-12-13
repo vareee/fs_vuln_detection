@@ -1,0 +1,216 @@
+diff --git a/uni-stark/src/transcript.rs b/uni-stark/src/transcript.rs
+--- a/uni-stark/src/transcript.rs
++++ b/uni-stark/src/transcript.rs
+@@ -132,7 +132,7 @@
+     preprocessed_commitment: Option<Com>,
+     public_values: &[F],
+     has_preprocessing: bool
+-) -> Result<EF, TranscriptError>
++) -> Result<TaggedValue<EF>, TranscriptError>
+ where
+     S: ConstraintPublicValues<F>,
+     S::Challenger: CanObserve<F> + CanSample<F> + CanObserve<Com>,
+@@ -156,7 +156,7 @@
+     inspection.observe_message("stark/public_values", public_values, |values| {
+         state.observe_constraint_public_values(values);
+     })?;
+-    inspection.sample("stark/alpha", || {
++    inspection.sample_tagged("stark/alpha", || {
+         state.challenge_extension::<F, EF, FieldToFieldCodec<F>>(ALPHA).into_inner()
+     })
+ }
+@@ -456,6 +456,8 @@
+     #[cfg(feature = "fs-inspection")]
+     inspection: Option<InspectionContext>,
+     #[cfg(feature = "fs-inspection")]
++    tagged_alpha: Option<TaggedValue<EF>>,
++    #[cfg(feature = "fs-inspection")]
+     tagged_zeta: Option<TaggedValue<EF>>,
+     /// Marker for the extension field the challenges live in.
+     _ef: PhantomData<EF>,
+@@ -475,6 +477,8 @@
+             shape,
+             #[cfg(feature = "fs-inspection")]
+             inspection: None,
++            #[cfg(feature = "fs-inspection")]
++            tagged_alpha: None,
+             #[cfg(feature = "fs-inspection")]
+             tagged_zeta: None,
+             _ef: PhantomData,
+@@ -547,7 +551,11 @@
+             preprocessed_commitment,
+             public_values,
+             self.shape.preprocessed_width > 0
+-        );
++        ).map(|tagged| {
++            let alpha = *tagged.value();
++            self.tagged_alpha = Some(tagged);
++            alpha
++        });
+         if result.is_err() {
+             self.state.abort();
+         }
+@@ -630,6 +638,14 @@
+         result
+     }
+ 
++    /// borrow the original constraint challenge while its inspection context is alive
++    /// native sampling leaves no tagged value; disabled sampling keeps no provenance history
++    /// this handle does not imply that the AIR's arithmetic is already instrumented
++    #[cfg(feature = "fs-inspection")]
++    pub const fn tagged_alpha(&self) -> Option<&TaggedValue<EF>> {
++        self.tagged_alpha.as_ref()
++    }
++
+     /// borrow the actual sampled opening point without sampling or registering it again
+     #[cfg(feature = "fs-inspection")]
+     pub(crate) const fn tagged_zeta(&self) -> Option<&TaggedValue<EF>> {
+@@ -693,6 +709,8 @@
+     shape: StarkShape,
+     #[cfg(feature = "fs-inspection")]
+     inspection: Option<InspectionContext>,
++    #[cfg(feature = "fs-inspection")]
++    tagged_alpha: Option<TaggedValue<EF>>,
+     #[cfg(feature = "fs-inspection")]
+     tagged_zeta: Option<TaggedValue<EF>>,
+     /// Marker for the extension field the challenges live in.
+@@ -713,6 +731,8 @@
+             shape,
+             #[cfg(feature = "fs-inspection")]
+             inspection: None,
++            #[cfg(feature = "fs-inspection")]
++            tagged_alpha: None,
+             #[cfg(feature = "fs-inspection")]
+             tagged_zeta: None,
+             _ef: PhantomData,
+@@ -843,7 +863,11 @@
+             preprocessed_commitment,
+             public_values,
+             self.shape.preprocessed_width > 0
+-        );
++        ).map(|tagged| {
++            let alpha = *tagged.value();
++            self.tagged_alpha = Some(tagged);
++            alpha
++        });
+         if result.is_err() {
+             self.state.abort();
+         }
+@@ -945,6 +969,14 @@
+         result
+     }
+ 
++    /// borrow the original constraint challenge while its inspection context is alive
++    /// native sampling leaves no tagged value; disabled sampling keeps no provenance history
++    /// this handle does not imply that the AIR's arithmetic is already instrumented
++    #[cfg(feature = "fs-inspection")]
++    pub const fn tagged_alpha(&self) -> Option<&TaggedValue<EF>> {
++        self.tagged_alpha.as_ref()
++    }
++
+     /// borrow the actual sampled opening point without sampling or registering it again
+     #[cfg(feature = "fs-inspection")]
+     pub(crate) const fn tagged_zeta(&self) -> Option<&TaggedValue<EF>> {
+@@ -1313,6 +1345,42 @@
+         assert_eq!(prover_next, verifier_next);
+     }
+ 
++    // exercise the retained handles without adding messages or modifying protocol arithmetic
++    #[cfg(feature = "fs-inspection")]
++    fn check_alpha_origin(
++        alpha: &TaggedValue<EF>,
++        zeta: &TaggedValue<EF>,
++        inspection: &InspectionContext
++    ) {
++        let initial = inspection.bind_committed_value("stark/trace_commitment", EF::ONE).unwrap();
++        let later = inspection.bind_committed_value("stark/quotient_commitment", EF::TWO).unwrap();
++        let early = (alpha * &initial).unwrap();
++        assert_eq!(early.value(), alpha.value());
++        let late = (zeta * initial).unwrap();
++        assert_eq!((late + &later).unwrap().into_value(), *zeta.value() + EF::TWO);
++        let old_challenge = early + later;
++        if inspection.mode().unwrap() == InspectionMode::Full {
++            assert!(matches!(old_challenge,
++                Err(TranscriptError::SuspiciousCrossRoundInteraction(_, _))
++            ));
++            assert!(inspection.inspector().unwrap().warnings().unwrap().is_empty());
++        } else {
++            assert_eq!(old_challenge.unwrap().into_value(), *alpha.value() + EF::TWO);
++        }
++    }
++
++    #[cfg(feature = "fs-inspection")]
++    fn check_finished_alpha(alpha: Option<&TaggedValue<EF>>, mode: Option<InspectionMode>) {
++        if let Some(alpha) = alpha {
++            let square = alpha * alpha;
++            if mode == Some(InspectionMode::Full) {
++                assert!(matches!(square, Err(TranscriptError::InspectionUnavailable)));
++            } else {
++                assert_eq!(square.unwrap().into_value(), *alpha.value() * *alpha.value());
++            }
++        }
++    }
++
+     #[cfg(feature = "fs-inspection")]
+     #[test]
+     fn inspection_preserves_native_challenges() {
+@@ -1336,6 +1404,8 @@
+                     ).unwrap(),
+                     None => prover.constraint_phase([F::ONE; 8], preprocessed, &public_values),
+                 };
++                assert_eq!(prover.tagged_alpha().map(|value| *value.value()), mode.map(|_| alpha));
++                let prover_alpha_handle = prover.tagged_alpha().cloned();
+                 let (zeta, witness) = match mode {
+                     Some(_) => prover.ood_phase_with_inspection(
+                         [F::from_u8(3); 8], Some([F::from_u8(4); 8])
+@@ -1346,7 +1416,12 @@
+                 assert_eq!(prover.tagged_zeta().map(|value| *value.value()), mode.map(|_| zeta));
+                 // this driver test checks subsequent native state without exercising FRI
+                 prover.delegate(|_| ());
++                if let Some(alpha) = &prover_alpha_handle {
++                    check_alpha_origin(alpha, prover.tagged_zeta().unwrap(), prover.inspection.as_ref().unwrap());
++                    assert_eq!(prover.tagged_alpha().unwrap().value(), alpha.value());
++                }
+                 prover.finish();
++                check_finished_alpha(prover_alpha_handle.as_ref(), mode);
+                 let prover_next: F = prover_challenger.sample();
+ 
+                 let mut verifier_challenger = fresh_challenger();
+@@ -1362,6 +1437,8 @@
+                         [F::ONE; 8], preprocessed, &public_values
+                     ).unwrap(),
+                 };
++                assert_eq!(verifier.tagged_alpha().map(|value| *value.value()), mode.map(|_| verifier_alpha));
++                let verifier_alpha_handle = verifier.tagged_alpha().cloned();
+                 let verifier_zeta = match mode {
+                     Some(_) => verifier.ood_phase_with_inspection(
+                         [F::from_u8(3); 8], Some([F::from_u8(4); 8]), witness.unwrap_or(F::ZERO)
+@@ -1372,7 +1449,12 @@
+                 };
+                 assert_eq!(verifier.tagged_zeta().map(|value| *value.value()), mode.map(|_| verifier_zeta));
+                 verifier.delegate(|_| ());
++                if let Some(alpha) = &verifier_alpha_handle {
++                    check_alpha_origin(alpha, verifier.tagged_zeta().unwrap(), verifier.inspection.as_ref().unwrap());
++                    assert_eq!(verifier.tagged_alpha().unwrap().value(), alpha.value());
++                }
+                 verifier.finish();
++                check_finished_alpha(verifier_alpha_handle.as_ref(), mode);
+                 let verifier_next: F = verifier_challenger.sample();
+ 
+                 assert_eq!(alpha, verifier_alpha);
+@@ -1450,6 +1532,7 @@
+                     StarkTranscriptFailure::MissingPreprocessedCommitment { width: 3 }
+                 )
+             ));
++            assert!(transcript.tagged_alpha().is_none());
+             // dropping the failed transcript must not report an unfinished native pattern
+         }
+     }
+@@ -1477,6 +1560,7 @@
+                     StarkTranscriptFailure::UnexpectedPreprocessedCommitment
+                 )
+             ));
++            assert!(transcript.tagged_alpha().is_none());
+             // dropping the failed transcript must not report an unfinished native pattern
+         }
+     }

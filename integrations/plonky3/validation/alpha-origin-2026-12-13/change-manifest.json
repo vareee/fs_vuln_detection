@@ -1,0 +1,9 @@
+{
+  "changed_product_files": [
+    "uni-stark/src/transcript.rs"
+  ],
+  "patch": "0028-stark-alpha-origin.patch",
+  "patch_sha256": "f54de1e1a39c2e9e5781811ce480ace7dcae7410542ff346d2aeb70d4f357a1c",
+  "core_source_unchanged": true,
+  "provekit_unchanged": true
+}

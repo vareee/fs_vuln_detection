@@ -1,5 +1,9 @@
 # Direct integration with Plonky3
 
+## Alpha origin retention, patch 0028
+
+Both uni-STARK transcript drivers now retain the original `TaggedValue` returned for `stark/alpha`. The existing raw-return API is unchanged; `tagged_alpha()` borrows the original handle for further arithmetic. [Boundary tests, full cycles and remaining AIR/quotient work](ALPHA_ORIGIN.md). This prerequisite does not yet instrument production AIR/quotient expressions.
+
 ## Coverage and boundary refresh after 0027
 
 The [current selected-scope report](../../coverage/2026-12-13/README.md) refreshes defensive core checks, positive full cycles and LLVM coverage with explicit common FRI/IDFT files. Known alpha/zeta history still stops at AIR/quotient arithmetic; raw-entry boundaries are distinguished from lost known origins. Native SIMD refactoring is outside the integration scope. No Rust source or protocol rules changed in this refresh.
@@ -45,7 +49,7 @@ measurement harness and recorded results.
 
 ## Package contents
 
-- `patches/`: twenty-seven ordered source patches
+- `patches/`: twenty-eight ordered source patches
 - `prepare.py`: applies the series to an existing clean checkout at the pinned revision
 - `Cargo.lock.snapshot`: the saved workspace lockfile used with the integration
 - [PERFORMANCE.md](PERFORMANCE.md): measurement scope, method, results and reproduction commands
@@ -105,6 +109,7 @@ The patches are separated by functionality:
 25. scalar tracked PCS interpolation and weights, with blowup/repeated-point cycles and previous-proof comparisons
 26. shared scalar FRI binary fold, explicit tracked squaring and full arity/mixed-height roll-in validation
 27. shared FRI row Lagrange formula with preserved inversion primitives, independent polynomial tests and full serial/parallel cycles
+28. retention of the original uni-STARK alpha handle on both sides, with boundary and full-cycle regression checks
 
 The [metadata validation](validation/pcs-metadata-2026-12-05/summary.json)
 records the earlier 17-patch reproduction of 1,296 files, including `Cargo.lock`,

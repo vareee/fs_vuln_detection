@@ -1,0 +1,12 @@
+{
+  "first_attempt": {
+    "log": "alpha-origin-first.log",
+    "exit_code": 101,
+    "reason": "the test incorrectly expected a bare challenge times a later message to be rejected; challenges have no submitted-round set, so that operation is allowed"
+  },
+  "correction": "test an initial committed value multiplied by alpha, then combined with a later committed value; compare against the original zeta handle; production mechanism and inspection rules were not changed",
+  "corrected_attempt": {
+    "log": "alpha-origin-fixed.log",
+    "exit_code": 0
+  }
+}

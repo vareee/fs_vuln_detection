@@ -1,0 +1,26 @@
+   Compiling p3-fri v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/alpha-origin-2026-12-13/plonky3/fri)
+   Compiling p3-circle v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/alpha-origin-2026-12-13/plonky3/circle)
+   Compiling p3-uni-stark v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/alpha-origin-2026-12-13/plonky3/uni-stark)
+    Finished `test` profile [unoptimized] target(s) in 4.22s
+     Running unittests src/lib.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/integration-repair-2026-12-13/build/plonky3/debug/deps/p3_uni_stark-141fedcb3d02da39)
+
+running 1 test
+test transcript::tests::inspection_preserves_native_challenges ... FAILED
+
+failures:
+
+---- transcript::tests::inspection_preserves_native_challenges stdout ----
+
+thread 'transcript::tests::inspection_preserves_native_challenges' (78) panicked at uni-stark/src/transcript.rs:1361:13:
+assertion failed: matches!(old_challenge,
+    Err(TranscriptError::SuspiciousCrossRoundInteraction(label, _)) if label
+    == "stark/alpha")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    transcript::tests::inspection_preserves_native_challenges
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 56 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `-p p3-uni-stark --lib`

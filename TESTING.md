@@ -1,5 +1,9 @@
 # Testing
 
+## Alpha origin retention, patch 0028 (2026-12-13)
+
+The [alpha-boundary regression](integrations/plonky3/ALPHA_ORIGIN.md) passes 26 selected test executions (13 serial, 13 parallel) and two package checks. Both transcript drivers retain the original sampled alpha without another sampling or observation. The tests cover live/expired handles, errors before sampling, and positive Native/Full/Disabled cycles on three fields with preprocessing and size 4096. All 99 proofs and 80 preprocessing commitments match the previous 0027 coverage run and each other. AIR/quotient production arithmetic is not newly tracked by this prerequisite. No core/ProveKit changes, protocol fault injection, coverage or performance refresh.
+
 ## Coverage and integration scope after 0027 (2026-12-13)
 
 The refreshed defensive scope passes **274 runtime core tests**, three compile-fail doctests and Clippy lib/tests. Core mechanism/backend mapped lines: **2966/3039 (97.60%)**. Eight weak-demo library tests are filtered out, and benchmark smoke targets are not run.

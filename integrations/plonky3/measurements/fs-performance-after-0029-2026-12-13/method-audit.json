@@ -1,0 +1,122 @@
+{
+  "review_date": "2026-12-13",
+  "reviewer": "measurement_review",
+  "method": "read-only source audit; no runtime tests or measurements",
+  "applicable": true,
+  "checks": [
+    {
+      "name": "applicability",
+      "status": "pass",
+      "evidence": "probe calls the current prove_with_preprocessed / verify_with_preprocessed API; its AIR bound already uses QuotientAir; no alternate old entry point or simulated transcript"
+    },
+    {
+      "name": "full_policy",
+      "status": "pass",
+      "evidence": "Full selects with_transcript_inspection(InspectionMode::Full); InspectionContext constructs a default inspector with require_generator(false), preserving the existing Plonky3 policy; default CrossRoundPolicy is Error and no warning override is called"
+    },
+    {
+      "name": "mode_comparison",
+      "status": "pass",
+      "evidence": "Native uses no inspection configuration, Full/Disabled choose the corresponding mode; one executable and seeded protocol configuration per backend; Native here is patched Native, not pristine upstream"
+    },
+    {
+      "name": "phase_boundary",
+      "status": "pass",
+      "evidence": "timer/counter starts immediately before real prove/verify and stops immediately after it; internal temporaries and inspector cleanup before return count; trace copy/setup/reference generation/serialization/equality/verification/output destruction are outside the timed prove interval"
+    },
+    {
+      "name": "proof_equality",
+      "status": "pass",
+      "evidence": "native reference prove is verified; every measured prove output is byte-equal to it and verifies; verify measures acceptance of that same reference; preprocessing commitments and shape metadata are compared; every row includes reference proof length and Keccak256 fingerprint"
+    },
+    {
+      "name": "cross_backend_equality",
+      "status": "pending_runtime",
+      "evidence": "collector validates fingerprints within a scope; analyzer validates identical proof identities across both backends, modes, phases, timing and heap; expected108workloads must be established by the new data"
+    },
+    {
+      "name": "parallel",
+      "status": "pass",
+      "evidence": "one worker or four worker configuration recorded; every worker warmed with a barrier and distinct thread IDs; actual maybe-rayon PARALLEL_ENABLED and current_num_threads emitted; analyzer requires both compiled_parallel and runtime parallel equal expected backend; isolated targets avoid feature unification across builds"
+    },
+    {
+      "name": "heap",
+      "status": "pass_with_scope",
+      "evidence": "separate counting allocator binary counts successful logical requested live Rust allocations with atomic counters; baseline/peak/end/call count/requested bytes; extra peak equals peak-baseline; no RSS, stack, allocator bookkeeping or hidden realloc buffers; quiescent boundaries and completed joined jobs assumed"
+    },
+    {
+      "name": "sampling",
+      "status": "pass",
+      "evidence": "three independent10iteration timing processes and three independent singleiteration heap processes per case, each with3phase warmups; shuffled modes/cases, alternating backend chunks, no simultaneous benchmarks"
+    },
+    {
+      "name": "data_validation",
+      "status": "pass",
+      "evidence": "collector freezes source/binary hashes and checks resume, stdout, command, metadata and row counts; unchanged analyzer requires exact1296case matrix,7776completed processes,38880timings,3888heap rows and108proofidentities"
+    },
+    {
+      "name": "coverage_boundary",
+      "status": "documented",
+      "evidence": "performance fixtures cover three fields and fibonacci/currentrow onecolumn preprocessing; no multicolumn nextrow, hiding PCS, Circle, STIR or full internal AIR coverage; quotient recomposition now measured as part of verify"
+    },
+    {
+      "name": "source_immutability",
+      "status": "pending_runtime",
+      "evidence": "new prepared checkout should be hashed before/after build/run and compared to current tested product, normalizing only four dependency paths; this read-only audit did not execute builds or measurements"
+    }
+  ],
+  "limitations": [
+    "Ratios within a backend measure current integrated overhead. Date-to-date changes across0022→0029 are descriptive; they cannot isolate a particular patch or inspector cost because IDFT/native implementation and tracking granularity changed.",
+    "The current Native mode shares patched source and benchmark feature set with Full/Disabled; do not describe it as untouched upstream or a feature-free production build.",
+    "uni-stark benchmark dev-dependencies enable test-utils on challenger/commit/fri. No fault injection is requested by the probe, but this feature composition is part of the measured executable and should remain recorded, not silently equated with another production build.",
+    "Heap counters model logical requested allocations. Atomic accounting can perturb parallel scheduling; do not use counting-executable durations as performance timing.",
+    "Collector checks compiled_parallel type but final analyzer supplies equality assertion; keep that analyzer check.",
+    "All prescribed benchmark settings use fixed seed1 and zero PoW to isolate work; not a production security recommendation.",
+    "prepare.py copies all archivedmeasurement assets (~240MiB); run scratch temporary folder outside ancestor Git repo, e.g.TMPDIR=/tmp. Validate installed assets and relocated dependency paths."
+  ],
+  "source_sha256": {
+    "p3/uni-stark/benches/inspection/common.rs": "26ba5a63b0d07ee86102d980a02fd2d4d89edbe9df3ce57aaec8946f110c4f64",
+    "p3/uni-stark/benches/inspection/fixtures.rs": "5e1f9e309f8ebf6acf0f2d5bdd48b04b0669b0411e4f21d42cb419436ae62692",
+    "p3/uni-stark/benches/inspection/memory.rs": "cbbe70f96f23138b88e0b0ab103f0dd1402fc2fbae3b4bf034c7e6186ecdfb7d",
+    "p3/uni-stark/benches/inspection_time.rs": "78360b3e0a9c527b9f424a3b435271614b0090744278708abca1223c0a3b1dff",
+    "p3/uni-stark/benches/inspection_memory.rs": "271aa8665a9b72f76e20b4405c0a6ea37be93f9942c0470173139c4677c74256",
+    "p3/uni-stark/scripts/measure_inspection.py": "ddb7c4577f3f3538572f2a895222ac55be59d6b7cfb443397c3bb277100db64d",
+    "p3/uni-stark/src/config.rs": "9dc821ef8ad19591c901d537d9af1e3d078e5e736c6b75be3d590393e621e611",
+    "p3/uni-stark/src/transcript.rs": "3cfbf62eed837dac4d3ce5a5adcbce11a90a221f99a8a7e4f9b842f3de5970ed",
+    "p3/uni-stark/src/verifier.rs": "27d6369424faeac580531471bcf2efea2b1f860636cd0abf79e17a938dfc1075",
+    "p3/challenger/src/fs/inspection.rs": "d783b44997265a6e9f3dd4623a1059be6cc35bfb0ac84f7689ffe22d953fc86b",
+    "p3/uni-stark/Cargo.toml": "d85357283d8ff1212e32b3b5b7dd3ae7afbdbcb0bed5eaad0bfa6f7f8ff0148c",
+    "core/transcript.rs": "65d6cc1f6458dd33ffc2a09155efb5b17d84f65107447b5712516aff074fef0d",
+    "package/prepare.py": "38c53e2feaf9bf413b7a6c18913a7e980ba73dc1fdd788dbee3db74663b12bbd",
+    "analysis/analyze_parallel_scaling.py": "92ee66f40fbf5a14148290a892e2bbd4b11bfb6905ea44c39aec8a14d3b9ff53"
+  },
+  "planned_matrix": {
+    "backends": [
+      "serial",
+      "parallel4"
+    ],
+    "fields": [
+      "baby-bear",
+      "goldilocks",
+      "koala-bear"
+    ],
+    "scenarios": [
+      "fibonacci",
+      "preprocessing"
+    ],
+    "modes": [
+      "native",
+      "full",
+      "disabled"
+    ],
+    "phases": [
+      "prove",
+      "verify"
+    ],
+    "cases": 1296,
+    "processes": 7776,
+    "time_samples": 38880,
+    "heap_samples": 3888,
+    "workload_proof_identities": 108
+  }
+}

@@ -1,0 +1,6914 @@
+[
+  {
+    "process_id": 0,
+    "measurement": "time",
+    "batch": 0,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 1,
+    "measurement": "time",
+    "batch": 0,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 2,
+    "measurement": "time",
+    "batch": 0,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 3,
+    "measurement": "time",
+    "batch": 0,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 4,
+    "measurement": "time",
+    "batch": 0,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 5,
+    "measurement": "time",
+    "batch": 0,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 6,
+    "measurement": "time",
+    "batch": 0,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 7,
+    "measurement": "time",
+    "batch": 0,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 8,
+    "measurement": "time",
+    "batch": 0,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 9,
+    "measurement": "time",
+    "batch": 0,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 10,
+    "measurement": "time",
+    "batch": 0,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 11,
+    "measurement": "time",
+    "batch": 0,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 12,
+    "measurement": "time",
+    "batch": 0,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 13,
+    "measurement": "time",
+    "batch": 0,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 14,
+    "measurement": "time",
+    "batch": 0,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 15,
+    "measurement": "time",
+    "batch": 0,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 16,
+    "measurement": "time",
+    "batch": 0,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 17,
+    "measurement": "time",
+    "batch": 0,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 18,
+    "measurement": "time",
+    "batch": 0,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 19,
+    "measurement": "time",
+    "batch": 0,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 20,
+    "measurement": "time",
+    "batch": 0,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 21,
+    "measurement": "time",
+    "batch": 0,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 22,
+    "measurement": "time",
+    "batch": 0,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 23,
+    "measurement": "time",
+    "batch": 0,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 24,
+    "measurement": "time",
+    "batch": 0,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 25,
+    "measurement": "time",
+    "batch": 0,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 26,
+    "measurement": "time",
+    "batch": 0,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 27,
+    "measurement": "time",
+    "batch": 0,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 28,
+    "measurement": "time",
+    "batch": 0,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 29,
+    "measurement": "time",
+    "batch": 0,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 30,
+    "measurement": "time",
+    "batch": 0,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 31,
+    "measurement": "time",
+    "batch": 0,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 32,
+    "measurement": "time",
+    "batch": 0,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 33,
+    "measurement": "time",
+    "batch": 0,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 34,
+    "measurement": "time",
+    "batch": 0,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 35,
+    "measurement": "time",
+    "batch": 0,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 36,
+    "measurement": "time",
+    "batch": 0,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 37,
+    "measurement": "time",
+    "batch": 0,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 38,
+    "measurement": "time",
+    "batch": 0,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 39,
+    "measurement": "time",
+    "batch": 0,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 40,
+    "measurement": "time",
+    "batch": 0,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 41,
+    "measurement": "time",
+    "batch": 0,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 42,
+    "measurement": "time",
+    "batch": 0,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 43,
+    "measurement": "time",
+    "batch": 0,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 44,
+    "measurement": "time",
+    "batch": 0,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 45,
+    "measurement": "time",
+    "batch": 0,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 46,
+    "measurement": "time",
+    "batch": 0,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 47,
+    "measurement": "time",
+    "batch": 0,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 48,
+    "measurement": "time",
+    "batch": 0,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 49,
+    "measurement": "time",
+    "batch": 0,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 50,
+    "measurement": "time",
+    "batch": 0,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 51,
+    "measurement": "time",
+    "batch": 0,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 52,
+    "measurement": "time",
+    "batch": 0,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 53,
+    "measurement": "time",
+    "batch": 0,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 54,
+    "measurement": "time",
+    "batch": 0,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 55,
+    "measurement": "time",
+    "batch": 0,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 56,
+    "measurement": "time",
+    "batch": 0,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 57,
+    "measurement": "time",
+    "batch": 0,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 58,
+    "measurement": "time",
+    "batch": 0,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 59,
+    "measurement": "time",
+    "batch": 0,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 60,
+    "measurement": "time",
+    "batch": 0,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 61,
+    "measurement": "time",
+    "batch": 0,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 62,
+    "measurement": "time",
+    "batch": 0,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 63,
+    "measurement": "time",
+    "batch": 0,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 64,
+    "measurement": "time",
+    "batch": 0,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 65,
+    "measurement": "time",
+    "batch": 0,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 66,
+    "measurement": "time",
+    "batch": 0,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 67,
+    "measurement": "time",
+    "batch": 0,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 68,
+    "measurement": "time",
+    "batch": 0,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 69,
+    "measurement": "time",
+    "batch": 0,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 70,
+    "measurement": "time",
+    "batch": 0,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 71,
+    "measurement": "time",
+    "batch": 0,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 72,
+    "measurement": "time",
+    "batch": 1,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 73,
+    "measurement": "time",
+    "batch": 1,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 74,
+    "measurement": "time",
+    "batch": 1,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 75,
+    "measurement": "time",
+    "batch": 1,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 76,
+    "measurement": "time",
+    "batch": 1,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 77,
+    "measurement": "time",
+    "batch": 1,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 78,
+    "measurement": "time",
+    "batch": 1,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 79,
+    "measurement": "time",
+    "batch": 1,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 80,
+    "measurement": "time",
+    "batch": 1,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 81,
+    "measurement": "time",
+    "batch": 1,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 82,
+    "measurement": "time",
+    "batch": 1,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 83,
+    "measurement": "time",
+    "batch": 1,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 84,
+    "measurement": "time",
+    "batch": 1,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 85,
+    "measurement": "time",
+    "batch": 1,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 86,
+    "measurement": "time",
+    "batch": 1,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 87,
+    "measurement": "time",
+    "batch": 1,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 88,
+    "measurement": "time",
+    "batch": 1,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 89,
+    "measurement": "time",
+    "batch": 1,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 90,
+    "measurement": "time",
+    "batch": 1,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 91,
+    "measurement": "time",
+    "batch": 1,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 92,
+    "measurement": "time",
+    "batch": 1,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 93,
+    "measurement": "time",
+    "batch": 1,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 94,
+    "measurement": "time",
+    "batch": 1,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 95,
+    "measurement": "time",
+    "batch": 1,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 96,
+    "measurement": "time",
+    "batch": 1,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 97,
+    "measurement": "time",
+    "batch": 1,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 98,
+    "measurement": "time",
+    "batch": 1,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 99,
+    "measurement": "time",
+    "batch": 1,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 100,
+    "measurement": "time",
+    "batch": 1,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 101,
+    "measurement": "time",
+    "batch": 1,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 102,
+    "measurement": "time",
+    "batch": 1,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 103,
+    "measurement": "time",
+    "batch": 1,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 104,
+    "measurement": "time",
+    "batch": 1,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 105,
+    "measurement": "time",
+    "batch": 1,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 106,
+    "measurement": "time",
+    "batch": 1,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 107,
+    "measurement": "time",
+    "batch": 1,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 108,
+    "measurement": "time",
+    "batch": 1,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 109,
+    "measurement": "time",
+    "batch": 1,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 110,
+    "measurement": "time",
+    "batch": 1,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 111,
+    "measurement": "time",
+    "batch": 1,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 112,
+    "measurement": "time",
+    "batch": 1,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 113,
+    "measurement": "time",
+    "batch": 1,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 114,
+    "measurement": "time",
+    "batch": 1,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 115,
+    "measurement": "time",
+    "batch": 1,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 116,
+    "measurement": "time",
+    "batch": 1,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 117,
+    "measurement": "time",
+    "batch": 1,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 118,
+    "measurement": "time",
+    "batch": 1,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 119,
+    "measurement": "time",
+    "batch": 1,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 120,
+    "measurement": "time",
+    "batch": 1,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 121,
+    "measurement": "time",
+    "batch": 1,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 122,
+    "measurement": "time",
+    "batch": 1,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 123,
+    "measurement": "time",
+    "batch": 1,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 124,
+    "measurement": "time",
+    "batch": 1,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 125,
+    "measurement": "time",
+    "batch": 1,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 126,
+    "measurement": "time",
+    "batch": 1,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 127,
+    "measurement": "time",
+    "batch": 1,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 128,
+    "measurement": "time",
+    "batch": 1,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 129,
+    "measurement": "time",
+    "batch": 1,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 130,
+    "measurement": "time",
+    "batch": 1,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 131,
+    "measurement": "time",
+    "batch": 1,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 132,
+    "measurement": "time",
+    "batch": 1,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 133,
+    "measurement": "time",
+    "batch": 1,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 134,
+    "measurement": "time",
+    "batch": 1,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 135,
+    "measurement": "time",
+    "batch": 1,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 136,
+    "measurement": "time",
+    "batch": 1,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 137,
+    "measurement": "time",
+    "batch": 1,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 138,
+    "measurement": "time",
+    "batch": 1,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 139,
+    "measurement": "time",
+    "batch": 1,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 140,
+    "measurement": "time",
+    "batch": 1,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 141,
+    "measurement": "time",
+    "batch": 1,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 142,
+    "measurement": "time",
+    "batch": 1,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 143,
+    "measurement": "time",
+    "batch": 1,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 144,
+    "measurement": "time",
+    "batch": 2,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 145,
+    "measurement": "time",
+    "batch": 2,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 146,
+    "measurement": "time",
+    "batch": 2,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 147,
+    "measurement": "time",
+    "batch": 2,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 148,
+    "measurement": "time",
+    "batch": 2,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 149,
+    "measurement": "time",
+    "batch": 2,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 150,
+    "measurement": "time",
+    "batch": 2,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 151,
+    "measurement": "time",
+    "batch": 2,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 152,
+    "measurement": "time",
+    "batch": 2,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 153,
+    "measurement": "time",
+    "batch": 2,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 154,
+    "measurement": "time",
+    "batch": 2,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 155,
+    "measurement": "time",
+    "batch": 2,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 156,
+    "measurement": "time",
+    "batch": 2,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 157,
+    "measurement": "time",
+    "batch": 2,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 158,
+    "measurement": "time",
+    "batch": 2,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 159,
+    "measurement": "time",
+    "batch": 2,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 160,
+    "measurement": "time",
+    "batch": 2,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 161,
+    "measurement": "time",
+    "batch": 2,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 162,
+    "measurement": "time",
+    "batch": 2,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 163,
+    "measurement": "time",
+    "batch": 2,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 164,
+    "measurement": "time",
+    "batch": 2,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 165,
+    "measurement": "time",
+    "batch": 2,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 166,
+    "measurement": "time",
+    "batch": 2,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 167,
+    "measurement": "time",
+    "batch": 2,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 168,
+    "measurement": "time",
+    "batch": 2,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 169,
+    "measurement": "time",
+    "batch": 2,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 170,
+    "measurement": "time",
+    "batch": 2,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 171,
+    "measurement": "time",
+    "batch": 2,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 172,
+    "measurement": "time",
+    "batch": 2,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 173,
+    "measurement": "time",
+    "batch": 2,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 174,
+    "measurement": "time",
+    "batch": 2,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 175,
+    "measurement": "time",
+    "batch": 2,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 176,
+    "measurement": "time",
+    "batch": 2,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 177,
+    "measurement": "time",
+    "batch": 2,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 178,
+    "measurement": "time",
+    "batch": 2,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 179,
+    "measurement": "time",
+    "batch": 2,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 180,
+    "measurement": "time",
+    "batch": 2,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 181,
+    "measurement": "time",
+    "batch": 2,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 182,
+    "measurement": "time",
+    "batch": 2,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 183,
+    "measurement": "time",
+    "batch": 2,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 184,
+    "measurement": "time",
+    "batch": 2,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 185,
+    "measurement": "time",
+    "batch": 2,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 186,
+    "measurement": "time",
+    "batch": 2,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 187,
+    "measurement": "time",
+    "batch": 2,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 188,
+    "measurement": "time",
+    "batch": 2,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 189,
+    "measurement": "time",
+    "batch": 2,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 190,
+    "measurement": "time",
+    "batch": 2,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 191,
+    "measurement": "time",
+    "batch": 2,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 192,
+    "measurement": "time",
+    "batch": 2,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 193,
+    "measurement": "time",
+    "batch": 2,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 194,
+    "measurement": "time",
+    "batch": 2,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 195,
+    "measurement": "time",
+    "batch": 2,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 196,
+    "measurement": "time",
+    "batch": 2,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 197,
+    "measurement": "time",
+    "batch": 2,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 198,
+    "measurement": "time",
+    "batch": 2,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 199,
+    "measurement": "time",
+    "batch": 2,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 200,
+    "measurement": "time",
+    "batch": 2,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 201,
+    "measurement": "time",
+    "batch": 2,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 202,
+    "measurement": "time",
+    "batch": 2,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 203,
+    "measurement": "time",
+    "batch": 2,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 204,
+    "measurement": "time",
+    "batch": 2,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 205,
+    "measurement": "time",
+    "batch": 2,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 206,
+    "measurement": "time",
+    "batch": 2,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 207,
+    "measurement": "time",
+    "batch": 2,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 208,
+    "measurement": "time",
+    "batch": 2,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 209,
+    "measurement": "time",
+    "batch": 2,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 210,
+    "measurement": "time",
+    "batch": 2,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 211,
+    "measurement": "time",
+    "batch": 2,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 212,
+    "measurement": "time",
+    "batch": 2,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 213,
+    "measurement": "time",
+    "batch": 2,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 214,
+    "measurement": "time",
+    "batch": 2,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 215,
+    "measurement": "time",
+    "batch": 2,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 216,
+    "measurement": "memory",
+    "batch": 0,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 217,
+    "measurement": "memory",
+    "batch": 0,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 218,
+    "measurement": "memory",
+    "batch": 0,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 219,
+    "measurement": "memory",
+    "batch": 0,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 220,
+    "measurement": "memory",
+    "batch": 0,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 221,
+    "measurement": "memory",
+    "batch": 0,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 222,
+    "measurement": "memory",
+    "batch": 0,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 223,
+    "measurement": "memory",
+    "batch": 0,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 224,
+    "measurement": "memory",
+    "batch": 0,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 225,
+    "measurement": "memory",
+    "batch": 0,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 226,
+    "measurement": "memory",
+    "batch": 0,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 227,
+    "measurement": "memory",
+    "batch": 0,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 228,
+    "measurement": "memory",
+    "batch": 0,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 229,
+    "measurement": "memory",
+    "batch": 0,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 230,
+    "measurement": "memory",
+    "batch": 0,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 231,
+    "measurement": "memory",
+    "batch": 0,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 232,
+    "measurement": "memory",
+    "batch": 0,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 233,
+    "measurement": "memory",
+    "batch": 0,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 234,
+    "measurement": "memory",
+    "batch": 0,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 235,
+    "measurement": "memory",
+    "batch": 0,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 236,
+    "measurement": "memory",
+    "batch": 0,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 237,
+    "measurement": "memory",
+    "batch": 0,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 238,
+    "measurement": "memory",
+    "batch": 0,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 239,
+    "measurement": "memory",
+    "batch": 0,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 240,
+    "measurement": "memory",
+    "batch": 0,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 241,
+    "measurement": "memory",
+    "batch": 0,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 242,
+    "measurement": "memory",
+    "batch": 0,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 243,
+    "measurement": "memory",
+    "batch": 0,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 244,
+    "measurement": "memory",
+    "batch": 0,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 245,
+    "measurement": "memory",
+    "batch": 0,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 246,
+    "measurement": "memory",
+    "batch": 0,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 247,
+    "measurement": "memory",
+    "batch": 0,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 248,
+    "measurement": "memory",
+    "batch": 0,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 249,
+    "measurement": "memory",
+    "batch": 0,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 250,
+    "measurement": "memory",
+    "batch": 0,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 251,
+    "measurement": "memory",
+    "batch": 0,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 252,
+    "measurement": "memory",
+    "batch": 0,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 253,
+    "measurement": "memory",
+    "batch": 0,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 254,
+    "measurement": "memory",
+    "batch": 0,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 255,
+    "measurement": "memory",
+    "batch": 0,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 256,
+    "measurement": "memory",
+    "batch": 0,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 257,
+    "measurement": "memory",
+    "batch": 0,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 258,
+    "measurement": "memory",
+    "batch": 0,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 259,
+    "measurement": "memory",
+    "batch": 0,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 260,
+    "measurement": "memory",
+    "batch": 0,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 261,
+    "measurement": "memory",
+    "batch": 0,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 262,
+    "measurement": "memory",
+    "batch": 0,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 263,
+    "measurement": "memory",
+    "batch": 0,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 264,
+    "measurement": "memory",
+    "batch": 0,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 265,
+    "measurement": "memory",
+    "batch": 0,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 266,
+    "measurement": "memory",
+    "batch": 0,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 267,
+    "measurement": "memory",
+    "batch": 0,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 268,
+    "measurement": "memory",
+    "batch": 0,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 269,
+    "measurement": "memory",
+    "batch": 0,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 270,
+    "measurement": "memory",
+    "batch": 0,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 271,
+    "measurement": "memory",
+    "batch": 0,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 272,
+    "measurement": "memory",
+    "batch": 0,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 273,
+    "measurement": "memory",
+    "batch": 0,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 274,
+    "measurement": "memory",
+    "batch": 0,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 275,
+    "measurement": "memory",
+    "batch": 0,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 276,
+    "measurement": "memory",
+    "batch": 0,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 277,
+    "measurement": "memory",
+    "batch": 0,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 278,
+    "measurement": "memory",
+    "batch": 0,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 279,
+    "measurement": "memory",
+    "batch": 0,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 280,
+    "measurement": "memory",
+    "batch": 0,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 281,
+    "measurement": "memory",
+    "batch": 0,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 282,
+    "measurement": "memory",
+    "batch": 0,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 283,
+    "measurement": "memory",
+    "batch": 0,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 284,
+    "measurement": "memory",
+    "batch": 0,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 285,
+    "measurement": "memory",
+    "batch": 0,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 286,
+    "measurement": "memory",
+    "batch": 0,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 287,
+    "measurement": "memory",
+    "batch": 0,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 288,
+    "measurement": "memory",
+    "batch": 1,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 289,
+    "measurement": "memory",
+    "batch": 1,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 290,
+    "measurement": "memory",
+    "batch": 1,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 291,
+    "measurement": "memory",
+    "batch": 1,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 292,
+    "measurement": "memory",
+    "batch": 1,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 293,
+    "measurement": "memory",
+    "batch": 1,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 294,
+    "measurement": "memory",
+    "batch": 1,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 295,
+    "measurement": "memory",
+    "batch": 1,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 296,
+    "measurement": "memory",
+    "batch": 1,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 297,
+    "measurement": "memory",
+    "batch": 1,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 298,
+    "measurement": "memory",
+    "batch": 1,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 299,
+    "measurement": "memory",
+    "batch": 1,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 300,
+    "measurement": "memory",
+    "batch": 1,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 301,
+    "measurement": "memory",
+    "batch": 1,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 302,
+    "measurement": "memory",
+    "batch": 1,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 303,
+    "measurement": "memory",
+    "batch": 1,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 304,
+    "measurement": "memory",
+    "batch": 1,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 305,
+    "measurement": "memory",
+    "batch": 1,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 306,
+    "measurement": "memory",
+    "batch": 1,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 307,
+    "measurement": "memory",
+    "batch": 1,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 308,
+    "measurement": "memory",
+    "batch": 1,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 309,
+    "measurement": "memory",
+    "batch": 1,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 310,
+    "measurement": "memory",
+    "batch": 1,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 311,
+    "measurement": "memory",
+    "batch": 1,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 312,
+    "measurement": "memory",
+    "batch": 1,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 313,
+    "measurement": "memory",
+    "batch": 1,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 314,
+    "measurement": "memory",
+    "batch": 1,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 315,
+    "measurement": "memory",
+    "batch": 1,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 316,
+    "measurement": "memory",
+    "batch": 1,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 317,
+    "measurement": "memory",
+    "batch": 1,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 318,
+    "measurement": "memory",
+    "batch": 1,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 319,
+    "measurement": "memory",
+    "batch": 1,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 320,
+    "measurement": "memory",
+    "batch": 1,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 321,
+    "measurement": "memory",
+    "batch": 1,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 322,
+    "measurement": "memory",
+    "batch": 1,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 323,
+    "measurement": "memory",
+    "batch": 1,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 324,
+    "measurement": "memory",
+    "batch": 1,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 325,
+    "measurement": "memory",
+    "batch": 1,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 326,
+    "measurement": "memory",
+    "batch": 1,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 327,
+    "measurement": "memory",
+    "batch": 1,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 328,
+    "measurement": "memory",
+    "batch": 1,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 329,
+    "measurement": "memory",
+    "batch": 1,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 330,
+    "measurement": "memory",
+    "batch": 1,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 331,
+    "measurement": "memory",
+    "batch": 1,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 332,
+    "measurement": "memory",
+    "batch": 1,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 333,
+    "measurement": "memory",
+    "batch": 1,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 334,
+    "measurement": "memory",
+    "batch": 1,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 335,
+    "measurement": "memory",
+    "batch": 1,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 336,
+    "measurement": "memory",
+    "batch": 1,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 337,
+    "measurement": "memory",
+    "batch": 1,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 338,
+    "measurement": "memory",
+    "batch": 1,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 339,
+    "measurement": "memory",
+    "batch": 1,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 340,
+    "measurement": "memory",
+    "batch": 1,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 341,
+    "measurement": "memory",
+    "batch": 1,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 342,
+    "measurement": "memory",
+    "batch": 1,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 343,
+    "measurement": "memory",
+    "batch": 1,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 344,
+    "measurement": "memory",
+    "batch": 1,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 345,
+    "measurement": "memory",
+    "batch": 1,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 346,
+    "measurement": "memory",
+    "batch": 1,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 347,
+    "measurement": "memory",
+    "batch": 1,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 348,
+    "measurement": "memory",
+    "batch": 1,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 349,
+    "measurement": "memory",
+    "batch": 1,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 350,
+    "measurement": "memory",
+    "batch": 1,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 351,
+    "measurement": "memory",
+    "batch": 1,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 352,
+    "measurement": "memory",
+    "batch": 1,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 353,
+    "measurement": "memory",
+    "batch": 1,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 354,
+    "measurement": "memory",
+    "batch": 1,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 355,
+    "measurement": "memory",
+    "batch": 1,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 356,
+    "measurement": "memory",
+    "batch": 1,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 357,
+    "measurement": "memory",
+    "batch": 1,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 358,
+    "measurement": "memory",
+    "batch": 1,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 359,
+    "measurement": "memory",
+    "batch": 1,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 360,
+    "measurement": "memory",
+    "batch": 2,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 361,
+    "measurement": "memory",
+    "batch": 2,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 362,
+    "measurement": "memory",
+    "batch": 2,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 363,
+    "measurement": "memory",
+    "batch": 2,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 364,
+    "measurement": "memory",
+    "batch": 2,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 365,
+    "measurement": "memory",
+    "batch": 2,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 366,
+    "measurement": "memory",
+    "batch": 2,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 367,
+    "measurement": "memory",
+    "batch": 2,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 368,
+    "measurement": "memory",
+    "batch": 2,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 369,
+    "measurement": "memory",
+    "batch": 2,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 370,
+    "measurement": "memory",
+    "batch": 2,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 371,
+    "measurement": "memory",
+    "batch": 2,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 372,
+    "measurement": "memory",
+    "batch": 2,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 373,
+    "measurement": "memory",
+    "batch": 2,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 374,
+    "measurement": "memory",
+    "batch": 2,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 375,
+    "measurement": "memory",
+    "batch": 2,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 376,
+    "measurement": "memory",
+    "batch": 2,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 377,
+    "measurement": "memory",
+    "batch": 2,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 378,
+    "measurement": "memory",
+    "batch": 2,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 379,
+    "measurement": "memory",
+    "batch": 2,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 380,
+    "measurement": "memory",
+    "batch": 2,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 381,
+    "measurement": "memory",
+    "batch": 2,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 382,
+    "measurement": "memory",
+    "batch": 2,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 383,
+    "measurement": "memory",
+    "batch": 2,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 384,
+    "measurement": "memory",
+    "batch": 2,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 385,
+    "measurement": "memory",
+    "batch": 2,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 386,
+    "measurement": "memory",
+    "batch": 2,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 387,
+    "measurement": "memory",
+    "batch": 2,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 388,
+    "measurement": "memory",
+    "batch": 2,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 389,
+    "measurement": "memory",
+    "batch": 2,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 390,
+    "measurement": "memory",
+    "batch": 2,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 391,
+    "measurement": "memory",
+    "batch": 2,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 392,
+    "measurement": "memory",
+    "batch": 2,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 393,
+    "measurement": "memory",
+    "batch": 2,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 394,
+    "measurement": "memory",
+    "batch": 2,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 395,
+    "measurement": "memory",
+    "batch": 2,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 396,
+    "measurement": "memory",
+    "batch": 2,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 397,
+    "measurement": "memory",
+    "batch": 2,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 398,
+    "measurement": "memory",
+    "batch": 2,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 399,
+    "measurement": "memory",
+    "batch": 2,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 400,
+    "measurement": "memory",
+    "batch": 2,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 401,
+    "measurement": "memory",
+    "batch": 2,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 402,
+    "measurement": "memory",
+    "batch": 2,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 403,
+    "measurement": "memory",
+    "batch": 2,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 404,
+    "measurement": "memory",
+    "batch": 2,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 405,
+    "measurement": "memory",
+    "batch": 2,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 406,
+    "measurement": "memory",
+    "batch": 2,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 407,
+    "measurement": "memory",
+    "batch": 2,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 408,
+    "measurement": "memory",
+    "batch": 2,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 409,
+    "measurement": "memory",
+    "batch": 2,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 410,
+    "measurement": "memory",
+    "batch": 2,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 411,
+    "measurement": "memory",
+    "batch": 2,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 412,
+    "measurement": "memory",
+    "batch": 2,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 413,
+    "measurement": "memory",
+    "batch": 2,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 414,
+    "measurement": "memory",
+    "batch": 2,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 415,
+    "measurement": "memory",
+    "batch": 2,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 416,
+    "measurement": "memory",
+    "batch": 2,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 417,
+    "measurement": "memory",
+    "batch": 2,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 418,
+    "measurement": "memory",
+    "batch": 2,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 419,
+    "measurement": "memory",
+    "batch": 2,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 420,
+    "measurement": "memory",
+    "batch": 2,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 421,
+    "measurement": "memory",
+    "batch": 2,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 422,
+    "measurement": "memory",
+    "batch": 2,
+    "case": {
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 423,
+    "measurement": "memory",
+    "batch": 2,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 424,
+    "measurement": "memory",
+    "batch": 2,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 425,
+    "measurement": "memory",
+    "batch": 2,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 426,
+    "measurement": "memory",
+    "batch": 2,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  },
+  {
+    "process_id": 427,
+    "measurement": "memory",
+    "batch": 2,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 428,
+    "measurement": "memory",
+    "batch": 2,
+    "case": {
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "phase": "verify",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 1,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 429,
+    "measurement": "memory",
+    "batch": 2,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "disabled"
+  },
+  {
+    "process_id": 430,
+    "measurement": "memory",
+    "batch": 2,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "native"
+  },
+  {
+    "process_id": 431,
+    "measurement": "memory",
+    "batch": 2,
+    "case": {
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 3,
+      "log_final_poly_len": 0,
+      "num_queries": 16
+    },
+    "mode": "full"
+  }
+]

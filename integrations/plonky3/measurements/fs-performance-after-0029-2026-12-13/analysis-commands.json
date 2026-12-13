@@ -1,0 +1,32 @@
+[
+  [
+    "/usr/bin/python3",
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/performance-after-0029-2026-12-13/validate_measurement_dataset.py",
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/performance-after-0029-2026-12-13/data",
+    "--output",
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/performance-after-0029-2026-12-13/dataset-validation.json"
+  ],
+  [
+    "/usr/bin/python3",
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/performance-after-0029-2026-12-13/analysis-tools/analyze_parallel_scaling.py",
+    "--results",
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/performance-after-0029-2026-12-13/data",
+    "--output",
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/performance-after-0029-2026-12-13/results-analysis",
+    "--context",
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/performance-after-0029-2026-12-13/analysis-context.json",
+    "--previous-summary",
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/performance-after-0029-2026-12-13/historical/0022_combined_summary.csv",
+    "--no-plots"
+  ],
+  [
+    "/usr/bin/python3",
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/performance-after-0029-2026-12-13/analysis-tools/compare_proofs.py",
+    "--current",
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/performance-after-0029-2026-12-13/results-analysis/combined_summary.csv",
+    "--historical",
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/performance-after-0029-2026-12-13/historical/0022_combined_summary.csv",
+    "--output",
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/performance-after-0029-2026-12-13/historical-proof-validation.json"
+  ]
+]

@@ -1,10 +1,12 @@
 ## About
 
+Обновлены [измерения после 0029](integrations/plonky3/PERFORMANCE_AFTER_0029.md): **1296 комбинаций**, 7776 успешно завершённых измерительных процессов, 38880 замеров времени и 3888 замеров heap. Native/Full/Disabled, prove/verify, serial/parallel, три поля и четыре серии параметров; 108 идентификаторов proof совпали между режимами, фазами, измерительными программами и сборками. Память означает запрошенную живую Rust heap, не RSS. Проверен полный путь установки всех 29 патчей через неизменённый prepare.py. Код, проверки и вычисления протокола этим шагом не менялись. LLVM-покрытие и формальный реестр классов нарушений этими измерениями не обновляются.
+
 Обновлено [LLVM-покрытие после 0028–0029 с отрицательными тестами](coverage/2026-12-13-0029-negative/README.md): в serial и parallel под LLVM прошли по **450 тестов**. В набор входят прежние 419 тестов и 31 дополнительный контроль: 24 отрицательных теста обнаружения и 7 проверок тестовой инфраструктуры. Покрытие строк перечисленных файлов интеграции: **7551/8877 (85.06%) / 7553/8877 (85.09%)** (serial / parallel). Учтены встроенные unit-тесты и нативный код этих файлов. JSON/LCOV, профили, бинарники и точный состав тестов сверены; 99 proof и 80 preprocessing commitments совпали с предыдущим срезом. Исходники и правила не менялись. LLVM-покрытие ядра отдельно не пересобиралось; его прежнее значение 97.60% остаётся результатом предыдущего прогона
 
-The [regression and LLVM refresh after 0029](coverage/2026-12-13-0029/README.md) passes 274 core tests and 419 declared Plonky3 tests in each serial/parallel build, both ordinarily and under coverage. The new alpha/lifetime/quotient unit tests are included. All 99 proofs and 80 preprocessing commitments match the 0029 baseline. Coverage includes verified executable/object/profile mappings; excluded protocol-fault scenarios and historical class-detection results are stated separately. Rust sources and inspection rules are unchanged. Current time/heap measurements remain the next step.
+The [regression and LLVM refresh after 0029](coverage/2026-12-13-0029/README.md) passes 274 core tests and 419 declared Plonky3 tests in each serial/parallel build, both ordinarily and under coverage. The new alpha/lifetime/quotient unit tests are included. All 99 proofs and 80 preprocessing commitments match the 0029 baseline. Coverage includes verified executable/object/profile mappings; excluded protocol-fault scenarios and historical class-detection results are stated separately. Rust sources and inspection rules are unchanged. Current time/heap measurements are now recorded separately in [PERFORMANCE_AFTER_0029.md](integrations/plonky3/PERFORMANCE_AFTER_0029.md).
 
-The [updated implementation plan](INTEGRATION_REPAIR.md#план) records the completed validation/coverage refresh through 0029 and prioritizes new time/heap measurements. A full AIR rewrite and preparatory tagging without additional detection are deferred; raw AIR/prover quotient remain documented limits. ProveKit continues as a separate assessment.
+The [updated implementation plan](INTEGRATION_REPAIR.md#план) records the completed validation, coverage and time/heap refresh through 0029; the next step is to refresh the formal control-class evidence registry. A full AIR rewrite and preparatory tagging without additional detection are deferred; raw AIR/prover quotient remain documented limits. ProveKit continues as a separate assessment.
 
 The [coverage and scope refresh after 0027](coverage/2026-12-13/README.md) records 274 defensive core tests and 46 selected Plonky3 tests per serial/parallel build. It explicitly covers the new FRI arithmetic and IDFT files and identifies the remaining alpha/zeta history boundary in AIR/quotient arithmetic. Native SIMD refactoring is outside the integration plan.
 
@@ -31,7 +33,8 @@ implementation, passing tests and documented limits in
 
 Trace-size and FRI-parameter scaling for Native, Full and Disabled, including
 serial and four-worker parallel time/heap measurements, is recorded in
-[the refreshed performance report](integrations/plonky3/FINAL_PERFORMANCE.md).
+[the refreshed performance report](integrations/plonky3/PERFORMANCE_AFTER_0029.md).
+The [0001–0022 matrix](integrations/plonky3/FINAL_PERFORMANCE.md) remains historical.
 The earlier [post-PCS](integrations/plonky3/PCS_PERFORMANCE.md) and
 [scaling](integrations/plonky3/SCALING.md) reports retain their historical results.
 
@@ -87,7 +90,7 @@ the native PCS still opens the full row. See `TESTING.md` for proof-byte equalit
 cross-mode verification, existing negative tests on both sides, tested boundaries
 and unsupported PCS types. Release time and heap measurements of the expanded
 PCS arithmetic path, including serial and parallel execution, are included in the
-[refreshed report](integrations/plonky3/FINAL_PERFORMANCE.md). The original
+[refreshed report](integrations/plonky3/PERFORMANCE_AFTER_0029.md). The original
 [integration report](integrations/plonky3/PERFORMANCE.md) remains historical.
 Full cycles also pass with the native Rayon backend and 1/2/4-worker pools,
 including next-row preprocessing; see [parallel validation](integrations/plonky3/PARALLEL.md).
@@ -796,7 +799,7 @@ The direct Plonky3 integration and its tests are supplied separately in
 Challenge batches are prepared before committing origin records, keeping failed
 metadata access from partially modifying the cryptographic transcript. This
 uses a temporary copy of the transcript. The
-[serial/parallel measurements](integrations/plonky3/FINAL_PERFORMANCE.md) cover the current
+[serial/parallel measurements](integrations/plonky3/PERFORMANCE_AFTER_0029.md) cover the current
 direct Plonky3 path, including its provenance and round-policy implementation.
 Earlier standalone core benchmark results remain historical and are not
 refreshed by those integration measurements.

@@ -1,0 +1,103 @@
+{
+  "audit": "independent source/asset/hash validation only; no builds, tests or protocol edits",
+  "valid": true,
+  "started_utc": "2026-12-13T20:53:55Z",
+  "checks": {
+    "core_clone_head": "3dc6e3ed0456e3965571fe2cd9cc5e8239089ccd",
+    "product_clone_head": "a21e3ed42905040ad49c519e402f018381c12d0c",
+    "core_original_worktree": {
+      "files": 6339,
+      "changed": [],
+      "added": [],
+      "missing": [],
+      "baseline_manifest_sha256": "ed43fe5fcea697e1c495ce0cf76ce933b5343c50a98d3ee97a2416d639b78e4d"
+    },
+    "p3_original_worktree": {
+      "files": 1594,
+      "changed": [],
+      "added": [],
+      "missing": [],
+      "baseline_manifest_sha256": "ed5c5e434d7a921cd493ced1131f13db3bc46b31f409340dc60d5f03b0629b73"
+    },
+    "no_provekit_in_core_clone": true,
+    "prepare_unchanged_sha256": "38c53e2feaf9bf413b7a6c18913a7e980ba73dc1fdd788dbee3db74663b12bbd",
+    "prepare": {
+      "exit_code": 0,
+      "patch_count": 29,
+      "tmpdir": "/tmp",
+      "source_revision": "3dc6e3ed0456e3965571fe2cd9cc5e8239089ccd",
+      "base_revision": "a21e3ed42905040ad49c519e402f018381c12d0c"
+    },
+    "mechanism_dependencies": {
+      "challenger/Cargo.toml": {
+        "path": "../../nir",
+        "resolved": "/home/vare/Documents/ChatGPT/Fiat-Shamir/performance-after-0029-2026-12-13/nir"
+      },
+      "dft/Cargo.toml": {
+        "path": "../../nir",
+        "resolved": "/home/vare/Documents/ChatGPT/Fiat-Shamir/performance-after-0029-2026-12-13/nir"
+      },
+      "fri/Cargo.toml": {
+        "path": "../../nir",
+        "resolved": "/home/vare/Documents/ChatGPT/Fiat-Shamir/performance-after-0029-2026-12-13/nir"
+      },
+      "uni-stark/Cargo.toml": {
+        "path": "../../nir",
+        "resolved": "/home/vare/Documents/ChatGPT/Fiat-Shamir/performance-after-0029-2026-12-13/nir"
+      }
+    },
+    "core_auxiliary_python": {
+      "count": 2,
+      "scope": "separate auxiliary scripts, excluded from the 31 Rust/manifests denominator",
+      "source_sha256": {
+        "requirements/2026-12-09/verify.py": "d07f113c42c34f5ad4af8ca7d80249660406da024dd17c5ae489ec3781c25ebf",
+        "tests/compare_implementations.py": "1c2c20a15f08e05836df0f7934c4bacd06be7d2b1b8c3b5d0b1340735ff81852"
+      },
+      "match_original": true
+    },
+    "product_sources": {
+      "all": 1049,
+      "rust_and_manifests": 1036,
+      "additional_python_scripts": [
+        "poseidon1/generate_constants.py",
+        "poseidon2/generate_constants.py",
+        "scripts/check.py",
+        "scripts/test_check.py",
+        "uni-stark/scripts/analyze_inspection_cpu.py",
+        "uni-stark/scripts/check_inspection_parallel.py",
+        "uni-stark/scripts/collect_inspection_cpu.py",
+        "uni-stark/scripts/compare_inspection.py",
+        "uni-stark/scripts/measure_inspection.py",
+        "uni-stark/scripts/profile_inspection.py",
+        "uni-stark/scripts/summarize_inspection_cpu.py",
+        "uni-stark/scripts/summarize_profile.py",
+        "uni-stark/scripts/test_measure_inspection.py"
+      ],
+      "dependency_path_differences": [],
+      "match_tested_original": true,
+      "stored_manifest_normalization": "four dependency paths replaced with CORE before hashing"
+    },
+    "core_sources": {
+      "all": 31,
+      "match_tested_original": true,
+      "lock_sha256": "1466e5b8530d13cd698997ca7f0a81655c4b49ae4677b134f68055b185122332",
+      "lock_ignored_in_clone": false,
+      "lock_ignored_in_original": true,
+      "lock_tracked_in_clone": false
+    },
+    "assets": {
+      "count": 1572,
+      "bytes": 247501082,
+      "all_content_identical": true,
+      "reports": 18,
+      "cargo_lock_matches_snapshot": true
+    }
+  },
+  "tmpdir_note": "This run used TMPDIR=/tmp, outside the enclosing workspace Git checkout. prepare.py clears Git location/index overrides but its scratch archive is not initialized as a Git checkout. An externally selected TMPDIR under another Git worktree could affect git apply discovery; that alternate environment was not tested. No package change is needed for this validated run.",
+  "limitations": [
+    "Hash preservation covers the recorded tracked/untracked nonignored working files, not all ignored build caches or .git metadata.",
+    "Original worktree preservation is verified at this audit time.",
+    "Build and runtime measurement success is outside this setup audit."
+  ],
+  "finished_utc": "2026-12-13T20:53:56Z"
+}

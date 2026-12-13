@@ -1,5 +1,15 @@
 # Testing
 
+## Time and heap after 0029
+
+Обновлены [измерения после 0029](integrations/plonky3/PERFORMANCE_AFTER_0029.md): **1296 комбинаций**, 7776 успешно завершённых измерительных процессов, 38880 замеров времени и 3888 замеров heap. Native/Full/Disabled, prove/verify, serial/parallel, три поля и четыре серии параметров; 108 идентификаторов proof совпали между режимами, фазами, измерительными программами и сборками. Память означает запрошенную живую Rust heap, не RSS. Проверен полный путь установки всех 29 патчей через неизменённый prepare.py. Код, проверки и вычисления протокола этим шагом не менялись. LLVM-покрытие и формальный реестр классов нарушений этими измерениями не обновляются.
+
+The [dataset](integrations/plonky3/measurements/fs-performance-after-0029-2026-12-13/README.md) retains the source/executable hashes, exact commands, raw samples and process output. Independent validation reconstructs the measurements and checks proof identity and non-overlapping collection windows. Native is the current patched implementation with inspection unset in the same backend executable; it is not pristine upstream. The Full mode retains the default Error policy. Time and heap use separate release executables. Earlier 0022 measurements remain historical: the native IDFT implementation and tracked arithmetic have changed, so date-to-date differences do not isolate an inspector optimization.
+
+The full prepare.py path reproduced 1049 product sources (including Python scripts), 31 core Rust/manifests and 1572 assets in clean local clones. The mechanism dependency resolves correctly in all four manifests. This measurement step does not add to the Rust/LLVM test totals or renew the historical 7/7 class result.
+
+Excluded partial/incomplete attempts retained separately: 1. An external process termination (exit 143; exact cause not identified) interrupted the run. Completed packets were preserved, the deterministic schedule resumed, and only validated complete packets enter the reported sample totals. Original interruption and partial-attempt evidence is retained in the dataset.
+
 Обновлено [LLVM-покрытие после 0028–0029 с отрицательными тестами](coverage/2026-12-13-0029-negative/README.md): в serial и parallel под LLVM прошли по **450 тестов**. В набор входят прежние 419 тестов и 31 дополнительный контроль: 24 отрицательных теста обнаружения и 7 проверок тестовой инфраструктуры. Покрытие строк перечисленных файлов интеграции: **7551/8877 (85.06%) / 7553/8877 (85.09%)** (serial / parallel). Учтены встроенные unit-тесты и нативный код этих файлов. JSON/LCOV, профили, бинарники и точный состав тестов сверены; 99 proof и 80 preprocessing commitments совпали с предыдущим срезом. Исходники и правила не менялись. LLVM-покрытие ядра отдельно не пересобиралось; его прежнее значение 97.60% остаётся результатом предыдущего прогона
 
 ## Общий регресс и LLVM-покрытие после 0029
@@ -1408,7 +1418,7 @@ historical artifacts are preserved. No new Rust test or runtime code is added
 by this refresh; the existing four regressions run as part of the full suite.
 
 
-## Final performance matrix after PCS/FRI optimizations (2026-12-09)
+## Historical performance matrix after PCS/FRI optimizations (2026-12-09, through 0022)
 
 The [final performance report](integrations/plonky3/FINAL_PERFORMANCE.md) and
 [dataset](integrations/plonky3/measurements/fs-final-performance-2026-12-09/README.md)

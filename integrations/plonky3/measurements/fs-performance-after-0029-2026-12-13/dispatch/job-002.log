@@ -1,0 +1,2 @@
+216/2592 processes: time, {'field': 'baby-bear', 'scenario': 'preprocessing', 'phase': 'prove', 'log_height': 14, 'max_log_arity': 2, 'log_blowup': 2, 'log_final_poly_len': 0, 'num_queries': 16}, mode=native
+wrote 2160 raw samples; complete=False; completed processes=216

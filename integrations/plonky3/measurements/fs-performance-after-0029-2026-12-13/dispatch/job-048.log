@@ -1,0 +1,7 @@
+18/432 processes: time, {'field': 'baby-bear', 'scenario': 'preprocessing', 'phase': 'prove', 'log_height': 12, 'max_log_arity': 1, 'log_blowup': 1, 'log_final_poly_len': 0, 'num_queries': 16}, mode=native
+36/432 processes: time, {'field': 'koala-bear', 'scenario': 'fibonacci', 'phase': 'verify', 'log_height': 12, 'max_log_arity': 1, 'log_blowup': 1, 'log_final_poly_len': 0, 'num_queries': 16}, mode=disabled
+54/432 processes: time, {'field': 'goldilocks', 'scenario': 'preprocessing', 'phase': 'prove', 'log_height': 12, 'max_log_arity': 1, 'log_blowup': 1, 'log_final_poly_len': 0, 'num_queries': 16}, mode=disabled
+72/432 processes: time, {'field': 'baby-bear', 'scenario': 'fibonacci', 'phase': 'prove', 'log_height': 12, 'max_log_arity': 1, 'log_blowup': 1, 'log_final_poly_len': 0, 'num_queries': 16}, mode=full
+90/432 processes: time, {'field': 'koala-bear', 'scenario': 'fibonacci', 'phase': 'prove', 'log_height': 12, 'max_log_arity': 1, 'log_blowup': 1, 'log_final_poly_len': 0, 'num_queries': 16}, mode=full
+108/432 processes: time, {'field': 'goldilocks', 'scenario': 'preprocessing', 'phase': 'prove', 'log_height': 12, 'max_log_arity': 1, 'log_blowup': 3, 'log_final_poly_len': 0, 'num_queries': 16}, mode=disabled
+wrote 1080 raw samples; complete=False; completed processes=108

@@ -1,0 +1,11 @@
+{
+  "valid": true,
+  "workloads": 108,
+  "matched_cases_per_snapshot": 1296,
+  "current_csv": "/home/vare/Documents/ChatGPT/Fiat-Shamir/performance-after-0029-2026-12-13/results-analysis/combined_summary.csv",
+  "historical_csv": "/home/vare/Documents/ChatGPT/Fiat-Shamir/performance-after-0029-2026-12-13/historical/0022_combined_summary.csv",
+  "current_sha256": "c858c0e1df88ffb05efaab4a48b3eb2ae07fb8bbdb63e04afe7a0e98e3e5bfbd",
+  "historical_sha256": "fb15ad9be47ebee7554e509f55853e0bb2efb616ecebc68c7f1d81672243239c",
+  "timing_or_memory_observations_pooled": false,
+  "comparison": "serialized length and Keccak-256, with byte-for-byte native equality checked by the runtime probe within each process"
+}

@@ -1,14 +1,16 @@
 # Direct integration with Plonky3
 
+Обновлены [измерения после 0029](PERFORMANCE_AFTER_0029.md): **1296 комбинаций**, 7776 успешно завершённых измерительных процессов, 38880 замеров времени и 3888 замеров heap. Native/Full/Disabled, prove/verify, serial/parallel, три поля и четыре серии параметров; 108 идентификаторов proof совпали между режимами, фазами, измерительными программами и сборками. Память означает запрошенную живую Rust heap, не RSS. Проверен полный путь установки всех 29 патчей через неизменённый prepare.py. Код, проверки и вычисления протокола этим шагом не менялись. LLVM-покрытие и формальный реестр классов нарушений этими измерениями не обновляются.
+
 Обновлено [LLVM-покрытие после 0028–0029 с отрицательными тестами](../../coverage/2026-12-13-0029-negative/README.md): в serial и parallel под LLVM прошли по **450 тестов**. В набор входят прежние 419 тестов и 31 дополнительный контроль: 24 отрицательных теста обнаружения и 7 проверок тестовой инфраструктуры. Покрытие строк перечисленных файлов интеграции: **7551/8877 (85.06%) / 7553/8877 (85.09%)** (serial / parallel). Учтены встроенные unit-тесты и нативный код этих файлов. JSON/LCOV, профили, бинарники и точный состав тестов сверены; 99 proof и 80 preprocessing commitments совпали с предыдущим срезом. Исходники и правила не менялись. LLVM-покрытие ядра отдельно не пересобиралось; его прежнее значение 97.60% остаётся результатом предыдущего прогона
 
 ## Regression and LLVM coverage after 0029
 
-The [current report](../../coverage/2026-12-13-0029/README.md) records 419 tests per serial/parallel build in ordinary and instrumented runs, including the new alpha/lifetime/quotient unit tests. Deterministic proof and commitment bytes match 0029. Exact scope, excluded scenarios, test-only coverage, mapping objects and source hashes are provided; this is not a full-workspace or refreshed vulnerability-class result. Time/heap measurements remain pending.
+The [current report](../../coverage/2026-12-13-0029/README.md) records 419 tests per serial/parallel build in ordinary and instrumented runs, including the new alpha/lifetime/quotient unit tests. Deterministic proof and commitment bytes match 0029. Exact scope, excluded scenarios, test-only coverage, mapping objects and source hashes are provided; this is not a full-workspace or refreshed vulnerability-class result. Time/heap measurements after 0029 are recorded in [PERFORMANCE_AFTER_0029.md](PERFORMANCE_AFTER_0029.md).
 
 ## Current plan after the AIR scope review
 
-Validation and LLVM coverage of the declared integration scope through 0029 have been refreshed; the next step is to repeat time/heap measurements. A full AirBuilder rewrite and preparatory tagging without an inspected consumer are deferred: neither is automatically required by the reports, and keeping more handles alone does not detect more Fiat–Shamir errors. AIR and prover quotient remain explicit coverage limits. Further instrumentation needs a concrete interaction with authentic operand origins and a demonstrable additional check. [Updated checklist](../../INTEGRATION_REPAIR.md#план).
+Validation, LLVM coverage and time/heap measurements of the declared integration scope through 0029 have been refreshed; the next step is to refresh the formal control-class evidence registry. A full AirBuilder rewrite and preparatory tagging without an inspected consumer are deferred: neither is automatically required by the reports, and keeping more handles alone does not detect more Fiat–Shamir errors. AIR and prover quotient remain explicit coverage limits. Further instrumentation needs a concrete interaction with authentic operand origins and a demonstrable additional check. [Updated checklist](../../INTEGRATION_REPAIR.md#план).
 
 ## PCS openings and verifier quotient, patch 0029
 
@@ -67,7 +69,8 @@ measurement harness and recorded results.
 - `prepare.py`: applies the series to an existing clean checkout at the pinned revision
 - `Cargo.lock.snapshot`: the saved workspace lockfile used with the integration
 - [PERFORMANCE.md](PERFORMANCE.md): measurement scope, method, results and reproduction commands
-- [FINAL_PERFORMANCE.md](FINAL_PERFORMANCE.md): complete current Native/Full/Disabled prove/verify time and heap matrix after PCS/FRI inspector-access optimizations
+- [PERFORMANCE_AFTER_0029.md](PERFORMANCE_AFTER_0029.md): current Native/Full/Disabled prove/verify time and heap matrix after 0029
+- [FINAL_PERFORMANCE.md](FINAL_PERFORMANCE.md): historical 0001–0022 matrix after PCS/FRI inspector-access optimizations
 - [PARALLEL_PERFORMANCE.md](PARALLEL_PERFORMANCE.md): historical serial/parallel time and heap matrix after patch 0019
 - [PARALLEL_ATTRIBUTION.md](PARALLEL_ATTRIBUTION.md): separate PCS/FRI phase timings and inspector CPU attribution, with serial/parallel controls and unchanged protocol computations
 - [PCS_PERFORMANCE.md](PCS_PERFORMANCE.md): historical serial measurements after adding PCS arithmetic tracking
@@ -333,7 +336,9 @@ path in the same feature-enabled build.
 
 ## Repeat the measurements
 
-The current [performance report](FINAL_PERFORMANCE.md) covers 1,296 matched
+The current [PERFORMANCE_AFTER_0029.md](PERFORMANCE_AFTER_0029.md) and [dataset](measurements/fs-performance-after-0029-2026-12-13/README.md) repeat the full matrix after 0029. Use their saved commands and source/executable hashes for the current snapshot. The complete existing prepare.py path was verified on clean local clones before building these probes. The previous measurement report and its reproduction instructions below remain historical.
+
+The historical [0001–0022 performance report](FINAL_PERFORMANCE.md) covers 1,296 matched
 serial/parallel cases on core `3c3751e` and the complete 0001–0022 integration,
 including the accepted PCS and FRI inspector-access optimizations. It retains 38,880 timings and
 3,888 heap samples for BabyBear, Goldilocks and KoalaBear, Fibonacci/current-row

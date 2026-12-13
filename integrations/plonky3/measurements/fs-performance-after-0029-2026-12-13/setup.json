@@ -1,0 +1,47 @@
+{
+  "commands": [
+    [
+      "git",
+      "clone",
+      "--shared",
+      "--no-checkout",
+      "/home/vare/projets/nir",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/performance-after-0029-2026-12-13/nir"
+    ],
+    [
+      "git",
+      "-C",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/performance-after-0029-2026-12-13/nir",
+      "checkout",
+      "--detach",
+      "3dc6e3ed0456e3965571fe2cd9cc5e8239089ccd"
+    ],
+    [
+      "git",
+      "clone",
+      "--shared",
+      "--no-checkout",
+      "/home/vare/projets/plonky3-fs-inspection",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/performance-after-0029-2026-12-13/plonky3"
+    ],
+    [
+      "git",
+      "-C",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/performance-after-0029-2026-12-13/plonky3",
+      "checkout",
+      "--detach",
+      "a21e3ed42905040ad49c519e402f018381c12d0c"
+    ],
+    [
+      "python3",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/performance-after-0029-2026-12-13/nir/integrations/plonky3/prepare.py",
+      "/home/vare/Documents/ChatGPT/Fiat-Shamir/performance-after-0029-2026-12-13/plonky3"
+    ]
+  ],
+  "prepare_exit_code": 0,
+  "TMPDIR": "/tmp",
+  "core_head": "3dc6e3ed0456e3965571fe2cd9cc5e8239089ccd",
+  "plonky3_base": "a21e3ed42905040ad49c519e402f018381c12d0c",
+  "provenance": "local shared clones, no network",
+  "finished_utc": "2026-12-13T19:59:43Z"
+}

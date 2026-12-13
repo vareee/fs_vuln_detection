@@ -1,0 +1,13 @@
+   Compiling p3-fri v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/pcs-borrowed-inspector-0030-2026-12-14/candidate/plonky3/fri)
+   Compiling p3-circle v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/pcs-borrowed-inspector-0030-2026-12-14/candidate/plonky3/circle)
+    Finished `test` profile [unoptimized] target(s) in 5.78s
+     Running unittests src/lib.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/pcs-borrowed-inspector-0030-2026-12-14/targets/validation/plonky3-serial/debug/deps/p3_fri-ad8aff482e809716)
+
+running 4 tests
+test arithmetic::tests::test_native_fri_arithmetic ... ok
+test arithmetic::tests::test_native_pcs_arithmetic ... ok
+test arithmetic::tests::test_native_pcs_interpolation ... ok
+test arithmetic::tests::test_pcs_empty_dot_product ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 111 filtered out; finished in 0.00s
+

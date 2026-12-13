@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "roots": {
+    "baseline": "/home/vare/Documents/ChatGPT/Fiat-Shamir/pcs-borrowed-inspector-0030-2026-12-14/baseline",
+    "candidate": "/home/vare/Documents/ChatGPT/Fiat-Shamir/pcs-borrowed-inspector-0030-2026-12-14/candidate"
+  },
+  "builds": {
+    "baseline": {
+      "serial": {
+        "time_bin": "/home/vare/Documents/ChatGPT/Fiat-Shamir/pcs-borrowed-inspector-0030-2026-12-14/builds/baseline/serial/inspection_time",
+        "memory_bin": "/home/vare/Documents/ChatGPT/Fiat-Shamir/pcs-borrowed-inspector-0030-2026-12-14/builds/baseline/serial/inspection_memory",
+        "time_sha256": "14e26419724f69e31f0889201bab6effa82229401d439456694425c9bdaddcb3",
+        "memory_sha256": "41e70ae73fd5b1ea3c44448af2599a99957200721477dd6dd9e2b99599bff5ac",
+        "source_snapshot": "/home/vare/Documents/ChatGPT/Fiat-Shamir/pcs-borrowed-inspector-0030-2026-12-14/baseline-source-sha256.json",
+        "source_snapshot_sha256": "540ce170c7b5573611b95b7d831835ad176f9ae8ba4157d8fcf9d83cd2afd5f7",
+        "build_log": "/home/vare/Documents/ChatGPT/Fiat-Shamir/pcs-borrowed-inspector-0030-2026-12-14/builds/baseline/serial/cargo.jsonl",
+        "build_log_sha256": "8200f51d24936ace38573cda2b5d8e6e3973e33c48ff3f860ad46eb5238d6f3e",
+        "build_command": [
+          "cargo",
+          "bench",
+          "--offline",
+          "--locked",
+          "--target",
+          "x86_64-unknown-linux-gnu",
+          "-p",
+          "p3-uni-stark",
+          "--features",
+          "fs-inspection",
+          "--bench",
+          "inspection_time",
+          "--bench",
+          "inspection_memory",
+          "--no-run",
+          "--message-format=json"
+        ],
+        "rustflags": "-C target-cpu=native",
+        "cached_build_reused": true,
+        "all_timing_observations_collected_fresh": true
+      },
+      "parallel": {
+        "time_bin": "/home/vare/Documents/ChatGPT/Fiat-Shamir/pcs-borrowed-inspector-0030-2026-12-14/builds/baseline/parallel/inspection_time",
+        "memory_bin": "/home/vare/Documents/ChatGPT/Fiat-Shamir/pcs-borrowed-inspector-0030-2026-12-14/builds/baseline/parallel/inspection_memory",
+        "time_sha256": "5fcca108d5654922e469bf94dce55e0bb0c3edc76364c612f7396009efc73481",
+        "memory_sha256": "2a9457e50a579dc4ca8cc4b53009045c75c11dfcc3469e01234fc90a8766b433",
+        "source_snapshot": "/home/vare/Documents/ChatGPT/Fiat-Shamir/pcs-borrowed-inspector-0030-2026-12-14/baseline-source-sha256.json",
+        "source_snapshot_sha256": "540ce170c7b5573611b95b7d831835ad176f9ae8ba4157d8fcf9d83cd2afd5f7",
+        "build_log": "/home/vare/Documents/ChatGPT/Fiat-Shamir/pcs-borrowed-inspector-0030-2026-12-14/builds/baseline/parallel/cargo.jsonl",
+        "build_log_sha256": "b1b59f9e2d5bb13a95ed6655f1a824a7d4133a953c1154c20cc4441abad0f265",
+        "build_command": [
+          "cargo",
+          "bench",
+          "--offline",
+          "--locked",
+          "--target",
+          "x86_64-unknown-linux-gnu",
+          "-p",
+          "p3-uni-stark",
+          "--features",
+          "fs-inspection,parallel",
+          "--bench",
+          "inspection_time",
+          "--bench",
+          "inspection_memory",
+          "--no-run",
+          "--message-format=json"
+        ],
+        "rustflags": "-C target-cpu=native",
+        "cached_build_reused": true,
+        "all_timing_observations_collected_fresh": true
+      }
+    },
+    "candidate": {
+      "serial": {
+        "time_bin": "/home/vare/Documents/ChatGPT/Fiat-Shamir/pcs-borrowed-inspector-0030-2026-12-14/builds/candidate/serial/inspection_time",
+        "memory_bin": "/home/vare/Documents/ChatGPT/Fiat-Shamir/pcs-borrowed-inspector-0030-2026-12-14/builds/candidate/serial/inspection_memory",
+        "time_sha256": "f37fb0898a908fa0a0aa274611b87010aa148ab91149e338cca7b91a9eb8029e",
+        "memory_sha256": "0641ca020c799b0ec31cdfa8c00210040e576ec5ea7a8c915316a028ca14b8fa",
+        "source_snapshot": "/home/vare/Documents/ChatGPT/Fiat-Shamir/pcs-borrowed-inspector-0030-2026-12-14/candidate-source-sha256.json",
+        "source_snapshot_sha256": "c017983657624f163a52f9c17e2cc9801594a7dbe3f97eee2b2f0a61da988cd1",
+        "build_log": "/home/vare/Documents/ChatGPT/Fiat-Shamir/pcs-borrowed-inspector-0030-2026-12-14/builds/candidate/serial/cargo.jsonl",
+        "build_log_sha256": "8386e479771cbb292ae4350563313f5349f92b1dd36c70685ea7510c68bf2251",
+        "build_command": [
+          "cargo",
+          "bench",
+          "--offline",
+          "--locked",
+          "--target",
+          "x86_64-unknown-linux-gnu",
+          "-p",
+          "p3-uni-stark",
+          "--features",
+          "fs-inspection",
+          "--bench",
+          "inspection_time",
+          "--bench",
+          "inspection_memory",
+          "--no-run",
+          "--message-format=json"
+        ],
+        "rustflags": "-C target-cpu=native",
+        "cached_build_reused": false,
+        "all_timing_observations_collected_fresh": true
+      },
+      "parallel": {
+        "time_bin": "/home/vare/Documents/ChatGPT/Fiat-Shamir/pcs-borrowed-inspector-0030-2026-12-14/builds/candidate/parallel/inspection_time",
+        "memory_bin": "/home/vare/Documents/ChatGPT/Fiat-Shamir/pcs-borrowed-inspector-0030-2026-12-14/builds/candidate/parallel/inspection_memory",
+        "time_sha256": "ad697c07a7a4138cb9605c953aff9a0e6dae48cdbe918d335c0840050a1827cb",
+        "memory_sha256": "acc855cad62e50ddb7909fb8c2d49b8ee8bcfc835d79773d424349cf8ad95b75",
+        "source_snapshot": "/home/vare/Documents/ChatGPT/Fiat-Shamir/pcs-borrowed-inspector-0030-2026-12-14/candidate-source-sha256.json",
+        "source_snapshot_sha256": "c017983657624f163a52f9c17e2cc9801594a7dbe3f97eee2b2f0a61da988cd1",
+        "build_log": "/home/vare/Documents/ChatGPT/Fiat-Shamir/pcs-borrowed-inspector-0030-2026-12-14/builds/candidate/parallel/cargo.jsonl",
+        "build_log_sha256": "0249e60b0de6073e30d1633581dd78b795e8d5520d4dbe9ddbdde65ff32f742c",
+        "build_command": [
+          "cargo",
+          "bench",
+          "--offline",
+          "--locked",
+          "--target",
+          "x86_64-unknown-linux-gnu",
+          "-p",
+          "p3-uni-stark",
+          "--features",
+          "fs-inspection,parallel",
+          "--bench",
+          "inspection_time",
+          "--bench",
+          "inspection_memory",
+          "--no-run",
+          "--message-format=json"
+        ],
+        "rustflags": "-C target-cpu=native",
+        "cached_build_reused": false,
+        "all_timing_observations_collected_fresh": true
+      }
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "serial": {
+    "source_manifest_verified": 1067,
+    "prior_build_manifest": "/home/vare/Documents/ChatGPT/Fiat-Shamir/performance-after-0029-2026-12-13/builds/serial/final/build.json",
+    "prior_build_manifest_sha256": "24565d6d4cee1118c219e80846124a0d870894320354fab49fb27a0c410922ea",
+    "binaries": {
+      "inspection_memory": {
+        "path": "/home/vare/Documents/ChatGPT/Fiat-Shamir/pcs-borrowed-inspector-0030-2026-12-14/builds/baseline/serial/inspection_memory",
+        "sha256": "41e70ae73fd5b1ea3c44448af2599a99957200721477dd6dd9e2b99599bff5ac"
+      },
+      "inspection_time": {
+        "path": "/home/vare/Documents/ChatGPT/Fiat-Shamir/pcs-borrowed-inspector-0030-2026-12-14/builds/baseline/serial/inspection_time",
+        "sha256": "14e26419724f69e31f0889201bab6effa82229401d439456694425c9bdaddcb3"
+      }
+    },
+    "build_environment": {
+      "CARGO_TARGET_DIR": "/home/vare/Documents/ChatGPT/Fiat-Shamir/performance-after-0029-2026-12-13/targets/serial",
+      "CARGO_BUILD_JOBS": "4",
+      "RUSTFLAGS": "-C target-cpu=native",
+      "RAYON_NUM_THREADS": "1"
+    }
+  },
+  "parallel": {
+    "source_manifest_verified": 1067,
+    "prior_build_manifest": "/home/vare/Documents/ChatGPT/Fiat-Shamir/performance-after-0029-2026-12-13/builds/parallel/final/build.json",
+    "prior_build_manifest_sha256": "6ee3698f15f1bb7f0caa9c9c3346ac73b698c9546dff02c0b62aeb384af5487d",
+    "binaries": {
+      "inspection_time": {
+        "path": "/home/vare/Documents/ChatGPT/Fiat-Shamir/pcs-borrowed-inspector-0030-2026-12-14/builds/baseline/parallel/inspection_time",
+        "sha256": "5fcca108d5654922e469bf94dce55e0bb0c3edc76364c612f7396009efc73481"
+      },
+      "inspection_memory": {
+        "path": "/home/vare/Documents/ChatGPT/Fiat-Shamir/pcs-borrowed-inspector-0030-2026-12-14/builds/baseline/parallel/inspection_memory",
+        "sha256": "2a9457e50a579dc4ca8cc4b53009045c75c11dfcc3469e01234fc90a8766b433"
+      }
+    },
+    "build_environment": {
+      "CARGO_TARGET_DIR": "/home/vare/Documents/ChatGPT/Fiat-Shamir/performance-after-0029-2026-12-13/targets/parallel",
+      "CARGO_BUILD_JOBS": "4",
+      "RUSTFLAGS": "-C target-cpu=native",
+      "RAYON_NUM_THREADS": "4"
+    }
+  }
+}

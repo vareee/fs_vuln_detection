@@ -1,0 +1,23 @@
+    Finished `test` profile [unoptimized] target(s) in 0.06s
+     Running unittests lib.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/pcs-borrowed-inspector-0030-2026-12-14/targets/validation/core/debug/deps/fs_vuln_detection-a7bbe5e0f7d800c6)
+
+running 16 tests
+test transcript::fri_inspector_access::test_fri_inspector_error_prefix ... ok
+test transcript::fri_inspector_access::test_fri_inspector_final_error ... ok
+test transcript::fri_inspector_access::test_fri_inspector_history ... ok
+test transcript::fri_inspector_access::test_fri_inspector_legacy_ownership ... ok
+test transcript::fri_inspector_access::test_fri_inspector_lifetime ... ok
+test transcript::fri_inspector_access::test_fri_inspector_native_callbacks ... ok
+test transcript::fri_inspector_access::test_fri_inspector_native_ownership ... ok
+test transcript::inspector_access::test_inspector_disabled_fallback ... ok
+test transcript::inspector_access::test_inspector_error_prefix ... ok
+test transcript::inspector_access::test_inspector_errors ... ok
+test transcript::inspector_access::test_inspector_history ... ok
+test transcript::inspector_access::test_inspector_native_evaluation ... ok
+test transcript::inspector_access::test_inspector_panic ... ok
+test transcript::inspector_access::test_inspector_poisoning ... ok
+test transcript::inspector_access::test_inspector_reentrancy ... ok
+test transcript::inspector_access::test_inspector_release ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 129 filtered out; finished in 0.03s
+

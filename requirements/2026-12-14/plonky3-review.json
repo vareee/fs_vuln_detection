@@ -1,0 +1,697 @@
+{
+  "valid": true,
+  "date": "2026-12-14",
+  "scope": "semantic audit of existing T05-T12 defensive controls, unchanged 0029 sources",
+  "runtime_execution_performed": false,
+  "original_repositories_edited": false,
+  "tests": [
+    {
+      "id": "T05",
+      "repository": "plonky3",
+      "file": "uni-stark/tests/fib_air.rs",
+      "target": "tests/fib_air.rs",
+      "case": "fs_inspection_tests::inspection_detects_omitted_prover_inputs",
+      "classes": [
+        "V1",
+        "V5"
+      ],
+      "scenario": "Four independently expected native inputs are omitted in the actual prover path",
+      "oracle": "ProvingError::TranscriptInspection or ProvingError::Pcs(FriProverError::Inspection), containing UnknownElementInChallenge with exact expected input label",
+      "positive": "Corresponding positive Full prove/verify and post-fault recovery in T06; mode/proof-byte agreement is additionally covered by inspection_preserves_proof_bytes",
+      "positive_test_ids": [
+        "T06"
+      ],
+      "independence": "uni-STARK/PCS/FRI declare requirements from protocol phases and request shapes before observations; omission skips the complete native observation and registration",
+      "limits": [
+        "This function itself contains only negative cases; its correct counterpart is T06",
+        "The four omissions are representative sites, not every possible prover message",
+        "The PCS prover preserves an unobserved computed value under test-utils only to reach the next checked challenge; the native absorb is omitted and no journal node is edited"
+      ],
+      "line": 815,
+      "source_sha256": "f3ad648f6ecec83bc808cb44709e1df69f93d47fe1de4e59951b2992b0c24c52",
+      "semantic_mapping_reviewed": true,
+      "evidence": [
+        {
+          "build": "serial",
+          "kind": "ordinary",
+          "inventory": "integrations/plonky3/validation/negative-after-0029-2026-12-13/serial/tests.json",
+          "inventory_sha256": "c260d164671f28fd3b3df3eaf9bb7452d7bdc57a93b1a8b2154d32eedbac1de6",
+          "target": "fib",
+          "status": "ok",
+          "source_manifest": "integrations/plonky3/validation/negative-after-0029-2026-12-13/serial/source_sha256.json",
+          "source_manifest_sha256": "74206c2bba5b3c1265455b4b14fb4ec152239766c7c69c518d7728754afca3fa",
+          "source_matches": true,
+          "log": "integrations/plonky3/validation/negative-after-0029-2026-12-13/serial/run-fib.log",
+          "log_sha256": "a0db9e9df792ef0ad98df3c7bf2a5daa587c8f1048c06821bdad16b2934e489d",
+          "exact_ok_lines": 1
+        },
+        {
+          "build": "serial",
+          "kind": "llvm",
+          "inventory": "coverage/2026-12-13-0029-negative/plonky3-serial/test-targets.json",
+          "inventory_sha256": "d2a6f7065888929c71d59987d777d9c7c0dc04aa44f55a06d0f41e9439ddbdb7",
+          "target": "tests/fib_air.rs",
+          "status": "ok",
+          "source_manifest": "coverage/2026-12-13-0029-negative/plonky3-serial/source_sha256.json",
+          "source_manifest_sha256": "cd767fed6281425df5e049311af3ae3af0ac61a98f819ff8c9055bd1ee47e01a",
+          "source_matches": true,
+          "log": "coverage/2026-12-13-0029-negative/plonky3-serial/run.log",
+          "log_sha256": "c8a1c45d08c5d9f0d9ddeeca89f92f7c6ebf318d8da8c2d214e59c1513e5d23b",
+          "exact_ok_lines": 1
+        },
+        {
+          "build": "parallel",
+          "kind": "ordinary",
+          "inventory": "integrations/plonky3/validation/negative-after-0029-2026-12-13/parallel/tests.json",
+          "inventory_sha256": "c260d164671f28fd3b3df3eaf9bb7452d7bdc57a93b1a8b2154d32eedbac1de6",
+          "target": "fib",
+          "status": "ok",
+          "source_manifest": "integrations/plonky3/validation/negative-after-0029-2026-12-13/parallel/source_sha256.json",
+          "source_manifest_sha256": "74206c2bba5b3c1265455b4b14fb4ec152239766c7c69c518d7728754afca3fa",
+          "source_matches": true,
+          "log": "integrations/plonky3/validation/negative-after-0029-2026-12-13/parallel/run-fib.log",
+          "log_sha256": "6c47613fd7e15390fea7ac5c4c21dbbfd9bd46eab20548d3450737e21c785058",
+          "exact_ok_lines": 1
+        },
+        {
+          "build": "parallel",
+          "kind": "llvm",
+          "inventory": "coverage/2026-12-13-0029-negative/plonky3-parallel/test-targets.json",
+          "inventory_sha256": "261e6581442c7c2c0ae5e15a9dba1f6fb2cae1d36b9352fa9f7d3ac55c7f11d9",
+          "target": "tests/fib_air.rs",
+          "status": "ok",
+          "source_manifest": "coverage/2026-12-13-0029-negative/plonky3-parallel/source_sha256.json",
+          "source_manifest_sha256": "cd767fed6281425df5e049311af3ae3af0ac61a98f819ff8c9055bd1ee47e01a",
+          "source_matches": true,
+          "log": "coverage/2026-12-13-0029-negative/plonky3-parallel/run.log",
+          "log_sha256": "02d73ec794f70a9cafcfcae29d89773e994176c4c87f16bd57b69221a61c2693",
+          "exact_ok_lines": 1
+        }
+      ]
+    },
+    {
+      "id": "T06",
+      "repository": "plonky3",
+      "file": "uni-stark/tests/fib_air.rs",
+      "target": "tests/fib_air.rs",
+      "case": "fs_inspection_tests::inspection_detects_omitted_verifier_inputs",
+      "classes": [
+        "V1",
+        "V5"
+      ],
+      "scenario": "Same four native inputs omitted during verification of a valid Full proof",
+      "oracle": "VerificationError::TranscriptInspection or InvalidOpeningArgument(FriError::Inspection), containing UnknownElementInChallenge with exact expected label",
+      "positive": "Valid Full prove and verify before fault scopes; the same proof verifies again after all fault scopes",
+      "positive_test_ids": [
+        "T06"
+      ],
+      "independence": "Expected protocol input labels and shapes are retained independently from the omitted observation",
+      "limits": [
+        "Only the tested uni-STARK/non-hiding PCS/FRI path and declared inputs are covered"
+      ],
+      "line": 837,
+      "source_sha256": "f3ad648f6ecec83bc808cb44709e1df69f93d47fe1de4e59951b2992b0c24c52",
+      "semantic_mapping_reviewed": true,
+      "evidence": [
+        {
+          "build": "serial",
+          "kind": "ordinary",
+          "inventory": "integrations/plonky3/validation/negative-after-0029-2026-12-13/serial/tests.json",
+          "inventory_sha256": "c260d164671f28fd3b3df3eaf9bb7452d7bdc57a93b1a8b2154d32eedbac1de6",
+          "target": "fib",
+          "status": "ok",
+          "source_manifest": "integrations/plonky3/validation/negative-after-0029-2026-12-13/serial/source_sha256.json",
+          "source_manifest_sha256": "74206c2bba5b3c1265455b4b14fb4ec152239766c7c69c518d7728754afca3fa",
+          "source_matches": true,
+          "log": "integrations/plonky3/validation/negative-after-0029-2026-12-13/serial/run-fib.log",
+          "log_sha256": "a0db9e9df792ef0ad98df3c7bf2a5daa587c8f1048c06821bdad16b2934e489d",
+          "exact_ok_lines": 1
+        },
+        {
+          "build": "serial",
+          "kind": "llvm",
+          "inventory": "coverage/2026-12-13-0029-negative/plonky3-serial/test-targets.json",
+          "inventory_sha256": "d2a6f7065888929c71d59987d777d9c7c0dc04aa44f55a06d0f41e9439ddbdb7",
+          "target": "tests/fib_air.rs",
+          "status": "ok",
+          "source_manifest": "coverage/2026-12-13-0029-negative/plonky3-serial/source_sha256.json",
+          "source_manifest_sha256": "cd767fed6281425df5e049311af3ae3af0ac61a98f819ff8c9055bd1ee47e01a",
+          "source_matches": true,
+          "log": "coverage/2026-12-13-0029-negative/plonky3-serial/run.log",
+          "log_sha256": "c8a1c45d08c5d9f0d9ddeeca89f92f7c6ebf318d8da8c2d214e59c1513e5d23b",
+          "exact_ok_lines": 1
+        },
+        {
+          "build": "parallel",
+          "kind": "ordinary",
+          "inventory": "integrations/plonky3/validation/negative-after-0029-2026-12-13/parallel/tests.json",
+          "inventory_sha256": "c260d164671f28fd3b3df3eaf9bb7452d7bdc57a93b1a8b2154d32eedbac1de6",
+          "target": "fib",
+          "status": "ok",
+          "source_manifest": "integrations/plonky3/validation/negative-after-0029-2026-12-13/parallel/source_sha256.json",
+          "source_manifest_sha256": "74206c2bba5b3c1265455b4b14fb4ec152239766c7c69c518d7728754afca3fa",
+          "source_matches": true,
+          "log": "integrations/plonky3/validation/negative-after-0029-2026-12-13/parallel/run-fib.log",
+          "log_sha256": "6c47613fd7e15390fea7ac5c4c21dbbfd9bd46eab20548d3450737e21c785058",
+          "exact_ok_lines": 1
+        },
+        {
+          "build": "parallel",
+          "kind": "llvm",
+          "inventory": "coverage/2026-12-13-0029-negative/plonky3-parallel/test-targets.json",
+          "inventory_sha256": "261e6581442c7c2c0ae5e15a9dba1f6fb2cae1d36b9352fa9f7d3ac55c7f11d9",
+          "target": "tests/fib_air.rs",
+          "status": "ok",
+          "source_manifest": "coverage/2026-12-13-0029-negative/plonky3-parallel/source_sha256.json",
+          "source_manifest_sha256": "cd767fed6281425df5e049311af3ae3af0ac61a98f819ff8c9055bd1ee47e01a",
+          "source_matches": true,
+          "log": "coverage/2026-12-13-0029-negative/plonky3-parallel/run.log",
+          "log_sha256": "02d73ec794f70a9cafcfcae29d89773e994176c4c87f16bd57b69221a61c2693",
+          "exact_ok_lines": 1
+        }
+      ]
+    },
+    {
+      "id": "T07",
+      "repository": "plonky3",
+      "file": "uni-stark/tests/fib_air.rs",
+      "target": "tests/fib_air.rs",
+      "case": "fs_inspection_tests::inspection_detects_foreign_pcs_operand",
+      "classes": [
+        "V4"
+      ],
+      "scenario": "An actual PCS dot-product operand retained from another independent proof verification replaces a target operand unchanged, including its provenance",
+      "oracle": "Full: InvalidOpeningArgument(FriError::Inspection(TranscriptError::DifferentTranscripts)); Disabled separately asserts native FriError::FinalPolyMismatch",
+      "positive": "Both valid proofs verify in Native, Full and Disabled before and after the fault scope; proof bytes are unchanged",
+      "positive_test_ids": [
+        "T07"
+      ],
+      "independence": "Test asserts source and target numerical values differ and returns displaced target value for checking; no origin reassignment or journal editing",
+      "limits": [
+        "This checks an explicitly tracked PCS operand at the existing substitution site",
+        "The Disabled native rejection is a distinct control and is not counted as detector success"
+      ],
+      "line": 935,
+      "source_sha256": "f3ad648f6ecec83bc808cb44709e1df69f93d47fe1de4e59951b2992b0c24c52",
+      "semantic_mapping_reviewed": true,
+      "evidence": [
+        {
+          "build": "serial",
+          "kind": "ordinary",
+          "inventory": "integrations/plonky3/validation/negative-after-0029-2026-12-13/serial/tests.json",
+          "inventory_sha256": "c260d164671f28fd3b3df3eaf9bb7452d7bdc57a93b1a8b2154d32eedbac1de6",
+          "target": "fib",
+          "status": "ok",
+          "source_manifest": "integrations/plonky3/validation/negative-after-0029-2026-12-13/serial/source_sha256.json",
+          "source_manifest_sha256": "74206c2bba5b3c1265455b4b14fb4ec152239766c7c69c518d7728754afca3fa",
+          "source_matches": true,
+          "log": "integrations/plonky3/validation/negative-after-0029-2026-12-13/serial/run-fib.log",
+          "log_sha256": "a0db9e9df792ef0ad98df3c7bf2a5daa587c8f1048c06821bdad16b2934e489d",
+          "exact_ok_lines": 1
+        },
+        {
+          "build": "serial",
+          "kind": "llvm",
+          "inventory": "coverage/2026-12-13-0029-negative/plonky3-serial/test-targets.json",
+          "inventory_sha256": "d2a6f7065888929c71d59987d777d9c7c0dc04aa44f55a06d0f41e9439ddbdb7",
+          "target": "tests/fib_air.rs",
+          "status": "ok",
+          "source_manifest": "coverage/2026-12-13-0029-negative/plonky3-serial/source_sha256.json",
+          "source_manifest_sha256": "cd767fed6281425df5e049311af3ae3af0ac61a98f819ff8c9055bd1ee47e01a",
+          "source_matches": true,
+          "log": "coverage/2026-12-13-0029-negative/plonky3-serial/run.log",
+          "log_sha256": "c8a1c45d08c5d9f0d9ddeeca89f92f7c6ebf318d8da8c2d214e59c1513e5d23b",
+          "exact_ok_lines": 1
+        },
+        {
+          "build": "parallel",
+          "kind": "ordinary",
+          "inventory": "integrations/plonky3/validation/negative-after-0029-2026-12-13/parallel/tests.json",
+          "inventory_sha256": "c260d164671f28fd3b3df3eaf9bb7452d7bdc57a93b1a8b2154d32eedbac1de6",
+          "target": "fib",
+          "status": "ok",
+          "source_manifest": "integrations/plonky3/validation/negative-after-0029-2026-12-13/parallel/source_sha256.json",
+          "source_manifest_sha256": "74206c2bba5b3c1265455b4b14fb4ec152239766c7c69c518d7728754afca3fa",
+          "source_matches": true,
+          "log": "integrations/plonky3/validation/negative-after-0029-2026-12-13/parallel/run-fib.log",
+          "log_sha256": "6c47613fd7e15390fea7ac5c4c21dbbfd9bd46eab20548d3450737e21c785058",
+          "exact_ok_lines": 1
+        },
+        {
+          "build": "parallel",
+          "kind": "llvm",
+          "inventory": "coverage/2026-12-13-0029-negative/plonky3-parallel/test-targets.json",
+          "inventory_sha256": "261e6581442c7c2c0ae5e15a9dba1f6fb2cae1d36b9352fa9f7d3ac55c7f11d9",
+          "target": "tests/fib_air.rs",
+          "status": "ok",
+          "source_manifest": "coverage/2026-12-13-0029-negative/plonky3-parallel/source_sha256.json",
+          "source_manifest_sha256": "cd767fed6281425df5e049311af3ae3af0ac61a98f819ff8c9055bd1ee47e01a",
+          "source_matches": true,
+          "log": "coverage/2026-12-13-0029-negative/plonky3-parallel/run.log",
+          "log_sha256": "02d73ec794f70a9cafcfcae29d89773e994176c4c87f16bd57b69221a61c2693",
+          "exact_ok_lines": 1
+        }
+      ]
+    },
+    {
+      "id": "T08",
+      "repository": "plonky3",
+      "file": "uni-stark/tests/fib_air.rs",
+      "target": "tests/fib_air.rs",
+      "case": "fs_inspection_tests::inspection_detects_previous_round_value_in_prover",
+      "classes": [
+        "V6"
+      ],
+      "scenario": "A genuine TaggedValue from a preceding FRI commitment is reused as an operand of a later prover fold",
+      "oracle": "ProvingError::Pcs(FriProverError::Inspection(SuspiciousCrossRoundInteraction(_, _)))",
+      "positive": "After fault scope ordinary Full prove/verify succeeds; Disabled changed arithmetic yields a proof rejected by the unchanged Native verifier",
+      "positive_test_ids": [
+        "T08"
+      ],
+      "independence": "The hook replaces an operand without changing its existing provenance before real fold arithmetic",
+      "limits": [
+        "Credit is for the current dynamic heuristic, not a proof of cryptographic unsoundness or complete AIR tracking",
+        "Native rejection under Disabled does not replace the exact inspector oracle"
+      ],
+      "line": 882,
+      "source_sha256": "f3ad648f6ecec83bc808cb44709e1df69f93d47fe1de4e59951b2992b0c24c52",
+      "semantic_mapping_reviewed": true,
+      "evidence": [
+        {
+          "build": "serial",
+          "kind": "ordinary",
+          "inventory": "integrations/plonky3/validation/negative-after-0029-2026-12-13/serial/tests.json",
+          "inventory_sha256": "c260d164671f28fd3b3df3eaf9bb7452d7bdc57a93b1a8b2154d32eedbac1de6",
+          "target": "fib",
+          "status": "ok",
+          "source_manifest": "integrations/plonky3/validation/negative-after-0029-2026-12-13/serial/source_sha256.json",
+          "source_manifest_sha256": "74206c2bba5b3c1265455b4b14fb4ec152239766c7c69c518d7728754afca3fa",
+          "source_matches": true,
+          "log": "integrations/plonky3/validation/negative-after-0029-2026-12-13/serial/run-fib.log",
+          "log_sha256": "a0db9e9df792ef0ad98df3c7bf2a5daa587c8f1048c06821bdad16b2934e489d",
+          "exact_ok_lines": 1
+        },
+        {
+          "build": "serial",
+          "kind": "llvm",
+          "inventory": "coverage/2026-12-13-0029-negative/plonky3-serial/test-targets.json",
+          "inventory_sha256": "d2a6f7065888929c71d59987d777d9c7c0dc04aa44f55a06d0f41e9439ddbdb7",
+          "target": "tests/fib_air.rs",
+          "status": "ok",
+          "source_manifest": "coverage/2026-12-13-0029-negative/plonky3-serial/source_sha256.json",
+          "source_manifest_sha256": "cd767fed6281425df5e049311af3ae3af0ac61a98f819ff8c9055bd1ee47e01a",
+          "source_matches": true,
+          "log": "coverage/2026-12-13-0029-negative/plonky3-serial/run.log",
+          "log_sha256": "c8a1c45d08c5d9f0d9ddeeca89f92f7c6ebf318d8da8c2d214e59c1513e5d23b",
+          "exact_ok_lines": 1
+        },
+        {
+          "build": "parallel",
+          "kind": "ordinary",
+          "inventory": "integrations/plonky3/validation/negative-after-0029-2026-12-13/parallel/tests.json",
+          "inventory_sha256": "c260d164671f28fd3b3df3eaf9bb7452d7bdc57a93b1a8b2154d32eedbac1de6",
+          "target": "fib",
+          "status": "ok",
+          "source_manifest": "integrations/plonky3/validation/negative-after-0029-2026-12-13/parallel/source_sha256.json",
+          "source_manifest_sha256": "74206c2bba5b3c1265455b4b14fb4ec152239766c7c69c518d7728754afca3fa",
+          "source_matches": true,
+          "log": "integrations/plonky3/validation/negative-after-0029-2026-12-13/parallel/run-fib.log",
+          "log_sha256": "6c47613fd7e15390fea7ac5c4c21dbbfd9bd46eab20548d3450737e21c785058",
+          "exact_ok_lines": 1
+        },
+        {
+          "build": "parallel",
+          "kind": "llvm",
+          "inventory": "coverage/2026-12-13-0029-negative/plonky3-parallel/test-targets.json",
+          "inventory_sha256": "261e6581442c7c2c0ae5e15a9dba1f6fb2cae1d36b9352fa9f7d3ac55c7f11d9",
+          "target": "tests/fib_air.rs",
+          "status": "ok",
+          "source_manifest": "coverage/2026-12-13-0029-negative/plonky3-parallel/source_sha256.json",
+          "source_manifest_sha256": "cd767fed6281425df5e049311af3ae3af0ac61a98f819ff8c9055bd1ee47e01a",
+          "source_matches": true,
+          "log": "coverage/2026-12-13-0029-negative/plonky3-parallel/run.log",
+          "log_sha256": "02d73ec794f70a9cafcfcae29d89773e994176c4c87f16bd57b69221a61c2693",
+          "exact_ok_lines": 1
+        }
+      ]
+    },
+    {
+      "id": "T09",
+      "repository": "plonky3",
+      "file": "uni-stark/tests/fib_air.rs",
+      "target": "tests/fib_air.rs",
+      "case": "fs_inspection_tests::inspection_detects_previous_round_value_in_verifier",
+      "classes": [
+        "V6"
+      ],
+      "scenario": "A received sibling retained from a previous FRI commitment replaces the current verifier fold operand",
+      "oracle": "Full: InvalidOpeningArgument(FriError::Inspection(SuspiciousCrossRoundInteraction(_, _))); Disabled separately asserts FriError::FinalPolyMismatch",
+      "positive": "A correct Full proof is produced; ordinary verification succeeds after the fault scope",
+      "positive_test_ids": [
+        "T09"
+      ],
+      "independence": "Retained source and replacement are real wrappers used in fold_row_with_inspection; no journal mutation",
+      "limits": [
+        "Credit is for the checked arithmetic heuristic and this instrumented FRI boundary"
+      ],
+      "line": 909,
+      "source_sha256": "f3ad648f6ecec83bc808cb44709e1df69f93d47fe1de4e59951b2992b0c24c52",
+      "semantic_mapping_reviewed": true,
+      "evidence": [
+        {
+          "build": "serial",
+          "kind": "ordinary",
+          "inventory": "integrations/plonky3/validation/negative-after-0029-2026-12-13/serial/tests.json",
+          "inventory_sha256": "c260d164671f28fd3b3df3eaf9bb7452d7bdc57a93b1a8b2154d32eedbac1de6",
+          "target": "fib",
+          "status": "ok",
+          "source_manifest": "integrations/plonky3/validation/negative-after-0029-2026-12-13/serial/source_sha256.json",
+          "source_manifest_sha256": "74206c2bba5b3c1265455b4b14fb4ec152239766c7c69c518d7728754afca3fa",
+          "source_matches": true,
+          "log": "integrations/plonky3/validation/negative-after-0029-2026-12-13/serial/run-fib.log",
+          "log_sha256": "a0db9e9df792ef0ad98df3c7bf2a5daa587c8f1048c06821bdad16b2934e489d",
+          "exact_ok_lines": 1
+        },
+        {
+          "build": "serial",
+          "kind": "llvm",
+          "inventory": "coverage/2026-12-13-0029-negative/plonky3-serial/test-targets.json",
+          "inventory_sha256": "d2a6f7065888929c71d59987d777d9c7c0dc04aa44f55a06d0f41e9439ddbdb7",
+          "target": "tests/fib_air.rs",
+          "status": "ok",
+          "source_manifest": "coverage/2026-12-13-0029-negative/plonky3-serial/source_sha256.json",
+          "source_manifest_sha256": "cd767fed6281425df5e049311af3ae3af0ac61a98f819ff8c9055bd1ee47e01a",
+          "source_matches": true,
+          "log": "coverage/2026-12-13-0029-negative/plonky3-serial/run.log",
+          "log_sha256": "c8a1c45d08c5d9f0d9ddeeca89f92f7c6ebf318d8da8c2d214e59c1513e5d23b",
+          "exact_ok_lines": 1
+        },
+        {
+          "build": "parallel",
+          "kind": "ordinary",
+          "inventory": "integrations/plonky3/validation/negative-after-0029-2026-12-13/parallel/tests.json",
+          "inventory_sha256": "c260d164671f28fd3b3df3eaf9bb7452d7bdc57a93b1a8b2154d32eedbac1de6",
+          "target": "fib",
+          "status": "ok",
+          "source_manifest": "integrations/plonky3/validation/negative-after-0029-2026-12-13/parallel/source_sha256.json",
+          "source_manifest_sha256": "74206c2bba5b3c1265455b4b14fb4ec152239766c7c69c518d7728754afca3fa",
+          "source_matches": true,
+          "log": "integrations/plonky3/validation/negative-after-0029-2026-12-13/parallel/run-fib.log",
+          "log_sha256": "6c47613fd7e15390fea7ac5c4c21dbbfd9bd46eab20548d3450737e21c785058",
+          "exact_ok_lines": 1
+        },
+        {
+          "build": "parallel",
+          "kind": "llvm",
+          "inventory": "coverage/2026-12-13-0029-negative/plonky3-parallel/test-targets.json",
+          "inventory_sha256": "261e6581442c7c2c0ae5e15a9dba1f6fb2cae1d36b9352fa9f7d3ac55c7f11d9",
+          "target": "tests/fib_air.rs",
+          "status": "ok",
+          "source_manifest": "coverage/2026-12-13-0029-negative/plonky3-parallel/source_sha256.json",
+          "source_manifest_sha256": "cd767fed6281425df5e049311af3ae3af0ac61a98f819ff8c9055bd1ee47e01a",
+          "source_matches": true,
+          "log": "coverage/2026-12-13-0029-negative/plonky3-parallel/run.log",
+          "log_sha256": "02d73ec794f70a9cafcfcae29d89773e994176c4c87f16bd57b69221a61c2693",
+          "exact_ok_lines": 1
+        }
+      ]
+    },
+    {
+      "id": "T10",
+      "repository": "plonky3",
+      "file": "uni-stark/tests/support/subtranscript_context.rs",
+      "target": "tests/fib_air.rs",
+      "case": "subtranscript_context::inspection_detects_subtranscript_context_loss_in_prover",
+      "classes": [
+        "V2"
+      ],
+      "scenario": "Native challenger and inspector are restarted before the quotient commitment, preserving the independently declared earlier requirements",
+      "oracle": "ProvingError::TranscriptInspection(UnknownElementInChallenge(\"stark/zeta\", earlier_input)); earlier_input must be stark/trace_commitment or stark/public_values; native sample count after restart is zero",
+      "positive": "Inactive wrapper produces Native-identical proof bytes in Native/Full/Disabled and all verifier modes accept; ordinary Full prover/verifier recover after scope",
+      "positive_test_ids": [
+        "T10"
+      ],
+      "independence": "required_inputs remain cumulative while inspector registrations are reset; the test wrapper resets the actual sponge and probes clones only",
+      "limits": [
+        "Covers coordinated new inspector plus actual native reset at this boundary, not a hidden reset of only the backend",
+        "The deliberately restarted Disabled prover and restarted Disabled verifier agree on a correct statement; unchanged Native verifier rejects their altered transcript",
+        "This is not an accepted forgery against the original verifier"
+      ],
+      "line": 160,
+      "source_sha256": "2cfa017bef5e8179f71af5afcad9a61db3182a2868f5ed2169d6a53ef6e707b3",
+      "semantic_mapping_reviewed": true,
+      "evidence": [
+        {
+          "build": "serial",
+          "kind": "ordinary",
+          "inventory": "integrations/plonky3/validation/negative-after-0029-2026-12-13/serial/tests.json",
+          "inventory_sha256": "c260d164671f28fd3b3df3eaf9bb7452d7bdc57a93b1a8b2154d32eedbac1de6",
+          "target": "fib",
+          "status": "ok",
+          "source_manifest": "integrations/plonky3/validation/negative-after-0029-2026-12-13/serial/source_sha256.json",
+          "source_manifest_sha256": "74206c2bba5b3c1265455b4b14fb4ec152239766c7c69c518d7728754afca3fa",
+          "source_matches": true,
+          "log": "integrations/plonky3/validation/negative-after-0029-2026-12-13/serial/run-fib.log",
+          "log_sha256": "a0db9e9df792ef0ad98df3c7bf2a5daa587c8f1048c06821bdad16b2934e489d",
+          "exact_ok_lines": 1
+        },
+        {
+          "build": "serial",
+          "kind": "llvm",
+          "inventory": "coverage/2026-12-13-0029-negative/plonky3-serial/test-targets.json",
+          "inventory_sha256": "d2a6f7065888929c71d59987d777d9c7c0dc04aa44f55a06d0f41e9439ddbdb7",
+          "target": "tests/fib_air.rs",
+          "status": "ok",
+          "source_manifest": "coverage/2026-12-13-0029-negative/plonky3-serial/source_sha256.json",
+          "source_manifest_sha256": "cd767fed6281425df5e049311af3ae3af0ac61a98f819ff8c9055bd1ee47e01a",
+          "source_matches": true,
+          "log": "coverage/2026-12-13-0029-negative/plonky3-serial/run.log",
+          "log_sha256": "c8a1c45d08c5d9f0d9ddeeca89f92f7c6ebf318d8da8c2d214e59c1513e5d23b",
+          "exact_ok_lines": 1
+        },
+        {
+          "build": "parallel",
+          "kind": "ordinary",
+          "inventory": "integrations/plonky3/validation/negative-after-0029-2026-12-13/parallel/tests.json",
+          "inventory_sha256": "c260d164671f28fd3b3df3eaf9bb7452d7bdc57a93b1a8b2154d32eedbac1de6",
+          "target": "fib",
+          "status": "ok",
+          "source_manifest": "integrations/plonky3/validation/negative-after-0029-2026-12-13/parallel/source_sha256.json",
+          "source_manifest_sha256": "74206c2bba5b3c1265455b4b14fb4ec152239766c7c69c518d7728754afca3fa",
+          "source_matches": true,
+          "log": "integrations/plonky3/validation/negative-after-0029-2026-12-13/parallel/run-fib.log",
+          "log_sha256": "6c47613fd7e15390fea7ac5c4c21dbbfd9bd46eab20548d3450737e21c785058",
+          "exact_ok_lines": 1
+        },
+        {
+          "build": "parallel",
+          "kind": "llvm",
+          "inventory": "coverage/2026-12-13-0029-negative/plonky3-parallel/test-targets.json",
+          "inventory_sha256": "261e6581442c7c2c0ae5e15a9dba1f6fb2cae1d36b9352fa9f7d3ac55c7f11d9",
+          "target": "tests/fib_air.rs",
+          "status": "ok",
+          "source_manifest": "coverage/2026-12-13-0029-negative/plonky3-parallel/source_sha256.json",
+          "source_manifest_sha256": "cd767fed6281425df5e049311af3ae3af0ac61a98f819ff8c9055bd1ee47e01a",
+          "source_matches": true,
+          "log": "coverage/2026-12-13-0029-negative/plonky3-parallel/run.log",
+          "log_sha256": "02d73ec794f70a9cafcfcae29d89773e994176c4c87f16bd57b69221a61c2693",
+          "exact_ok_lines": 1
+        }
+      ]
+    },
+    {
+      "id": "T11",
+      "repository": "plonky3",
+      "file": "uni-stark/tests/support/subtranscript_context.rs",
+      "target": "tests/fib_air.rs",
+      "case": "subtranscript_context::inspection_detects_subtranscript_context_loss_in_verifier",
+      "classes": [
+        "V2"
+      ],
+      "scenario": "Same native/inspector restart during verification of a valid Full proof",
+      "oracle": "VerificationError::TranscriptInspection(UnknownElementInChallenge(\"stark/zeta\", earlier_input)); same two allowed lost labels and zero native samples after restart",
+      "positive": "Valid Full proof verifies before and after the scoped restart",
+      "positive_test_ids": [
+        "T11"
+      ],
+      "independence": "Previous phase requirements persist independently of lost registrations",
+      "limits": [
+        "Same explicit restart/declared-context boundary as T10"
+      ],
+      "line": 238,
+      "source_sha256": "2cfa017bef5e8179f71af5afcad9a61db3182a2868f5ed2169d6a53ef6e707b3",
+      "semantic_mapping_reviewed": true,
+      "evidence": [
+        {
+          "build": "serial",
+          "kind": "ordinary",
+          "inventory": "integrations/plonky3/validation/negative-after-0029-2026-12-13/serial/tests.json",
+          "inventory_sha256": "c260d164671f28fd3b3df3eaf9bb7452d7bdc57a93b1a8b2154d32eedbac1de6",
+          "target": "fib",
+          "status": "ok",
+          "source_manifest": "integrations/plonky3/validation/negative-after-0029-2026-12-13/serial/source_sha256.json",
+          "source_manifest_sha256": "74206c2bba5b3c1265455b4b14fb4ec152239766c7c69c518d7728754afca3fa",
+          "source_matches": true,
+          "log": "integrations/plonky3/validation/negative-after-0029-2026-12-13/serial/run-fib.log",
+          "log_sha256": "a0db9e9df792ef0ad98df3c7bf2a5daa587c8f1048c06821bdad16b2934e489d",
+          "exact_ok_lines": 1
+        },
+        {
+          "build": "serial",
+          "kind": "llvm",
+          "inventory": "coverage/2026-12-13-0029-negative/plonky3-serial/test-targets.json",
+          "inventory_sha256": "d2a6f7065888929c71d59987d777d9c7c0dc04aa44f55a06d0f41e9439ddbdb7",
+          "target": "tests/fib_air.rs",
+          "status": "ok",
+          "source_manifest": "coverage/2026-12-13-0029-negative/plonky3-serial/source_sha256.json",
+          "source_manifest_sha256": "cd767fed6281425df5e049311af3ae3af0ac61a98f819ff8c9055bd1ee47e01a",
+          "source_matches": true,
+          "log": "coverage/2026-12-13-0029-negative/plonky3-serial/run.log",
+          "log_sha256": "c8a1c45d08c5d9f0d9ddeeca89f92f7c6ebf318d8da8c2d214e59c1513e5d23b",
+          "exact_ok_lines": 1
+        },
+        {
+          "build": "parallel",
+          "kind": "ordinary",
+          "inventory": "integrations/plonky3/validation/negative-after-0029-2026-12-13/parallel/tests.json",
+          "inventory_sha256": "c260d164671f28fd3b3df3eaf9bb7452d7bdc57a93b1a8b2154d32eedbac1de6",
+          "target": "fib",
+          "status": "ok",
+          "source_manifest": "integrations/plonky3/validation/negative-after-0029-2026-12-13/parallel/source_sha256.json",
+          "source_manifest_sha256": "74206c2bba5b3c1265455b4b14fb4ec152239766c7c69c518d7728754afca3fa",
+          "source_matches": true,
+          "log": "integrations/plonky3/validation/negative-after-0029-2026-12-13/parallel/run-fib.log",
+          "log_sha256": "6c47613fd7e15390fea7ac5c4c21dbbfd9bd46eab20548d3450737e21c785058",
+          "exact_ok_lines": 1
+        },
+        {
+          "build": "parallel",
+          "kind": "llvm",
+          "inventory": "coverage/2026-12-13-0029-negative/plonky3-parallel/test-targets.json",
+          "inventory_sha256": "261e6581442c7c2c0ae5e15a9dba1f6fb2cae1d36b9352fa9f7d3ac55c7f11d9",
+          "target": "tests/fib_air.rs",
+          "status": "ok",
+          "source_manifest": "coverage/2026-12-13-0029-negative/plonky3-parallel/source_sha256.json",
+          "source_manifest_sha256": "cd767fed6281425df5e049311af3ae3af0ac61a98f819ff8c9055bd1ee47e01a",
+          "source_matches": true,
+          "log": "coverage/2026-12-13-0029-negative/plonky3-parallel/run.log",
+          "log_sha256": "02d73ec794f70a9cafcfcae29d89773e994176c4c87f16bd57b69221a61c2693",
+          "exact_ok_lines": 1
+        }
+      ]
+    },
+    {
+      "id": "T12",
+      "repository": "plonky3",
+      "file": "challenger/src/fs/inspection.rs",
+      "target": "unittests src/lib.rs",
+      "case": "fs::inspection::tests::missing_declared_input_is_rejected_before_sampling",
+      "classes": [
+        "V5"
+      ],
+      "scenario": "Registering equal bytes as a constant does not satisfy an independently declared commitment observation",
+      "oracle": "UnknownElementInChallenge(_, _) and zero native sample callback invocations",
+      "positive": "Observe the same commitment bytes through the real callback, then sampling returns 13; observation counter totals 10",
+      "positive_test_ids": [
+        "T12"
+      ],
+      "independence": "expect_input precedes constant registration and failed sampling; observe_commitment is the only corrective action",
+      "limits": [
+        "The assertion checks the error variant but wildcards both diagnostic labels; do not claim exact-label assertion",
+        "This is an adapter unit test using observation counters, not a cryptographic sponge; T05/T06 provide the actual PCS absorption complement"
+      ],
+      "line": 577,
+      "source_sha256": "d783b44997265a6e9f3dd4623a1059be6cc35bfb0ac84f7689ffe22d953fc86b",
+      "semantic_mapping_reviewed": true,
+      "evidence": [
+        {
+          "build": "serial",
+          "kind": "ordinary",
+          "inventory": "coverage/2026-12-13-0029/regression/plonky3-serial/test-targets.json",
+          "inventory_sha256": "3b74c227b55889e488b3ea1825a6a57209881cafb11d1409482f6715debbda7d",
+          "target": "unittests src/lib.rs",
+          "status": "ok",
+          "source_manifest": "coverage/2026-12-13-0029/regression/plonky3-serial/source_sha256.json",
+          "source_manifest_sha256": "cd767fed6281425df5e049311af3ae3af0ac61a98f819ff8c9055bd1ee47e01a",
+          "source_matches": true,
+          "log": "coverage/2026-12-13-0029/regression/plonky3-serial/run-libraries.log",
+          "log_sha256": "ff0a5ed51be7710c6ae89d57f395acea897865b7d01fa4bbf4bbd820d9308947",
+          "exact_ok_lines": 1
+        },
+        {
+          "build": "serial",
+          "kind": "llvm",
+          "inventory": "coverage/2026-12-13-0029-negative/plonky3-serial/test-targets.json",
+          "inventory_sha256": "d2a6f7065888929c71d59987d777d9c7c0dc04aa44f55a06d0f41e9439ddbdb7",
+          "target": "unittests src/lib.rs",
+          "status": "ok",
+          "source_manifest": "coverage/2026-12-13-0029-negative/plonky3-serial/source_sha256.json",
+          "source_manifest_sha256": "cd767fed6281425df5e049311af3ae3af0ac61a98f819ff8c9055bd1ee47e01a",
+          "source_matches": true,
+          "log": "coverage/2026-12-13-0029-negative/plonky3-serial/run.log",
+          "log_sha256": "c8a1c45d08c5d9f0d9ddeeca89f92f7c6ebf318d8da8c2d214e59c1513e5d23b",
+          "exact_ok_lines": 1
+        },
+        {
+          "build": "parallel",
+          "kind": "ordinary",
+          "inventory": "coverage/2026-12-13-0029/regression/plonky3-parallel/test-targets.json",
+          "inventory_sha256": "a9732c6771ab92622b00c44378cbe762e297d140991f6875e805aa680bfbfb49",
+          "target": "unittests src/lib.rs",
+          "status": "ok",
+          "source_manifest": "coverage/2026-12-13-0029/regression/plonky3-parallel/source_sha256.json",
+          "source_manifest_sha256": "cd767fed6281425df5e049311af3ae3af0ac61a98f819ff8c9055bd1ee47e01a",
+          "source_matches": true,
+          "log": "coverage/2026-12-13-0029/regression/plonky3-parallel/run-libraries.log",
+          "log_sha256": "f7dac3f36b2260f2e97f72d9f3e5a2a62e7ee8c15869a70dd768784cc0cd9a48",
+          "exact_ok_lines": 1
+        },
+        {
+          "build": "parallel",
+          "kind": "llvm",
+          "inventory": "coverage/2026-12-13-0029-negative/plonky3-parallel/test-targets.json",
+          "inventory_sha256": "261e6581442c7c2c0ae5e15a9dba1f6fb2cae1d36b9352fa9f7d3ac55c7f11d9",
+          "target": "unittests src/lib.rs",
+          "status": "ok",
+          "source_manifest": "coverage/2026-12-13-0029-negative/plonky3-parallel/source_sha256.json",
+          "source_manifest_sha256": "cd767fed6281425df5e049311af3ae3af0ac61a98f819ff8c9055bd1ee47e01a",
+          "source_matches": true,
+          "log": "coverage/2026-12-13-0029-negative/plonky3-parallel/run.log",
+          "log_sha256": "02d73ec794f70a9cafcfcae29d89773e994176c4c87f16bd57b69221a61c2693",
+          "exact_ok_lines": 1
+        }
+      ]
+    }
+  ],
+  "helper_sources_sha256": {
+    "challenger/src/fs/inspection.rs": "d783b44997265a6e9f3dd4623a1059be6cc35bfb0ac84f7689ffe22d953fc86b",
+    "uni-stark/src/transcript.rs": "3cfbf62eed837dac4d3ce5a5adcbce11a90a221f99a8a7e4f9b842f3de5970ed",
+    "fri/src/pcs_transcript.rs": "1b5f2d7cfbf9848f9020e4f7031ec71251e89a13a5b945d9d59db17d6eaddbc1",
+    "fri/src/transcript.rs": "0b9f9a6b5f7dcb1199c56c1c67f43cd56834b46f189a5a4001f8ef896805eca1",
+    "fri/src/prover.rs": "79219720f2f6f364465debb58eec778bf348b84b23fd78ba77b963278ec149c6",
+    "fri/src/verifier.rs": "ba958d59ad41ac1c52db68f77ab3111a41ff30d50be331fd1fc33fe33971b777",
+    "fri/src/arithmetic.rs": "f1efa5e2cb881364aa6a10e033d68f5ca857b6fed2d7152241f1aaeb319c5c72",
+    "uni-stark/tests/fib_air.rs": "f3ad648f6ecec83bc808cb44709e1df69f93d47fe1de4e59951b2992b0c24c52",
+    "uni-stark/tests/support/subtranscript_context.rs": "2cfa017bef5e8179f71af5afcad9a61db3182a2868f5ed2169d6a53ef6e707b3"
+  },
+  "summary": {
+    "unique_test_functions": 8,
+    "matching_runtime_observations": 32,
+    "ordinary_builds": [
+      "serial",
+      "parallel"
+    ],
+    "llvm_builds": [
+      "serial",
+      "parallel"
+    ],
+    "all_expected_errors_are_inspector_errors": true,
+    "no_new_classes_or_rules": true,
+    "qualification_changes": [
+      "T12 asserts error variant, not exact missing label",
+      "T05 positive counterpart is supplied by T06, not its own body",
+      "V2 covers independently retained declarations plus native/inspector restart, not hidden backend-only reset",
+      "V6 remains a heuristic control result"
+    ]
+  }
+}

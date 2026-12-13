@@ -1,0 +1,4 @@
+   Compiling p3-fri v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/pcs-borrowed-inspector-0030-2026-12-14/candidate/plonky3/fri)
+   Compiling p3-circle v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/pcs-borrowed-inspector-0030-2026-12-14/candidate/plonky3/circle)
+   Compiling p3-uni-stark v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/pcs-borrowed-inspector-0030-2026-12-14/candidate/plonky3/uni-stark)
+    Finished `bench` profile [optimized] target(s) in 51.44s

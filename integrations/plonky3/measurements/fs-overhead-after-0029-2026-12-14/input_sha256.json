@@ -1,0 +1,26 @@
+{
+  "dataset": "/home/vare/projets/nir/integrations/plonky3/measurements/fs-performance-after-0029-2026-12-13",
+  "dataset_manifest_sha256": "8dd8a97c5eedef8207a33f17413a2aedc77e5752e1c93878f15e06abe4d913f3",
+  "dataset_manifest_files_verified": 282,
+  "consumed_dataset_files": {
+    "analysis/combined_summary.csv": "c858c0e1df88ffb05efaab4a48b3eb2ae07fb8bbdb63e04afe7a0e98e3e5bfbd",
+    "data/parallel/blowup/samples.jsonl.gz": "26347b66bf5c1f9048b608d50634e24e2692d04d155046659460f71492993aaf",
+    "data/parallel/blowup/source_sha256.json": "30830a84ca18b0127c7d7d67933cd85b20cc5484a002693939ef68dba82d355c",
+    "data/parallel/final_poly/samples.jsonl.gz": "3d769f87ef817babacb30cadf279887cc7a70f2d0156e939ff99f19c1f30a738",
+    "data/parallel/final_poly/source_sha256.json": "30830a84ca18b0127c7d7d67933cd85b20cc5484a002693939ef68dba82d355c",
+    "data/parallel/queries/samples.jsonl.gz": "4678fc5f9782bfb4cb757954b7d53b1d9580d3f5f27b4334bf6d17cc3ce8abff",
+    "data/parallel/queries/source_sha256.json": "30830a84ca18b0127c7d7d67933cd85b20cc5484a002693939ef68dba82d355c",
+    "data/parallel/size_arity/samples.jsonl.gz": "a5ed66a786951ff72e9740c73750e0b3877dfaaeff1fa572e2f5c50bd88bf9d1",
+    "data/parallel/size_arity/source_sha256.json": "30830a84ca18b0127c7d7d67933cd85b20cc5484a002693939ef68dba82d355c",
+    "data/serial/blowup/samples.jsonl.gz": "b2e8b90c0a1e41ee97dbe388ccf928fce08e7cac87f7f31d3866a570f70d8a47",
+    "data/serial/blowup/source_sha256.json": "30830a84ca18b0127c7d7d67933cd85b20cc5484a002693939ef68dba82d355c",
+    "data/serial/final_poly/samples.jsonl.gz": "cede0a3ec03de36f0ecc39cf48977141c1dbb1de6754d592daecd4eadb125976",
+    "data/serial/final_poly/source_sha256.json": "30830a84ca18b0127c7d7d67933cd85b20cc5484a002693939ef68dba82d355c",
+    "data/serial/queries/samples.jsonl.gz": "ec6c71b85956c9451e38b7a0bc94369d2af1f60c0313ac291a89cb3601f95c67",
+    "data/serial/queries/source_sha256.json": "30830a84ca18b0127c7d7d67933cd85b20cc5484a002693939ef68dba82d355c",
+    "data/serial/size_arity/samples.jsonl.gz": "1d84055c8271eb21f90767d365bd73c505f7fc55eec03615ce0e39b5e7d0e76f",
+    "data/serial/size_arity/source_sha256.json": "30830a84ca18b0127c7d7d67933cd85b20cc5484a002693939ef68dba82d355c"
+  },
+  "analyzer_sha256": "e147eb4a1643d267487cf673f215ec1291694a5bfdbad91de8bd622d2e47d574",
+  "registry_sha256": "6be8897c5c79036fe0d59f3ab65c44e9437bfa8b7f48dc354e735c92b68fd862"
+}

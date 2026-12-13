@@ -1,0 +1,11 @@
+   Compiling p3-uni-stark v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/pcs-borrowed-inspector-0030-2026-12-14/candidate/plonky3/uni-stark)
+    Finished `test` profile [unoptimized] target(s) in 7.45s
+     Running tests/preprocessed_next_row.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/pcs-borrowed-inspector-0030-2026-12-14/targets/validation/plonky3-serial/debug/deps/preprocessed_next_row-a07443009fe00218)
+
+running 3 tests
+test baby_bear::inspection_preserves_preprocessed_next_row ... ok
+test goldilocks::inspection_preserves_preprocessed_next_row ... ok
+test koala_bear::inspection_preserves_preprocessed_next_row ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 7.12s
+

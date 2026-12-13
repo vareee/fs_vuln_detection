@@ -1,0 +1,58 @@
+[
+  {
+    "backend": "serial",
+    "field": "baby-bear",
+    "scenario": "fibonacci",
+    "mode": "native",
+    "phase": "prove",
+    "log_height": 14,
+    "max_log_arity": 1,
+    "log_blowup": 2,
+    "log_final_poly_len": 0,
+    "num_queries": 16,
+    "case_id": 0,
+    "main_case_id": 1
+  },
+  {
+    "backend": "serial",
+    "field": "baby-bear",
+    "scenario": "preprocessing",
+    "mode": "native",
+    "phase": "prove",
+    "log_height": 14,
+    "max_log_arity": 1,
+    "log_blowup": 2,
+    "log_final_poly_len": 0,
+    "num_queries": 16,
+    "case_id": 1,
+    "main_case_id": 4
+  },
+  {
+    "backend": "parallel",
+    "field": "baby-bear",
+    "scenario": "fibonacci",
+    "mode": "native",
+    "phase": "prove",
+    "log_height": 14,
+    "max_log_arity": 1,
+    "log_blowup": 2,
+    "log_final_poly_len": 0,
+    "num_queries": 16,
+    "case_id": 2,
+    "main_case_id": 13
+  },
+  {
+    "backend": "serial",
+    "field": "baby-bear",
+    "scenario": "preprocessing",
+    "mode": "full",
+    "phase": "prove",
+    "log_height": 14,
+    "max_log_arity": 1,
+    "log_blowup": 2,
+    "log_final_poly_len": 0,
+    "num_queries": 16,
+    "case_id": 3,
+    "main_case_id": 3
+  }
+]

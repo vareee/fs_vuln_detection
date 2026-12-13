@@ -1,0 +1,2906 @@
+[
+  {
+    "pair_id": 0,
+    "metric": "time",
+    "pair_index": 0,
+    "case": {
+      "backend": "serial",
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 6
+    },
+    "order": [
+      "baseline",
+      "candidate"
+    ]
+  },
+  {
+    "pair_id": 1,
+    "metric": "time",
+    "pair_index": 0,
+    "case": {
+      "backend": "parallel",
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 15
+    },
+    "order": [
+      "candidate",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": 2,
+    "metric": "time",
+    "pair_index": 0,
+    "case": {
+      "backend": "parallel",
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 18
+    },
+    "order": [
+      "baseline",
+      "candidate"
+    ]
+  },
+  {
+    "pair_id": 3,
+    "metric": "time",
+    "pair_index": 0,
+    "case": {
+      "backend": "serial",
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "native",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 1
+    },
+    "order": [
+      "candidate",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": 4,
+    "metric": "time",
+    "pair_index": 0,
+    "case": {
+      "backend": "parallel",
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "mode": "disabled",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 17
+    },
+    "order": [
+      "candidate",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": 5,
+    "metric": "time",
+    "pair_index": 0,
+    "case": {
+      "backend": "serial",
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 2,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 11
+    },
+    "order": [
+      "candidate",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": 6,
+    "metric": "time",
+    "pair_index": 0,
+    "case": {
+      "backend": "serial",
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 0
+    },
+    "order": [
+      "baseline",
+      "candidate"
+    ]
+  },
+  {
+    "pair_id": 7,
+    "metric": "time",
+    "pair_index": 0,
+    "case": {
+      "backend": "parallel",
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 2,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 23
+    },
+    "order": [
+      "candidate",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": 8,
+    "metric": "time",
+    "pair_index": 0,
+    "case": {
+      "backend": "serial",
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 8
+    },
+    "order": [
+      "baseline",
+      "candidate"
+    ]
+  },
+  {
+    "pair_id": 9,
+    "metric": "time",
+    "pair_index": 0,
+    "case": {
+      "backend": "parallel",
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "mode": "native",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 16
+    },
+    "order": [
+      "baseline",
+      "candidate"
+    ]
+  },
+  {
+    "pair_id": 10,
+    "metric": "time",
+    "pair_index": 0,
+    "case": {
+      "backend": "serial",
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "disabled",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 2
+    },
+    "order": [
+      "baseline",
+      "candidate"
+    ]
+  },
+  {
+    "pair_id": 11,
+    "metric": "time",
+    "pair_index": 0,
+    "case": {
+      "backend": "serial",
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 3
+    },
+    "order": [
+      "candidate",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": 12,
+    "metric": "time",
+    "pair_index": 0,
+    "case": {
+      "backend": "serial",
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "mode": "disabled",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 5
+    },
+    "order": [
+      "candidate",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": 13,
+    "metric": "time",
+    "pair_index": 0,
+    "case": {
+      "backend": "serial",
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 7
+    },
+    "order": [
+      "candidate",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": 14,
+    "metric": "time",
+    "pair_index": 0,
+    "case": {
+      "backend": "parallel",
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 12
+    },
+    "order": [
+      "baseline",
+      "candidate"
+    ]
+  },
+  {
+    "pair_id": 15,
+    "metric": "time",
+    "pair_index": 0,
+    "case": {
+      "backend": "serial",
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 9
+    },
+    "order": [
+      "candidate",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": 16,
+    "metric": "time",
+    "pair_index": 0,
+    "case": {
+      "backend": "parallel",
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "disabled",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 14
+    },
+    "order": [
+      "baseline",
+      "candidate"
+    ]
+  },
+  {
+    "pair_id": 17,
+    "metric": "time",
+    "pair_index": 0,
+    "case": {
+      "backend": "parallel",
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 20
+    },
+    "order": [
+      "baseline",
+      "candidate"
+    ]
+  },
+  {
+    "pair_id": 18,
+    "metric": "time",
+    "pair_index": 0,
+    "case": {
+      "backend": "parallel",
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 22
+    },
+    "order": [
+      "baseline",
+      "candidate"
+    ]
+  },
+  {
+    "pair_id": 19,
+    "metric": "time",
+    "pair_index": 0,
+    "case": {
+      "backend": "parallel",
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "native",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 13
+    },
+    "order": [
+      "candidate",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": 20,
+    "metric": "time",
+    "pair_index": 0,
+    "case": {
+      "backend": "parallel",
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 19
+    },
+    "order": [
+      "candidate",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": 21,
+    "metric": "time",
+    "pair_index": 0,
+    "case": {
+      "backend": "parallel",
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 21
+    },
+    "order": [
+      "candidate",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": 22,
+    "metric": "time",
+    "pair_index": 0,
+    "case": {
+      "backend": "serial",
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "mode": "native",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 4
+    },
+    "order": [
+      "baseline",
+      "candidate"
+    ]
+  },
+  {
+    "pair_id": 23,
+    "metric": "time",
+    "pair_index": 0,
+    "case": {
+      "backend": "serial",
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 10
+    },
+    "order": [
+      "baseline",
+      "candidate"
+    ]
+  },
+  {
+    "pair_id": 24,
+    "metric": "time",
+    "pair_index": 1,
+    "case": {
+      "backend": "serial",
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 10
+    },
+    "order": [
+      "candidate",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": 25,
+    "metric": "time",
+    "pair_index": 1,
+    "case": {
+      "backend": "serial",
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "native",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 1
+    },
+    "order": [
+      "baseline",
+      "candidate"
+    ]
+  },
+  {
+    "pair_id": 26,
+    "metric": "time",
+    "pair_index": 1,
+    "case": {
+      "backend": "parallel",
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 21
+    },
+    "order": [
+      "baseline",
+      "candidate"
+    ]
+  },
+  {
+    "pair_id": 27,
+    "metric": "time",
+    "pair_index": 1,
+    "case": {
+      "backend": "serial",
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 2,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 11
+    },
+    "order": [
+      "baseline",
+      "candidate"
+    ]
+  },
+  {
+    "pair_id": 28,
+    "metric": "time",
+    "pair_index": 1,
+    "case": {
+      "backend": "serial",
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 0
+    },
+    "order": [
+      "candidate",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": 29,
+    "metric": "time",
+    "pair_index": 1,
+    "case": {
+      "backend": "serial",
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "mode": "disabled",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 5
+    },
+    "order": [
+      "baseline",
+      "candidate"
+    ]
+  },
+  {
+    "pair_id": 30,
+    "metric": "time",
+    "pair_index": 1,
+    "case": {
+      "backend": "parallel",
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 20
+    },
+    "order": [
+      "candidate",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": 31,
+    "metric": "time",
+    "pair_index": 1,
+    "case": {
+      "backend": "serial",
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "mode": "native",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 4
+    },
+    "order": [
+      "candidate",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": 32,
+    "metric": "time",
+    "pair_index": 1,
+    "case": {
+      "backend": "parallel",
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "disabled",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 14
+    },
+    "order": [
+      "candidate",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": 33,
+    "metric": "time",
+    "pair_index": 1,
+    "case": {
+      "backend": "parallel",
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "mode": "disabled",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 17
+    },
+    "order": [
+      "baseline",
+      "candidate"
+    ]
+  },
+  {
+    "pair_id": 34,
+    "metric": "time",
+    "pair_index": 1,
+    "case": {
+      "backend": "serial",
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 9
+    },
+    "order": [
+      "baseline",
+      "candidate"
+    ]
+  },
+  {
+    "pair_id": 35,
+    "metric": "time",
+    "pair_index": 1,
+    "case": {
+      "backend": "parallel",
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "native",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 13
+    },
+    "order": [
+      "baseline",
+      "candidate"
+    ]
+  },
+  {
+    "pair_id": 36,
+    "metric": "time",
+    "pair_index": 1,
+    "case": {
+      "backend": "serial",
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 3
+    },
+    "order": [
+      "baseline",
+      "candidate"
+    ]
+  },
+  {
+    "pair_id": 37,
+    "metric": "time",
+    "pair_index": 1,
+    "case": {
+      "backend": "serial",
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 6
+    },
+    "order": [
+      "candidate",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": 38,
+    "metric": "time",
+    "pair_index": 1,
+    "case": {
+      "backend": "serial",
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 7
+    },
+    "order": [
+      "baseline",
+      "candidate"
+    ]
+  },
+  {
+    "pair_id": 39,
+    "metric": "time",
+    "pair_index": 1,
+    "case": {
+      "backend": "parallel",
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 22
+    },
+    "order": [
+      "candidate",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": 40,
+    "metric": "time",
+    "pair_index": 1,
+    "case": {
+      "backend": "parallel",
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 2,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 23
+    },
+    "order": [
+      "baseline",
+      "candidate"
+    ]
+  },
+  {
+    "pair_id": 41,
+    "metric": "time",
+    "pair_index": 1,
+    "case": {
+      "backend": "parallel",
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 19
+    },
+    "order": [
+      "baseline",
+      "candidate"
+    ]
+  },
+  {
+    "pair_id": 42,
+    "metric": "time",
+    "pair_index": 1,
+    "case": {
+      "backend": "parallel",
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 15
+    },
+    "order": [
+      "baseline",
+      "candidate"
+    ]
+  },
+  {
+    "pair_id": 43,
+    "metric": "time",
+    "pair_index": 1,
+    "case": {
+      "backend": "parallel",
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "mode": "native",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 16
+    },
+    "order": [
+      "candidate",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": 44,
+    "metric": "time",
+    "pair_index": 1,
+    "case": {
+      "backend": "serial",
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 8
+    },
+    "order": [
+      "candidate",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": 45,
+    "metric": "time",
+    "pair_index": 1,
+    "case": {
+      "backend": "serial",
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "disabled",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 2
+    },
+    "order": [
+      "candidate",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": 46,
+    "metric": "time",
+    "pair_index": 1,
+    "case": {
+      "backend": "parallel",
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 18
+    },
+    "order": [
+      "candidate",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": 47,
+    "metric": "time",
+    "pair_index": 1,
+    "case": {
+      "backend": "parallel",
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 12
+    },
+    "order": [
+      "candidate",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": 48,
+    "metric": "time",
+    "pair_index": 2,
+    "case": {
+      "backend": "parallel",
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 2,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 23
+    },
+    "order": [
+      "candidate",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": 49,
+    "metric": "time",
+    "pair_index": 2,
+    "case": {
+      "backend": "serial",
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 10
+    },
+    "order": [
+      "baseline",
+      "candidate"
+    ]
+  },
+  {
+    "pair_id": 50,
+    "metric": "time",
+    "pair_index": 2,
+    "case": {
+      "backend": "parallel",
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "disabled",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 14
+    },
+    "order": [
+      "baseline",
+      "candidate"
+    ]
+  },
+  {
+    "pair_id": 51,
+    "metric": "time",
+    "pair_index": 2,
+    "case": {
+      "backend": "serial",
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 9
+    },
+    "order": [
+      "candidate",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": 52,
+    "metric": "time",
+    "pair_index": 2,
+    "case": {
+      "backend": "serial",
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 6
+    },
+    "order": [
+      "baseline",
+      "candidate"
+    ]
+  },
+  {
+    "pair_id": 53,
+    "metric": "time",
+    "pair_index": 2,
+    "case": {
+      "backend": "serial",
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 2,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 11
+    },
+    "order": [
+      "candidate",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": 54,
+    "metric": "time",
+    "pair_index": 2,
+    "case": {
+      "backend": "serial",
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 8
+    },
+    "order": [
+      "baseline",
+      "candidate"
+    ]
+  },
+  {
+    "pair_id": 55,
+    "metric": "time",
+    "pair_index": 2,
+    "case": {
+      "backend": "parallel",
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "native",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 13
+    },
+    "order": [
+      "candidate",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": 56,
+    "metric": "time",
+    "pair_index": 2,
+    "case": {
+      "backend": "serial",
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 7
+    },
+    "order": [
+      "candidate",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": 57,
+    "metric": "time",
+    "pair_index": 2,
+    "case": {
+      "backend": "parallel",
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 21
+    },
+    "order": [
+      "candidate",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": 58,
+    "metric": "time",
+    "pair_index": 2,
+    "case": {
+      "backend": "parallel",
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 19
+    },
+    "order": [
+      "candidate",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": 59,
+    "metric": "time",
+    "pair_index": 2,
+    "case": {
+      "backend": "serial",
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "native",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 1
+    },
+    "order": [
+      "candidate",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": 60,
+    "metric": "time",
+    "pair_index": 2,
+    "case": {
+      "backend": "parallel",
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "mode": "disabled",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 17
+    },
+    "order": [
+      "candidate",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": 61,
+    "metric": "time",
+    "pair_index": 2,
+    "case": {
+      "backend": "serial",
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "mode": "disabled",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 5
+    },
+    "order": [
+      "candidate",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": 62,
+    "metric": "time",
+    "pair_index": 2,
+    "case": {
+      "backend": "parallel",
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 22
+    },
+    "order": [
+      "baseline",
+      "candidate"
+    ]
+  },
+  {
+    "pair_id": 63,
+    "metric": "time",
+    "pair_index": 2,
+    "case": {
+      "backend": "parallel",
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 20
+    },
+    "order": [
+      "baseline",
+      "candidate"
+    ]
+  },
+  {
+    "pair_id": 64,
+    "metric": "time",
+    "pair_index": 2,
+    "case": {
+      "backend": "parallel",
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 18
+    },
+    "order": [
+      "baseline",
+      "candidate"
+    ]
+  },
+  {
+    "pair_id": 65,
+    "metric": "time",
+    "pair_index": 2,
+    "case": {
+      "backend": "serial",
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "mode": "native",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 4
+    },
+    "order": [
+      "baseline",
+      "candidate"
+    ]
+  },
+  {
+    "pair_id": 66,
+    "metric": "time",
+    "pair_index": 2,
+    "case": {
+      "backend": "serial",
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 0
+    },
+    "order": [
+      "baseline",
+      "candidate"
+    ]
+  },
+  {
+    "pair_id": 67,
+    "metric": "time",
+    "pair_index": 2,
+    "case": {
+      "backend": "serial",
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 3
+    },
+    "order": [
+      "candidate",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": 68,
+    "metric": "time",
+    "pair_index": 2,
+    "case": {
+      "backend": "parallel",
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 15
+    },
+    "order": [
+      "candidate",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": 69,
+    "metric": "time",
+    "pair_index": 2,
+    "case": {
+      "backend": "parallel",
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "mode": "native",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 16
+    },
+    "order": [
+      "baseline",
+      "candidate"
+    ]
+  },
+  {
+    "pair_id": 70,
+    "metric": "time",
+    "pair_index": 2,
+    "case": {
+      "backend": "parallel",
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 12
+    },
+    "order": [
+      "baseline",
+      "candidate"
+    ]
+  },
+  {
+    "pair_id": 71,
+    "metric": "time",
+    "pair_index": 2,
+    "case": {
+      "backend": "serial",
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "disabled",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 2
+    },
+    "order": [
+      "baseline",
+      "candidate"
+    ]
+  },
+  {
+    "pair_id": 72,
+    "metric": "time",
+    "pair_index": 3,
+    "case": {
+      "backend": "serial",
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 0
+    },
+    "order": [
+      "candidate",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": 73,
+    "metric": "time",
+    "pair_index": 3,
+    "case": {
+      "backend": "parallel",
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 12
+    },
+    "order": [
+      "candidate",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": 74,
+    "metric": "time",
+    "pair_index": 3,
+    "case": {
+      "backend": "serial",
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 6
+    },
+    "order": [
+      "candidate",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": 75,
+    "metric": "time",
+    "pair_index": 3,
+    "case": {
+      "backend": "serial",
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 10
+    },
+    "order": [
+      "candidate",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": 76,
+    "metric": "time",
+    "pair_index": 3,
+    "case": {
+      "backend": "serial",
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 7
+    },
+    "order": [
+      "baseline",
+      "candidate"
+    ]
+  },
+  {
+    "pair_id": 77,
+    "metric": "time",
+    "pair_index": 3,
+    "case": {
+      "backend": "serial",
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "disabled",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 2
+    },
+    "order": [
+      "candidate",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": 78,
+    "metric": "time",
+    "pair_index": 3,
+    "case": {
+      "backend": "serial",
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 2,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 11
+    },
+    "order": [
+      "baseline",
+      "candidate"
+    ]
+  },
+  {
+    "pair_id": 79,
+    "metric": "time",
+    "pair_index": 3,
+    "case": {
+      "backend": "parallel",
+      "field": "goldilocks",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 18
+    },
+    "order": [
+      "candidate",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": 80,
+    "metric": "time",
+    "pair_index": 3,
+    "case": {
+      "backend": "parallel",
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "mode": "native",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 16
+    },
+    "order": [
+      "candidate",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": 81,
+    "metric": "time",
+    "pair_index": 3,
+    "case": {
+      "backend": "serial",
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "native",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 1
+    },
+    "order": [
+      "baseline",
+      "candidate"
+    ]
+  },
+  {
+    "pair_id": 82,
+    "metric": "time",
+    "pair_index": 3,
+    "case": {
+      "backend": "parallel",
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "mode": "disabled",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 17
+    },
+    "order": [
+      "baseline",
+      "candidate"
+    ]
+  },
+  {
+    "pair_id": 83,
+    "metric": "time",
+    "pair_index": 3,
+    "case": {
+      "backend": "parallel",
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 20
+    },
+    "order": [
+      "candidate",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": 84,
+    "metric": "time",
+    "pair_index": 3,
+    "case": {
+      "backend": "parallel",
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 15
+    },
+    "order": [
+      "baseline",
+      "candidate"
+    ]
+  },
+  {
+    "pair_id": 85,
+    "metric": "time",
+    "pair_index": 3,
+    "case": {
+      "backend": "serial",
+      "field": "koala-bear",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 8
+    },
+    "order": [
+      "candidate",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": 86,
+    "metric": "time",
+    "pair_index": 3,
+    "case": {
+      "backend": "parallel",
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "disabled",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 14
+    },
+    "order": [
+      "candidate",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": 87,
+    "metric": "time",
+    "pair_index": 3,
+    "case": {
+      "backend": "serial",
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 3
+    },
+    "order": [
+      "baseline",
+      "candidate"
+    ]
+  },
+  {
+    "pair_id": 88,
+    "metric": "time",
+    "pair_index": 3,
+    "case": {
+      "backend": "parallel",
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 21
+    },
+    "order": [
+      "baseline",
+      "candidate"
+    ]
+  },
+  {
+    "pair_id": 89,
+    "metric": "time",
+    "pair_index": 3,
+    "case": {
+      "backend": "parallel",
+      "field": "goldilocks",
+      "scenario": "preprocessing",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 19
+    },
+    "order": [
+      "baseline",
+      "candidate"
+    ]
+  },
+  {
+    "pair_id": 90,
+    "metric": "time",
+    "pair_index": 3,
+    "case": {
+      "backend": "parallel",
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 2,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 23
+    },
+    "order": [
+      "baseline",
+      "candidate"
+    ]
+  },
+  {
+    "pair_id": 91,
+    "metric": "time",
+    "pair_index": 3,
+    "case": {
+      "backend": "serial",
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "mode": "disabled",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 5
+    },
+    "order": [
+      "baseline",
+      "candidate"
+    ]
+  },
+  {
+    "pair_id": 92,
+    "metric": "time",
+    "pair_index": 3,
+    "case": {
+      "backend": "parallel",
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "native",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 13
+    },
+    "order": [
+      "baseline",
+      "candidate"
+    ]
+  },
+  {
+    "pair_id": 93,
+    "metric": "time",
+    "pair_index": 3,
+    "case": {
+      "backend": "serial",
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "mode": "native",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 4
+    },
+    "order": [
+      "candidate",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": 94,
+    "metric": "time",
+    "pair_index": 3,
+    "case": {
+      "backend": "parallel",
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 12,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 22
+    },
+    "order": [
+      "candidate",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": 95,
+    "metric": "time",
+    "pair_index": 3,
+    "case": {
+      "backend": "serial",
+      "field": "koala-bear",
+      "scenario": "preprocessing",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 9
+    },
+    "order": [
+      "baseline",
+      "candidate"
+    ]
+  },
+  {
+    "pair_id": 96,
+    "metric": "heap",
+    "pair_index": 0,
+    "case": {
+      "backend": "serial",
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "mode": "disabled",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 5
+    },
+    "order": [
+      "candidate",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": 97,
+    "metric": "heap",
+    "pair_index": 0,
+    "case": {
+      "backend": "parallel",
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "native",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 13
+    },
+    "order": [
+      "candidate",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": 98,
+    "metric": "heap",
+    "pair_index": 0,
+    "case": {
+      "backend": "serial",
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 0
+    },
+    "order": [
+      "baseline",
+      "candidate"
+    ]
+  },
+  {
+    "pair_id": 99,
+    "metric": "heap",
+    "pair_index": 0,
+    "case": {
+      "backend": "serial",
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "disabled",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 2
+    },
+    "order": [
+      "baseline",
+      "candidate"
+    ]
+  },
+  {
+    "pair_id": 100,
+    "metric": "heap",
+    "pair_index": 0,
+    "case": {
+      "backend": "serial",
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "mode": "native",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 4
+    },
+    "order": [
+      "baseline",
+      "candidate"
+    ]
+  },
+  {
+    "pair_id": 101,
+    "metric": "heap",
+    "pair_index": 0,
+    "case": {
+      "backend": "parallel",
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 15
+    },
+    "order": [
+      "candidate",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": 102,
+    "metric": "heap",
+    "pair_index": 0,
+    "case": {
+      "backend": "serial",
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 3
+    },
+    "order": [
+      "candidate",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": 103,
+    "metric": "heap",
+    "pair_index": 0,
+    "case": {
+      "backend": "parallel",
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 12
+    },
+    "order": [
+      "baseline",
+      "candidate"
+    ]
+  },
+  {
+    "pair_id": 104,
+    "metric": "heap",
+    "pair_index": 0,
+    "case": {
+      "backend": "serial",
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "native",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 1
+    },
+    "order": [
+      "candidate",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": 105,
+    "metric": "heap",
+    "pair_index": 0,
+    "case": {
+      "backend": "parallel",
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "mode": "disabled",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 17
+    },
+    "order": [
+      "candidate",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": 106,
+    "metric": "heap",
+    "pair_index": 0,
+    "case": {
+      "backend": "parallel",
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "disabled",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 14
+    },
+    "order": [
+      "baseline",
+      "candidate"
+    ]
+  },
+  {
+    "pair_id": 107,
+    "metric": "heap",
+    "pair_index": 0,
+    "case": {
+      "backend": "parallel",
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "mode": "native",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 16
+    },
+    "order": [
+      "baseline",
+      "candidate"
+    ]
+  },
+  {
+    "pair_id": 108,
+    "metric": "heap",
+    "pair_index": 1,
+    "case": {
+      "backend": "serial",
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "mode": "native",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 4
+    },
+    "order": [
+      "candidate",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": 109,
+    "metric": "heap",
+    "pair_index": 1,
+    "case": {
+      "backend": "serial",
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 0
+    },
+    "order": [
+      "candidate",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": 110,
+    "metric": "heap",
+    "pair_index": 1,
+    "case": {
+      "backend": "parallel",
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 15
+    },
+    "order": [
+      "baseline",
+      "candidate"
+    ]
+  },
+  {
+    "pair_id": 111,
+    "metric": "heap",
+    "pair_index": 1,
+    "case": {
+      "backend": "parallel",
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "mode": "native",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 16
+    },
+    "order": [
+      "candidate",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": 112,
+    "metric": "heap",
+    "pair_index": 1,
+    "case": {
+      "backend": "parallel",
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 12
+    },
+    "order": [
+      "candidate",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": 113,
+    "metric": "heap",
+    "pair_index": 1,
+    "case": {
+      "backend": "parallel",
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "disabled",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 14
+    },
+    "order": [
+      "candidate",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": 114,
+    "metric": "heap",
+    "pair_index": 1,
+    "case": {
+      "backend": "serial",
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "mode": "disabled",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 5
+    },
+    "order": [
+      "baseline",
+      "candidate"
+    ]
+  },
+  {
+    "pair_id": 115,
+    "metric": "heap",
+    "pair_index": 1,
+    "case": {
+      "backend": "serial",
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "native",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 1
+    },
+    "order": [
+      "baseline",
+      "candidate"
+    ]
+  },
+  {
+    "pair_id": 116,
+    "metric": "heap",
+    "pair_index": 1,
+    "case": {
+      "backend": "parallel",
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "mode": "disabled",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 17
+    },
+    "order": [
+      "baseline",
+      "candidate"
+    ]
+  },
+  {
+    "pair_id": 117,
+    "metric": "heap",
+    "pair_index": 1,
+    "case": {
+      "backend": "parallel",
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "native",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 13
+    },
+    "order": [
+      "baseline",
+      "candidate"
+    ]
+  },
+  {
+    "pair_id": 118,
+    "metric": "heap",
+    "pair_index": 1,
+    "case": {
+      "backend": "serial",
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "disabled",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 2
+    },
+    "order": [
+      "candidate",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": 119,
+    "metric": "heap",
+    "pair_index": 1,
+    "case": {
+      "backend": "serial",
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 3
+    },
+    "order": [
+      "baseline",
+      "candidate"
+    ]
+  },
+  {
+    "pair_id": 120,
+    "metric": "heap",
+    "pair_index": 2,
+    "case": {
+      "backend": "serial",
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 3
+    },
+    "order": [
+      "candidate",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": 121,
+    "metric": "heap",
+    "pair_index": 2,
+    "case": {
+      "backend": "serial",
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 0
+    },
+    "order": [
+      "baseline",
+      "candidate"
+    ]
+  },
+  {
+    "pair_id": 122,
+    "metric": "heap",
+    "pair_index": 2,
+    "case": {
+      "backend": "parallel",
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "mode": "native",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 16
+    },
+    "order": [
+      "baseline",
+      "candidate"
+    ]
+  },
+  {
+    "pair_id": 123,
+    "metric": "heap",
+    "pair_index": 2,
+    "case": {
+      "backend": "parallel",
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "native",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 13
+    },
+    "order": [
+      "candidate",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": 124,
+    "metric": "heap",
+    "pair_index": 2,
+    "case": {
+      "backend": "parallel",
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "mode": "disabled",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 17
+    },
+    "order": [
+      "candidate",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": 125,
+    "metric": "heap",
+    "pair_index": 2,
+    "case": {
+      "backend": "parallel",
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 12
+    },
+    "order": [
+      "baseline",
+      "candidate"
+    ]
+  },
+  {
+    "pair_id": 126,
+    "metric": "heap",
+    "pair_index": 2,
+    "case": {
+      "backend": "serial",
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "native",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 1
+    },
+    "order": [
+      "candidate",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": 127,
+    "metric": "heap",
+    "pair_index": 2,
+    "case": {
+      "backend": "serial",
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "mode": "native",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 4
+    },
+    "order": [
+      "baseline",
+      "candidate"
+    ]
+  },
+  {
+    "pair_id": 128,
+    "metric": "heap",
+    "pair_index": 2,
+    "case": {
+      "backend": "parallel",
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "mode": "full",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 15
+    },
+    "order": [
+      "candidate",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": 129,
+    "metric": "heap",
+    "pair_index": 2,
+    "case": {
+      "backend": "serial",
+      "field": "baby-bear",
+      "scenario": "preprocessing",
+      "mode": "disabled",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 5
+    },
+    "order": [
+      "candidate",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": 130,
+    "metric": "heap",
+    "pair_index": 2,
+    "case": {
+      "backend": "serial",
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "disabled",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 2
+    },
+    "order": [
+      "baseline",
+      "candidate"
+    ]
+  },
+  {
+    "pair_id": 131,
+    "metric": "heap",
+    "pair_index": 2,
+    "case": {
+      "backend": "parallel",
+      "field": "baby-bear",
+      "scenario": "fibonacci",
+      "mode": "disabled",
+      "phase": "prove",
+      "log_height": 14,
+      "max_log_arity": 1,
+      "log_blowup": 2,
+      "log_final_poly_len": 0,
+      "num_queries": 16,
+      "case_id": 14
+    },
+    "order": [
+      "baseline",
+      "candidate"
+    ]
+  }
+]

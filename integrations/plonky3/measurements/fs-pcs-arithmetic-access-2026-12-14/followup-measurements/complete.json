@@ -1,0 +1,10 @@
+{
+  "finished_utc": "2026-12-13T23:21:05.830031+00:00",
+  "pairs": 32,
+  "processes": 64,
+  "time_rows": 1024,
+  "heap_rows": 0,
+  "proof_configurations": 2,
+  "source_and_binary_hashes_rechecked": true,
+  "recovered_after_last_pair": false
+}

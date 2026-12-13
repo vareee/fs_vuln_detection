@@ -1,5 +1,11 @@
 # Testing
 
+## Shared FRI row interpolation (2026-12-13, patch 0027)
+
+The selected positive regression run passes **52 test executions**, including repeated targets in different builds, plus two package checks. Independent polynomial evaluation covers empty/singleton rows, arities 2/4/8/16, shifted bit-reversed cosets, zero/one/extension points and all interpolation points on BabyBear and Goldilocks. Tagged checks cover Full/Disabled, query provenance and unchanged native sample/observe counts. Existing PCS and uni-STARK cycles pass serially and with four Rayon workers, including preprocessing on BabyBear, Goldilocks and KoalaBear.
+
+All 73 deterministic proof files and 54 preprocessing commitments match between serial/parallel and patch 0026. Core rules and ProveKit sources are unchanged. This is not a full-suite, LLVM coverage or performance refresh. No fault injection was run. [Implementation and limits](integrations/plonky3/FRI_ROW_LAGRANGE.md); [commands](integrations/plonky3/validation/fri-row-lagrange-2026-12-13/commands.json).
+
 ## Shared FRI scalar kernels (2026-12-13, patch 0026)
 
 The selected validation passes **52 test executions**, plus two package checks. Four existing positive folding tests exercise native/scalar/inspected agreement and interpolation-point handling. New arithmetic checks cover the shared binary fold, both tagged access backends and sampled-origin repeated squaring. Two new complete PCS tests cover FRI arities 4/8/16 and mixed-height roll-in in all nine Native/Full/Disabled prover/verifier combinations, serial and parallel.

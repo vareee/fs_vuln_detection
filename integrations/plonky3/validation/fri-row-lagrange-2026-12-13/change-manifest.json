@@ -1,0 +1,10 @@
+{
+  "changed_product_files": [
+    "fri/src/arithmetic.rs",
+    "fri/src/two_adic_pcs.rs"
+  ],
+  "patch": "0027-fri-row-lagrange.patch",
+  "patch_sha256": "615eae5455ca94c834aee1db837a148624a7e35de4d1fa964a49564b59da7489",
+  "core_source_unchanged": true,
+  "provekit_unchanged": true
+}

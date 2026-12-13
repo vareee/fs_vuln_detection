@@ -1,0 +1,390 @@
+diff --git a/fri/src/arithmetic.rs b/fri/src/arithmetic.rs
+index a0b2df1..e716ba4 100644
+--- a/fri/src/arithmetic.rs
++++ b/fri/src/arithmetic.rs
+@@ -148,6 +148,132 @@ pub(crate) fn fold_pair<F: Field, EF: ExtensionField<F>, B: FoldArithmetic<F, EF
+     backend.add(even, odd)
+ }
+ 
++/// field primitives for one row-interpolation formula without additional value wrappers
++pub(crate) trait LagrangeArithmetic<F: Field, EF: ExtensionField<F>> {
++    type Base: Clone;
++    type Value: Clone;
++    type Error;
++
++    fn constant(&mut self, value: EF) -> Result<Self::Value, Self::Error>;
++    fn base_constant(&mut self, value: F) -> Result<Self::Base, Self::Error>;
++    fn base_power(&self, value: &Self::Base, log_n: usize) -> Result<Self::Base, Self::Error>;
++    fn base_inverse(&self, value: Self::Base) -> Result<Self::Base, Self::Error>;
++    fn base_mul(&self, left: Self::Base, right: Self::Base) -> Result<Self::Base, Self::Error>;
++    fn base_mul_refs(&self, left: &Self::Base, right: &Self::Base) -> Result<Self::Base, Self::Error>;
++    fn sub_base(&self, left: &Self::Value, right: &Self::Base) -> Result<Self::Value, Self::Error>;
++    fn is_zero(&self, value: &Self::Value) -> bool;
++    fn mul_base(&self, left: &Self::Value, right: Self::Base) -> Result<Self::Value, Self::Error>;
++    fn mul_ref(&self, left: Self::Value, right: &Self::Value) -> Result<Self::Value, Self::Error>;
++    fn mul(&self, left: Self::Value, right: Self::Value) -> Result<Self::Value, Self::Error>;
++    fn add(&self, left: Self::Value, right: Self::Value) -> Result<Self::Value, Self::Error>;
++    fn batch_inverse(&mut self, values: &[Self::Value]) -> Result<Vec<Self::Value>, Self::Error>;
++}
++
++impl<F: Field, EF: ExtensionField<F>> LagrangeArithmetic<F, EF> for () {
++    type Base = F;
++    type Value = EF;
++    type Error = Infallible;
++
++    fn constant(&mut self, value: EF) -> Result<EF, Infallible> { Ok(value) }
++    fn base_constant(&mut self, value: F) -> Result<F, Infallible> { Ok(value) }
++    fn base_power(&self, value: &F, log_n: usize) -> Result<F, Infallible> { Ok(value.exp_power_of_2(log_n)) }
++    fn base_inverse(&self, value: F) -> Result<F, Infallible> { Ok(value.inverse()) }
++    fn base_mul(&self, left: F, right: F) -> Result<F, Infallible> { Ok(left * right) }
++    fn base_mul_refs(&self, left: &F, right: &F) -> Result<F, Infallible> { Ok(*left * *right) }
++    fn sub_base(&self, left: &EF, right: &F) -> Result<EF, Infallible> { Ok(*left - *right) }
++    fn is_zero(&self, value: &EF) -> bool { value.is_zero() }
++    fn mul_base(&self, left: &EF, right: F) -> Result<EF, Infallible> { Ok(*left * right) }
++    fn mul_ref(&self, left: EF, right: &EF) -> Result<EF, Infallible> { Ok(left * *right) }
++    fn mul(&self, left: EF, right: EF) -> Result<EF, Infallible> { Ok(left * right) }
++    fn add(&self, left: EF, right: EF) -> Result<EF, Infallible> { Ok(left + right) }
++    fn batch_inverse(&mut self, values: &[EF]) -> Result<Vec<EF>, Infallible> {
++        Ok(p3_field::batch_multiplicative_inverse(values))
++    }
++}
++
++#[cfg(feature = "fs-inspection")]
++impl<F: Field, EF: ExtensionField<F>> LagrangeArithmetic<F, EF>
++    for p3_challenger::fs::inspection::InspectionContext
++{
++    type Base = fs_vuln_detection::TaggedValue<F>;
++    type Value = fs_vuln_detection::TaggedValue<EF>;
++    type Error = fs_vuln_detection::TranscriptError;
++
++    fn constant(&mut self, value: EF) -> Result<Self::Value, Self::Error> { self.constant(value) }
++    fn base_constant(&mut self, value: F) -> Result<Self::Base, Self::Error> { self.constant(value) }
++    fn base_power(&self, value: &Self::Base, log_n: usize) -> Result<Self::Base, Self::Error> {
++        repeated_square::<F, _>(value, log_n)
++    }
++    fn base_inverse(&self, value: Self::Base) -> Result<Self::Base, Self::Error> {
++        value.map(|value| value.inverse())
++    }
++    fn base_mul(&self, left: Self::Base, right: Self::Base) -> Result<Self::Base, Self::Error> { left * right }
++    fn base_mul_refs(&self, left: &Self::Base, right: &Self::Base) -> Result<Self::Base, Self::Error> { left * right }
++    fn sub_base(&self, left: &Self::Value, right: &Self::Base) -> Result<Self::Value, Self::Error> { left - right }
++    fn is_zero(&self, value: &Self::Value) -> bool { value.value().is_zero() }
++    fn mul_base(&self, left: &Self::Value, right: Self::Base) -> Result<Self::Value, Self::Error> { left * right }
++    fn mul_ref(&self, left: Self::Value, right: &Self::Value) -> Result<Self::Value, Self::Error> { left * right }
++    fn mul(&self, left: Self::Value, right: Self::Value) -> Result<Self::Value, Self::Error> { left * right }
++    fn add(&self, left: Self::Value, right: Self::Value) -> Result<Self::Value, Self::Error> { left + right }
++
++    fn batch_inverse(&mut self, values: &[Self::Value]) -> Result<Vec<Self::Value>, Self::Error> {
++        // retain the scalar Montgomery operation order and every individual source
++        let mut prefixes = Vec::with_capacity(values.len());
++        let mut product = self.constant(EF::ONE)?;
++        for value in values {
++            prefixes.push(product.clone());
++            product = (product * value)?;
++        }
++        let mut inverse = product.map(|value| value.inverse())?;
++        let mut inverses = Vec::with_capacity(values.len());
++        for (prefix, value) in prefixes.into_iter().zip(values).rev() {
++            inverses.push((prefix * &inverse)?);
++            inverse = (inverse * value)?;
++        }
++        inverses.reverse();
++        Ok(inverses)
++    }
++}
++
++/// evaluate a row on a power-of-two coset, preserving the checked operation sequence
++pub(crate) fn lagrange_interpolate<F: Field, EF: ExtensionField<F>, B: LagrangeArithmetic<F, EF>>(
++    xs: &[B::Base],
++    ys: &[B::Value],
++    z: &B::Value,
++    backend: &mut B
++) -> Result<B::Value, B::Error> {
++    debug_assert_eq!(xs.len(), ys.len());
++    let n = xs.len();
++    if n == 0 {
++        return backend.constant(EF::ZERO);
++    }
++    for (x, y) in xs.iter().zip(ys) {
++        if backend.is_zero(&backend.sub_base(z, x)?) {
++            return Ok(y.clone());
++        }
++    }
++
++    let log_n = p3_util::log2_strict_usize(n);
++    let coset_power = backend.base_power(&xs[0], log_n)?;
++    let scale = backend.base_constant(F::from_usize(n))?;
++    let weight_scale = backend.base_inverse(backend.base_mul(scale, coset_power)?)?;
++    let diffs: Vec<_> = xs.iter().map(|x| backend.sub_base(z, x)).collect::<Result<_, _>>()?;
++    let diff_invs = backend.batch_inverse(&diffs)?;
++
++    // this product stays separate from batch inversion to retain its history
++    let mut l_z = backend.constant(EF::ONE)?;
++    for diff in &diffs {
++        l_z = backend.mul_ref(l_z, diff)?;
++    }
++    let mut result = backend.constant(EF::ZERO)?;
++    for ((x, y), diff_inv) in xs.iter().zip(ys).zip(diff_invs) {
++        let weight = backend.base_mul_refs(x, &weight_scale)?;
++        let term = backend.mul(backend.mul_base(y, weight)?, diff_inv)?;
++        result = backend.add(result, term)?;
++    }
++    backend.mul(result, l_z)
++}
++
+ /// return exactly the requested powers, starting with the supplied constant one
+ pub(crate) fn powers<F: Field, A: Arithmetic<F>>(
+     one: A,
+diff --git a/fri/src/two_adic_pcs.rs b/fri/src/two_adic_pcs.rs
+index 25eb9f5..19faab7 100644
+--- a/fri/src/two_adic_pcs.rs
++++ b/fri/src/two_adic_pcs.rs
+@@ -348,48 +348,7 @@ fn lagrange_interpolate_with_inspection<F: TwoAdicField, EF: ExtensionField<F>>(
+     z: &TaggedValue<EF>,
+     inspection: &mut InspectionContext
+ ) -> Result<TaggedValue<EF>, TranscriptError> {
+-    debug_assert_eq!(xs.len(), ys.len());
+-    let n = xs.len();
+-    if n == 0 {
+-        return inspection.constant(EF::ZERO);
+-    }
+-    for (x, y) in xs.iter().zip(ys) {
+-        if (z - x)?.value().is_zero() {
+-            return Ok(y.clone());
+-        }
+-    }
+-
+-    let log_n = log2_strict_usize(n);
+-    let coset_power = arithmetic::repeated_square::<F, _>(&xs[0], log_n)?;
+-    let weight_scale = (inspection.constant(F::from_usize(n))? * coset_power)?
+-        .map(|value| value.inverse())?;
+-    let diffs: Vec<_> = xs.iter().map(|x| z - x).collect::<Result<_, _>>()?;
+-
+-    // scalar Montgomery inversion keeps every multiplication and the inverse tracked
+-    let mut prefixes = Vec::with_capacity(n);
+-    let mut product = inspection.constant(EF::ONE)?;
+-    for diff in &diffs {
+-        prefixes.push(product.clone());
+-        product = (product * diff)?;
+-    }
+-    let mut inverse = product.map(|value| value.inverse())?;
+-    let mut diff_invs = Vec::with_capacity(n);
+-    for (prefix, diff) in prefixes.into_iter().zip(&diffs).rev() {
+-        diff_invs.push((prefix * &inverse)?);
+-        inverse = (inverse * diff)?;
+-    }
+-    diff_invs.reverse();
+-
+-    let mut l_z = inspection.constant(EF::ONE)?;
+-    for diff in &diffs {
+-        l_z = (l_z * diff)?;
+-    }
+-    let mut result = inspection.constant(EF::ZERO)?;
+-    for ((x, y), diff_inv) in xs.iter().zip(ys).zip(diff_invs) {
+-        let weight = (x * &weight_scale)?;
+-        result = (result + ((y * weight)? * diff_inv)?)?;
+-    }
+-    result * l_z
++    arithmetic::lagrange_interpolate::<F, EF, _>(xs, ys, z, inspection)
+ }
+ 
+ /// Whether `fold_matrix` folds a matrix of `height` rows over a base field of `field_bits`
+@@ -505,49 +464,14 @@ where
+     folded
+ }
+ 
+-/// Lagrange interpolation: given points `(xs[i], ys[i])`, evaluate at z.
+-///
+-/// Uses the barycentric formula for efficiency when xs are roots of unity.
++/// evaluate a row using the shared coset interpolation formula
+ fn lagrange_interpolate_at<F: TwoAdicField, EF: ExtensionField<F>>(
+     xs: &[F],
+     ys: &[EF],
+-    z: EF,
++    z: EF
+ ) -> EF {
+-    debug_assert_eq!(xs.len(), ys.len());
+-    let n = xs.len();
+-
+-    if n == 0 {
+-        return EF::ZERO;
+-    }
+-
+-    // If z equals one of the interpolation points, return early.
+-    for i in 0..n {
+-        if (z - xs[i]).is_zero() {
+-            return ys[i];
+-        }
+-    }
+-
+-    let log_n = log2_strict_usize(n);
+-
+-    // All xs lie in a coset of the 2^log_n roots of unity.
+-    let coset_power = xs[0].exp_power_of_2(log_n);
+-    let weight_scale = (F::from_usize(n) * coset_power).inverse();
+-
+-    // Compute (z - x_i)^{-1} as a batch inversion
+-    let diffs: Vec<_> = xs.iter().map(|&x| z - x).collect();
+-    let diff_invs = batch_multiplicative_inverse(&diffs);
+-
+-    // Compute L(z) = prod_i (z - x_i)
+-    let l_z = diffs.iter().copied().product::<EF>();
+-
+-    // Barycentric formula: sum_i (w_i * y_i / (z - x_i))
+-    // where w_i = 1 / prod_{j != i} (x_i - x_j) = x_i * weight_scale.
+-    let mut result = EF::ZERO;
+-    for ((&x, &y), &diff_inv) in xs.iter().zip(ys).zip(diff_invs.iter()) {
+-        let weight = x * weight_scale;
+-        result += y * weight * diff_inv;
+-    }
+-    result * l_z
++    arithmetic::lagrange_interpolate::<F, EF, _>(xs, ys, &z, &mut ())
++        .expect("native field arithmetic is infallible")
+ }
+ 
+ // both public entry points use these bodies so inspection cannot change PCS arithmetic
+@@ -1967,6 +1891,144 @@ mod tests {
+         check::<Goldilocks, BinomialExtensionField<Goldilocks, 2>>();
+     }
+ 
++    fn row_lagrange_polynomial<Ext: Field>(coefficients: &[Ext], point: Ext) -> Ext {
++        // evaluate the source polynomial without using interpolation or inverse weights
++        coefficients.iter().rev().fold(Ext::ZERO, |value, &coefficient| {
++            value * point + coefficient
++        })
++    }
++
++    fn row_lagrange_fixture<Base: TwoAdicField, Ext: ExtensionField<Base>>(
++        log_n: usize,
++        shift: Base
++    ) -> (Vec<Base>, Vec<Ext>, Vec<Ext>) {
++        let coefficients: Vec<_> = (0..1 << log_n).map(|degree| {
++            <Ext as p3_field::BasedVectorSpace<Base>>::from_basis_coefficients_fn(|basis| {
++                Base::from_usize(degree * degree + 3 * basis + 7)
++            })
++        }).collect();
++        let mut xs: Vec<_> = Base::two_adic_generator(log_n).powers()
++            .take(1 << log_n).map(|power| shift * power).collect();
++        reverse_slice_index_bits(&mut xs);
++        let ys = xs.iter().map(|&x| {
++            row_lagrange_polynomial(&coefficients, Ext::from(x))
++        }).collect();
++        (xs, ys, coefficients)
++    }
++
++    #[test]
++    fn test_lagrange_interpolation() {
++        fn check<Base: TwoAdicField, Ext: ExtensionField<Base>>() {
++            let extension = <Ext as p3_field::BasedVectorSpace<Base>>::from_basis_coefficients_fn(
++                |basis| Base::from_usize(basis + 2)
++            );
++            assert_eq!(lagrange_interpolate_at::<Base, Ext>(&[], &[], extension), Ext::ZERO);
++            for log_n in 0..=4 {
++                for shift in [Base::ONE, Base::GENERATOR] {
++                    let (xs, ys, coefficients) = row_lagrange_fixture::<Base, Ext>(log_n, shift);
++                    let points = [Ext::ZERO, Ext::ONE, extension].into_iter()
++                        .chain(xs.iter().copied().map(Ext::from));
++                    for point in points {
++                        assert_eq!(
++                            lagrange_interpolate_at(&xs, &ys, point),
++                            row_lagrange_polynomial(&coefficients, point)
++                        );
++                    }
++                }
++            }
++        }
++
++        check::<BabyBear, BabyBear>();
++        check::<BabyBear, BinomialExtensionField<BabyBear, 4>>();
++        check::<Goldilocks, Goldilocks>();
++        check::<Goldilocks, BinomialExtensionField<Goldilocks, 2>>();
++    }
++
++    #[cfg(feature = "fs-inspection")]
++    #[test]
++    fn test_lagrange_inspection() {
++        fn check<Base: TwoAdicField, Ext: ExtensionField<Base>>() {
++            let extension = <Ext as p3_field::BasedVectorSpace<Base>>::from_basis_coefficients_fn(
++                |basis| Base::from_usize(basis + 2)
++            );
++            for mode in [InspectionMode::Full, InspectionMode::Disabled] {
++                let mut empty_context = InspectionContext::new(mode);
++                let empty_samples = core::cell::Cell::new(0);
++                let mut empty_observations = Vec::new();
++                empty_context.expect_input("public");
++                empty_context.observe_message("public", 5u32, |value| empty_observations.push(*value)).unwrap();
++                let empty_beta = empty_context.sample_tagged("beta", || {
++                    empty_samples.set(empty_samples.get() + 1);
++                    extension
++                }).unwrap();
++                let empty = lagrange_interpolate_with_inspection::<Base, Ext>(
++                    &[], &[], &empty_beta, &mut empty_context
++                ).unwrap();
++                assert_eq!(*empty.value(), Ext::ZERO);
++                assert_eq!(empty_samples.get(), 1);
++                assert_eq!(empty_observations, [5]);
++                assert!(empty_context.inspector().unwrap().warnings().unwrap().is_empty());
++
++                for log_n in 0..=4 {
++                    for raw_query in [0usize, 3] {
++                        let shift = Base::GENERATOR.exp_u64(raw_query as u64);
++                        let (xs, ys, coefficients) = row_lagrange_fixture::<Base, Ext>(log_n, shift);
++                        let points = [Ext::ZERO, Ext::ONE, extension].into_iter()
++                            .chain(xs.iter().copied().map(Ext::from));
++                        for point in points {
++                            let mut context = InspectionContext::new(mode);
++                            let samples = core::cell::Cell::new(0);
++                            let mut native_inputs = Vec::new();
++                            context.expect_input("public");
++                            context.observe_message("public", 5u32, |value| native_inputs.push(*value)).unwrap();
++                            context.expect_input("codeword");
++                            context.observe_commitment("codeword", 7u32, |value| native_inputs.push(*value)).unwrap();
++                            let tagged_ys: Vec<_> = ys.iter().map(|&value| {
++                                context.bind_committed_value("codeword", value).unwrap()
++                            }).collect();
++                            let beta = context.sample_tagged("beta", || {
++                                samples.set(samples.get() + 1);
++                                point
++                            }).unwrap();
++                            context.expect_input("later");
++                            context.observe_commitment("later", 13u32, |value| native_inputs.push(*value)).unwrap();
++                            let later = context.bind_committed_value("later", Ext::from_u32(19)).unwrap();
++                            let query = context.sample_tagged("query", || {
++                                samples.set(samples.get() + 1);
++                                raw_query
++                            }).unwrap();
++                            let mut tagged_xs: Vec<_> = Base::two_adic_generator(log_n).powers()
++                                .take(1 << log_n).map(|power| {
++                                    query.map(|index| Base::GENERATOR.exp_u64(*index as u64) * power).unwrap()
++                                }).collect();
++                            reverse_slice_index_bits(&mut tagged_xs);
++                            let actual = lagrange_interpolate_with_inspection(
++                                &tagged_xs, &tagged_ys, &beta, &mut context
++                            ).unwrap();
++                            let expected = row_lagrange_polynomial(&coefficients, point);
++                            assert_eq!(*actual.value(), expected);
++                            if let Some(index) = xs.iter().position(|&x| Ext::from(x) == point) {
++                                // the exact-point result remains usable with its original row value
++                                assert_eq!(*(actual + &tagged_ys[index]).unwrap().value(), expected + ys[index]);
++                            } else {
++                                // the sampled query covers the later commitment in ordinary arithmetic
++                                assert_eq!(*(actual + later).unwrap().value(), expected + Ext::from_u32(19));
++                            }
++                            assert_eq!(native_inputs, [5, 7, 13]);
++                            assert_eq!(samples.get(), 2);
++                            assert!(context.inspector().unwrap().warnings().unwrap().is_empty());
++                        }
++                    }
++                }
++            }
++        }
++
++        check::<BabyBear, BabyBear>();
++        check::<BabyBear, BinomialExtensionField<BabyBear, 4>>();
++        check::<Goldilocks, Goldilocks>();
++        check::<Goldilocks, BinomialExtensionField<Goldilocks, 2>>();
++    }
++
+     #[cfg(feature = "fs-inspection")]
+     #[test]
+     fn inspected_folding_matches_native() {

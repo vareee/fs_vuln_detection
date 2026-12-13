@@ -1,0 +1,4 @@
+    Checking p3-fri v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/fri-row-lagrange-2026-12-13/plonky3/fri)
+    Checking p3-circle v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/fri-row-lagrange-2026-12-13/plonky3/circle)
+    Checking p3-uni-stark v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/fri-row-lagrange-2026-12-13/plonky3/uni-stark)
+    Finished `dev` profile [unoptimized] target(s) in 5.15s

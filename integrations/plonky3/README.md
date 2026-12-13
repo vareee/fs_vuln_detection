@@ -1,8 +1,12 @@
 # Direct integration with Plonky3
 
+## Shared row Lagrange interpolation, patch 0027
+
+Native and inspected FRI rows now use one barycentric formula, including empty and exact-point returns. The low-level backend preserves native optimized batch inversion and the existing tagged scalar Montgomery sequence, ownership variants and checked operation order. [Independent polynomial checks, full cycles and limits](FRI_ROW_LAGRANGE.md). Packed folding remains separate.
+
 ## Shared FRI scalar kernels, patch 0026
 
-Native scalar and inspected binary folds now share one six-operation formula. Full retains borrowed inspector access; tracked powers record individual squarings. [Implementation, arity/roll-in cycles and boundaries](FRI_SCALAR_KERNELS.md). Packed folding and row Lagrange remain separate; this is not a new uninstrumented-protocol finding.
+Native scalar and inspected binary folds now share one six-operation formula. Full retains borrowed inspector access; tracked powers record individual squarings. [Implementation, arity/roll-in cycles and boundaries](FRI_SCALAR_KERNELS.md). At step 0026, packed folding and row Lagrange remained separate; this is not a new uninstrumented-protocol finding.
 
 ## PCS interpolation, patch 0025
 
@@ -37,7 +41,7 @@ measurement harness and recorded results.
 
 ## Package contents
 
-- `patches/`: twenty-six ordered source patches
+- `patches/`: twenty-seven ordered source patches
 - `prepare.py`: applies the series to an existing clean checkout at the pinned revision
 - `Cargo.lock.snapshot`: the saved workspace lockfile used with the integration
 - [PERFORMANCE.md](PERFORMANCE.md): measurement scope, method, results and reproduction commands
@@ -96,6 +100,7 @@ The patches are separated by functionality:
 24. shared scalar PCS powers/reductions and real tagged row compression, with positive arithmetic and full-cycle tests
 25. scalar tracked PCS interpolation and weights, with blowup/repeated-point cycles and previous-proof comparisons
 26. shared scalar FRI binary fold, explicit tracked squaring and full arity/mixed-height roll-in validation
+27. shared FRI row Lagrange formula with preserved inversion primitives, independent polynomial tests and full serial/parallel cycles
 
 The [metadata validation](validation/pcs-metadata-2026-12-05/summary.json)
 records the earlier 17-patch reproduction of 1,296 files, including `Cargo.lock`,

@@ -1,0 +1,9 @@
+    Finished `test` profile [unoptimized] target(s) in 0.16s
+     Running unittests src/lib.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/integration-repair-2026-12-13/build/plonky3/debug/deps/p3_fri-c16358b84053ac10)
+
+running 2 tests
+test two_adic_pcs::tests::test_lagrange_interpolation ... ok
+test two_adic_pcs::tests::test_lagrange_inspection ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 129 filtered out; finished in 0.06s
+

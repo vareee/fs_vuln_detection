@@ -1,5 +1,11 @@
 # Testing
 
+## Shared FRI scalar kernels (2026-12-13, patch 0026)
+
+The selected validation passes **52 test executions**, plus two package checks. Four existing positive folding tests exercise native/scalar/inspected agreement and interpolation-point handling. New arithmetic checks cover the shared binary fold, both tagged access backends and sampled-origin repeated squaring. Two new complete PCS tests cover FRI arities 4/8/16 and mixed-height roll-in in all nine Native/Full/Disabled prover/verifier combinations, serial and parallel.
+
+All 73 deterministic proof files and 54 preprocessing commitments match between serial/parallel and patch 0025. Core rules and ProveKit are unchanged. Fault injection, LLVM coverage and performance were not rerun. [Implementation and limits](integrations/plonky3/FRI_SCALAR_KERNELS.md); [commands](integrations/plonky3/validation/fri-scalar-kernels-2026-12-13/commands.json).
+
 ## PCS interpolation (2026-12-13, patch 0025)
 
 The selected run passes **41 test executions**, plus two package checks. Native and tagged scalar interpolation agree with the existing optimized matrix implementation and standard-order interpolation. The expanded PCS cycles cover `log_blowup = 1/2/3`, mixed heights, several columns and repeated opening points in all 3 × 3 prover/verifier modes, serial and four-worker parallel.

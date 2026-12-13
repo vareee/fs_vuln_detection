@@ -1,5 +1,9 @@
 # Direct integration with Plonky3
 
+## Shared FRI scalar kernels, patch 0026
+
+Native scalar and inspected binary folds now share one six-operation formula. Full retains borrowed inspector access; tracked powers record individual squarings. [Implementation, arity/roll-in cycles and boundaries](FRI_SCALAR_KERNELS.md). Packed folding and row Lagrange remain separate; this is not a new uninstrumented-protocol finding.
+
 ## PCS interpolation, patch 0025
 
 The inspected prover now computes each denominator, adjusted weight, point power, column sum and final scaling through scalar `TaggedValue` operations. The native optimized interpolation remains unchanged. Each request retains its own history; output columns are structurally packed only for observation. [Implementation, complete cycles and remaining limits](PCS_INTERPOLATION.md).
@@ -33,7 +37,7 @@ measurement harness and recorded results.
 
 ## Package contents
 
-- `patches/`: twenty-five ordered source patches
+- `patches/`: twenty-six ordered source patches
 - `prepare.py`: applies the series to an existing clean checkout at the pinned revision
 - `Cargo.lock.snapshot`: the saved workspace lockfile used with the integration
 - [PERFORMANCE.md](PERFORMANCE.md): measurement scope, method, results and reproduction commands
@@ -91,6 +95,7 @@ The patches are separated by functionality:
 23. value-based PCS requests, a single PCS-to-FRI value vector, structural observation and shared final IDFT
 24. shared scalar PCS powers/reductions and real tagged row compression, with positive arithmetic and full-cycle tests
 25. scalar tracked PCS interpolation and weights, with blowup/repeated-point cycles and previous-proof comparisons
+26. shared scalar FRI binary fold, explicit tracked squaring and full arity/mixed-height roll-in validation
 
 The [metadata validation](validation/pcs-metadata-2026-12-05/summary.json)
 records the earlier 17-patch reproduction of 1,296 files, including `Cargo.lock`,

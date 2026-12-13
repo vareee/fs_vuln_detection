@@ -1,0 +1,44 @@
+   Compiling p3-maybe-rayon v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/fri-scalar-kernels-2026-12-13/plonky3/maybe-rayon)
+   Compiling p3-util v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/fri-scalar-kernels-2026-12-13/plonky3/util)
+   Compiling p3-field v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/fri-scalar-kernels-2026-12-13/plonky3/field)
+   Compiling p3-symmetric v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/fri-scalar-kernels-2026-12-13/plonky3/symmetric)
+   Compiling p3-matrix v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/fri-scalar-kernels-2026-12-13/plonky3/matrix)
+   Compiling p3-keccak v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/fri-scalar-kernels-2026-12-13/plonky3/keccak)
+   Compiling p3-challenger v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/fri-scalar-kernels-2026-12-13/plonky3/challenger)
+   Compiling p3-dft v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/fri-scalar-kernels-2026-12-13/plonky3/dft)
+   Compiling p3-mds v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/fri-scalar-kernels-2026-12-13/plonky3/mds)
+   Compiling p3-commit v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/fri-scalar-kernels-2026-12-13/plonky3/commit)
+   Compiling p3-poseidon1 v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/fri-scalar-kernels-2026-12-13/plonky3/poseidon1)
+   Compiling p3-poseidon2 v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/fri-scalar-kernels-2026-12-13/plonky3/poseidon2)
+   Compiling p3-air v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/fri-scalar-kernels-2026-12-13/plonky3/air)
+   Compiling p3-monty-31 v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/fri-scalar-kernels-2026-12-13/plonky3/monty-31)
+   Compiling p3-baby-bear v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/fri-scalar-kernels-2026-12-13/plonky3/baby-bear)
+   Compiling p3-security v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/fri-scalar-kernels-2026-12-13/plonky3/security)
+   Compiling p3-koala-bear v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/fri-scalar-kernels-2026-12-13/plonky3/koala-bear)
+   Compiling p3-fri v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/fri-scalar-kernels-2026-12-13/plonky3/fri)
+   Compiling p3-uni-stark v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/fri-scalar-kernels-2026-12-13/plonky3/uni-stark)
+   Compiling p3-stir v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/fri-scalar-kernels-2026-12-13/plonky3/stir)
+   Compiling p3-circle v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/fri-scalar-kernels-2026-12-13/plonky3/circle)
+   Compiling p3-mersenne-31 v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/fri-scalar-kernels-2026-12-13/plonky3/mersenne-31)
+   Compiling p3-goldilocks v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/fri-scalar-kernels-2026-12-13/plonky3/goldilocks)
+   Compiling p3-merkle-tree v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/fri-scalar-kernels-2026-12-13/plonky3/merkle-tree)
+    Finished `test` profile [unoptimized] target(s) in 25.81s
+     Running tests/fib_air.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/integration-repair-2026-12-13/build/plonky3/debug/deps/fib_air-7f03c9b4e57b1cdc)
+
+running 4 tests
+test fs_inspection_tests::inspection_preserves_proof_bytes ... ok
+test fs_inspection_tests::inspection_preserves_fri_parameters ... ok
+test fs_inspection_tests::goldilocks::inspection_preserves_proof_bytes ... ok
+test fs_inspection_tests::koala_bear::inspection_preserves_proof_bytes ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 33 filtered out; finished in 1.75s
+
+     Running tests/preprocessed_next_row.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/integration-repair-2026-12-13/build/plonky3/debug/deps/preprocessed_next_row-2fc45411ebf6c557)
+
+running 3 tests
+test goldilocks::inspection_preserves_preprocessed_next_row ... ok
+test koala_bear::inspection_preserves_preprocessed_next_row ... ok
+test baby_bear::inspection_preserves_preprocessed_next_row ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 4.35s
+

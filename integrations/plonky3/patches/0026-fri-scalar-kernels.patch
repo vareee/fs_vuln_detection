@@ -1,0 +1,488 @@
+diff --git a/fri/src/arithmetic.rs b/fri/src/arithmetic.rs
+index d99658f..a0b2df1 100644
+--- a/fri/src/arithmetic.rs
++++ b/fri/src/arithmetic.rs
+@@ -1,8 +1,8 @@
+-//! shared scalar arithmetic for native and inspected PCS reductions
++//! shared scalar arithmetic for native and inspected PCS and FRI computations
+ 
+ use alloc::vec::Vec;
+ use core::{convert::Infallible, ops::Mul};
+-use p3_field::Field;
++use p3_field::{ExtensionField, Field};
+ 
+ pub(crate) trait Arithmetic<F, Rhs = Self>: Clone {
+     type Error;
+@@ -10,6 +10,8 @@ pub(crate) trait Arithmetic<F, Rhs = Self>: Clone {
+     fn mul(self, rhs: &Rhs) -> Result<Self, Self::Error>;
+     fn add(self, rhs: Self) -> Result<Self, Self::Error>;
+     #[cfg(any(feature = "fs-inspection", test))]
++    fn square(&self) -> Result<Self, Self::Error>;
++    #[cfg(any(feature = "fs-inspection", test))]
+     fn sub(self, rhs: Self) -> Result<Self, Self::Error>;
+ }
+ 
+@@ -23,6 +25,8 @@ where
+     fn mul(self, rhs: &Rhs) -> Result<Self, Self::Error> { Ok(self * rhs.clone()) }
+     fn add(self, rhs: Self) -> Result<Self, Self::Error> { Ok(self + rhs) }
+     #[cfg(any(feature = "fs-inspection", test))]
++    fn square(&self) -> Result<Self, Self::Error> { Ok(*self * *self) }
++    #[cfg(any(feature = "fs-inspection", test))]
+     fn sub(self, rhs: Self) -> Result<Self, Self::Error> { Ok(self - rhs) }
+ }
+ 
+@@ -36,9 +40,114 @@ where
+ 
+     fn mul(self, rhs: &fs_vuln_detection::TaggedValue<Rhs>) -> Result<Self, Self::Error> { self * rhs }
+     fn add(self, rhs: Self) -> Result<Self, Self::Error> { self + rhs }
++    fn square(&self) -> Result<Self, Self::Error> { self * self }
+     fn sub(self, rhs: Self) -> Result<Self, Self::Error> { self - rhs }
+ }
+ 
++/// compute value^(2^count) with borrowed squaring operands and no unused multiplication
++#[cfg(any(feature = "fs-inspection", test))]
++pub(crate) fn repeated_square<F: Field, A: Arithmetic<F>>(
++    value: &A,
++    count: usize
++) -> Result<A, A::Error> {
++    if count == 0 { return Ok(value.clone()); }
++    let mut result = value.square()?;
++    for _ in 1..count {
++        result = result.square()?;
++    }
++    Ok(result)
++}
++
++/// low-level arithmetic access for the same six-operation binary fold
++pub(crate) trait FoldArithmetic<F: Field, EF: ExtensionField<F>> {
++    type Base;
++    type Value;
++    type Error;
++
++    fn add_refs(&self, left: &Self::Value, right: &Self::Value) -> Result<Self::Value, Self::Error>;
++    fn halve(&self, value: Self::Value) -> Result<Self::Value, Self::Error>;
++    fn sub_refs(&self, left: &Self::Value, right: &Self::Value) -> Result<Self::Value, Self::Error>;
++    fn mul(&self, value: Self::Value, factor: &Self::Value) -> Result<Self::Value, Self::Error>;
++    fn mul_base(&self, value: Self::Value, factor: &Self::Base) -> Result<Self::Value, Self::Error>;
++    fn add(&self, left: Self::Value, right: Self::Value) -> Result<Self::Value, Self::Error>;
++}
++
++impl<F: Field, EF: ExtensionField<F>> FoldArithmetic<F, EF> for () {
++    type Base = F;
++    type Value = EF;
++    type Error = Infallible;
++
++    #[inline(always)]
++    fn add_refs(&self, left: &EF, right: &EF) -> Result<EF, Infallible> { Ok(*left + *right) }
++    #[inline(always)]
++    fn halve(&self, value: EF) -> Result<EF, Infallible> { Ok(value.halve()) }
++    #[inline(always)]
++    fn sub_refs(&self, left: &EF, right: &EF) -> Result<EF, Infallible> { Ok(*left - *right) }
++    #[inline(always)]
++    fn mul(&self, value: EF, factor: &EF) -> Result<EF, Infallible> { Ok(value * *factor) }
++    #[inline(always)]
++    fn mul_base(&self, value: EF, factor: &F) -> Result<EF, Infallible> { Ok(value * *factor) }
++    #[inline(always)]
++    fn add(&self, left: EF, right: EF) -> Result<EF, Infallible> { Ok(left + right) }
++}
++
++#[cfg(feature = "fs-inspection")]
++impl<F: Field, EF: ExtensionField<F>, C> FoldArithmetic<F, EF>
++    for Option<&fs_vuln_detection::TranscriptInspector<C>>
++{
++    type Base = fs_vuln_detection::TaggedValue<F>;
++    type Value = fs_vuln_detection::TaggedValue<EF>;
++    type Error = fs_vuln_detection::TranscriptError;
++
++    #[inline(always)]
++    fn add_refs(&self, left: &Self::Value, right: &Self::Value) -> Result<Self::Value, Self::Error> {
++        match self { Some(inspector) => inspector.add_values(left, right), None => left + right }
++    }
++
++    #[inline(always)]
++    fn halve(&self, value: Self::Value) -> Result<Self::Value, Self::Error> {
++        match self {
++            Some(inspector) => value.map_with_inspector(inspector, |value| value.halve()),
++            None => value.map(|value| value.halve())
++        }
++    }
++
++    #[inline(always)]
++    fn sub_refs(&self, left: &Self::Value, right: &Self::Value) -> Result<Self::Value, Self::Error> {
++        match self { Some(inspector) => inspector.sub_values(left, right), None => left - right }
++    }
++
++    #[inline(always)]
++    fn mul(&self, value: Self::Value, factor: &Self::Value) -> Result<Self::Value, Self::Error> {
++        match self { Some(inspector) => inspector.mul_values(value, factor), None => value * factor }
++    }
++
++    #[inline(always)]
++    fn mul_base(&self, value: Self::Value, factor: &Self::Base) -> Result<Self::Value, Self::Error> {
++        match self { Some(inspector) => inspector.mul_values(value, factor), None => value * factor }
++    }
++
++    #[inline(always)]
++    fn add(&self, left: Self::Value, right: Self::Value) -> Result<Self::Value, Self::Error> {
++        match self { Some(inspector) => inspector.add_values(left, right), None => left + right }
++    }
++}
++
++/// preserve the ordinary operation order and consume each intermediate exactly once
++#[inline(always)]
++pub(crate) fn fold_pair<F: Field, EF: ExtensionField<F>, B: FoldArithmetic<F, EF>>(
++    lo: &B::Value,
++    hi: &B::Value,
++    beta: &B::Value,
++    halve_inv_power: &B::Base,
++    backend: B
++) -> Result<B::Value, B::Error> {
++    let even = backend.halve(backend.add_refs(lo, hi)?)?;
++    let difference = backend.sub_refs(lo, hi)?;
++    let odd = backend.mul_base(backend.mul(difference, beta)?, halve_inv_power)?;
++    backend.add(even, odd)
++}
++
+ /// return exactly the requested powers, starting with the supplied constant one
+ pub(crate) fn powers<F: Field, A: Arithmetic<F>>(
+     one: A,
+@@ -404,4 +513,60 @@ mod tests {
+         }
+     }
+ 
++    #[test]
++    fn test_native_fri_arithmetic() {
++        for beta in [EF::ZERO, EF::ONE, extension_alpha()] {
++            for count in [0, 1, 2, 4] {
++                assert_eq!(repeated_square::<EF, _>(&beta, count).unwrap(), beta.exp_power_of_2(count));
++            }
++            let lo = extension_alpha() + EF::from_u64(3);
++            let hi = extension_alpha() * EF::from_u64(5);
++            for factor in [BabyBear::ZERO, BabyBear::ONE, BabyBear::from_u64(7)] {
++                let expected = (lo + hi).halve() + (lo - hi) * beta * factor;
++                assert_eq!(fold_pair::<BabyBear, EF, _>(&lo, &hi, &beta, &factor, ()).unwrap(), expected);
++            }
++        }
++    }
++
++    #[test]
++    #[cfg(feature = "fs-inspection")]
++    fn test_tagged_fri_arithmetic() {
++        use fs_vuln_detection::{InspectionMode, TranscriptInspector};
++
++        for mode in [InspectionMode::Full, InspectionMode::Disabled] {
++            let mut inspector = TranscriptInspector::with_backend_and_mode(ArithmeticBackend::default(), mode)
++                .require_generator(false);
++            let lo = inspector.add_message("lo", extension_alpha() + EF::from_u64(3)).unwrap();
++            let hi = inspector.add_message("hi", extension_alpha() * EF::from_u64(5)).unwrap();
++            inspector.sample_challenge::<EF>("first", &["lo", "hi"], &()).unwrap();
++            let late = inspector.add_message("late", EF::from_u64(11)).unwrap();
++            let beta = inspector.sample_challenge::<EF>("beta", &["lo", "hi", "late"], &()).unwrap();
++
++            for count in [0, 1, 2, 4] {
++                let actual = repeated_square::<EF, _>(&beta, count).unwrap();
++                let expected = beta.value().exp_power_of_2(count);
++                assert_eq!(*actual.value(), expected);
++                // the sampled source remains available after zero or several squaring steps
++                let combined = actual.mul_sum(&lo, &late).unwrap();
++                assert_eq!(*combined.value(), expected * (*lo.value() + *late.value()));
++            }
++
++            for factor in [BabyBear::ZERO, BabyBear::ONE, BabyBear::from_u64(7)] {
++                let tagged_factor = inspector.track_constant(factor).unwrap();
++                let expected = (*lo.value() + *hi.value()).halve()
++                    + (*lo.value() - *hi.value()) * *beta.value() * factor;
++                for backend in [None, Some(&inspector)] {
++                    let actual = fold_pair::<BabyBear, EF, _>(
++                        &lo, &hi, &beta, &tagged_factor, backend
++                    ).unwrap();
++                    assert_eq!(*actual.value(), expected);
++                    assert_eq!(*(actual + &late).unwrap().value(), expected + *late.value());
++                }
++            }
++            assert!(inspector.warnings().unwrap().is_empty());
++            assert_eq!(inspector.backend().messages, 3);
++            assert_eq!(inspector.backend().samples, 2);
++        }
++    }
++
+ }
+diff --git a/fri/src/prover.rs b/fri/src/prover.rs
+index 6a12130..3109b7f 100644
+--- a/fri/src/prover.rs
++++ b/fri/src/prover.rs
+@@ -497,7 +497,7 @@ where
+         FieldChallenger<Val> + GrindingChallenger<Witness = Val> + CanObserve<M::Commitment>,
+     Folding: FriFoldingStrategy<Val, Challenge>
+ {
+-    // pcs reduction is an explicit opaque boundary until its own arithmetic is instrumented
++    // standalone raw inputs start an opaque boundary; PCS passes its history to commit_phase_tracked
+     let context = transcript.inspection_context().ok_or(TranscriptError::InspectionUnavailable)?;
+     let inputs = inputs.into_iter().map(|values| {
+         values.into_iter().map(|value| context.track_local_value(value))
+@@ -555,7 +555,7 @@ where
+         pow_witnesses.push(witness.unwrap_or(Val::ZERO));
+ 
+         if let Some(values) = inputs_iter.next_if(|values| values.len() == folded.len()) {
+-            let beta_pow = beta.map(|value| value.exp_power_of_2(log_arity))?;
++            let beta_pow = crate::arithmetic::repeated_square::<Challenge, _>(&beta, log_arity)?;
+             folded = folded.into_iter().zip(values).map(|(current, incoming)| {
+                 let weighted = (&beta_pow * incoming)?;
+                 current + weighted
+diff --git a/fri/src/two_adic_pcs.rs b/fri/src/two_adic_pcs.rs
+index e2c7f4b..25eb9f5 100644
+--- a/fri/src/two_adic_pcs.rs
++++ b/fri/src/two_adic_pcs.rs
+@@ -133,7 +133,8 @@ impl<F: TwoAdicField, InputProof: Sync, InputError: Debug + Sync, EF: ExtensionF
+             assert!(evals.next().is_none(), "Expected 2 evaluations");
+ 
+             let halve_inv_power = subgroup_start.double().inverse();
+-            return (lo + hi).halve() + (lo - hi) * beta * halve_inv_power;
++            return arithmetic::fold_pair::<F, EF, _>(&lo, &hi, &beta, &halve_inv_power, ())
++                .expect("native field arithmetic is infallible");
+         }
+ 
+         let evals: Vec<_> = evals.collect();
+@@ -179,7 +180,8 @@ impl<F: TwoAdicField, InputProof: Sync, InputError: Debug + Sync, EF: ExtensionF
+                 .zip(halve_inv_powers)
+                 .map(|(mut row, halve_inv_power)| {
+                     let (lo, hi) = row.next_tuple().unwrap();
+-                    (lo + hi).halve() + (lo - hi) * beta * halve_inv_power
++                    arithmetic::fold_pair::<F, EF, _>(&lo, &hi, &beta, &halve_inv_power, ())
++                        .expect("native field arithmetic is infallible")
+                 })
+                 .collect()
+         } else {
+@@ -210,7 +212,8 @@ impl<F: TwoAdicField, InputProof: Sync, InputError: Debug + Sync, EF: ExtensionF
+                     for (o, (lo, hi), &halve_inv_power) in
+                         izip!(out.iter_mut(), row.tuples::<(EF, EF)>(), inv_powers)
+                     {
+-                        *o = (lo + hi).halve() + (lo - hi) * beta * halve_inv_power;
++                        *o = arithmetic::fold_pair::<F, EF, _>(&lo, &hi, &beta, &halve_inv_power, ())
++                            .expect("native field arithmetic is infallible");
+                     }
+                 });
+ 
+@@ -232,7 +235,8 @@ impl<F: TwoAdicField, InputProof: Sync, InputError: Debug + Sync, EF: ExtensionF
+                         let lo = chunk[0];
+                         let hi = chunk[1];
+ 
+-                        *out = (lo + hi).halve() + (lo - hi) * current_beta * halve_inv_power;
++                        *out = arithmetic::fold_pair::<F, EF, _>(&lo, &hi, &current_beta, &halve_inv_power, ())
++                            .expect("native field arithmetic is infallible");
+                     });
+                 current_beta = current_beta.square();
+ 
+@@ -265,7 +269,9 @@ impl<F: TwoAdicField, InputProof: Sync, InputError: Debug + Sync, EF: ExtensionF
+             let (lo, hi) = evals.next_tuple().expect("Expected 2 evaluations");
+             assert!(evals.next().is_none(), "Expected 2 evaluations");
+             let factor = subgroup_start.map(|value| value.double().inverse())?;
+-            return fold_pair_with_inspection(&lo, &hi, beta, &factor);
++            return arithmetic::fold_pair::<F, EF, _>(
++                &lo, &hi, beta, &factor, None::<&TranscriptInspector<()>>
++            );
+         }
+ 
+         let evals: Vec<_> = evals.collect();
+@@ -302,11 +308,13 @@ impl<F: TwoAdicField, InputProof: Sync, InputError: Debug + Sync, EF: ExtensionF
+                 values = values.chunks_exact(2).zip(&factors)
+                     .map(|(pair, factor)| {
+                         let factor = inspection.constant(*factor)?;
+-                        fold_pair_with_inspection(&pair[0], &pair[1], &current_beta, &factor)
++                        arithmetic::fold_pair::<F, EF, _>(
++                            &pair[0], &pair[1], &current_beta, &factor, None::<&TranscriptInspector<()>>
++                        )
+                     })
+                     .collect::<Result<_, _>>()?;
+                 if round + 1 < log_arity {
+-                    current_beta = current_beta.map(|value| value.square())?;
++                    current_beta = arithmetic::repeated_square::<EF, _>(&current_beta, 1)?;
+                 }
+             }
+             return Ok(values);
+@@ -320,43 +328,19 @@ impl<F: TwoAdicField, InputProof: Sync, InputError: Debug + Sync, EF: ExtensionF
+         for round in 0..log_arity {
+             values = values.chunks_exact(2).zip(&factors)
+                 .map(|(pair, factor)| {
+-                    fold_pair_with_inspector(&pair[0], &pair[1], &current_beta, factor, inspector)
++                    arithmetic::fold_pair::<F, EF, _>(
++                        &pair[0], &pair[1], &current_beta, factor, Some(inspector)
++                    )
+                 })
+                 .collect::<Result<_, _>>()?;
+             if round + 1 < log_arity {
+-                current_beta = current_beta.map(|value| value.square())?;
++                current_beta = arithmetic::repeated_square::<EF, _>(&current_beta, 1)?;
+             }
+         }
+         Ok(values)
+     }
+ }
+ 
+-#[cfg(feature = "fs-inspection")]
+-fn fold_pair_with_inspection<F: TwoAdicField, EF: ExtensionField<F>>(
+-    lo: &TaggedValue<EF>,
+-    hi: &TaggedValue<EF>,
+-    beta: &TaggedValue<EF>,
+-    halve_inv_power: &TaggedValue<F>
+-) -> Result<TaggedValue<EF>, TranscriptError> {
+-    let even = (lo + hi)?.map(|value| value.halve())?;
+-    let odd = ((lo - hi)? * beta)? * halve_inv_power;
+-    even + odd?
+-}
+-
+-// retain each operation and its ownership form while borrowing the full matrix's inspector
+-#[cfg(feature = "fs-inspection")]
+-fn fold_pair_with_inspector<F: TwoAdicField, EF: ExtensionField<F>>(
+-    lo: &TaggedValue<EF>,
+-    hi: &TaggedValue<EF>,
+-    beta: &TaggedValue<EF>,
+-    halve_inv_power: &TaggedValue<F>,
+-    inspector: &TranscriptInspector<()>
+-) -> Result<TaggedValue<EF>, TranscriptError> {
+-    let even = inspector.add_values(lo, hi)?.map_with_inspector(inspector, |value| value.halve())?;
+-    let odd = inspector.mul_values(inspector.mul_values(inspector.sub_values(lo, hi)?, beta)?, halve_inv_power);
+-    inspector.add_values(even, odd?)
+-}
+-
+ #[cfg(feature = "fs-inspection")]
+ fn lagrange_interpolate_with_inspection<F: TwoAdicField, EF: ExtensionField<F>>(
+     xs: &[TaggedValue<F>],
+@@ -376,7 +360,7 @@ fn lagrange_interpolate_with_inspection<F: TwoAdicField, EF: ExtensionField<F>>(
+     }
+ 
+     let log_n = log2_strict_usize(n);
+-    let coset_power = xs[0].map(|value| value.exp_power_of_2(log_n))?;
++    let coset_power = arithmetic::repeated_square::<F, _>(&xs[0], log_n)?;
+     let weight_scale = (inspection.constant(F::from_usize(n))? * coset_power)?
+         .map(|value| value.inverse())?;
+     let diffs: Vec<_> = xs.iter().map(|x| z - x).collect::<Result<_, _>>()?;
+diff --git a/fri/src/verifier.rs b/fri/src/verifier.rs
+index ca152ad..561acb1 100644
+--- a/fri/src/verifier.rs
++++ b/fri/src/verifier.rs
+@@ -1469,9 +1469,8 @@ where
+         if let Some((_, ro)) = ro_iter.next_if(|(lh, _)| *lh == log_folded_height) {
+             #[cfg(feature = "fs-inspection")]
+             if let Some((context, tagged_betas, _)) = inspection.as_mut() {
+-                let beta_pow = tagged_betas.get(round)
+-                    .ok_or(TranscriptError::InspectionUnavailable)?
+-                    .map(|beta| beta.exp_power_of_2(log_arity))?;
++                let beta = tagged_betas.get(round).ok_or(TranscriptError::InspectionUnavailable)?;
++                let beta_pow = arithmetic::repeated_square::<EF, _>(beta, log_arity)?;
+                 let incoming = match tagged_ro_iter.as_mut() {
+                     Some(values) => {
+                         let (height, value) = values.next().ok_or(TranscriptError::InspectionUnavailable)?;
+diff --git a/fri/tests/pcs_arithmetic.rs b/fri/tests/pcs_arithmetic.rs
+index b18d6ad..392f97e 100644
+--- a/fri/tests/pcs_arithmetic.rs
++++ b/fri/tests/pcs_arithmetic.rs
+@@ -8,7 +8,7 @@ use p3_commit::{ExtensionMmcs, Pcs, UnivariateStarkPcs};
+ use p3_dft::Radix2Dit;
+ use p3_field::extension::BinomialExtensionField;
+ use p3_field::{Field, PackedValue, PrimeCharacteristicRing};
+-use p3_fri::{FriParameters, FriProof, TwoAdicFriPcs};
++use p3_fri::{FriParameters, FriProof, TwoAdicFriPcs, fold_schedule};
+ use p3_matrix::dense::RowMajorMatrix;
+ use p3_merkle_tree::MerkleTreeMmcs;
+ use p3_symmetric::{PaddingFreeSponge, TruncatedPermutation};
+@@ -37,6 +37,15 @@ fn check_pcs_opening(
+     point_offsets: &[usize],
+     log_blowup: usize
+ ) {
++    check_pcs_opening_with_arity(dimensions, point_offsets, log_blowup, 1);
++}
++
++fn check_pcs_opening_with_arity(
++    dimensions: &[(usize, usize)],
++    point_offsets: &[usize],
++    log_blowup: usize,
++    max_log_arity: usize
++) -> Vec<usize> {
+     // explicit validation runs check the actual backend, including the serial fallback
+     if let Ok(expected) = std::env::var("FS_INSPECTION_EXPECT_PARALLEL") {
+         assert_eq!(expected, if p3_maybe_rayon::PARALLEL_ENABLED { "1" } else { "0" });
+@@ -53,15 +62,29 @@ fn check_pcs_opening(
+     let params = FriParameters {
+         log_blowup,
+         log_final_poly_len: 0,
+-        max_log_arity: 1,
++        max_log_arity,
+         num_queries: 2,
+         batch_proof_of_work_bits: 0,
+         commit_proof_of_work_bits: 0,
+         query_proof_of_work_bits: 0,
+         mmcs: ChallengeMmcs::new(val_mmcs.clone()),
+     };
++    // derive expected rounds from the fixture dimensions before proving or recording events
++    let mut input_log_heights = dimensions.iter()
++        .map(|&(height, _)| height.ilog2() as usize + log_blowup).collect::<Vec<_>>();
++    input_log_heights.sort_unstable_by(|left, right| right.cmp(left));
++    input_log_heights.dedup();
++    let expected_schedule = fold_schedule(
++        &input_log_heights, params.log_final_poly_len + log_blowup, max_log_arity
++    );
++    let mut reached = input_log_heights[0];
++    let reached_heights = expected_schedule.iter().map(|&log_arity| {
++        reached -= log_arity;
++        reached
++    }).collect::<Vec<_>>();
++    assert!(input_log_heights[1..].iter().all(|height| reached_heights.contains(height)));
+     let pcs = MyPcs::new(Radix2Dit::default(), val_mmcs, params);
+-    // binary folds reach each smaller input height, including the terminal constant case
++    // each smaller input joins at the height independently required by the schedule
+     let heights: Vec<_> = dimensions.iter().map(|&(height, _)| F::from_usize(height)).collect();
+     let traces: Vec<_> = dimensions.iter().map(|&(height, width)| {
+         (
+@@ -143,8 +166,12 @@ fn check_pcs_opening(
+             None => pcs.open(requests, &mut prover).unwrap(),
+         };
+         assert_eq!(prover_inspection.as_ref().map(|context| context.mode().unwrap()), prover_mode);
+-        assert_eq!(proof.commit_phase_commits.len(),
+-            dimensions.iter().map(|&(height, _)| height.ilog2() as usize).max().unwrap());
++        assert_eq!(proof.commit_phase_commits.len(), expected_schedule.len());
++        assert_eq!(proof.commit_phase_openings.len(), expected_schedule.len());
++        for (opening, &log_arity) in proof.commit_phase_openings.iter().zip(&expected_schedule) {
++            assert_eq!(opening.sibling_values.len(), 2);
++            assert!(opening.sibling_values.iter().all(|row| row.len() == (1 << log_arity) - 1));
++        }
+         if let Some(context) = prover_inspection.as_ref() {
+             assert!(context.inspector().unwrap().warnings().unwrap().is_empty());
+         }
+@@ -203,6 +230,7 @@ fn check_pcs_opening(
+             native = Some(result);
+         }
+     }
++    expected_schedule
+ }
+ 
+ #[test]
+@@ -248,3 +276,28 @@ fn test_pcs_repeated_points() {
+         check_pcs_opening(&[(1, 1), (16, 3), (4, 9), (16, 7)], &[0, 1, 0, 2, 1, 0], log_blowup);
+     }
+ }
++
++#[test]
++fn test_pcs_fri_arities() {
++    for (max_log_arity, expected) in [(2, vec![2, 2, 2]), (3, vec![3, 3]), (4, vec![4, 2])] {
++        let schedule = check_pcs_opening_with_arity(&[(64, 3), (64, 7)], &[0, 1], 1, max_log_arity);
++        assert_eq!(schedule, expected);
++        assert!(schedule.contains(&max_log_arity));
++    }
++}
++
++#[test]
++fn test_pcs_fri_roll_in() {
++    for (max_log_arity, expected) in [(2, vec![2, 2, 2]), (3, vec![3, 1, 2]), (4, vec![4, 2])] {
++        let schedule = check_pcs_opening_with_arity(&[(64, 3), (4, 7), (64, 1)], &[0, 1], 1, max_log_arity);
++        assert_eq!(schedule, expected);
++        // the smaller LDE enters at log height three, before the final height one
++        let mut height = 7;
++        let roll_in_round = schedule.iter().position(|&log_arity| {
++            height -= log_arity;
++            height == 3
++        }).unwrap();
++        assert!(schedule[roll_in_round] > 1 || schedule[..roll_in_round].iter().any(|&arity| arity > 1));
++        assert!(roll_in_round + 1 < schedule.len());
++    }
++}

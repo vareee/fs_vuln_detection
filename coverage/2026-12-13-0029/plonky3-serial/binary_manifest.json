@@ -1,0 +1,95 @@
+{
+  "timing": "after runtime tests; before exports",
+  "executables": {
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/regression-coverage-0029-2026-12-13/targets/coverage/plonky3-serial/debug/deps/p3_challenger-70901f7bc847f35c": {
+      "target": "unittests src/lib.rs",
+      "sha256": "6448ba6e079ec70a34653b8fda6511719b13502209e3bed90ac4887512a7a788",
+      "bytes": 62537616
+    },
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/regression-coverage-0029-2026-12-13/targets/coverage/plonky3-serial/debug/deps/p3_commit-3268f4af930c9813": {
+      "target": "unittests src/lib.rs",
+      "sha256": "6cb6f78e52e5f1889413df39748721d3f6f4145ae424ac68bfbce7aff0b937b4",
+      "bytes": 21170552
+    },
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/regression-coverage-0029-2026-12-13/targets/coverage/plonky3-serial/debug/deps/p3_dft-1a48bbeb650c110d": {
+      "target": "unittests src/lib.rs",
+      "sha256": "ad7625561b70ae1fc11db20081f6ed49e77a109eb6a427bdb0a12d0165c9f6b6",
+      "bytes": 25155104
+    },
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/regression-coverage-0029-2026-12-13/targets/coverage/plonky3-serial/debug/deps/p3_uni_stark-81f7ee0fa56fb589": {
+      "target": "unittests src/lib.rs",
+      "sha256": "b9a73365c17766e0fae4d538a58c7121b3deba15dba46b06c6dd73ba54607101",
+      "bytes": 41411272
+    },
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/regression-coverage-0029-2026-12-13/targets/coverage/plonky3-serial/debug/deps/p3_fri-b1b4f6db195b0a97": {
+      "target": "unittests src/lib.rs",
+      "sha256": "7a0aa34ebafeb6e096026cc3183bf95fc63ed3b070aac1fa75c94fddb18713a2",
+      "bytes": 135525848
+    },
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/regression-coverage-0029-2026-12-13/targets/coverage/plonky3-serial/debug/deps/disabled_inspection-f6e01dfd718221d7": {
+      "target": "tests/disabled_inspection.rs",
+      "sha256": "f5fa8d6a9fe7eaa6762044aab790ada7232f5a6979c3523d86734f9dd35df2f8",
+      "bytes": 27215192
+    },
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/regression-coverage-0029-2026-12-13/targets/coverage/plonky3-serial/debug/deps/mixed_height_inspection-1ba403598ef0e9ec": {
+      "target": "tests/mixed_height_inspection.rs",
+      "sha256": "797695ecf62567b0f947de2db1ac339d49968ba973d85a2304c1c7ecf11ad72b",
+      "bytes": 80591520
+    },
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/regression-coverage-0029-2026-12-13/targets/coverage/plonky3-serial/debug/deps/pcs_arithmetic-8f0f35295de9342d": {
+      "target": "tests/pcs_arithmetic.rs",
+      "sha256": "4a247f3b07b1a0b527c88ce8fb82e790306a4de4ca1c8d9ccc816fc42dbffcf6",
+      "bytes": 80878280
+    },
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/regression-coverage-0029-2026-12-13/targets/coverage/plonky3-serial/debug/deps/pcs_metadata-108d2773ec0bd18e": {
+      "target": "tests/pcs_metadata.rs",
+      "sha256": "75190feac7af67b009a1834ffd3bd5632e4e295e074a5663ba5a142d1ab4bac1",
+      "bytes": 80217080
+    },
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/regression-coverage-0029-2026-12-13/targets/coverage/plonky3-serial/debug/deps/fib_air-895aec8df8eaf759": {
+      "target": "tests/fib_air.rs",
+      "sha256": "66ef21a2e3d9c9b998922233317689725208903b0fd84ab84b36d256d788203e",
+      "bytes": 359880784
+    },
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/regression-coverage-0029-2026-12-13/targets/coverage/plonky3-serial/debug/deps/preprocessed_next_row-0d3c837681bf642a": {
+      "target": "tests/preprocessed_next_row.rs",
+      "sha256": "4bc098bbfc75c95ea32b138565ed5b9261f558ddd706ed0215e5a975ee130468",
+      "bytes": 247365128
+    },
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/regression-coverage-0029-2026-12-13/targets/coverage/plonky3-serial/debug/deps/preprocessed_no_next_row-2ac0bcff4ffdfaea": {
+      "target": "tests/preprocessed_no_next_row.rs",
+      "sha256": "034505bc43006ccef1acceadd7bd3b63d88f6e803ef234916e52626f40949ad6",
+      "bytes": 246230704
+    },
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/regression-coverage-0029-2026-12-13/targets/coverage/plonky3-serial/debug/deps/no_next_row-67defd8e3937fca3": {
+      "target": "tests/no_next_row.rs",
+      "sha256": "bbd18dc5fff4494f0a354c5c6c9ee74ad0c034cf49a3a0fdf05411ea80e73954",
+      "bytes": 98146424
+    },
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/regression-coverage-0029-2026-12-13/targets/coverage/plonky3-serial/debug/deps/periodic_air-9c1878e6083f53dd": {
+      "target": "tests/periodic_air.rs",
+      "sha256": "7687471193f2defd192bc43b3b839bbd9a9d8956acac5e88763caa627e092972",
+      "bytes": 174134536
+    },
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/regression-coverage-0029-2026-12-13/targets/coverage/plonky3-serial/debug/deps/periodic_column_shape-ab90b21aece5374e": {
+      "target": "tests/periodic_column_shape.rs",
+      "sha256": "65c328da4f730aff62b123011e7c00fe5b6ec7c8d9bea35fec2b9e5f73081588",
+      "bytes": 98616560
+    },
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/regression-coverage-0029-2026-12-13/targets/coverage/plonky3-serial/debug/deps/periodic_shape_agreement-114e0b0c25d4c30a": {
+      "target": "tests/periodic_shape_agreement.rs",
+      "sha256": "272afeb701129bdbd0c71fb02c569209418eef545211444e968e450c96c17498",
+      "bytes": 17278888
+    },
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/regression-coverage-0029-2026-12-13/targets/coverage/plonky3-serial/debug/deps/rc_sub_builder-92a65ff47473d6c4": {
+      "target": "tests/rc_sub_builder.rs",
+      "sha256": "88a37e154dfd8e16e50fd56740ff87394b00d4df94980524f9d57bc757960421",
+      "bytes": 42313216
+    },
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/regression-coverage-0029-2026-12-13/targets/coverage/plonky3-serial/debug/deps/security_params-3fb3821760f6a1f3": {
+      "target": "tests/security_params.rs",
+      "sha256": "495be928cd2ab5056c8b6f4f6eb4e7affefcd083f8892a6d4b85930b8a381266",
+      "bytes": 175364520
+    }
+  }
+}

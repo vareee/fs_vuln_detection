@@ -1,0 +1,22 @@
+   Compiling p3-uni-stark v0.8.0 (/home/vare/projets/plonky3-fs-inspection/uni-stark)
+    Finished `test` profile [unoptimized] target(s) in 20.85s
+     Running tests/fib_air.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/regression-coverage-0029-2026-12-13/targets/regression/plonky3-serial/debug/deps/fib_air-3449f0bb89f31d36)
+fs_inspection_tests::goldilocks::inspection_preserves_proof_bytes: test
+fs_inspection_tests::inspection_preserves_fri_parameters: test
+fs_inspection_tests::inspection_preserves_proof_bytes: test
+fs_inspection_tests::koala_bear::inspection_preserves_proof_bytes: test
+fs_inspection_tests::unsupported_pcs_does_not_silently_skip_inspection: test
+
+5 tests, 0 benchmarks
+     Running tests/preprocessed_next_row.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/regression-coverage-0029-2026-12-13/targets/regression/plonky3-serial/debug/deps/preprocessed_next_row-0d70507eb6b7945b)
+baby_bear::inspection_preserves_preprocessed_next_row: test
+goldilocks::inspection_preserves_preprocessed_next_row: test
+koala_bear::inspection_preserves_preprocessed_next_row: test
+
+3 tests, 0 benchmarks
+     Running tests/preprocessed_no_next_row.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/regression-coverage-0029-2026-12-13/targets/regression/plonky3-serial/debug/deps/preprocessed_no_next_row-8680ec71f0757072)
+fs_inspection_tests::goldilocks::inspection_preserves_preprocessed_proof_bytes: test
+fs_inspection_tests::inspection_preserves_preprocessed_proof_bytes: test
+fs_inspection_tests::koala_bear::inspection_preserves_preprocessed_proof_bytes: test
+
+3 tests, 0 benchmarks

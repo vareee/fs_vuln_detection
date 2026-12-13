@@ -1,0 +1,37 @@
+   Compiling p3-uni-stark v0.8.0 (/home/vare/projets/plonky3-fs-inspection/uni-stark)
+    Finished `test` profile [unoptimized] target(s) in 17.74s
+     Running tests/no_next_row.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/regression-coverage-0029-2026-12-13/targets/regression/plonky3-parallel/debug/deps/no_next_row-b8daa1983e461b1c)
+test_no_next_row_air: test
+test_no_next_row_rejects_present_trace_next: test
+
+2 tests, 0 benchmarks
+     Running tests/periodic_air.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/regression-coverage-0029-2026-12-13/targets/regression/plonky3-parallel/debug/deps/periodic_air-6580931b10c3d0f4)
+periodic_air_circle_prove_verify: test
+periodic_air_two_adic_prove_verify: test
+periodic_air_two_adic_tiny_quotient_prove_verify: test
+periodic_air_two_adic_wide_period_range_prove_verify: test
+periodic_air_two_adic_zk_prove_verify: test
+
+5 tests, 0 benchmarks
+     Running tests/periodic_column_shape.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/regression-coverage-0029-2026-12-13/targets/regression/plonky3-parallel/debug/deps/periodic_column_shape-3777dfaa8be0cc1c)
+empty_periodic_column_is_rejected: test
+every_period_dividing_the_trace_length_verifies: test
+non_power_of_two_periodic_column_is_rejected: test
+oversized_periodic_column_is_rejected: test
+
+4 tests, 0 benchmarks
+     Running tests/periodic_shape_agreement.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/regression-coverage-0029-2026-12-13/targets/regression/plonky3-parallel/debug/deps/periodic_shape_agreement-dd5d5d07d8e2161a)
+the_debug_screen_and_the_commitment_rule_agree: test
+
+1 test, 0 benchmarks
+     Running tests/rc_sub_builder.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/regression-coverage-0029-2026-12-13/targets/regression/plonky3-parallel/debug/deps/rc_sub_builder-c5bf540ea6a04181)
+range_checked_sub_builder: test
+
+1 test, 0 benchmarks
+     Running tests/security_params.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/regression-coverage-0029-2026-12-13/targets/regression/plonky3-parallel/debug/deps/security_params-6393b2b3c1ca2ca7)
+circle_transition_cubic_security_counts_all_committed_quotient_chunks: test
+opening_count_matches_circle_batching_degree: test
+opening_count_matches_hiding_proof: test
+opening_count_matches_proof_with_overestimated_degree_hint: test
+
+4 tests, 0 benchmarks

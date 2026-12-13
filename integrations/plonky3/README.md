@@ -1,5 +1,9 @@
 # Direct integration with Plonky3
 
+## Regression and LLVM coverage after 0029
+
+The [current report](../../coverage/2026-12-13-0029/README.md) records 419 tests per serial/parallel build in ordinary and instrumented runs, including the new alpha/lifetime/quotient unit tests. Deterministic proof and commitment bytes match 0029. Exact scope, excluded scenarios, test-only coverage, mapping objects and source hashes are provided; this is not a full-workspace or refreshed vulnerability-class result. Time/heap measurements remain pending.
+
 ## PCS openings and verifier quotient, patch 0029
 
 The inspected PCS can now return its actual received `TaggedValue` openings without changing the existing unit-return API. uni-STARK finalizes its native pattern while retaining the same inspector, then uses original zeta/openings in quotient recomposition arithmetic. [Implementation, independent polynomial checks, full cycles and remaining AIR boundary](QUOTIENT_ORIGINS.md).

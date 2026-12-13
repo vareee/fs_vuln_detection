@@ -1,5 +1,7 @@
 ## About
 
+The [regression and LLVM refresh after 0029](coverage/2026-12-13-0029/README.md) passes 274 core tests and 419 declared Plonky3 tests in each serial/parallel build, both ordinarily and under coverage. The new alpha/lifetime/quotient unit tests are included. All 99 proofs and 80 preprocessing commitments match the 0029 baseline. Coverage includes verified executable/object/profile mappings; excluded protocol-fault scenarios and historical class-detection results are stated separately. Rust sources and inspection rules are unchanged. Current time/heap measurements remain the next step.
+
 The [coverage and scope refresh after 0027](coverage/2026-12-13/README.md) records 274 defensive core tests and 46 selected Plonky3 tests per serial/parallel build. It explicitly covers the new FRI arithmetic and IDFT files and identifies the remaining alpha/zeta history boundary in AIR/quotient arithmetic. Native SIMD refactoring is outside the integration plan.
 
 The [shared FRI scalar step](integrations/plonky3/FRI_SCALAR_KERNELS.md) uses one binary-fold formula for Native and both inspected access paths, preserving borrowed inspector access in Full. Tracked challenge powers now record individual squarings. The subsequent [row Lagrange step](integrations/plonky3/FRI_ROW_LAGRANGE.md) also shares the interpolation formula while retaining native batch inversion and the existing tracked scalar inversion sequence. The packed folding kernel remains separate.

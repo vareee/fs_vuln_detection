@@ -1,0 +1,41 @@
+    Finished `test` profile [unoptimized] target(s) in 0.13s
+     Running tests/disabled_inspection.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/regression-coverage-0029-2026-12-13/targets/regression/plonky3-parallel/debug/deps/disabled_inspection-13d2d4fff0a75ddb)
+
+running 4 tests
+test disabled_folding_keeps_shape_errors ... ok
+test disabled_folding_matches_native ... ok
+test disabled_folding_preserves_foreign_operand_errors ... ok
+test disabled_folding_rejects_unavailable_context ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/mixed_height_inspection.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/regression-coverage-0029-2026-12-13/targets/regression/plonky3-parallel/debug/deps/mixed_height_inspection-4f76759d6ff8d4a5)
+
+running 2 tests
+test test_inspection_mixed_heights ... ok
+test test_inspection_mixed_heights_multiple_points ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.24s
+
+     Running tests/pcs_arithmetic.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/regression-coverage-0029-2026-12-13/targets/regression/plonky3-parallel/debug/deps/pcs_arithmetic-abc5e9051dff424e)
+
+running 8 tests
+test test_pcs_fri_arities ... ok
+test test_pcs_fri_roll_in ... ok
+test test_pcs_interpolation_blowup ... ok
+test test_pcs_mixed_heights ... ok
+test test_pcs_repeated_points ... ok
+test test_pcs_same_height ... ok
+test test_pcs_terminal_height ... ok
+test test_pcs_widths ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.01s
+
+     Running tests/pcs_metadata.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/regression-coverage-0029-2026-12-13/targets/regression/plonky3-parallel/debug/deps/pcs_metadata-2a08e3f95d8c6c14)
+
+running 2 tests
+test test_pcs_opening_points ... ok
+test test_pcs_point_mapping ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+

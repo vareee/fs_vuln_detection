@@ -1,0 +1,117 @@
+{
+  "started_utc": "2026-12-13T14:51:03Z",
+  "root": "/home/vare/projets/nir",
+  "target": "/home/vare/Documents/ChatGPT/Fiat-Shamir/regression-coverage-0029-2026-12-13/targets/coverage/core",
+  "fresh_target": true,
+  "phase": "coverage",
+  "steps": [
+    {
+      "command": [
+        "cargo",
+        "llvm-cov",
+        "--offline",
+        "--locked",
+        "--no-report",
+        "--lib",
+        "--test",
+        "arithmetic_constants",
+        "--test",
+        "automatic_arithmetic",
+        "--test",
+        "compound_operations",
+        "--test",
+        "cross_round_policy",
+        "--test",
+        "integer_encoding",
+        "--test",
+        "modular_arithmetic",
+        "--test",
+        "native_backend",
+        "--test",
+        "native_input",
+        "--test",
+        "protocol_binding",
+        "--test",
+        "provenance_api",
+        "--test",
+        "public_api",
+        "--test",
+        "response_rounds",
+        "--",
+        "--skip",
+        "weak_shnorr::",
+        "--skip",
+        "weak_bulletproofs::",
+        "--test-threads=1"
+      ],
+      "log": "run-core.log",
+      "exit_code": 0,
+      "started_utc": "2026-12-13T14:51:03Z",
+      "finished_utc": "2026-12-13T14:51:44Z",
+      "elapsed_seconds": 40.454
+    },
+    {
+      "command": [
+        "aggregate_successful_partition_logs"
+      ],
+      "source_logs": [
+        "run-core.log"
+      ],
+      "log": "run.log",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "cargo",
+        "llvm-cov",
+        "report",
+        "--offline",
+        "--locked",
+        "--verbose",
+        "--json",
+        "--output-path",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/regression-coverage-0029-2026-12-13/core/coverage.json"
+      ],
+      "log": "export-json.log",
+      "exit_code": 0,
+      "started_utc": "2026-12-13T14:51:44Z",
+      "finished_utc": "2026-12-13T14:51:45Z",
+      "elapsed_seconds": 0.503
+    },
+    {
+      "command": [
+        "cargo",
+        "llvm-cov",
+        "report",
+        "--offline",
+        "--locked",
+        "--verbose",
+        "--lcov",
+        "--output-path",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/regression-coverage-0029-2026-12-13/core/coverage.lcov"
+      ],
+      "log": "export-lcov.log",
+      "exit_code": 0,
+      "started_utc": "2026-12-13T14:51:45Z",
+      "finished_utc": "2026-12-13T14:51:45Z",
+      "elapsed_seconds": 0.352
+    }
+  ],
+  "environment": {
+    "CARGO_TARGET_DIR": "/home/vare/Documents/ChatGPT/Fiat-Shamir/regression-coverage-0029-2026-12-13/targets/coverage/core",
+    "CARGO_BUILD_JOBS": "2",
+    "CARGO_INCREMENTAL": "0",
+    "CARGO_LLVM_COV_TARGET_DIR": "/home/vare/Documents/ChatGPT/Fiat-Shamir/regression-coverage-0029-2026-12-13/targets/coverage/core"
+  },
+  "git_head": "35d5c529a01654e1023ffe604d2c093c8a30fc2b",
+  "rustc": "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.95.0\nLLVM version: 22.1.2",
+  "cargo_llvm_cov": "cargo-llvm-cov 0.9.0",
+  "scope": "all core inspector tests and integration targets; demonstration modules excluded",
+  "branch_coverage": "not collected",
+  "partitioning": "one fresh target per phase and scope; sequential commands within scope",
+  "raw_profiles_unchanged_during_exports": true,
+  "raw_profiles_count": 13,
+  "finished_utc": "2026-12-13T14:51:45Z",
+  "source_files_unchanged": true,
+  "executables_unchanged_after_runtime": true
+}

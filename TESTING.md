@@ -1,5 +1,9 @@
 # Testing
 
+## Общий регресс и LLVM-покрытие после 0029
+
+Обновлён [объявленный набор проверок](coverage/2026-12-13-0029/README.md): 274 runtime-теста ядра и по 419 тестов Plonky3 в serial/parallel; те же тесты прошли при сборе LLVM-покрытия. Отдельно прошли три compile-fail doctest и Clippy. Включены новые unit-тесты alpha, времени жизни инспектора и quotient recomposition. 99 proof и 80 preprocessing commitments совпали с 0029 и между четырьмя интеграционными прогонами. JSON/LCOV, профили, mapping objects и бинарники проверены отдельно. Это не весь workspace и не повтор исторических сценариев подделки/нарушений протокола; показатель 7/7 классов не обновлялся. Исходники и правила не менялись; время/память этим прогоном не измерялись.
+
 ## PCS opening return and quotient recomposition, patch 0029 (2026-12-13)
 
 The [quotient-boundary regression](integrations/plonky3/QUOTIENT_ORIGINS.md) passes 56 selected test executions (28 serial, 28 parallel) and two package checks. Existing received openings survive PCS return and native transcript finalization; actual quotient recomposition uses their TaggedValue arithmetic and original zeta. Independent polynomial tests cover empty/single/multiple chunks and base/extension fields. Positive full cycles retain 99 proof and 80 preprocessing commitment files byte-for-byte against 0028. AIR/constraint arithmetic and prover quotient remain native. No core/ProveKit changes, protocol fault injection, LLVM coverage or performance refresh.

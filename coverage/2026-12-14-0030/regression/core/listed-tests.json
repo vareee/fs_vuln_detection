@@ -1,0 +1,956 @@
+{
+  "targets": [
+    {
+      "target": "unittests lib.rs",
+      "executable": "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/core-validation/targets/regression/debug/deps/fs_vuln_detection-a7bbe5e0f7d800c6",
+      "binary": "fs_vuln_detection",
+      "cases": [
+        {
+          "name": "transcript::collection_tests::collection_disabled_uses_current_values_without_retained_origins"
+        },
+        {
+          "name": "transcript::collection_tests::collection_empty_and_invalid_index_do_not_add_spurious_origins"
+        },
+        {
+          "name": "transcript::collection_tests::collection_keeps_ordered_sources_without_arithmetic"
+        },
+        {
+          "name": "transcript::collection_tests::collection_keeps_warnings_and_checks_later_arithmetic"
+        },
+        {
+          "name": "transcript::collection_tests::collection_projection_does_not_borrow_another_elements_challenge"
+        },
+        {
+          "name": "transcript::collection_tests::collection_projection_preserves_the_individual_rounds"
+        },
+        {
+          "name": "transcript::collection_tests::collection_projection_respects_transform_and_commitment_boundaries"
+        },
+        {
+          "name": "transcript::collection_tests::collection_registration_observes_once_and_preserves_projection"
+        },
+        {
+          "name": "transcript::collection_tests::collection_rejects_foreign_owners_before_mutation"
+        },
+        {
+          "name": "transcript::collection_tests::collection_rejects_invalid_origins_before_mutation"
+        },
+        {
+          "name": "transcript::fri_inspector_access::test_fri_inspector_error_prefix"
+        },
+        {
+          "name": "transcript::fri_inspector_access::test_fri_inspector_final_error"
+        },
+        {
+          "name": "transcript::fri_inspector_access::test_fri_inspector_history"
+        },
+        {
+          "name": "transcript::fri_inspector_access::test_fri_inspector_legacy_ownership"
+        },
+        {
+          "name": "transcript::fri_inspector_access::test_fri_inspector_lifetime"
+        },
+        {
+          "name": "transcript::fri_inspector_access::test_fri_inspector_native_callbacks"
+        },
+        {
+          "name": "transcript::fri_inspector_access::test_fri_inspector_native_ownership"
+        },
+        {
+          "name": "transcript::inspector_access::test_inspector_disabled_fallback"
+        },
+        {
+          "name": "transcript::inspector_access::test_inspector_error_prefix"
+        },
+        {
+          "name": "transcript::inspector_access::test_inspector_errors"
+        },
+        {
+          "name": "transcript::inspector_access::test_inspector_history"
+        },
+        {
+          "name": "transcript::inspector_access::test_inspector_native_evaluation"
+        },
+        {
+          "name": "transcript::inspector_access::test_inspector_panic"
+        },
+        {
+          "name": "transcript::inspector_access::test_inspector_poisoning"
+        },
+        {
+          "name": "transcript::inspector_access::test_inspector_reentrancy"
+        },
+        {
+          "name": "transcript::inspector_access::test_inspector_release"
+        },
+        {
+          "name": "transcript::journal_storage_tests::test_journal_capacity"
+        },
+        {
+          "name": "transcript::journal_storage_tests::test_journal_commitment_order"
+        },
+        {
+          "name": "transcript::journal_storage_tests::test_journal_errors"
+        },
+        {
+          "name": "transcript::journal_storage_tests::test_journal_history"
+        },
+        {
+          "name": "transcript::journal_storage_tests::test_journal_operation_edges"
+        },
+        {
+          "name": "transcript::native_input_tests::native_initialization_checks_poison_before_constructor"
+        },
+        {
+          "name": "transcript::native_input_tests::native_initialization_error_preserves_empty_journal"
+        },
+        {
+          "name": "transcript::native_input_tests::native_initialization_panic_adds_no_context"
+        },
+        {
+          "name": "transcript::native_input_tests::native_read_checks_poison_before_backend"
+        },
+        {
+          "name": "transcript::native_input_tests::native_read_error_preserves_registration"
+        },
+        {
+          "name": "transcript::native_input_tests::native_read_panic_keeps_partial_native_state"
+        },
+        {
+          "name": "transcript::origin_identity_tests::test_committed_response_drop_order"
+        },
+        {
+          "name": "transcript::origin_identity_tests::test_disabled_response_identity"
+        },
+        {
+          "name": "transcript::origin_identity_tests::test_response_identity"
+        },
+        {
+          "name": "transcript::origin_labels_tests::test_arithmetic_origin_labels"
+        },
+        {
+          "name": "transcript::origin_labels_tests::test_committed_origin_labels"
+        },
+        {
+          "name": "transcript::origin_labels_tests::test_compound_origin_labels"
+        },
+        {
+          "name": "transcript::origin_labels_tests::test_disabled_origin_labels"
+        },
+        {
+          "name": "transcript::origin_labels_tests::test_failed_origin_labels"
+        },
+        {
+          "name": "transcript::origin_labels_tests::test_origin_label_snapshot"
+        },
+        {
+          "name": "transcript::origin_labels_tests::test_origin_label_storage"
+        },
+        {
+          "name": "transcript::origin_labels_tests::test_parked_origin_labels"
+        },
+        {
+          "name": "transcript::origin_labels_tests::test_poisoned_origin_labels"
+        },
+        {
+          "name": "transcript::origin_labels_tests::test_registered_origin_labels"
+        },
+        {
+          "name": "transcript::owned_operations_tests::test_native_callback_poisoning"
+        },
+        {
+          "name": "transcript::owned_operations_tests::test_owned_link_transfer"
+        },
+        {
+          "name": "transcript::owned_operations_tests::test_owned_native_evaluation"
+        },
+        {
+          "name": "transcript::owned_operations_tests::test_owned_native_panic"
+        },
+        {
+          "name": "transcript::owned_operations_tests::test_owned_native_reentrancy"
+        },
+        {
+          "name": "transcript::owned_operations_tests::test_owned_native_rejection"
+        },
+        {
+          "name": "transcript::owned_operations_tests::test_owned_native_releases_inspector"
+        },
+        {
+          "name": "transcript::owned_operations_tests::test_owned_operation_errors"
+        },
+        {
+          "name": "transcript::owned_operations_tests::test_owned_operation_history"
+        },
+        {
+          "name": "transcript::owned_operations_tests::test_owned_operation_lifetime"
+        },
+        {
+          "name": "transcript::owned_operations_tests::test_owned_operation_poisoning"
+        },
+        {
+          "name": "transcript::pcs_arithmetic_tests::test_map_batch_atomicity"
+        },
+        {
+          "name": "transcript::pcs_arithmetic_tests::test_map_batch_contexts"
+        },
+        {
+          "name": "transcript::pcs_arithmetic_tests::test_map_batch_disabled_and_empty"
+        },
+        {
+          "name": "transcript::pcs_arithmetic_tests::test_map_batch_origins"
+        },
+        {
+          "name": "transcript::pcs_arithmetic_tests::test_sub_mul"
+        },
+        {
+          "name": "transcript::pcs_arithmetic_tests::test_sub_mul_errors"
+        },
+        {
+          "name": "transcript::pcs_arithmetic_tests::test_sub_mul_rounding"
+        },
+        {
+          "name": "transcript::tests::add_response_does_not_mutate_transcript_when_origin_is_invalid"
+        },
+        {
+          "name": "transcript::tests::add_response_rejects_name_of_an_existing_non_response"
+        },
+        {
+          "name": "transcript::tests::add_response_rejects_repeated_response_name"
+        },
+        {
+          "name": "transcript::tests::challenge_inputs_are_stored_as_element_indices"
+        },
+        {
+          "name": "transcript::tests::challenge_labels_do_not_change_challenge_values"
+        },
+        {
+          "name": "transcript::tests::challenge_validation_reports_input_errors"
+        },
+        {
+          "name": "transcript::tests::challenges_can_use_different_orders_in_one_transcript"
+        },
+        {
+          "name": "transcript::tests::committed_response_keeps_source_at_a_new_submission_boundary"
+        },
+        {
+          "name": "transcript::tests::computed_message_checks_poison_before_observe"
+        },
+        {
+          "name": "transcript::tests::computed_message_disabled_still_validates_labels"
+        },
+        {
+          "name": "transcript::tests::computed_message_keeps_native_bytes_and_challenge"
+        },
+        {
+          "name": "transcript::tests::computed_message_preflight_does_not_observe_or_register"
+        },
+        {
+          "name": "transcript::tests::computed_message_preserves_source_and_category"
+        },
+        {
+          "name": "transcript::tests::cross_round_check_rejects_unknown_target"
+        },
+        {
+          "name": "transcript::tests::cross_round_check_supports_an_arbitrary_number_of_rounds"
+        },
+        {
+          "name": "transcript::tests::disabled_mode_accepts_foreign_response"
+        },
+        {
+          "name": "transcript::tests::disabled_mode_does_not_retain_inspection_graphs"
+        },
+        {
+          "name": "transcript::tests::disabled_mode_keeps_structural_validation"
+        },
+        {
+          "name": "transcript::tests::disabled_mode_skips_security_checks"
+        },
+        {
+          "name": "transcript::tests::disabled_transcripts_allow_cross_transcript_arithmetic"
+        },
+        {
+          "name": "transcript::tests::element_labels_do_not_change_challenge_values"
+        },
+        {
+          "name": "transcript::tests::empty_challenge_batch_and_invalid_order_are_rejected"
+        },
+        {
+          "name": "transcript::tests::empty_element_label_is_rejected_without_mutation"
+        },
+        {
+          "name": "transcript::tests::empty_protocol_label_is_allowed"
+        },
+        {
+          "name": "transcript::tests::identical_transcripts_generate_identical_challenges"
+        },
+        {
+          "name": "transcript::tests::inspection_mode_does_not_change_valid_challenges"
+        },
+        {
+          "name": "transcript::tests::invalid_challenge_batch_does_not_mutate_transcript"
+        },
+        {
+          "name": "transcript::tests::later_multiplication_does_not_change_an_earlier_origin"
+        },
+        {
+          "name": "transcript::tests::local_input_keeps_unknown_provenance_without_registration"
+        },
+        {
+          "name": "transcript::tests::new_enables_full_inspection"
+        },
+        {
+          "name": "transcript::tests::owned_tagged_values_support_natural_rust_operators"
+        },
+        {
+          "name": "transcript::tests::private_constants_do_not_change_challenge_values"
+        },
+        {
+          "name": "transcript::tests::protocol_labels_separate_challenge_values"
+        },
+        {
+          "name": "transcript::tests::repeated_element_label_is_rejected_without_mutation"
+        },
+        {
+          "name": "transcript::tests::repeated_response_registration_preserves_dependencies"
+        },
+        {
+          "name": "transcript::tests::same_round_objects_do_not_require_challenge_registration"
+        },
+        {
+          "name": "transcript::tests::several_challenges_can_belong_to_one_round"
+        },
+        {
+          "name": "transcript::tests::tagged_list_access_is_checked"
+        },
+        {
+          "name": "transcript::tests::test_arithmetic_origins"
+        },
+        {
+          "name": "transcript::tests::test_auxiliary_origins"
+        },
+        {
+          "name": "transcript::tests::test_challenge_origins"
+        },
+        {
+          "name": "transcript::tests::test_compound_atomicity"
+        },
+        {
+          "name": "transcript::tests::test_compound_origin"
+        },
+        {
+          "name": "transcript::tests::test_cross_round_arithmetic_atomicity"
+        },
+        {
+          "name": "transcript::tests::test_cross_round_challenge"
+        },
+        {
+          "name": "transcript::tests::test_cross_round_check_reads_origins"
+        },
+        {
+          "name": "transcript::tests::test_cross_round_poisoned_inspection"
+        },
+        {
+          "name": "transcript::tests::test_cross_round_without_challenge"
+        },
+        {
+          "name": "transcript::tests::test_cross_transcript_error"
+        },
+        {
+          "name": "transcript::tests::test_disabled_origins"
+        },
+        {
+          "name": "transcript::tests::test_failed_response_preserves_computation"
+        },
+        {
+          "name": "transcript::tests::test_multi_round_interaction"
+        },
+        {
+          "name": "transcript::tests::test_origin_errors"
+        },
+        {
+          "name": "transcript::tests::test_origin_identity"
+        },
+        {
+          "name": "transcript::tests::test_origin_layout"
+        },
+        {
+          "name": "transcript::tests::test_origin_rounds"
+        },
+        {
+          "name": "transcript::tests::test_owned_operation_origins"
+        },
+        {
+          "name": "transcript::tests::test_poisoned_inspection"
+        },
+        {
+          "name": "transcript::tests::test_raw_challenge_copy"
+        },
+        {
+          "name": "transcript::tests::test_received_response_origin"
+        },
+        {
+          "name": "transcript::tests::test_response_origin"
+        },
+        {
+          "name": "transcript::tests::test_response_preserves_dependencies"
+        },
+        {
+          "name": "transcript::tests::test_round_sets"
+        },
+        {
+          "name": "transcript::tests::test_scalar_mul_real_curve"
+        },
+        {
+          "name": "transcript::tests::test_shared_origin_storage"
+        },
+        {
+          "name": "transcript::tests::test_sparse_round_interaction"
+        },
+        {
+          "name": "transcript::tests::test_specialized_add_methods"
+        },
+        {
+          "name": "transcript::tests::test_submitted_rounds_union"
+        },
+        {
+          "name": "transcript::tests::test_tagged_arithmetic_points"
+        }
+      ],
+      "result": {
+        "listed": 137
+      }
+    },
+    {
+      "target": "tests/arithmetic_constants.rs",
+      "executable": "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/core-validation/targets/regression/debug/deps/arithmetic_constants-e8a0bbce1fcada9a",
+      "binary": "arithmetic_constants",
+      "cases": [
+        {
+          "name": "constant_creation_order_is_preserved_when_binding_commitments"
+        },
+        {
+          "name": "constants_do_not_observe_values_or_replace_required_inputs"
+        },
+        {
+          "name": "constants_preserve_round_checks_and_protocol_results"
+        },
+        {
+          "name": "constants_retain_transcript_and_lifetime_checks"
+        },
+        {
+          "name": "named_constants_keep_label_validation_in_both_modes"
+        },
+        {
+          "name": "native_constants_keep_values_across_backend_mapping"
+        }
+      ],
+      "result": {
+        "listed": 6
+      }
+    },
+    {
+      "target": "tests/automatic_arithmetic.rs",
+      "executable": "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/core-validation/targets/regression/debug/deps/automatic_arithmetic-74ba1e4eaaf46422",
+      "binary": "automatic_arithmetic",
+      "cases": [
+        {
+          "name": "addition_checks_all_ownership_forms_immediately"
+        },
+        {
+          "name": "an_earlier_challenge_does_not_cover_a_later_message"
+        },
+        {
+          "name": "arithmetic_checks_survive_inspector_moves_and_scoped_threads"
+        },
+        {
+          "name": "challenges_can_participate_in_any_arithmetic_operation"
+        },
+        {
+          "name": "challenges_in_one_batch_share_their_transcript_boundary"
+        },
+        {
+          "name": "constants_and_generators_are_neutral_but_are_not_challenges"
+        },
+        {
+          "name": "disabled_mode_preserves_numbers_without_arithmetic_checks"
+        },
+        {
+          "name": "later_challenges_cover_earlier_messages"
+        },
+        {
+          "name": "list_elements_preserve_their_source_provenance"
+        },
+        {
+          "name": "messages_from_one_round_do_not_require_a_challenge"
+        },
+        {
+          "name": "modulo_checks_and_preserves_both_operands"
+        },
+        {
+          "name": "multiplication_checks_all_ownership_forms_immediately"
+        },
+        {
+          "name": "raw_modpow_preserves_known_base_provenance"
+        },
+        {
+          "name": "registering_aliases_does_not_reassign_their_provenance"
+        },
+        {
+          "name": "rejected_arithmetic_does_not_change_bytes_or_later_challenges"
+        },
+        {
+          "name": "rejected_subexpressions_are_reported_before_outer_operations"
+        },
+        {
+          "name": "subtraction_checks_all_ownership_forms_immediately"
+        },
+        {
+          "name": "test_multi_round_arithmetic"
+        },
+        {
+          "name": "unused_operations_do_not_authorize_other_values"
+        }
+      ],
+      "result": {
+        "listed": 19
+      }
+    },
+    {
+      "target": "tests/compound_operations.rs",
+      "executable": "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/core-validation/targets/regression/debug/deps/compound_operations-a133b3d84a9cccaa",
+      "binary": "compound_operations",
+      "cases": [
+        {
+          "name": "test_expired_context"
+        },
+        {
+          "name": "test_foreign_operand"
+        },
+        {
+          "name": "test_invalid_types"
+        },
+        {
+          "name": "test_missing_challenge"
+        },
+        {
+          "name": "test_modes"
+        },
+        {
+          "name": "test_mul_sum"
+        },
+        {
+          "name": "test_native_execution_order"
+        },
+        {
+          "name": "test_native_mul_sum_rounding"
+        },
+        {
+          "name": "test_native_types"
+        },
+        {
+          "name": "test_operator_order"
+        },
+        {
+          "name": "test_points"
+        },
+        {
+          "name": "test_result_dependencies"
+        }
+      ],
+      "result": {
+        "listed": 12
+      }
+    },
+    {
+      "target": "tests/cross_round_policy.rs",
+      "executable": "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/core-validation/targets/regression/debug/deps/cross_round_policy-7eb4b79543923390",
+      "binary": "cross_round_policy",
+      "cases": [
+        {
+          "name": "test_compound_challenge_and_pairs"
+        },
+        {
+          "name": "test_compound_operations"
+        },
+        {
+          "name": "test_configuration_boundary"
+        },
+        {
+          "name": "test_default_policy"
+        },
+        {
+          "name": "test_explicit_check"
+        },
+        {
+          "name": "test_failed_operations"
+        },
+        {
+          "name": "test_mapped_policy"
+        },
+        {
+          "name": "test_native_and_inspector_operations"
+        },
+        {
+          "name": "test_other_errors"
+        },
+        {
+          "name": "test_parallel_warnings"
+        },
+        {
+          "name": "test_warning_history"
+        },
+        {
+          "name": "test_warning_modes"
+        },
+        {
+          "name": "test_warning_policy"
+        }
+      ],
+      "result": {
+        "listed": 13
+      }
+    },
+    {
+      "target": "tests/integer_encoding.rs",
+      "executable": "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/core-validation/targets/regression/debug/deps/integer_encoding-834a3e86f9c4a37c",
+      "binary": "integer_encoding",
+      "cases": [
+        {
+          "name": "test_challenge_encoding"
+        },
+        {
+          "name": "test_distinct_inputs_affect_challenges"
+        },
+        {
+          "name": "test_integer_boundaries"
+        },
+        {
+          "name": "test_integer_canonical_form"
+        },
+        {
+          "name": "test_integer_collision_pairs"
+        },
+        {
+          "name": "test_integer_wire_format"
+        },
+        {
+          "name": "test_modes_and_labels"
+        },
+        {
+          "name": "test_scalar_compatibility"
+        },
+        {
+          "name": "test_value_framing"
+        }
+      ],
+      "result": {
+        "listed": 9
+      }
+    },
+    {
+      "target": "tests/modular_arithmetic.rs",
+      "executable": "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/core-validation/targets/regression/debug/deps/modular_arithmetic-761e88dc1f527032",
+      "binary": "modular_arithmetic",
+      "cases": [
+        {
+          "name": "test_negative_modpow"
+        },
+        {
+          "name": "test_negative_modpow_origin"
+        }
+      ],
+      "result": {
+        "listed": 2
+      }
+    },
+    {
+      "target": "tests/native_backend.rs",
+      "executable": "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/core-validation/targets/regression/debug/deps/native_backend-3fe45cbb9ef54b61",
+      "binary": "native_backend",
+      "cases": [
+        {
+          "name": "a_panicking_native_conversion_does_not_poison_the_journal"
+        },
+        {
+          "name": "committed_binding_rejects_foreign_computed_values"
+        },
+        {
+          "name": "committed_binding_rejects_retroactive_computed_values"
+        },
+        {
+          "name": "committed_binding_rejects_unregistered_and_wrong_category_labels"
+        },
+        {
+          "name": "committed_rounds_are_checked_before_arithmetic"
+        },
+        {
+          "name": "committed_values_do_not_change_native_execution"
+        },
+        {
+          "name": "invalid_native_inputs_do_not_advance_the_backend"
+        },
+        {
+          "name": "local_inputs_do_not_replace_required_transcript_messages"
+        },
+        {
+          "name": "local_inputs_preserve_native_values_and_execution"
+        },
+        {
+          "name": "mapped_backend_keeps_default_generator_requirement"
+        },
+        {
+          "name": "mapped_backend_keeps_disabled_mode"
+        },
+        {
+          "name": "mapped_backend_preserves_history_and_native_state"
+        },
+        {
+          "name": "native_arithmetic_uses_field_operations_and_mixed_types"
+        },
+        {
+          "name": "native_challenge_batch_has_one_generation_round"
+        },
+        {
+          "name": "native_conversions_keep_computation_origins"
+        },
+        {
+          "name": "native_first_challenge_keeps_existing_requirements"
+        },
+        {
+          "name": "native_generator_requirement_rejects_before_sampling"
+        },
+        {
+          "name": "native_response_is_not_converted_again_when_checks_are_disabled"
+        },
+        {
+          "name": "native_transcript_matches_direct_execution_in_both_modes"
+        },
+        {
+          "name": "native_values_keep_transcript_identity_and_lifetime_checks"
+        },
+        {
+          "name": "optional_native_generator_keeps_input_validation"
+        },
+        {
+          "name": "optional_native_generator_keeps_provenance_checks"
+        },
+        {
+          "name": "optional_native_generator_preserves_direct_execution"
+        },
+        {
+          "name": "panicking_backend_mapping_releases_inspection_context"
+        },
+        {
+          "name": "rejected_native_arithmetic_does_not_run_the_operator"
+        }
+      ],
+      "result": {
+        "listed": 25
+      }
+    },
+    {
+      "target": "tests/native_input.rs",
+      "executable": "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/core-validation/targets/regression/debug/deps/native_input-704d7076b02f56e9",
+      "binary": "native_input",
+      "cases": [
+        {
+          "name": "invalid_labels_do_not_read_native_input"
+        },
+        {
+          "name": "native_context_keeps_input_requirements"
+        },
+        {
+          "name": "native_initialization_errors_preserve_the_cause"
+        },
+        {
+          "name": "native_initialization_validates_before_calling"
+        },
+        {
+          "name": "native_input_ownership_does_not_require_clone"
+        },
+        {
+          "name": "native_inputs_match_direct_execution"
+        },
+        {
+          "name": "native_labels_remain_metadata"
+        },
+        {
+          "name": "native_read_errors_preserve_parser_state"
+        },
+        {
+          "name": "native_read_failures_keep_all_roles_unregistered"
+        },
+        {
+          "name": "native_reads_keep_response_provenance"
+        }
+      ],
+      "result": {
+        "listed": 10
+      }
+    },
+    {
+      "target": "tests/protocol_binding.rs",
+      "executable": "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/core-validation/targets/regression/debug/deps/protocol_binding-36692376003c4826",
+      "binary": "protocol_binding",
+      "cases": [
+        {
+          "name": "bulletproof_challenge_requires_late_commitments_in_declaration"
+        },
+        {
+          "name": "bulletproof_late_challenge_can_multiply_an_early_commitment"
+        },
+        {
+          "name": "bulletproof_shaped_mixing_warns_without_a_late_challenge"
+        },
+        {
+          "name": "schnorr_proof_and_transcript_do_not_depend_on_inspection_mode"
+        },
+        {
+          "name": "schnorr_proof_decoder_rejects_noncanonical_scalar_and_invalid_point"
+        },
+        {
+          "name": "schnorr_proof_verifies_with_independent_inspectors"
+        },
+        {
+          "name": "schnorr_verifier_rejects_tampered_proof_and_public_inputs"
+        },
+        {
+          "name": "test_schnorr_residual"
+        }
+      ],
+      "result": {
+        "listed": 8
+      }
+    },
+    {
+      "target": "tests/provenance_api.rs",
+      "executable": "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/core-validation/targets/regression/debug/deps/provenance_api-d5656f2d63efaaf0",
+      "binary": "provenance_api",
+      "cases": [
+        {
+          "name": "disabled_values_can_outlive_the_transcript"
+        },
+        {
+          "name": "full_inspection_requires_a_live_transcript"
+        },
+        {
+          "name": "inspection_modes_preserve_arithmetic_and_challenges"
+        },
+        {
+          "name": "moving_the_transcript_preserves_tagged_values"
+        },
+        {
+          "name": "tagged_values_support_scoped_thread_arithmetic"
+        }
+      ],
+      "result": {
+        "listed": 5
+      }
+    },
+    {
+      "target": "tests/public_api.rs",
+      "executable": "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/core-validation/targets/regression/debug/deps/public_api-a8f3a72d6059d098",
+      "binary": "public_api",
+      "cases": [
+        {
+          "name": "challenge_alias_keeps_its_original_round"
+        },
+        {
+          "name": "challenge_dependencies_do_not_require_multiplication"
+        },
+        {
+          "name": "derived_challenge_expression_preserves_dependencies"
+        },
+        {
+          "name": "each_challenge_in_a_round_preserves_dependencies"
+        },
+        {
+          "name": "equal_values_do_not_share_challenge_identity"
+        },
+        {
+          "name": "failed_validation_does_not_change_a_later_challenge"
+        },
+        {
+          "name": "generator_is_required_by_default"
+        },
+        {
+          "name": "generator_requirement_is_fixed_before_registration"
+        },
+        {
+          "name": "later_challenges_can_cover_earlier_messages"
+        },
+        {
+          "name": "local_and_received_response_provenance"
+        },
+        {
+          "name": "long_expression_chains_preserve_dependencies"
+        },
+        {
+          "name": "modpow_preserves_known_base_dependencies"
+        },
+        {
+          "name": "modulo_preserves_dependencies_from_both_operands"
+        },
+        {
+          "name": "optional_generator_preserves_scalar_challenges"
+        },
+        {
+          "name": "public_api_preserves_challenges_when_inspection_is_disabled"
+        },
+        {
+          "name": "public_api_supports_a_complete_protocol_round"
+        },
+        {
+          "name": "public_api_tracks_a_multi_round_dependency_chain"
+        },
+        {
+          "name": "received_responses_do_not_inherit_local_computation_history"
+        },
+        {
+          "name": "received_responses_preserve_hashing_when_inspection_is_disabled"
+        },
+        {
+          "name": "registered_response_alias_preserves_dependencies"
+        },
+        {
+          "name": "response_from_another_transcript_is_rejected"
+        },
+        {
+          "name": "scalar_arithmetic_keeps_borrow_operands"
+        },
+        {
+          "name": "unused_multiplication_does_not_change_response_dependencies"
+        }
+      ],
+      "result": {
+        "listed": 23
+      }
+    },
+    {
+      "target": "tests/response_rounds.rs",
+      "executable": "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/core-validation/targets/regression/debug/deps/response_rounds-b1183adcb5dcc529",
+      "binary": "response_rounds",
+      "cases": [
+        {
+          "name": "test_early_response"
+        },
+        {
+          "name": "test_late_response"
+        },
+        {
+          "name": "test_message_after_challenge"
+        },
+        {
+          "name": "test_response_alias"
+        },
+        {
+          "name": "test_response_without_challenge"
+        }
+      ],
+      "result": {
+        "listed": 5
+      }
+    }
+  ]
+}

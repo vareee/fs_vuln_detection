@@ -1,0 +1,17 @@
+domain::tests::evaluate_periodic_columns_at_empty: test
+domain::tests::evaluate_periodic_columns_at_matches_per_column_eval: test
+encoder::tests::dit_parallel_encoder_matches_padded_dft: test
+encoder::tests::encode_batch_panics_when_the_codeword_length_overflows: test
+encoder::tests::small_batch_encoder_matches_padded_dft: test
+periodic::tests::empty_column_is_rejected: test
+periodic::tests::every_power_of_two_divisor_of_the_height_is_accepted: test
+periodic::tests::length_that_fits_but_does_not_divide_is_rejected: test
+periodic::tests::new_panics_on_non_power_of_two_height: test
+periodic::tests::no_columns_accepts_any_height: test
+periodic::tests::non_power_of_two_length_is_rejected: test
+periodic::tests::on_a_power_of_two_height_fitting_and_dividing_agree: test
+periodic::tests::packed_group_period_matches_modular_indexing: test
+periodic::tests::the_first_offending_column_is_the_one_reported: test
+periodic::tests::the_longest_period_is_reported: test
+
+15 tests, 0 benchmarks

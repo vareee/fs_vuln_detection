@@ -1,6 +1,10 @@
 # Direct integration with Plonky3
 
-Локально добавлен [патч 0030 — доступ к инспектору в арифметике PCS](PCS_ARITHMETIC_ACCESS.md). Сохраняются отдельные операции, история, ошибки, вычисления и API. Прошли 78 выбранных тестовых выполнений; 93 proof и 74 preprocessing commitments на каждой сборке совпали с 0029. Основная серия: медиана снижения времени Full по условиям 2,40% serial / 2,67% parallel, в проверенной heap-выборке пик памяти совпал. Отдельный follow-up подтвердил выигрыш Full; первоначальные замедления Native serial на 2,83% и 4,40% не воспроизвелись, но неизменная Native производительность не гарантируется. Все результаты, включая неоднозначные controls, сохранены отдельно. Общий регресс, LLVM и реестр V0–V6 ниже относятся к 0029; после 0030 они ещё не обновлены
+Завершена проверка согласованной интеграции **uni-STARK → non-hiding TwoAdicFriPcs → FRI** после 0030: [состояние и ограничения](INTEGRATION_STATUS.md), [подключение](USAGE.md). Полный prepare.py воспроизвёл 30 патчей; ordinary и LLVM дали 274 теста ядра и по 453 Plonky3 serial/parallel. Все 99 proof и 80 preprocessing commitments совпали с 0029. Покрытие строк: ядро 97,60%, выбранные файлы интеграции 85,35% / 85,38%; метрики включают native-код и inline unit-тесты. [Пакет результатов](../../coverage/2026-12-14-0030/README.md)
+
+[Реестр V0–V6 после 0030](../../requirements/2026-12-14-0030/README.md): 12 функций, 40 подтверждений исполнения и контрольные представители 7/7 классов в объединённой области ядра и интеграции. Для Plonky3 отдельно подтверждены V1/V2/V4/V5/V6; V0/V3 опираются на ядро. Это не утверждение о полноте обнаружения всех уязвимостей. Исходники, вычисления протокола и правила этим завершающим шагом не менялись
+
+Ниже сохранены исторические результаты соответствующих срезов. Последняя широкая матрица времени/heap относится к 0029; отдельные парные измерения 0030 приведены в [отчёте PCS](PCS_ARITHMETIC_ACCESS.md). Новая проверка не заменяет эти измерения
 
 Обновлён [реестр V0–V6 после 0029](../../requirements/2026-12-14/README.md): 7/7 классов имеют подтверждённые контрольные представители в объединённой области ядра и выбранной интеграции. Сверены 12 уникальных функций и 40 сохранённых выполнений ordinary/LLVM, включая serial/parallel Plonky3; 31 файл ядра и 1036 файлов Plonky3 совпадают со снимками прогонов. V0/V3 подтверждены основными отрицательными тестами ядра; выбранные интеграционные тесты подтверждают V1/V2/V4/V5/V6. Это не 7/7 отдельно для Plonky3 и не полнота обнаружения всех уязвимостей. Новые Rust-тесты, LLVM-покрытие и измерения этим аудитом не запускались.
 
@@ -14,7 +18,7 @@ The [current report](../../coverage/2026-12-13-0029/README.md) records 419 tests
 
 ## Current plan after the AIR scope review
 
-Validation, LLVM coverage and time/heap measurements of the declared integration scope through 0029 have been refreshed; the control-class registry has now been refreshed against current sources and saved runs. The selected [PCS inspector-access experiment](PCS_ARITHMETIC_ACCESS.md) is complete as local patch 0030, with selected tests and separate main/follow-up measurements. Broad regression, LLVM, V0–V6 source reconciliation and the full prepare.py path after 0030 are next; numerical per-stage attribution remains open. A full AirBuilder rewrite and preparatory tagging without an inspected consumer are deferred: neither is automatically required by the reports, and keeping more handles alone does not detect more Fiat–Shamir errors. AIR and prover quotient remain explicit coverage limits. Further instrumentation needs a concrete interaction with authentic operand origins and a demonstrable additional check. [Updated checklist](../../INTEGRATION_REPAIR.md#план).
+The agreed uni-STARK/non-hiding TwoAdicFriPcs/FRI scope is complete through 0030: full prepare.py, ordinary/LLVM validation, proof identity and V0–V6 reconciliation are recorded in [INTEGRATION_STATUS.md](INTEGRATION_STATUS.md). Per-stage CPU/heap attribution remains a separate performance study. AIR and prover quotient are explicit limits; further instrumentation requires a concrete additional check with authentic operand origins. [Updated checklist](../../INTEGRATION_REPAIR.md#план).
 
 ## PCS openings and verifier quotient, patch 0029
 
@@ -69,7 +73,7 @@ measurement harness and recorded results.
 
 ## Package contents
 
-- `patches/`: twenty-nine ordered source patches
+- `patches/`: thirty ordered source patches
 - `prepare.py`: applies the series to an existing clean checkout at the pinned revision
 - `Cargo.lock.snapshot`: the saved workspace lockfile used with the integration
 - [PERFORMANCE.md](PERFORMANCE.md): measurement scope, method, results and reproduction commands
@@ -132,6 +136,7 @@ The patches are separated by functionality:
 27. shared FRI row Lagrange formula with preserved inversion primitives, independent polynomial tests and full serial/parallel cycles
 28. retention of the original uni-STARK alpha handle on both sides, with boundary and full-cycle regression checks
 29. return of actual PCS openings, retained verifier inspector and tagged quotient recomposition
+30. reused inspector access for real scalar PCS arithmetic/projections, preserving operations and error order
 
 The [metadata validation](validation/pcs-metadata-2026-12-05/summary.json)
 records the earlier 17-patch reproduction of 1,296 files, including `Cargo.lock`,

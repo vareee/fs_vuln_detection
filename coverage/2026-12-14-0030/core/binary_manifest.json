@@ -1,0 +1,70 @@
+{
+  "timing": "after runtime; before doctests/Clippy or exports",
+  "executables": {
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/core-validation/targets/coverage/debug/deps/fs_vuln_detection-fabf850f1f07cefb": {
+      "target": "unittests lib.rs",
+      "sha256": "388c8a81e79c7b84bf8fcd335291d028b7f161883b7e8fa1a36d2eb44b2c7949",
+      "bytes": 28531736
+    },
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/core-validation/targets/coverage/debug/deps/arithmetic_constants-3c715740a0d4fc34": {
+      "target": "tests/arithmetic_constants.rs",
+      "sha256": "4353f7fbb45daf947ba440e6bd04a1b896678a0c2326e2fd19d259c01de263fb",
+      "bytes": 15127232
+    },
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/core-validation/targets/coverage/debug/deps/automatic_arithmetic-66e0a29b0cdeae5d": {
+      "target": "tests/automatic_arithmetic.rs",
+      "sha256": "b61b0c146a6f604a97b029c60960e4c214a0aaa18204c1c99953238338a76336",
+      "bytes": 15634360
+    },
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/core-validation/targets/coverage/debug/deps/compound_operations-afb15e83ea3fba14": {
+      "target": "tests/compound_operations.rs",
+      "sha256": "0cb06056df00b0ccde84306049a6a4b5e44a5f3ab5de66dcc324cbf544c8a616",
+      "bytes": 15885360
+    },
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/core-validation/targets/coverage/debug/deps/cross_round_policy-e6100149bbe2b88d": {
+      "target": "tests/cross_round_policy.rs",
+      "sha256": "4de03f6827054433330ab50abaae25320d96ce2236d8f9787a2f5dcd7ddbe052",
+      "bytes": 16144720
+    },
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/core-validation/targets/coverage/debug/deps/integer_encoding-74c9d5570847be53": {
+      "target": "tests/integer_encoding.rs",
+      "sha256": "988d739b42fbff98d8876e651e132c9a1ee8aeff31e084d0ba104a0bb7ad152e",
+      "bytes": 15446224
+    },
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/core-validation/targets/coverage/debug/deps/modular_arithmetic-11cb4ca19a21b8fa": {
+      "target": "tests/modular_arithmetic.rs",
+      "sha256": "b7151ccb7da0ad9ad1e577b93d176442642356881746115943f833177ebaf1f1",
+      "bytes": 14923384
+    },
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/core-validation/targets/coverage/debug/deps/native_backend-3033e0f27dc803f5": {
+      "target": "tests/native_backend.rs",
+      "sha256": "e26c6afd483a6c7c54f4eff5b28ebc9b701524007d7aa4497dc371c17487cc64",
+      "bytes": 15860296
+    },
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/core-validation/targets/coverage/debug/deps/native_input-603f3c15c89eb2ac": {
+      "target": "tests/native_input.rs",
+      "sha256": "9cd1d5cf092d7c4e9394630d8e6676492a250a9fe9173c27f0a16de6c6d7b1de",
+      "bytes": 15096792
+    },
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/core-validation/targets/coverage/debug/deps/protocol_binding-e45a33bd307c8161": {
+      "target": "tests/protocol_binding.rs",
+      "sha256": "9ead1cc12f0a3f92ab967ed45f7d870fcbeb7577d39888d4667b6f646961321c",
+      "bytes": 15117344
+    },
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/core-validation/targets/coverage/debug/deps/provenance_api-a2bddd28bab35ebb": {
+      "target": "tests/provenance_api.rs",
+      "sha256": "d67fca542d5a6afea0a056e3e2bc7e85c6f0e11c44e72a9dbf4c40faea6b88e0",
+      "bytes": 15051280
+    },
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/core-validation/targets/coverage/debug/deps/public_api-c33c739f11c28019": {
+      "target": "tests/public_api.rs",
+      "sha256": "e952b8e426d275e6eb71b77a7909a575d5d939f25b0f00e8e9ac4aa9eab3588f",
+      "bytes": 15512584
+    },
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/core-validation/targets/coverage/debug/deps/response_rounds-ea5e4c941b77fa52": {
+      "target": "tests/response_rounds.rs",
+      "sha256": "07216e5ce08f62f7392341690e044510c9cabfa228ecd34852d80a7c39af0e54",
+      "bytes": 14846112
+    }
+  }
+}

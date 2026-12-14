@@ -1,0 +1,84 @@
+{
+  "scopes": {
+    "regression/serial": {
+      "passed_raw_lines": 453,
+      "summary_passed": 453,
+      "proof_artifacts": 179,
+      "source_counts": {
+        "mechanism": 31,
+        "plonky3": 1036
+      }
+    },
+    "regression/parallel": {
+      "passed_raw_lines": 453,
+      "summary_passed": 453,
+      "proof_artifacts": 179,
+      "source_counts": {
+        "mechanism": 31,
+        "plonky3": 1036
+      }
+    },
+    "coverage/serial": {
+      "passed_raw_lines": 453,
+      "summary_passed": 453,
+      "proof_artifacts": 179,
+      "source_counts": {
+        "mechanism": 31,
+        "plonky3": 1036
+      },
+      "coverage_lines": {
+        "covered": 7751,
+        "count": 9081,
+        "percent": 85.35403589913005,
+        "mapped_files": [
+          "challenger/src/fs/inspection.rs",
+          "commit/src/pcs/univariate.rs",
+          "dft/src/fallible.rs",
+          "fri/src/arithmetic.rs",
+          "fri/src/pcs_transcript.rs",
+          "fri/src/prover.rs",
+          "fri/src/transcript.rs",
+          "fri/src/two_adic_pcs.rs",
+          "fri/src/verifier.rs",
+          "uni-stark/src/config.rs",
+          "uni-stark/src/prover.rs",
+          "uni-stark/src/transcript.rs",
+          "uni-stark/src/verifier.rs"
+        ]
+      },
+      "raw_profiles": 18
+    },
+    "coverage/parallel": {
+      "passed_raw_lines": 453,
+      "summary_passed": 453,
+      "proof_artifacts": 179,
+      "source_counts": {
+        "mechanism": 31,
+        "plonky3": 1036
+      },
+      "coverage_lines": {
+        "covered": 7753,
+        "count": 9081,
+        "percent": 85.37605990529677,
+        "mapped_files": [
+          "challenger/src/fs/inspection.rs",
+          "commit/src/pcs/univariate.rs",
+          "dft/src/fallible.rs",
+          "fri/src/arithmetic.rs",
+          "fri/src/pcs_transcript.rs",
+          "fri/src/prover.rs",
+          "fri/src/transcript.rs",
+          "fri/src/two_adic_pcs.rs",
+          "fri/src/verifier.rs",
+          "uni-stark/src/config.rs",
+          "uni-stark/src/prover.rs",
+          "uni-stark/src/transcript.rs",
+          "uni-stark/src/verifier.rs"
+        ]
+      },
+      "raw_profiles": 18
+    }
+  },
+  "all_four_artifact_maps_equal": true,
+  "note": "independent raw counts, union and artifact checks; detailed mapping identities checked in P3 auditor"
+}

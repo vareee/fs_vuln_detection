@@ -1,0 +1,6 @@
+circle_transition_cubic_security_counts_all_committed_quotient_chunks: test
+opening_count_matches_circle_batching_degree: test
+opening_count_matches_hiding_proof: test
+opening_count_matches_proof_with_overestimated_degree_hint: test
+
+4 tests, 0 benchmarks

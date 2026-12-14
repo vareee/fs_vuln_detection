@@ -1,0 +1,6 @@
+disabled_folding_keeps_shape_errors: test
+disabled_folding_matches_native: test
+disabled_folding_preserves_foreign_operand_errors: test
+disabled_folding_rejects_unavailable_context: test
+
+4 tests, 0 benchmarks

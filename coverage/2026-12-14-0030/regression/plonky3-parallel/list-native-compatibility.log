@@ -1,0 +1,37 @@
+   Compiling p3-uni-stark v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/sources/plonky3/uni-stark)
+    Finished `test` profile [unoptimized] target(s) in 17.07s
+     Running tests/no_next_row.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/regression/plonky3-parallel/debug/deps/no_next_row-59edf317a13ca9b4)
+test_no_next_row_air: test
+test_no_next_row_rejects_present_trace_next: test
+
+2 tests, 0 benchmarks
+     Running tests/periodic_air.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/regression/plonky3-parallel/debug/deps/periodic_air-48dcd2e53ef09914)
+periodic_air_circle_prove_verify: test
+periodic_air_two_adic_prove_verify: test
+periodic_air_two_adic_tiny_quotient_prove_verify: test
+periodic_air_two_adic_wide_period_range_prove_verify: test
+periodic_air_two_adic_zk_prove_verify: test
+
+5 tests, 0 benchmarks
+     Running tests/periodic_column_shape.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/regression/plonky3-parallel/debug/deps/periodic_column_shape-f50cee02c2f738cd)
+empty_periodic_column_is_rejected: test
+every_period_dividing_the_trace_length_verifies: test
+non_power_of_two_periodic_column_is_rejected: test
+oversized_periodic_column_is_rejected: test
+
+4 tests, 0 benchmarks
+     Running tests/periodic_shape_agreement.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/regression/plonky3-parallel/debug/deps/periodic_shape_agreement-cddf81e004a6f25e)
+the_debug_screen_and_the_commitment_rule_agree: test
+
+1 test, 0 benchmarks
+     Running tests/rc_sub_builder.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/regression/plonky3-parallel/debug/deps/rc_sub_builder-e8b84781807e44a3)
+range_checked_sub_builder: test
+
+1 test, 0 benchmarks
+     Running tests/security_params.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/regression/plonky3-parallel/debug/deps/security_params-6590571168c2ebf4)
+circle_transition_cubic_security_counts_all_committed_quotient_chunks: test
+opening_count_matches_circle_batching_degree: test
+opening_count_matches_hiding_proof: test
+opening_count_matches_proof_with_overestimated_degree_hint: test
+
+4 tests, 0 benchmarks

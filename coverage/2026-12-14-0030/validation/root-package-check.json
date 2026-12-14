@@ -1,0 +1,10 @@
+{
+  "valid": true,
+  "p3_package_entries": 1194,
+  "all_entry_hashes_and_source_hashes_verified": true,
+  "new_document_links_verified": true,
+  "core_and_registry_checksum_manifests_verified": true,
+  "runtime_source_files": 1067,
+  "registry_unique_tests": 12,
+  "registry_physical_confirmations": 40
+}

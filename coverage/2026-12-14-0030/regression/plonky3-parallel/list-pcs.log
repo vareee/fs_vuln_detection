@@ -1,0 +1,30 @@
+   Compiling p3-fri v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/sources/plonky3/fri)
+    Finished `test` profile [unoptimized] target(s) in 7.55s
+     Running tests/disabled_inspection.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/regression/plonky3-parallel/debug/deps/disabled_inspection-0f23e4fa9c942dae)
+disabled_folding_keeps_shape_errors: test
+disabled_folding_matches_native: test
+disabled_folding_preserves_foreign_operand_errors: test
+disabled_folding_rejects_unavailable_context: test
+
+4 tests, 0 benchmarks
+     Running tests/mixed_height_inspection.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/regression/plonky3-parallel/debug/deps/mixed_height_inspection-845355d060376a15)
+test_inspection_mixed_heights: test
+test_inspection_mixed_heights_multiple_points: test
+
+2 tests, 0 benchmarks
+     Running tests/pcs_arithmetic.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/regression/plonky3-parallel/debug/deps/pcs_arithmetic-3c5a6e26bc953bd7)
+test_pcs_fri_arities: test
+test_pcs_fri_roll_in: test
+test_pcs_interpolation_blowup: test
+test_pcs_mixed_heights: test
+test_pcs_repeated_points: test
+test_pcs_same_height: test
+test_pcs_terminal_height: test
+test_pcs_widths: test
+
+8 tests, 0 benchmarks
+     Running tests/pcs_metadata.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/regression/plonky3-parallel/debug/deps/pcs_metadata-b33d0f89fe5a1820)
+test_pcs_opening_points: test
+test_pcs_point_mapping: test
+
+2 tests, 0 benchmarks

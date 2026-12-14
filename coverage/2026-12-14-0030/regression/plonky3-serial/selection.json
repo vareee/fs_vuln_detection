@@ -1,0 +1,185 @@
+{
+  "scope": "declared five-package defensive regression: ordinary unit/API/error tests, existing inspector-rejection controls, correct full prove/verify and three PCS context regressions after 0030; not the entire workspace",
+  "jobs": [
+    {
+      "name": "libraries",
+      "packages": [
+        "p3-challenger",
+        "p3-commit",
+        "p3-dft",
+        "p3-uni-stark"
+      ],
+      "cargo_args": [
+        "--lib"
+      ],
+      "test_args": []
+    },
+    {
+      "name": "fri-library",
+      "packages": [
+        "p3-fri"
+      ],
+      "cargo_args": [
+        "--lib"
+      ],
+      "test_args": [
+        "arithmetic::tests::",
+        "config::tests::",
+        "periodic::tests::",
+        "pcs_transcript::tests::",
+        "transcript::tests::",
+        "prover::tests::inspection_preserves_commit_phase_boundaries",
+        "two_adic_pcs::tests::terminal_height_rejection_preserves_pcs_challenger",
+        "two_adic_pcs::tests::terminal_height_rejection_preserves_core_challenger",
+        "two_adic_pcs::tests::terminal_height_valid_boundaries_roundtrip",
+        "two_adic_pcs::tests::terminal_height_overflow_is_recoverable",
+        "two_adic_pcs::tests::a_valid_opening_proof_verifies",
+        "two_adic_pcs::tests::fold_row_arity_two_matches_lagrange_interpolation",
+        "two_adic_pcs::tests::fold_matrix_matches_fold_row",
+        "two_adic_pcs::tests::test_lagrange_interpolation",
+        "two_adic_pcs::tests::test_lagrange_inspection",
+        "two_adic_pcs::tests::inspected_folding_matches_native",
+        "two_adic_pcs::tests::inspected_folding_handles_interpolation_points",
+        "two_adic_pcs::tests::inspected_folding_preserves_query_origin",
+        "two_adic_pcs::tests::fold_matrix_packed_matches_fold_row",
+        "two_adic_pcs::tests::packed_fold_gate",
+        "two_adic_pcs::tests::test_inspection_mixed_heights",
+        "two_adic_pcs::tests::test_inspection_pcs_sources",
+        "verifier::tests::a_caller_schedule_naming_an_unusable_arity_is_rejected",
+        "verifier::tests::valid_proof_passes",
+        "verifier::tests::honest_high_arity_proof_accepted",
+        "verifier::tests::initial_reduced_opening_height_mismatch",
+        "verifier::tests::final_fold_height_mismatch",
+        "verifier::tests::unconsumed_reduced_openings",
+        "verifier::pcs_fault::tests::test_pcs_fault_scope",
+        "verifier::roll_in_fault::test_roll_in_fault_scope",
+        "two_adic_pcs::tests::inspected_folding_rejects_mixed_rounds",
+        "verifier::tests::test_inspection_pcs_inputs"
+      ]
+    },
+    {
+      "name": "pcs",
+      "packages": [
+        "p3-fri"
+      ],
+      "cargo_args": [
+        "--test",
+        "pcs_arithmetic",
+        "--test",
+        "disabled_inspection",
+        "--test",
+        "pcs_metadata",
+        "--test",
+        "mixed_height_inspection"
+      ],
+      "test_args": []
+    },
+    {
+      "name": "full-cycles",
+      "cargo_args": [
+        "--test",
+        "fib_air",
+        "--test",
+        "preprocessed_next_row",
+        "--test",
+        "preprocessed_no_next_row"
+      ],
+      "test_args": [
+        "inspection_preserves",
+        "unsupported_pcs_does_not_silently_skip_inspection",
+        "inspection_detects_"
+      ]
+    },
+    {
+      "name": "native-compatibility",
+      "cargo_args": [
+        "--test",
+        "periodic_air",
+        "--test",
+        "periodic_column_shape",
+        "--test",
+        "periodic_shape_agreement",
+        "--test",
+        "security_params",
+        "--test",
+        "no_next_row",
+        "--test",
+        "rc_sub_builder"
+      ],
+      "test_args": []
+    }
+  ],
+  "excluded_library_prefixes": [],
+  "library_filters": [
+    "arithmetic::tests::",
+    "config::tests::",
+    "periodic::tests::",
+    "pcs_transcript::tests::",
+    "transcript::tests::",
+    "prover::tests::inspection_preserves_commit_phase_boundaries",
+    "two_adic_pcs::tests::terminal_height_rejection_preserves_pcs_challenger",
+    "two_adic_pcs::tests::terminal_height_rejection_preserves_core_challenger",
+    "two_adic_pcs::tests::terminal_height_valid_boundaries_roundtrip",
+    "two_adic_pcs::tests::terminal_height_overflow_is_recoverable",
+    "two_adic_pcs::tests::a_valid_opening_proof_verifies",
+    "two_adic_pcs::tests::fold_row_arity_two_matches_lagrange_interpolation",
+    "two_adic_pcs::tests::fold_matrix_matches_fold_row",
+    "two_adic_pcs::tests::test_lagrange_interpolation",
+    "two_adic_pcs::tests::test_lagrange_inspection",
+    "two_adic_pcs::tests::inspected_folding_matches_native",
+    "two_adic_pcs::tests::inspected_folding_handles_interpolation_points",
+    "two_adic_pcs::tests::inspected_folding_preserves_query_origin",
+    "two_adic_pcs::tests::fold_matrix_packed_matches_fold_row",
+    "two_adic_pcs::tests::packed_fold_gate",
+    "two_adic_pcs::tests::test_inspection_mixed_heights",
+    "two_adic_pcs::tests::test_inspection_pcs_sources",
+    "verifier::tests::a_caller_schedule_naming_an_unusable_arity_is_rejected",
+    "verifier::tests::valid_proof_passes",
+    "verifier::tests::honest_high_arity_proof_accepted",
+    "verifier::tests::initial_reduced_opening_height_mismatch",
+    "verifier::tests::final_fold_height_mismatch",
+    "verifier::tests::unconsumed_reduced_openings",
+    "verifier::pcs_fault::tests::test_pcs_fault_scope",
+    "verifier::roll_in_fault::test_roll_in_fault_scope",
+    "two_adic_pcs::tests::inspected_folding_rejects_mixed_rounds",
+    "verifier::tests::test_inspection_pcs_inputs"
+  ],
+  "integration_targets": [
+    "pcs_arithmetic",
+    "disabled_inspection",
+    "pcs_metadata",
+    "mixed_height_inspection",
+    "fib_air",
+    "preprocessed_next_row",
+    "preprocessed_no_next_row",
+    "periodic_air",
+    "periodic_column_shape",
+    "periodic_shape_agreement",
+    "security_params",
+    "no_next_row",
+    "rc_sub_builder"
+  ],
+  "full_cycle_filter": [
+    "inspection_preserves",
+    "unsupported_pcs_does_not_silently_skip_inspection",
+    "inspection_detects_"
+  ],
+  "protocol_scenarios_not_run": [
+    "verifier::tests::forged_fold_schedule_rejected",
+    "hiding_pcs::tests::*",
+    "ignored fixture-generation tests"
+  ],
+  "exclusion_note": "native forged-schedule, unchecked hiding generators, ignored fixture generators and other undeclared targets excluded; passing selection does not renew V0–V6 detection-rate claims",
+  "required_tests": [
+    "transcript::tests::inspection_preserves_native_challenges",
+    "transcript::tests::inspection_preserves_finished_context",
+    "verifier::quotient_tests::test_quotient_recomposition_base_field",
+    "verifier::quotient_tests::test_quotient_recomposition_baby_bear",
+    "verifier::quotient_tests::test_quotient_recomposition_goldilocks",
+    "arithmetic::tests::test_pcs_context_interpolation",
+    "arithmetic::tests::test_pcs_context_empty",
+    "arithmetic::tests::test_pcs_context_error_prefix"
+  ],
+  "source_review": "existing detector controls reviewed before execution; assertions reject wrong inputs/context or verify correct statements; no accepted false-statement proof or vulnerability reproduction selected",
+  "declared_before_execution": true
+}

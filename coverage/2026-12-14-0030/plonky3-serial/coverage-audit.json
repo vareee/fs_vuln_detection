@@ -1,0 +1,1102 @@
+{
+  "json_lcov_lf_lh_equal": true,
+  "aggregates": {
+    "legacy_selected": {
+      "requested_files": [
+        "challenger/src/fs/inspection.rs",
+        "uni-stark/src/config.rs",
+        "uni-stark/src/prover.rs",
+        "uni-stark/src/verifier.rs",
+        "fri/src/prover.rs",
+        "fri/src/verifier.rs",
+        "fri/src/two_adic_pcs.rs",
+        "fri/src/lib.rs"
+      ],
+      "mapped_files": [
+        "challenger/src/fs/inspection.rs",
+        "uni-stark/src/config.rs",
+        "uni-stark/src/prover.rs",
+        "uni-stark/src/verifier.rs",
+        "fri/src/prover.rs",
+        "fri/src/verifier.rs",
+        "fri/src/two_adic_pcs.rs"
+      ],
+      "not_mapped_files": [
+        "fri/src/lib.rs"
+      ],
+      "files": {
+        "challenger/src/fs/inspection.rs": {
+          "branches": {
+            "count": 0,
+            "covered": 0,
+            "notcovered": 0,
+            "percent": 0.0
+          },
+          "mcdc": {
+            "count": 0,
+            "covered": 0,
+            "notcovered": 0,
+            "percent": 0.0
+          },
+          "functions": {
+            "count": 119,
+            "covered": 115,
+            "percent": 96.63865546218486
+          },
+          "instantiations": {
+            "count": 5242,
+            "covered": 2409,
+            "percent": 45.95574208317437
+          },
+          "lines": {
+            "count": 619,
+            "covered": 606,
+            "percent": 97.89983844911147
+          },
+          "regions": {
+            "count": 1245,
+            "covered": 1202,
+            "notcovered": 43,
+            "percent": 96.5461847389558
+          }
+        },
+        "uni-stark/src/config.rs": {
+          "branches": {
+            "count": 0,
+            "covered": 0,
+            "notcovered": 0,
+            "percent": 0.0
+          },
+          "mcdc": {
+            "count": 0,
+            "covered": 0,
+            "notcovered": 0,
+            "percent": 0.0
+          },
+          "functions": {
+            "count": 14,
+            "covered": 9,
+            "percent": 64.28571428571429
+          },
+          "instantiations": {
+            "count": 166,
+            "covered": 133,
+            "percent": 80.12048192771084
+          },
+          "lines": {
+            "count": 61,
+            "covered": 45,
+            "percent": 73.77049180327869
+          },
+          "regions": {
+            "count": 51,
+            "covered": 35,
+            "notcovered": 16,
+            "percent": 68.62745098039215
+          }
+        },
+        "uni-stark/src/prover.rs": {
+          "branches": {
+            "count": 0,
+            "covered": 0,
+            "notcovered": 0,
+            "percent": 0.0
+          },
+          "mcdc": {
+            "count": 0,
+            "covered": 0,
+            "notcovered": 0,
+            "percent": 0.0
+          },
+          "functions": {
+            "count": 49,
+            "covered": 41,
+            "percent": 83.6734693877551
+          },
+          "instantiations": {
+            "count": 1226,
+            "covered": 542,
+            "percent": 44.20880913539968
+          },
+          "lines": {
+            "count": 455,
+            "covered": 416,
+            "percent": 91.42857142857143
+          },
+          "regions": {
+            "count": 724,
+            "covered": 651,
+            "notcovered": 73,
+            "percent": 89.9171270718232
+          }
+        },
+        "uni-stark/src/verifier.rs": {
+          "branches": {
+            "count": 0,
+            "covered": 0,
+            "notcovered": 0,
+            "percent": 0.0
+          },
+          "mcdc": {
+            "count": 0,
+            "covered": 0,
+            "notcovered": 0,
+            "percent": 0.0
+          },
+          "functions": {
+            "count": 42,
+            "covered": 36,
+            "percent": 85.71428571428571
+          },
+          "instantiations": {
+            "count": 1032,
+            "covered": 492,
+            "percent": 47.674418604651166
+          },
+          "lines": {
+            "count": 596,
+            "covered": 474,
+            "percent": 79.53020134228188
+          },
+          "regions": {
+            "count": 878,
+            "covered": 734,
+            "notcovered": 144,
+            "percent": 83.5990888382688
+          }
+        },
+        "fri/src/prover.rs": {
+          "branches": {
+            "count": 0,
+            "covered": 0,
+            "notcovered": 0,
+            "percent": 0.0
+          },
+          "mcdc": {
+            "count": 0,
+            "covered": 0,
+            "notcovered": 0,
+            "percent": 0.0
+          },
+          "functions": {
+            "count": 49,
+            "covered": 39,
+            "percent": 79.59183673469387
+          },
+          "instantiations": {
+            "count": 1046,
+            "covered": 585,
+            "percent": 55.92734225621415
+          },
+          "lines": {
+            "count": 510,
+            "covered": 409,
+            "percent": 80.19607843137256
+          },
+          "regions": {
+            "count": 796,
+            "covered": 576,
+            "notcovered": 220,
+            "percent": 72.36180904522614
+          }
+        },
+        "fri/src/verifier.rs": {
+          "branches": {
+            "count": 0,
+            "covered": 0,
+            "notcovered": 0,
+            "percent": 0.0
+          },
+          "mcdc": {
+            "count": 0,
+            "covered": 0,
+            "notcovered": 0,
+            "percent": 0.0
+          },
+          "functions": {
+            "count": 138,
+            "covered": 100,
+            "percent": 72.46376811594203
+          },
+          "instantiations": {
+            "count": 1846,
+            "covered": 860,
+            "percent": 46.58721560130011
+          },
+          "lines": {
+            "count": 2021,
+            "covered": 1207,
+            "percent": 59.72290945076695
+          },
+          "regions": {
+            "count": 3144,
+            "covered": 1946,
+            "notcovered": 1198,
+            "percent": 61.895674300254456
+          }
+        },
+        "fri/src/two_adic_pcs.rs": {
+          "branches": {
+            "count": 0,
+            "covered": 0,
+            "notcovered": 0,
+            "percent": 0.0
+          },
+          "mcdc": {
+            "count": 0,
+            "covered": 0,
+            "notcovered": 0,
+            "percent": 0.0
+          },
+          "functions": {
+            "count": 195,
+            "covered": 186,
+            "percent": 95.38461538461539
+          },
+          "instantiations": {
+            "count": 2199,
+            "covered": 1522,
+            "percent": 69.21327876307413
+          },
+          "lines": {
+            "count": 1677,
+            "covered": 1599,
+            "percent": 95.34883720930233
+          },
+          "regions": {
+            "count": 3481,
+            "covered": 3271,
+            "notcovered": 210,
+            "percent": 93.96725079000288
+          }
+        }
+      },
+      "lines": {
+        "count": 5939,
+        "covered": 4756,
+        "percent": 80.08082168715272
+      },
+      "functions": {
+        "count": 606,
+        "covered": 526,
+        "percent": 86.79867986798679
+      },
+      "instantiations": {
+        "count": 12757,
+        "covered": 6543,
+        "percent": 51.28948812416712
+      },
+      "regions": {
+        "count": 10319,
+        "covered": 8415,
+        "percent": 81.54859967051071
+      }
+    },
+    "supplemental": {
+      "requested_files": [
+        "uni-stark/src/transcript.rs",
+        "fri/src/transcript.rs",
+        "fri/src/pcs_transcript.rs",
+        "fri/src/arithmetic.rs",
+        "dft/src/fallible.rs"
+      ],
+      "mapped_files": [
+        "uni-stark/src/transcript.rs",
+        "fri/src/transcript.rs",
+        "fri/src/pcs_transcript.rs",
+        "fri/src/arithmetic.rs",
+        "dft/src/fallible.rs"
+      ],
+      "not_mapped_files": [],
+      "files": {
+        "uni-stark/src/transcript.rs": {
+          "branches": {
+            "count": 0,
+            "covered": 0,
+            "notcovered": 0,
+            "percent": 0.0
+          },
+          "mcdc": {
+            "count": 0,
+            "covered": 0,
+            "notcovered": 0,
+            "percent": 0.0
+          },
+          "functions": {
+            "count": 89,
+            "covered": 88,
+            "percent": 98.87640449438202
+          },
+          "instantiations": {
+            "count": 1128,
+            "covered": 693,
+            "percent": 61.43617021276596
+          },
+          "lines": {
+            "count": 1007,
+            "covered": 998,
+            "percent": 99.10625620655412
+          },
+          "regions": {
+            "count": 1503,
+            "covered": 1485,
+            "notcovered": 18,
+            "percent": 98.80239520958084
+          }
+        },
+        "fri/src/transcript.rs": {
+          "branches": {
+            "count": 0,
+            "covered": 0,
+            "notcovered": 0,
+            "percent": 0.0
+          },
+          "mcdc": {
+            "count": 0,
+            "covered": 0,
+            "notcovered": 0,
+            "percent": 0.0
+          },
+          "functions": {
+            "count": 71,
+            "covered": 67,
+            "percent": 94.36619718309859
+          },
+          "instantiations": {
+            "count": 822,
+            "covered": 580,
+            "percent": 70.55961070559611
+          },
+          "lines": {
+            "count": 658,
+            "covered": 633,
+            "percent": 96.20060790273556
+          },
+          "regions": {
+            "count": 1027,
+            "covered": 980,
+            "notcovered": 47,
+            "percent": 95.42356377799416
+          }
+        },
+        "fri/src/pcs_transcript.rs": {
+          "branches": {
+            "count": 0,
+            "covered": 0,
+            "notcovered": 0,
+            "percent": 0.0
+          },
+          "mcdc": {
+            "count": 0,
+            "covered": 0,
+            "notcovered": 0,
+            "percent": 0.0
+          },
+          "functions": {
+            "count": 66,
+            "covered": 62,
+            "percent": 93.93939393939394
+          },
+          "instantiations": {
+            "count": 914,
+            "covered": 668,
+            "percent": 73.08533916849015
+          },
+          "lines": {
+            "count": 546,
+            "covered": 518,
+            "percent": 94.87179487179486
+          },
+          "regions": {
+            "count": 826,
+            "covered": 772,
+            "notcovered": 54,
+            "percent": 93.46246973365618
+          }
+        },
+        "fri/src/arithmetic.rs": {
+          "branches": {
+            "count": 0,
+            "covered": 0,
+            "notcovered": 0,
+            "percent": 0.0
+          },
+          "mcdc": {
+            "count": 0,
+            "covered": 0,
+            "notcovered": 0,
+            "percent": 0.0
+          },
+          "functions": {
+            "count": 130,
+            "covered": 125,
+            "percent": 96.15384615384616
+          },
+          "instantiations": {
+            "count": 2193,
+            "covered": 1539,
+            "percent": 70.17783857729138
+          },
+          "lines": {
+            "count": 650,
+            "covered": 639,
+            "percent": 98.3076923076923
+          },
+          "regions": {
+            "count": 1801,
+            "covered": 1748,
+            "notcovered": 53,
+            "percent": 97.05719044975014
+          }
+        },
+        "dft/src/fallible.rs": {
+          "branches": {
+            "count": 0,
+            "covered": 0,
+            "notcovered": 0,
+            "percent": 0.0
+          },
+          "mcdc": {
+            "count": 0,
+            "covered": 0,
+            "notcovered": 0,
+            "percent": 0.0
+          },
+          "functions": {
+            "count": 14,
+            "covered": 14,
+            "percent": 100.0
+          },
+          "instantiations": {
+            "count": 221,
+            "covered": 133,
+            "percent": 60.18099547511312
+          },
+          "lines": {
+            "count": 61,
+            "covered": 61,
+            "percent": 100.0
+          },
+          "regions": {
+            "count": 162,
+            "covered": 159,
+            "notcovered": 3,
+            "percent": 98.14814814814817
+          }
+        }
+      },
+      "lines": {
+        "count": 2922,
+        "covered": 2849,
+        "percent": 97.50171115674196
+      },
+      "functions": {
+        "count": 370,
+        "covered": 356,
+        "percent": 96.21621621621621
+      },
+      "instantiations": {
+        "count": 5278,
+        "covered": 3613,
+        "percent": 68.45395983327018
+      },
+      "regions": {
+        "count": 5319,
+        "covered": 5144,
+        "percent": 96.70990787742056
+      }
+    },
+    "interfaces": {
+      "requested_files": [
+        "commit/src/pcs/univariate.rs"
+      ],
+      "mapped_files": [
+        "commit/src/pcs/univariate.rs"
+      ],
+      "not_mapped_files": [],
+      "files": {
+        "commit/src/pcs/univariate.rs": {
+          "branches": {
+            "count": 0,
+            "covered": 0,
+            "notcovered": 0,
+            "percent": 0.0
+          },
+          "mcdc": {
+            "count": 0,
+            "covered": 0,
+            "notcovered": 0,
+            "percent": 0.0
+          },
+          "functions": {
+            "count": 33,
+            "covered": 22,
+            "percent": 66.66666666666666
+          },
+          "instantiations": {
+            "count": 619,
+            "covered": 398,
+            "percent": 64.29725363489499
+          },
+          "lines": {
+            "count": 220,
+            "covered": 146,
+            "percent": 66.36363636363637
+          },
+          "regions": {
+            "count": 240,
+            "covered": 147,
+            "notcovered": 93,
+            "percent": 61.25000000000001
+          }
+        }
+      },
+      "lines": {
+        "count": 220,
+        "covered": 146,
+        "percent": 66.36363636363636
+      },
+      "functions": {
+        "count": 33,
+        "covered": 22,
+        "percent": 66.66666666666667
+      },
+      "instantiations": {
+        "count": 619,
+        "covered": 398,
+        "percent": 64.29725363489499
+      },
+      "regions": {
+        "count": 240,
+        "covered": 147,
+        "percent": 61.25
+      }
+    },
+    "changed_0028_0029": {
+      "requested_files": [
+        "uni-stark/src/transcript.rs",
+        "uni-stark/src/verifier.rs",
+        "fri/src/pcs_transcript.rs",
+        "fri/src/two_adic_pcs.rs",
+        "commit/src/pcs/univariate.rs"
+      ],
+      "mapped_files": [
+        "uni-stark/src/transcript.rs",
+        "uni-stark/src/verifier.rs",
+        "fri/src/pcs_transcript.rs",
+        "fri/src/two_adic_pcs.rs",
+        "commit/src/pcs/univariate.rs"
+      ],
+      "not_mapped_files": [],
+      "files": {
+        "uni-stark/src/transcript.rs": {
+          "branches": {
+            "count": 0,
+            "covered": 0,
+            "notcovered": 0,
+            "percent": 0.0
+          },
+          "mcdc": {
+            "count": 0,
+            "covered": 0,
+            "notcovered": 0,
+            "percent": 0.0
+          },
+          "functions": {
+            "count": 89,
+            "covered": 88,
+            "percent": 98.87640449438202
+          },
+          "instantiations": {
+            "count": 1128,
+            "covered": 693,
+            "percent": 61.43617021276596
+          },
+          "lines": {
+            "count": 1007,
+            "covered": 998,
+            "percent": 99.10625620655412
+          },
+          "regions": {
+            "count": 1503,
+            "covered": 1485,
+            "notcovered": 18,
+            "percent": 98.80239520958084
+          }
+        },
+        "uni-stark/src/verifier.rs": {
+          "branches": {
+            "count": 0,
+            "covered": 0,
+            "notcovered": 0,
+            "percent": 0.0
+          },
+          "mcdc": {
+            "count": 0,
+            "covered": 0,
+            "notcovered": 0,
+            "percent": 0.0
+          },
+          "functions": {
+            "count": 42,
+            "covered": 36,
+            "percent": 85.71428571428571
+          },
+          "instantiations": {
+            "count": 1032,
+            "covered": 492,
+            "percent": 47.674418604651166
+          },
+          "lines": {
+            "count": 596,
+            "covered": 474,
+            "percent": 79.53020134228188
+          },
+          "regions": {
+            "count": 878,
+            "covered": 734,
+            "notcovered": 144,
+            "percent": 83.5990888382688
+          }
+        },
+        "fri/src/pcs_transcript.rs": {
+          "branches": {
+            "count": 0,
+            "covered": 0,
+            "notcovered": 0,
+            "percent": 0.0
+          },
+          "mcdc": {
+            "count": 0,
+            "covered": 0,
+            "notcovered": 0,
+            "percent": 0.0
+          },
+          "functions": {
+            "count": 66,
+            "covered": 62,
+            "percent": 93.93939393939394
+          },
+          "instantiations": {
+            "count": 914,
+            "covered": 668,
+            "percent": 73.08533916849015
+          },
+          "lines": {
+            "count": 546,
+            "covered": 518,
+            "percent": 94.87179487179486
+          },
+          "regions": {
+            "count": 826,
+            "covered": 772,
+            "notcovered": 54,
+            "percent": 93.46246973365618
+          }
+        },
+        "fri/src/two_adic_pcs.rs": {
+          "branches": {
+            "count": 0,
+            "covered": 0,
+            "notcovered": 0,
+            "percent": 0.0
+          },
+          "mcdc": {
+            "count": 0,
+            "covered": 0,
+            "notcovered": 0,
+            "percent": 0.0
+          },
+          "functions": {
+            "count": 195,
+            "covered": 186,
+            "percent": 95.38461538461539
+          },
+          "instantiations": {
+            "count": 2199,
+            "covered": 1522,
+            "percent": 69.21327876307413
+          },
+          "lines": {
+            "count": 1677,
+            "covered": 1599,
+            "percent": 95.34883720930233
+          },
+          "regions": {
+            "count": 3481,
+            "covered": 3271,
+            "notcovered": 210,
+            "percent": 93.96725079000288
+          }
+        },
+        "commit/src/pcs/univariate.rs": {
+          "branches": {
+            "count": 0,
+            "covered": 0,
+            "notcovered": 0,
+            "percent": 0.0
+          },
+          "mcdc": {
+            "count": 0,
+            "covered": 0,
+            "notcovered": 0,
+            "percent": 0.0
+          },
+          "functions": {
+            "count": 33,
+            "covered": 22,
+            "percent": 66.66666666666666
+          },
+          "instantiations": {
+            "count": 619,
+            "covered": 398,
+            "percent": 64.29725363489499
+          },
+          "lines": {
+            "count": 220,
+            "covered": 146,
+            "percent": 66.36363636363637
+          },
+          "regions": {
+            "count": 240,
+            "covered": 147,
+            "notcovered": 93,
+            "percent": 61.25000000000001
+          }
+        }
+      },
+      "lines": {
+        "count": 4046,
+        "covered": 3735,
+        "percent": 92.31339594661394
+      },
+      "functions": {
+        "count": 425,
+        "covered": 394,
+        "percent": 92.70588235294117
+      },
+      "instantiations": {
+        "count": 5892,
+        "covered": 3773,
+        "percent": 64.03598099117447
+      },
+      "regions": {
+        "count": 6928,
+        "covered": 6409,
+        "percent": 92.50866050808314
+      }
+    },
+    "test_only": {
+      "requested_files": [
+        "uni-stark/src/quotient_tests.rs",
+        "fri/tests/pcs_arithmetic.rs"
+      ],
+      "mapped_files": [],
+      "not_mapped_files": [
+        "uni-stark/src/quotient_tests.rs",
+        "fri/tests/pcs_arithmetic.rs"
+      ],
+      "files": {},
+      "lines": {
+        "count": 0,
+        "covered": 0,
+        "percent": null
+      },
+      "functions": {
+        "count": 0,
+        "covered": 0,
+        "percent": null
+      },
+      "instantiations": {
+        "count": 0,
+        "covered": 0,
+        "percent": null
+      },
+      "regions": {
+        "count": 0,
+        "covered": 0,
+        "percent": null
+      }
+    }
+  },
+  "llvm_exports": {
+    "json": {
+      "argv": [
+        "/home/vare/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/llvm-cov",
+        "export",
+        "-format=text",
+        "-instr-profile=/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/plonky3.profdata",
+        "-object",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/disabled_inspection-3ccacdd03e460fb2",
+        "-object",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/fib_air-17be3d4383320729",
+        "-object",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/mixed_height_inspection-5dc14758c2d00ec5",
+        "-object",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/no_next_row-d31e938d4983663b",
+        "-object",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/p3_challenger-0cf15ae6933b6ba6",
+        "-object",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/p3_commit-54fbb39b7801eef7",
+        "-object",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/p3_dft-f50755979508ce5d",
+        "-object",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/p3_fri-62446016a4feb10d",
+        "-object",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/p3_uni_stark-067565549353ffca",
+        "-object",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/pcs_arithmetic-1da9f48592a62ba5",
+        "-object",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/pcs_metadata-dece7efb06e3a77d",
+        "-object",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/periodic_air-8fe351d38e249b3b",
+        "-object",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/periodic_column_shape-cb6a8dd1ae3ae6da",
+        "-object",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/periodic_shape_agreement-c9ff023f963963dc",
+        "-object",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/preprocessed_next_row-76535c81d915c580",
+        "-object",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/preprocessed_no_next_row-c377dca1061bcafb",
+        "-object",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/rc_sub_builder-597143f9fedaaafc",
+        "-object",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/security_params-5be0b355a8a5da29",
+        "-ignore-filename-regex",
+        "/rustc/([0-9a-f]+|[0-9]+\\.[0-9]+\\.[0-9]+)/|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3(/.*)?/(tests|examples|benches)/|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3(/.*)?/(tests\\.rs|[0-9a-zA-Z_-]+[_-]tests\\.rs)$|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/p3\\-validation/targets/coverage/plonky3\\-serial($|/)|^/home/vare/\\.cargo/(registry|git)/|^/home/vare/\\.rustup/toolchains($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/air($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/field($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/maybe\\-rayon($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/util($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/baby\\-bear($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/mds($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/matrix($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/goldilocks($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/poseidon1($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/symmetric($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/koala\\-bear($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/monty\\-31($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/poseidon2($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/bn254($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/field\\-testing($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/mersenne\\-31($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/blake3($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/keccak($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/sha256($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/merkle\\-tree($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/rescue($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/batch\\-stark($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/lookup($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/security($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/circle($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/stir($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/binary\\-dft($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/binary\\-field($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/multilinear\\-util($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/sumcheck($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/zk\\-codes($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/binary\\-pcs($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/whir($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/blake3\\-air($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/bus($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/examples($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/keccak\\-air($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/multi\\-stark($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/poseidon2\\-air($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/poseidon1\\-air($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/sha256\\-air($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/monolith($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/monolith\\-air($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/word($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/word\\-backend($|/)"
+      ],
+      "objects": [
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/disabled_inspection-3ccacdd03e460fb2",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/fib_air-17be3d4383320729",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/mixed_height_inspection-5dc14758c2d00ec5",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/no_next_row-d31e938d4983663b",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/p3_challenger-0cf15ae6933b6ba6",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/p3_commit-54fbb39b7801eef7",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/p3_dft-f50755979508ce5d",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/p3_fri-62446016a4feb10d",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/p3_uni_stark-067565549353ffca",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/pcs_arithmetic-1da9f48592a62ba5",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/pcs_metadata-dece7efb06e3a77d",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/periodic_air-8fe351d38e249b3b",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/periodic_column_shape-cb6a8dd1ae3ae6da",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/periodic_shape_agreement-c9ff023f963963dc",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/preprocessed_next_row-76535c81d915c580",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/preprocessed_no_next_row-c377dca1061bcafb",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/rc_sub_builder-597143f9fedaaafc",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/security_params-5be0b355a8a5da29"
+      ],
+      "profile": "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/plonky3.profdata"
+    },
+    "lcov": {
+      "argv": [
+        "/home/vare/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/llvm-cov",
+        "export",
+        "-format=lcov",
+        "-instr-profile=/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/plonky3.profdata",
+        "-object",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/disabled_inspection-3ccacdd03e460fb2",
+        "-object",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/fib_air-17be3d4383320729",
+        "-object",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/mixed_height_inspection-5dc14758c2d00ec5",
+        "-object",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/no_next_row-d31e938d4983663b",
+        "-object",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/p3_challenger-0cf15ae6933b6ba6",
+        "-object",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/p3_commit-54fbb39b7801eef7",
+        "-object",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/p3_dft-f50755979508ce5d",
+        "-object",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/p3_fri-62446016a4feb10d",
+        "-object",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/p3_uni_stark-067565549353ffca",
+        "-object",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/pcs_arithmetic-1da9f48592a62ba5",
+        "-object",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/pcs_metadata-dece7efb06e3a77d",
+        "-object",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/periodic_air-8fe351d38e249b3b",
+        "-object",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/periodic_column_shape-cb6a8dd1ae3ae6da",
+        "-object",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/periodic_shape_agreement-c9ff023f963963dc",
+        "-object",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/preprocessed_next_row-76535c81d915c580",
+        "-object",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/preprocessed_no_next_row-c377dca1061bcafb",
+        "-object",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/rc_sub_builder-597143f9fedaaafc",
+        "-object",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/security_params-5be0b355a8a5da29",
+        "-ignore-filename-regex",
+        "/rustc/([0-9a-f]+|[0-9]+\\.[0-9]+\\.[0-9]+)/|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3(/.*)?/(tests|examples|benches)/|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3(/.*)?/(tests\\.rs|[0-9a-zA-Z_-]+[_-]tests\\.rs)$|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/p3\\-validation/targets/coverage/plonky3\\-serial($|/)|^/home/vare/\\.cargo/(registry|git)/|^/home/vare/\\.rustup/toolchains($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/air($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/field($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/maybe\\-rayon($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/util($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/baby\\-bear($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/mds($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/matrix($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/goldilocks($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/poseidon1($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/symmetric($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/koala\\-bear($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/monty\\-31($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/poseidon2($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/bn254($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/field\\-testing($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/mersenne\\-31($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/blake3($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/keccak($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/sha256($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/merkle\\-tree($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/rescue($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/batch\\-stark($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/lookup($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/security($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/circle($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/stir($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/binary\\-dft($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/binary\\-field($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/multilinear\\-util($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/sumcheck($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/zk\\-codes($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/binary\\-pcs($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/whir($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/blake3\\-air($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/bus($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/examples($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/keccak\\-air($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/multi\\-stark($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/poseidon2\\-air($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/poseidon1\\-air($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/sha256\\-air($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/monolith($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/monolith\\-air($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/word($|/)|^/home/vare/Documents/ChatGPT/Fiat\\-Shamir/plonky3\\-completion\\-0030\\-2026\\-12\\-14/sources/plonky3/word\\-backend($|/)"
+      ],
+      "objects": [
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/disabled_inspection-3ccacdd03e460fb2",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/fib_air-17be3d4383320729",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/mixed_height_inspection-5dc14758c2d00ec5",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/no_next_row-d31e938d4983663b",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/p3_challenger-0cf15ae6933b6ba6",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/p3_commit-54fbb39b7801eef7",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/p3_dft-f50755979508ce5d",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/p3_fri-62446016a4feb10d",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/p3_uni_stark-067565549353ffca",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/pcs_arithmetic-1da9f48592a62ba5",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/pcs_metadata-dece7efb06e3a77d",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/periodic_air-8fe351d38e249b3b",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/periodic_column_shape-cb6a8dd1ae3ae6da",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/periodic_shape_agreement-c9ff023f963963dc",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/preprocessed_next_row-76535c81d915c580",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/preprocessed_no_next_row-c377dca1061bcafb",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/rc_sub_builder-597143f9fedaaafc",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/security_params-5be0b355a8a5da29"
+      ],
+      "profile": "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/plonky3.profdata"
+    }
+  },
+  "llvm_merges": {
+    "json": {
+      "argv": [
+        "/home/vare/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/llvm-profdata",
+        "merge",
+        "-sparse",
+        "-f",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/plonky3-profraw-list",
+        "-o",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/plonky3.profdata"
+      ],
+      "input_list": "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/plonky3-profraw-list",
+      "output": "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/plonky3.profdata",
+      "input_list_sha256": "586d462e6edf4cf99f7e6ffe1eee9a8a8a78d761b8a6934f2896cd4ce4f6a026"
+    },
+    "lcov": {
+      "argv": [
+        "/home/vare/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/llvm-profdata",
+        "merge",
+        "-sparse",
+        "-f",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/plonky3-profraw-list",
+        "-o",
+        "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/plonky3.profdata"
+      ],
+      "input_list": "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/plonky3-profraw-list",
+      "output": "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/plonky3.profdata",
+      "input_list_sha256": "586d462e6edf4cf99f7e6ffe1eee9a8a8a78d761b8a6934f2896cd4ce4f6a026"
+    }
+  },
+  "binary_fingerprints": {
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/disabled_inspection-3ccacdd03e460fb2": {
+      "sha256": "9b747e7dc32aaa2f989b0b5a236226b0ad8132eeb5e671f48441bb922f13f98e",
+      "bytes": 27220560
+    },
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/fib_air-17be3d4383320729": {
+      "sha256": "a8b1c5bc89d7dad42d070ff03c0e969e9384fceef3f53ea73f2a2d8010505ead",
+      "bytes": 360949872
+    },
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/mixed_height_inspection-5dc14758c2d00ec5": {
+      "sha256": "96421a7779b13f74ee15a123ebb35c1367fba1b7e3ae4b9d71f262406884e492",
+      "bytes": 80960240
+    },
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/no_next_row-d31e938d4983663b": {
+      "sha256": "b1576e533d9ee2b9f4ca61360843eda021ea6b5e0cbf2c7171c6a0320ae8f687",
+      "bytes": 98521112
+    },
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/p3_challenger-0cf15ae6933b6ba6": {
+      "sha256": "ec4d63c7aedf25475d5667eff3ad535ab590ecd479828b91ea6d0c17c0407d95",
+      "bytes": 62527528
+    },
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/p3_commit-54fbb39b7801eef7": {
+      "sha256": "764831f81085b5e4486f34f31a3031de8ea5b859104a854dc4b8b857978eb0cb",
+      "bytes": 21171832
+    },
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/p3_dft-f50755979508ce5d": {
+      "sha256": "72a7c68ae6027da835a1d1e072079a6c33bf79b5bb34b4c721c2805e9f6a72b5",
+      "bytes": 25155376
+    },
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/p3_fri-62446016a4feb10d": {
+      "sha256": "acc61c124b595c12925b1304b8e02a659d83795143f7673da9179fdfb3842f7d",
+      "bytes": 136829672
+    },
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/p3_uni_stark-067565549353ffca": {
+      "sha256": "e0bcf0dc3d70c42fa5ddb74534ec2a39f8a94db9aa44c10e4d4cac624c77f5e7",
+      "bytes": 41393992
+    },
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/pcs_arithmetic-1da9f48592a62ba5": {
+      "sha256": "39510d8c6feb18530d11bb0c8e45da74789af34c8cd9e6944a29d80ff2615d46",
+      "bytes": 81246496
+    },
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/pcs_metadata-dece7efb06e3a77d": {
+      "sha256": "1dd97844d7440d5cba26fb4b33f883961f17fab4c526197071e4a24bb1c17431",
+      "bytes": 80595352
+    },
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/periodic_air-8fe351d38e249b3b": {
+      "sha256": "89c3bac49889c33883845ee883078be51d13d1ac073c322cadc57340b2a9108e",
+      "bytes": 174563128
+    },
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/periodic_column_shape-cb6a8dd1ae3ae6da": {
+      "sha256": "22f8fc692ba7737816bb0966f88c368c455233b512c36286d93b767e189af274",
+      "bytes": 99017632
+    },
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/periodic_shape_agreement-c9ff023f963963dc": {
+      "sha256": "5beafb9c11da0bbfbecc222d37d664f1c8cbba5bd26318336b85b80bd4ee68c9",
+      "bytes": 17278784
+    },
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/preprocessed_next_row-76535c81d915c580": {
+      "sha256": "008c4f499140c4aa28e62102aa4ad2ab5ea6f19dd144add243a9d7b2266c25c4",
+      "bytes": 248374040
+    },
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/preprocessed_no_next_row-c377dca1061bcafb": {
+      "sha256": "7b4f63a9a3405d8df9e239c15aec0108ff49e4460f22fdfae56cf1dc5af55109",
+      "bytes": 247201512
+    },
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/rc_sub_builder-597143f9fedaaafc": {
+      "sha256": "6731bb37262ca6aca33eba04bbdeddafce5b00faf94c719178923b3770d1d9c0",
+      "bytes": 42308784
+    },
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/security_params-5be0b355a8a5da29": {
+      "sha256": "b273c3fb5308bc365fa5cd5ccd237740c2b3eba53cfaa2a0066dff8b30814aa2",
+      "bytes": 175705920
+    }
+  },
+  "binary_snapshot": {
+    "recorded_by_runner": true,
+    "manifest": "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/coverage/plonky3-serial/binary_manifest.json",
+    "sha256": "f25b8fe95b659d3a6ed04e0a19465eefaf9ad5c8f44aa62abe75509dfec09088",
+    "executed_binaries_checked": 18,
+    "mapping_only_binaries": "captured at audit; not claimed to have been executed"
+  },
+  "unexecuted_mapping_objects": [],
+  "raw_profile_manifest_sha256": "5c04638bec5f6a91f4d53fa2504d3e6535bc48f4eb193e24bd8be4103604d91b",
+  "raw_profiles": {
+    "plonky3-4312-11181269573142281565_0.profraw": "1e2a743063c6a2dc8111dc9f406e439309958564ff4a61027e18e82fc6914a53",
+    "plonky3-4671-8018185761230413701_0.profraw": "9bf003c41082bf5951ade9b5bb702def50df3f38d1eff240efccdd28d5ca35ed",
+    "plonky3-4686-1849152118710929982_0.profraw": "69444725256a34976877356d008125a6a2fb466b11f933a8618b6cb686a3b92e",
+    "plonky3-4094-214606696122529603_0.profraw": "22192f814381c77abb192e46ae435d65e9d3443c766202d3dae131edb298242f",
+    "plonky3-4091-5742157934874366999_0.profraw": "d8bd7007273366529c766aeae8196936adb3eb2c54fb71a3c8983dc5ebd4c61c",
+    "plonky3-3110-9358401404203400789_0.profraw": "4224808a1311f09c22d4ef1d865d9ae61197e00f9cac40dbf67eb6d836d52baa",
+    "plonky3-4682-4032229328947369721_0.profraw": "4a03445a5fd1ffdb6655ac35f23e711c04f0fc754b9f64b848f01f78ecb536c5",
+    "plonky3-4333-1918616291658477487_0.profraw": "52ca5caf379fd7e7bccc7f5eb5573e876cf461f31c70731e0c201b7b15ec918a",
+    "plonky3-4337-9225395115322528361_0.profraw": "2f90dd961f9a0151d278c54f0ef0af07b190504879564c42ac58fb8282361203",
+    "plonky3-2845-7883613297869580875_0.profraw": "7e8bab249de80c282b3a055c4947a05543b43f3caff54e73ca08dc6414f6fa62",
+    "plonky3-4668-913646081610356684_0.profraw": "f0fd064499630caf146b7a1d67d2df522b149ff2720f6d9e74a424a71ae77414",
+    "plonky3-4684-10036001491456096377_0.profraw": "326938ce39ca1fad93094fc7631b59420abbd634b8b369d7aed56eeb01364635",
+    "plonky3-3074-6414329077983443046_0.profraw": "1c81e5d1ab6ba98894d385597a9c2a853d96477a5171142ef4f0d7d346dcbd6c",
+    "plonky3-3775-16358605558336765161_0.profraw": "da1c2911ad65946a5e92f269fba69f3eecf4c3be633a2706a97be21861cd1f47",
+    "plonky3-4677-12509086264930955814_0.profraw": "34522001fd449c7f9bd3e19284a83654fe79bacb710042561d077b4d9438badf",
+    "plonky3-4086-15642819418572000127_0.profraw": "3e75d8a3b844dd2f426a8ac3f26405c4433b7d25468492fba17fa1133c1f2d72",
+    "plonky3-3090-14567554284433551245_0.profraw": "be7335a2b7c3053cfa1733676f9f6a70941f40d7448247877fe7d571e6e58f4d",
+    "plonky3-4103-3837711423105972379_0.profraw": "d071fa105f57c320aed71335c97d1ef67bb90db112f4bdb12b7488fd66337df6"
+  },
+  "merged_profile": {
+    "path": "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/plonky3.profdata",
+    "sha256": "8bbcc7482dfe2e7472f464706fbc1eb5aabf71683f8d0f52a5bb46cc153afba9",
+    "bytes": 17565656
+  },
+  "limits": [
+    "file coverage includes native code and inline unit tests",
+    "test-only files are reported separately and are not added to integration subtotals",
+    "N/A contributes no denominator; required changed production files must be mapped",
+    "branch/MC/DC and production-only coverage not measured"
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "timing": "after runtime before native check or exports",
+  "executables": {
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/p3_challenger-0cf15ae6933b6ba6": {
+      "target": "unittests src/lib.rs",
+      "sha256": "ec4d63c7aedf25475d5667eff3ad535ab590ecd479828b91ea6d0c17c0407d95",
+      "bytes": 62527528
+    },
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/p3_commit-54fbb39b7801eef7": {
+      "target": "unittests src/lib.rs",
+      "sha256": "764831f81085b5e4486f34f31a3031de8ea5b859104a854dc4b8b857978eb0cb",
+      "bytes": 21171832
+    },
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/p3_dft-f50755979508ce5d": {
+      "target": "unittests src/lib.rs",
+      "sha256": "72a7c68ae6027da835a1d1e072079a6c33bf79b5bb34b4c721c2805e9f6a72b5",
+      "bytes": 25155376
+    },
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/p3_uni_stark-067565549353ffca": {
+      "target": "unittests src/lib.rs",
+      "sha256": "e0bcf0dc3d70c42fa5ddb74534ec2a39f8a94db9aa44c10e4d4cac624c77f5e7",
+      "bytes": 41393992
+    },
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/p3_fri-62446016a4feb10d": {
+      "target": "unittests src/lib.rs",
+      "sha256": "acc61c124b595c12925b1304b8e02a659d83795143f7673da9179fdfb3842f7d",
+      "bytes": 136829672
+    },
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/disabled_inspection-3ccacdd03e460fb2": {
+      "target": "tests/disabled_inspection.rs",
+      "sha256": "9b747e7dc32aaa2f989b0b5a236226b0ad8132eeb5e671f48441bb922f13f98e",
+      "bytes": 27220560
+    },
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/mixed_height_inspection-5dc14758c2d00ec5": {
+      "target": "tests/mixed_height_inspection.rs",
+      "sha256": "96421a7779b13f74ee15a123ebb35c1367fba1b7e3ae4b9d71f262406884e492",
+      "bytes": 80960240
+    },
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/pcs_arithmetic-1da9f48592a62ba5": {
+      "target": "tests/pcs_arithmetic.rs",
+      "sha256": "39510d8c6feb18530d11bb0c8e45da74789af34c8cd9e6944a29d80ff2615d46",
+      "bytes": 81246496
+    },
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/pcs_metadata-dece7efb06e3a77d": {
+      "target": "tests/pcs_metadata.rs",
+      "sha256": "1dd97844d7440d5cba26fb4b33f883961f17fab4c526197071e4a24bb1c17431",
+      "bytes": 80595352
+    },
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/fib_air-17be3d4383320729": {
+      "target": "tests/fib_air.rs",
+      "sha256": "a8b1c5bc89d7dad42d070ff03c0e969e9384fceef3f53ea73f2a2d8010505ead",
+      "bytes": 360949872
+    },
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/preprocessed_next_row-76535c81d915c580": {
+      "target": "tests/preprocessed_next_row.rs",
+      "sha256": "008c4f499140c4aa28e62102aa4ad2ab5ea6f19dd144add243a9d7b2266c25c4",
+      "bytes": 248374040
+    },
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/preprocessed_no_next_row-c377dca1061bcafb": {
+      "target": "tests/preprocessed_no_next_row.rs",
+      "sha256": "7b4f63a9a3405d8df9e239c15aec0108ff49e4460f22fdfae56cf1dc5af55109",
+      "bytes": 247201512
+    },
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/no_next_row-d31e938d4983663b": {
+      "target": "tests/no_next_row.rs",
+      "sha256": "b1576e533d9ee2b9f4ca61360843eda021ea6b5e0cbf2c7171c6a0320ae8f687",
+      "bytes": 98521112
+    },
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/periodic_air-8fe351d38e249b3b": {
+      "target": "tests/periodic_air.rs",
+      "sha256": "89c3bac49889c33883845ee883078be51d13d1ac073c322cadc57340b2a9108e",
+      "bytes": 174563128
+    },
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/periodic_column_shape-cb6a8dd1ae3ae6da": {
+      "target": "tests/periodic_column_shape.rs",
+      "sha256": "22f8fc692ba7737816bb0966f88c368c455233b512c36286d93b767e189af274",
+      "bytes": 99017632
+    },
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/periodic_shape_agreement-c9ff023f963963dc": {
+      "target": "tests/periodic_shape_agreement.rs",
+      "sha256": "5beafb9c11da0bbfbecc222d37d664f1c8cbba5bd26318336b85b80bd4ee68c9",
+      "bytes": 17278784
+    },
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/rc_sub_builder-597143f9fedaaafc": {
+      "target": "tests/rc_sub_builder.rs",
+      "sha256": "6731bb37262ca6aca33eba04bbdeddafce5b00faf94c719178923b3770d1d9c0",
+      "bytes": 42308784
+    },
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/plonky3-completion-0030-2026-12-14/p3-validation/targets/coverage/plonky3-serial/debug/deps/security_params-5be0b355a8a5da29": {
+      "target": "tests/security_params.rs",
+      "sha256": "b273c3fb5308bc365fa5cd5ccd237740c2b3eba53cfaa2a0066dff8b30814aa2",
+      "bytes": 175705920
+    }
+  }
+}

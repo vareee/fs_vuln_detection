@@ -1,0 +1,42 @@
+{
+  "totals": {
+    "passed": 3,
+    "failed": 0,
+    "ignored": 0,
+    "measured": 0,
+    "filtered_out": 0,
+    "targets": 1
+  },
+  "targets": [
+    {
+      "target": "Doc-tests fs_vuln_detection",
+      "binary": "fs_vuln_detection",
+      "cases": [
+        {
+          "name": "transcript.rs - transcript::TaggedValue (line 243) - compile fail",
+          "status": "ok",
+          "should_panic_annotation": false
+        },
+        {
+          "name": "transcript.rs - transcript::TaggedValue (line 254) - compile fail",
+          "status": "ok",
+          "should_panic_annotation": false
+        },
+        {
+          "name": "transcript.rs - transcript::TranscriptInspector (line 1520) - compile fail",
+          "status": "ok",
+          "should_panic_annotation": false
+        }
+      ],
+      "declared": 3,
+      "result": {
+        "passed": 3,
+        "failed": 0,
+        "ignored": 0,
+        "measured": 0,
+        "filtered_out": 0,
+        "status": "ok"
+      }
+    }
+  ]
+}

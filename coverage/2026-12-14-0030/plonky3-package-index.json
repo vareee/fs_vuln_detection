@@ -1,0 +1,84 @@
+{
+  "scopes": {
+    "regression/plonky3-serial": {
+      "environment.json": "regression/plonky3-serial/environment.json",
+      "source_sha256.json": "regression/plonky3-serial/source_sha256.json",
+      "mechanism_source_sha256.json": "regression/plonky3-serial/mechanism_source_sha256.json",
+      "test-targets.json": "regression/plonky3-serial/test-targets.json",
+      "binary_manifest.json": "regression/plonky3-serial/binary_manifest.json",
+      "proof_sha256.json": "regression/plonky3-serial/proof_sha256.json",
+      "summary.json": "regression/plonky3-serial/summary.json",
+      "run.log": "regression/plonky3-serial/run.log",
+      "runtime_logs": [
+        "regression/plonky3-serial/run-libraries.log",
+        "regression/plonky3-serial/run-fri-library.log",
+        "regression/plonky3-serial/run-pcs.log",
+        "regression/plonky3-serial/run-full-cycles.log",
+        "regression/plonky3-serial/run-native-compatibility.log"
+      ]
+    },
+    "regression/plonky3-parallel": {
+      "environment.json": "regression/plonky3-parallel/environment.json",
+      "source_sha256.json": "regression/plonky3-parallel/source_sha256.json",
+      "mechanism_source_sha256.json": "regression/plonky3-parallel/mechanism_source_sha256.json",
+      "test-targets.json": "regression/plonky3-parallel/test-targets.json",
+      "binary_manifest.json": "regression/plonky3-parallel/binary_manifest.json",
+      "proof_sha256.json": "regression/plonky3-parallel/proof_sha256.json",
+      "summary.json": "regression/plonky3-parallel/summary.json",
+      "run.log": "regression/plonky3-parallel/run.log",
+      "runtime_logs": [
+        "regression/plonky3-parallel/run-libraries.log",
+        "regression/plonky3-parallel/run-fri-library.log",
+        "regression/plonky3-parallel/run-pcs.log",
+        "regression/plonky3-parallel/run-full-cycles.log",
+        "regression/plonky3-parallel/run-native-compatibility.log"
+      ]
+    },
+    "coverage/plonky3-serial": {
+      "environment.json": "plonky3-serial/environment.json",
+      "source_sha256.json": "plonky3-serial/source_sha256.json",
+      "mechanism_source_sha256.json": "plonky3-serial/mechanism_source_sha256.json",
+      "test-targets.json": "plonky3-serial/test-targets.json",
+      "binary_manifest.json": "plonky3-serial/binary_manifest.json",
+      "proof_sha256.json": "plonky3-serial/proof_sha256.json",
+      "summary.json": "plonky3-serial/summary.json",
+      "run.log": "plonky3-serial/run.log",
+      "runtime_logs": [
+        "plonky3-serial/run-libraries.log",
+        "plonky3-serial/run-fri-library.log",
+        "plonky3-serial/run-pcs.log",
+        "plonky3-serial/run-full-cycles.log",
+        "plonky3-serial/run-native-compatibility.log"
+      ],
+      "coverage_audit": "plonky3-serial/coverage-audit.json",
+      "raw_profile_manifest": "plonky3-serial/raw_profile_sha256.json",
+      "json_export": "plonky3-serial/coverage.json.gz",
+      "lcov_export": "plonky3-serial/coverage.lcov.gz",
+      "export_encoding": "gzip"
+    },
+    "coverage/plonky3-parallel": {
+      "environment.json": "plonky3-parallel/environment.json",
+      "source_sha256.json": "plonky3-parallel/source_sha256.json",
+      "mechanism_source_sha256.json": "plonky3-parallel/mechanism_source_sha256.json",
+      "test-targets.json": "plonky3-parallel/test-targets.json",
+      "binary_manifest.json": "plonky3-parallel/binary_manifest.json",
+      "proof_sha256.json": "plonky3-parallel/proof_sha256.json",
+      "summary.json": "plonky3-parallel/summary.json",
+      "run.log": "plonky3-parallel/run.log",
+      "runtime_logs": [
+        "plonky3-parallel/run-libraries.log",
+        "plonky3-parallel/run-fri-library.log",
+        "plonky3-parallel/run-pcs.log",
+        "plonky3-parallel/run-full-cycles.log",
+        "plonky3-parallel/run-native-compatibility.log"
+      ],
+      "coverage_audit": "plonky3-parallel/coverage-audit.json",
+      "raw_profile_manifest": "plonky3-parallel/raw_profile_sha256.json",
+      "json_export": "plonky3-parallel/coverage.json.gz",
+      "lcov_export": "plonky3-parallel/coverage.lcov.gz",
+      "export_encoding": "gzip"
+    }
+  },
+  "stage_manifest": "plonky3-stage-manifest.json",
+  "note": "package-relative evidence locations; original absolute execution paths remain in raw metadata; profile binaries/raw files remain in the frozen local targets and are identified by their archived fingerprints"
+}

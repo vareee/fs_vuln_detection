@@ -1,0 +1,166 @@
+{
+  "scope": "PCS borrowed inspector contract, not an additional V class",
+  "unique_functions": 3,
+  "confirmations": 12,
+  "tests": [
+    {
+      "file": "fri/src/arithmetic.rs",
+      "line": 715,
+      "source_sha256": "4f8af552b500b07e857bcae35af2803fc9fb165998c8dd48d37bade3b4db94e0",
+      "symbol": "test_pcs_context_interpolation",
+      "part_of_primary_T01_T12": false,
+      "confirmations": [
+        {
+          "scope": "plonky3_ordinary_serial",
+          "inventory": "coverage/2026-12-14-0030/regression/plonky3-serial/test-targets.json",
+          "target": "unittests src/lib.rs",
+          "package_or_binary": "p3_fri",
+          "case": "arithmetic::tests::test_pcs_context_interpolation",
+          "status": "ok",
+          "log": "coverage/2026-12-14-0030/regression/plonky3-serial/run-fri-library.log",
+          "log_line": 10,
+          "log_sha256": "32efb04369d0f1f58b4ee738edffd8978ca464516b9ad0098769ac07ac5bcfa9"
+        },
+        {
+          "scope": "plonky3_ordinary_parallel",
+          "inventory": "coverage/2026-12-14-0030/regression/plonky3-parallel/test-targets.json",
+          "target": "unittests src/lib.rs",
+          "package_or_binary": "p3_fri",
+          "case": "arithmetic::tests::test_pcs_context_interpolation",
+          "status": "ok",
+          "log": "coverage/2026-12-14-0030/regression/plonky3-parallel/run-fri-library.log",
+          "log_line": 10,
+          "log_sha256": "d9cdabef4dfc88283025e997426f8b4a06a4976a6735dbf4b22ea129e660b58f"
+        },
+        {
+          "scope": "plonky3_llvm_serial",
+          "inventory": "coverage/2026-12-14-0030/plonky3-serial/test-targets.json",
+          "target": "unittests src/lib.rs",
+          "package_or_binary": "p3_fri",
+          "case": "arithmetic::tests::test_pcs_context_interpolation",
+          "status": "ok",
+          "log": "coverage/2026-12-14-0030/plonky3-serial/run-fri-library.log",
+          "log_line": 53,
+          "log_sha256": "1b273cbc5bd313c0afcf4827074e6905c21d37b2dcbb20ce8e762b4aab4c4327"
+        },
+        {
+          "scope": "plonky3_llvm_parallel",
+          "inventory": "coverage/2026-12-14-0030/plonky3-parallel/test-targets.json",
+          "target": "unittests src/lib.rs",
+          "package_or_binary": "p3_fri",
+          "case": "arithmetic::tests::test_pcs_context_interpolation",
+          "status": "ok",
+          "log": "coverage/2026-12-14-0030/plonky3-parallel/run-fri-library.log",
+          "log_line": 53,
+          "log_sha256": "7d214235d84de6f68071c01203171f81d0033c4f6b40e88d16b436ca3859447a"
+        }
+      ]
+    },
+    {
+      "file": "fri/src/arithmetic.rs",
+      "line": 784,
+      "source_sha256": "4f8af552b500b07e857bcae35af2803fc9fb165998c8dd48d37bade3b4db94e0",
+      "symbol": "test_pcs_context_empty",
+      "part_of_primary_T01_T12": false,
+      "confirmations": [
+        {
+          "scope": "plonky3_ordinary_serial",
+          "inventory": "coverage/2026-12-14-0030/regression/plonky3-serial/test-targets.json",
+          "target": "unittests src/lib.rs",
+          "package_or_binary": "p3_fri",
+          "case": "arithmetic::tests::test_pcs_context_empty",
+          "status": "ok",
+          "log": "coverage/2026-12-14-0030/regression/plonky3-serial/run-fri-library.log",
+          "log_line": 8,
+          "log_sha256": "32efb04369d0f1f58b4ee738edffd8978ca464516b9ad0098769ac07ac5bcfa9"
+        },
+        {
+          "scope": "plonky3_ordinary_parallel",
+          "inventory": "coverage/2026-12-14-0030/regression/plonky3-parallel/test-targets.json",
+          "target": "unittests src/lib.rs",
+          "package_or_binary": "p3_fri",
+          "case": "arithmetic::tests::test_pcs_context_empty",
+          "status": "ok",
+          "log": "coverage/2026-12-14-0030/regression/plonky3-parallel/run-fri-library.log",
+          "log_line": 8,
+          "log_sha256": "d9cdabef4dfc88283025e997426f8b4a06a4976a6735dbf4b22ea129e660b58f"
+        },
+        {
+          "scope": "plonky3_llvm_serial",
+          "inventory": "coverage/2026-12-14-0030/plonky3-serial/test-targets.json",
+          "target": "unittests src/lib.rs",
+          "package_or_binary": "p3_fri",
+          "case": "arithmetic::tests::test_pcs_context_empty",
+          "status": "ok",
+          "log": "coverage/2026-12-14-0030/plonky3-serial/run-fri-library.log",
+          "log_line": 51,
+          "log_sha256": "1b273cbc5bd313c0afcf4827074e6905c21d37b2dcbb20ce8e762b4aab4c4327"
+        },
+        {
+          "scope": "plonky3_llvm_parallel",
+          "inventory": "coverage/2026-12-14-0030/plonky3-parallel/test-targets.json",
+          "target": "unittests src/lib.rs",
+          "package_or_binary": "p3_fri",
+          "case": "arithmetic::tests::test_pcs_context_empty",
+          "status": "ok",
+          "log": "coverage/2026-12-14-0030/plonky3-parallel/run-fri-library.log",
+          "log_line": 51,
+          "log_sha256": "7d214235d84de6f68071c01203171f81d0033c4f6b40e88d16b436ca3859447a"
+        }
+      ]
+    },
+    {
+      "file": "fri/src/arithmetic.rs",
+      "line": 818,
+      "source_sha256": "4f8af552b500b07e857bcae35af2803fc9fb165998c8dd48d37bade3b4db94e0",
+      "symbol": "test_pcs_context_error_prefix",
+      "part_of_primary_T01_T12": false,
+      "confirmations": [
+        {
+          "scope": "plonky3_ordinary_serial",
+          "inventory": "coverage/2026-12-14-0030/regression/plonky3-serial/test-targets.json",
+          "target": "unittests src/lib.rs",
+          "package_or_binary": "p3_fri",
+          "case": "arithmetic::tests::test_pcs_context_error_prefix",
+          "status": "ok",
+          "log": "coverage/2026-12-14-0030/regression/plonky3-serial/run-fri-library.log",
+          "log_line": 9,
+          "log_sha256": "32efb04369d0f1f58b4ee738edffd8978ca464516b9ad0098769ac07ac5bcfa9"
+        },
+        {
+          "scope": "plonky3_ordinary_parallel",
+          "inventory": "coverage/2026-12-14-0030/regression/plonky3-parallel/test-targets.json",
+          "target": "unittests src/lib.rs",
+          "package_or_binary": "p3_fri",
+          "case": "arithmetic::tests::test_pcs_context_error_prefix",
+          "status": "ok",
+          "log": "coverage/2026-12-14-0030/regression/plonky3-parallel/run-fri-library.log",
+          "log_line": 9,
+          "log_sha256": "d9cdabef4dfc88283025e997426f8b4a06a4976a6735dbf4b22ea129e660b58f"
+        },
+        {
+          "scope": "plonky3_llvm_serial",
+          "inventory": "coverage/2026-12-14-0030/plonky3-serial/test-targets.json",
+          "target": "unittests src/lib.rs",
+          "package_or_binary": "p3_fri",
+          "case": "arithmetic::tests::test_pcs_context_error_prefix",
+          "status": "ok",
+          "log": "coverage/2026-12-14-0030/plonky3-serial/run-fri-library.log",
+          "log_line": 52,
+          "log_sha256": "1b273cbc5bd313c0afcf4827074e6905c21d37b2dcbb20ce8e762b4aab4c4327"
+        },
+        {
+          "scope": "plonky3_llvm_parallel",
+          "inventory": "coverage/2026-12-14-0030/plonky3-parallel/test-targets.json",
+          "target": "unittests src/lib.rs",
+          "package_or_binary": "p3_fri",
+          "case": "arithmetic::tests::test_pcs_context_error_prefix",
+          "status": "ok",
+          "log": "coverage/2026-12-14-0030/plonky3-parallel/run-fri-library.log",
+          "log_line": 52,
+          "log_sha256": "7d214235d84de6f68071c01203171f81d0033c4f6b40e88d16b436ca3859447a"
+        }
+      ]
+    }
+  ]
+}

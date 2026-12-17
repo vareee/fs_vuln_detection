@@ -46,8 +46,8 @@ fn test_sub_mul() {
             assert_eq!(origin.operation, OriginOperation::SubMul(
                 a.origin_id.unwrap(), b.origin_id.unwrap(), challenge.origin_id.unwrap()
             ));
-            assert_eq!(origin.submitted_rounds.as_deref(), Some([0, 1].as_slice()));
-            assert_eq!(origin.latest_challenge, Some(1));
+            assert_eq!(origin.rounds.submitted_ids().as_deref(), Some([0, 1].as_slice()));
+            assert_eq!(origin.rounds.latest(), Some(1));
             drop(origins);
             assert!(matches!(&a - &b, Err(TranscriptError::SuspiciousCrossRoundInteraction(_, _))));
             assert!(matches!(&a * &b, Err(TranscriptError::SuspiciousCrossRoundInteraction(_, _))));
@@ -110,9 +110,9 @@ fn test_map_batch_origins() {
         let source = &origins[input.origin_id.unwrap()];
         let result = &origins[output.origin_id.unwrap()];
         assert_eq!(result.operation, OriginOperation::NativeUnary(input.origin_id.unwrap()));
-        assert_eq!(result.submitted_rounds, source.submitted_rounds);
-        assert_eq!(result.latest_challenge, source.latest_challenge);
-        assert_eq!(result.required_challenge_round, source.required_challenge_round);
+        assert_eq!(result.rounds.submitted(), source.rounds.submitted());
+        assert_eq!(result.rounds.latest(), source.rounds.latest());
+        assert_eq!(result.rounds.required(), source.rounds.required());
     }
     drop(origins);
     // an unrelated challenge in the batch must not authorize the other two results

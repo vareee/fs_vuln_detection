@@ -1,0 +1,8 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.05s
+     Running unittests lib.rs (target-final/debug/deps/fs_vuln_detection-e31018780b5b5d15)
+
+running 1 test
+value_origin_bytes=56
+test transcript::tests::test_origin_layout ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 146 filtered out; finished in 0.00s

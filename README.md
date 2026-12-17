@@ -564,11 +564,18 @@ Each journal record describes input provenance and its challenge boundary, separ
 cryptographic transcript:
 
 - `submitted_rounds`: rounds of independently registered protocol inputs used by
-  the computation, stored as an exact sorted set with shared immutable storage
+  the computation, stored as an exact set
 - `latest_challenge`: the latest generation round of any challenge used by the
   computation, or `None` if no challenge has been observed
 - `required_challenge_round`: the latest boundary required by submitted inputs;
   it is zero for neutral origins and does not assert a challenge dependency
+
+These are logical properties of `RoundSummary`. A compact record uses a bit mask
+for input rounds 0–63 and an optional byte for the latest challenge through round
+255. Larger inputs or challenges use full-width round numbers and share immutable
+sorted sets when available. The [local measurements](integrations/plonky3/measurements/fs-compact-value-origin-0030-2026-12-18/README.md)
+cover the record layout, memory savings and prove slowdown. The public
+`TaggedValue` API and the recorded operand edges are unchanged.
 
 The earlier `challenge_rounds` set is summarized by its maximum because the
 heuristic only uses that maximum. This does not discard information used by the

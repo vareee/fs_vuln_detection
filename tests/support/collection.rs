@@ -86,9 +86,9 @@ fn collection_projection_preserves_the_individual_rounds() {
         for (projected, source_id, index) in [(&first, early_id, 0), (&second, late_id, 1)] {
             let origin = &journal[projected.origin_id.unwrap()];
             assert_eq!(origin.operation, OriginOperation::ListElement { list: batch.origin_id.unwrap(), index });
-            assert_eq!(origin.submitted_rounds, journal[source_id].submitted_rounds);
-            assert_eq!(origin.latest_challenge, journal[source_id].latest_challenge);
-            assert_eq!(origin.required_challenge_round, journal[source_id].required_challenge_round);
+            assert_eq!(origin.rounds.submitted(), journal[source_id].rounds.submitted());
+            assert_eq!(origin.rounds.latest(), journal[source_id].rounds.latest());
+            assert_eq!(origin.rounds.required(), journal[source_id].rounds.required());
         }
     }
     assert!(matches!(&first + &second, Err(TranscriptError::SuspiciousCrossRoundInteraction(_, _))));
@@ -102,7 +102,7 @@ fn collection_projection_does_not_borrow_another_elements_challenge() {
     let protected = (&late * challenge).unwrap();
     let batch = transcript.collect_values(vec![early, protected]).unwrap();
     let projected = batch.get(0).unwrap();
-    assert_eq!(transcript.inspection.lock().unwrap()[projected.origin_id.unwrap()].latest_challenge, None);
+    assert_eq!(transcript.inspection.lock().unwrap()[projected.origin_id.unwrap()].rounds.latest(), None);
     assert!(matches!(projected + late, Err(TranscriptError::SuspiciousCrossRoundInteraction(_, _))));
 }
 
@@ -128,7 +128,7 @@ fn collection_registration_observes_once_and_preserves_projection() {
         element_index: transcript.elements["batch_again"].index, source: Some(registered_id)
     });
     for (projected, source) in projected.iter().zip(sources) {
-        assert_eq!(journal[projected.origin_id.unwrap()].submitted_rounds, journal[source].submitted_rounds);
+        assert_eq!(journal[projected.origin_id.unwrap()].rounds.submitted(), journal[source].rounds.submitted());
     }
 }
 
@@ -182,17 +182,17 @@ fn collection_projection_respects_transform_and_commitment_boundaries() {
     let projected = transformed.get(0).unwrap();
     {
         let journal = transcript.inspection.lock().unwrap();
-        assert_eq!(journal[projected.origin_id.unwrap()].submitted_rounds,
-            journal[transformed.origin_id.unwrap()].submitted_rounds);
+        assert_eq!(journal[projected.origin_id.unwrap()].rounds.submitted(),
+            journal[transformed.origin_id.unwrap()].rounds.submitted());
     }
     transcript.add_commitment("root", 19i64).unwrap();
     let bound = transcript.bind_committed_response("root", batch).unwrap();
     let projected = bound.get(0).unwrap();
     let journal = transcript.inspection.lock().unwrap();
-    assert_eq!(journal[projected.origin_id.unwrap()].submitted_rounds,
-        journal[bound.origin_id.unwrap()].submitted_rounds);
-    assert_eq!(journal[projected.origin_id.unwrap()].required_challenge_round,
-        journal[bound.origin_id.unwrap()].required_challenge_round);
+    assert_eq!(journal[projected.origin_id.unwrap()].rounds.submitted(),
+        journal[bound.origin_id.unwrap()].rounds.submitted());
+    assert_eq!(journal[projected.origin_id.unwrap()].rounds.required(),
+        journal[bound.origin_id.unwrap()].rounds.required());
 }
 
 #[test]

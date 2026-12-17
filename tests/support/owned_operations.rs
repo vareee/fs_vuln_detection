@@ -83,9 +83,9 @@ fn test_owned_operation_history() {
                         _ => OriginOperation::Mul(left_id.unwrap(), right_id.unwrap())
                     };
                     assert_eq!(origin.operation, expected);
-                    assert_eq!(origin.submitted_rounds.as_deref(), Some([0, 1].as_slice()));
-                    assert_eq!(origin.latest_challenge, Some(1));
-                    assert_eq!(origin.required_challenge_round, 1);
+                    assert_eq!(origin.rounds.submitted_ids().as_deref(), Some([0, 1].as_slice()));
+                    assert_eq!(origin.rounds.latest(), Some(1));
+                    assert_eq!(origin.rounds.required(), 1);
                     assert!(Weak::ptr_eq(&result.inspection, &earlier.inspection));
                 } else {
                     assert!(origins.is_empty());

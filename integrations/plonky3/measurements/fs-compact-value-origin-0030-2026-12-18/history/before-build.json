@@ -1,0 +1,26 @@
+{
+  "binary_sha256": "40e07f3de060b50c982b40963bd761b376a21f23f3706c1d3382ee8ec04d89a4",
+  "cargo": "cargo 1.95.0 (f2d3ce0bd 2026-03-21)",
+  "command": [
+    "cargo",
+    "bench",
+    "--offline",
+    "--locked",
+    "--target",
+    "x86_64-unknown-linux-gnu",
+    "-p",
+    "p3-uni-stark",
+    "--features",
+    "fs-inspection",
+    "--bench",
+    "inspection_time",
+    "--no-run",
+    "--message-format=json"
+  ],
+  "diagnostic_transcript_sha256": "1eeb70a5a95f4f8a602d697c8e8bb4e1b411c5160ec2300d6cc47a2cf9dc59d5",
+  "flags": "-C target-cpu=native",
+  "history_rs_sha256": "9592b327e027f5c92c1ee4f3a5b7eb662e469fbb0a509b2e7d21e388bcd4587e",
+  "rustc": "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.95.0\nLLVM version: 22.1.2\n",
+  "source_manifest_sha256": "5b3eaab3b4d8bc89576849be46951638ccfb29a528b40479521277743f5d0670",
+  "source_transcript_sha256": "65d6cc1f6458dd33ffc2a09155efb5b17d84f65107447b5712516aff074fef0d"
+}

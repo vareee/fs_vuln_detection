@@ -27,9 +27,9 @@ fn journal_origin(id: usize) -> ValueOrigin {
     };
     ValueOrigin {
         operation,
-        submitted_rounds: Some(Arc::from([id, usize::MAX])),
-        latest_challenge: Some(usize::MAX - id),
-        required_challenge_round: id,
+        rounds: RoundSummary::Extended {
+            submitted: Some(SubmittedRounds::new([id, usize::MAX], id)), latest: Some(usize::MAX - id)
+        },
     }
 }
 
@@ -142,12 +142,12 @@ fn test_journal_operation_edges() {
         assert_eq!(origins[id].operation, operation);
     }
     assert_eq!(origins[computed_id], source_before);
-    assert_eq!(source_before.submitted_rounds.as_deref(), Some([0].as_slice()));
-    assert_eq!(source_before.latest_challenge, Some(0));
+    assert_eq!(source_before.rounds.submitted_ids().as_deref(), Some([0].as_slice()));
+    assert_eq!(source_before.rounds.latest(), Some(0));
     for id in [bound_id, response.origin_id.unwrap()] {
-        assert_eq!(origins[id].submitted_rounds.as_deref(), Some([1].as_slice()));
-        assert_eq!(origins[id].latest_challenge, None);
-        assert_eq!(origins[id].required_challenge_round, 1);
+        assert_eq!(origins[id].rounds.submitted_ids().as_deref(), Some([1].as_slice()));
+        assert_eq!(origins[id].rounds.latest(), None);
+        assert_eq!(origins[id].rounds.required(), 1);
     }
     assert_eq!(origins.label(&origins[bound_id]), Some("c"));
     assert_eq!(origins.label(&origins[response.origin_id.unwrap()]), Some("z"));

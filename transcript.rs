@@ -1173,15 +1173,175 @@ enum OriginOperation {
     TestInput,
 }
 
+// share the sorted nonempty set and its challenge boundary across derived values
+#[derive(Debug, PartialEq, Eq)]
+struct SubmittedRounds {
+    rounds: Box<[usize]>,
+    required_challenge_round: usize,
+}
+
+impl SubmittedRounds {
+    fn new(rounds: impl Into<Box<[usize]>>, required_challenge_round: usize) -> Arc<Self> {
+        Arc::new(Self { rounds: rounds.into(), required_challenge_round })
+    }
+
+    // a response and a commitment can share a round but require different challenges
+    fn union(left: &Arc<Self>, right: &Arc<Self>) -> Arc<Self> {
+        let required = left.required_challenge_round.max(right.required_challenge_round);
+        if left.rounds == right.rounds {
+            return Arc::clone(if left.required_challenge_round == required { left } else { right });
+        }
+        let (smaller, larger) = if left.rounds.len() < right.rounds.len() {
+            (left, right)
+        } else {
+            (right, left)
+        };
+        if smaller.rounds.len() < larger.rounds.len() && larger.required_challenge_round == required {
+            let mut index = 0;
+            for round in larger.rounds.iter() {
+                if smaller.rounds.get(index) == Some(round) {
+                    index += 1;
+                    if index == smaller.rounds.len() {
+                        return Arc::clone(larger);
+                    }
+                }
+            }
+        }
+
+        let (left, right) = (&left.rounds, &right.rounds);
+        let mut merged = Vec::with_capacity(left.len() + right.len());
+        let (mut left_index, mut right_index) = (0, 0);
+        while left_index < left.len() && right_index < right.len() {
+            match left[left_index].cmp(&right[right_index]) {
+                std::cmp::Ordering::Less => {
+                    merged.push(left[left_index]);
+                    left_index += 1;
+                }
+                std::cmp::Ordering::Greater => {
+                    merged.push(right[right_index]);
+                    right_index += 1;
+                }
+                std::cmp::Ordering::Equal => {
+                    merged.push(left[left_index]);
+                    left_index += 1;
+                    right_index += 1;
+                }
+            }
+        }
+        merged.extend_from_slice(&left[left_index..]);
+        merged.extend_from_slice(&right[right_index..]);
+        Self::new(merged, required)
+    }
+}
+
+// bit i denotes a submitted input from round i, independent of challenge provenance
+#[derive(Debug, Clone, PartialEq, Eq)]
+enum RoundSummary {
+    Compact { mask: u64, required: u8, latest: Option<u8> },
+    Extended { submitted: Option<Arc<SubmittedRounds>>, latest: Option<usize> },
+}
+
+impl RoundSummary {
+    const EMPTY: Self = Self::Compact { mask: 0, required: 0, latest: None };
+
+    fn registered(category: ObjectCategory, round: usize) -> Self {
+        let required = match category {
+            ObjectCategory::Constant | ObjectCategory::Generator => return Self::EMPTY,
+            ObjectCategory::Challenge => {
+                return match u8::try_from(round) {
+                    Ok(value) => Self::Compact { mask: 0, required: 0, latest: Some(value) },
+                    Err(_) => Self::Extended { submitted: None, latest: Some(round) }
+                };
+            }
+            // a received response follows the preceding challenge without claiming to use it
+            ObjectCategory::Response => round.saturating_sub(1),
+            _ => round
+        };
+        if round < u64::BITS as usize {
+            Self::Compact { mask: 1u64 << round, required: required as u8, latest: None }
+        } else {
+            Self::Extended { submitted: Some(SubmittedRounds::new([round], required)), latest: None }
+        }
+    }
+
+    fn latest(&self) -> Option<usize> {
+        match self {
+            Self::Compact { latest, .. } => latest.map(usize::from),
+            Self::Extended { latest, .. } => *latest
+        }
+    }
+
+    fn required(&self) -> usize {
+        match self {
+            Self::Compact { required, .. } => usize::from(*required),
+            Self::Extended { submitted, .. } => submitted.as_ref().map_or(0, |set| set.required_challenge_round)
+        }
+    }
+
+    #[cfg(test)]
+    fn submitted_ids(&self) -> Option<Vec<usize>> {
+        self.submitted().map(|set| set.rounds.to_vec())
+    }
+
+    // expand the mask only when combining it with a sparse summary
+    fn submitted(&self) -> Option<Arc<SubmittedRounds>> {
+        match self {
+            Self::Compact { mask: 0, .. } => None,
+            Self::Compact { mask, required, .. } => {
+                let mut bits = *mask;
+                let mut rounds = Vec::with_capacity(bits.count_ones() as usize);
+                while bits != 0 {
+                    rounds.push(bits.trailing_zeros() as usize);
+                    bits &= bits - 1;
+                }
+                Some(SubmittedRounds::new(rounds, usize::from(*required)))
+            }
+            Self::Extended { submitted, .. } => submitted.clone()
+        }
+    }
+
+    #[inline]
+    fn merge(&self, other: &Self) -> Self {
+        match (self, other) {
+            (Self::Compact { mask: a, required: ra, latest: ca },
+             Self::Compact { mask: b, required: rb, latest: cb }) => Self::Compact {
+                mask: a | b, required: *ra.max(rb), latest: *ca.max(cb)
+            },
+            _ => self.merge_extended(other)
+        }
+    }
+
+    fn merge_extended(&self, other: &Self) -> Self {
+        let submitted = match (self.submitted(), other.submitted()) {
+            (Some(a), Some(b)) if !Arc::ptr_eq(&a, &b) => Some(SubmittedRounds::union(&a, &b)),
+            (a, b) => a.or(b)
+        };
+        Self::Extended { submitted, latest: self.latest().max(other.latest()) }
+    }
+
+    fn different_inputs(&self, other: &Self) -> bool {
+        match (self, other) {
+            (Self::Compact { mask: a, .. }, Self::Compact { mask: b, .. }) => *a != 0 && *b != 0 && a != b,
+            (Self::Compact { mask: 0, .. }, _) | (_, Self::Compact { mask: 0, .. })
+                | (Self::Extended { submitted: None, .. }, _) | (_, Self::Extended { submitted: None, .. }) => false,
+            (Self::Extended { submitted: Some(a), .. }, Self::Extended { submitted: Some(b), .. }) => {
+                !Arc::ptr_eq(a, b) && a.rounds != b.rounds
+            }
+            (Self::Compact { mask, .. }, Self::Extended { submitted: Some(set), .. })
+                | (Self::Extended { submitted: Some(set), .. }, Self::Compact { mask, .. }) => {
+                // equal cardinalities and membership suffice because the sparse set is unique
+                set.rounds.len() != mask.count_ones() as usize || set.rounds.iter().any(|&round| {
+                    round >= u64::BITS as usize || mask & (1u64 << round) == 0
+                })
+            }
+        }
+    }
+}
+
 #[derive(Debug, Clone, PartialEq, Eq)]
 struct ValueOrigin {
     operation: OriginOperation,
-    // none or a nonempty sorted unique set, shared when an operation does not change it
-    submitted_rounds: Option<Arc<[usize]>>,
-    // only the latest challenge round is needed by the heuristic
-    latest_challenge: Option<usize>,
-    // required challenge boundary for submitted inputs, zero for neutral origins
-    required_challenge_round: usize,
+    rounds: RoundSummary,
 }
 
 // completed chunks are full, so global origin ids stay stable as the current chunk grows
@@ -1227,10 +1387,11 @@ impl OriginJournal {
         right_id: usize
     ) -> Result<(), TranscriptError> {
         self.check_interaction_with_challenge(
-            left, right, left_id, right_id, left.latest_challenge.max(right.latest_challenge)
+            left, right, left_id, right_id, left.rounds.latest().max(right.rounds.latest())
         )
     }
 
+    #[inline]
     fn check_interaction_with_challenge(
         &self,
         left: &ValueOrigin,
@@ -1249,21 +1410,16 @@ impl OriginJournal {
         ))
     }
 
+    #[inline]
     fn suspicious_interaction(
         left: &ValueOrigin,
         right: &ValueOrigin,
         latest_challenge: Option<usize>
     ) -> bool {
-        let (Some(left_rounds), Some(right_rounds)) = (&left.submitted_rounds, &right.submitted_rounds) else {
-            return false;
-        };
-        if Arc::ptr_eq(left_rounds, right_rounds) || left_rounds == right_rounds {
-            return false;
-        }
-        let required_round = left.required_challenge_round.max(right.required_challenge_round);
+        let required_round = left.rounds.required().max(right.rounds.required());
         // generated challenges hash the cumulative transcript through their own round
         // this is a syntactic heuristic, not a verifier equation or a security proof
-        latest_challenge.is_none_or(|round| round < required_round)
+        latest_challenge.is_none_or(|round| round < required_round) && left.rounds.different_inputs(&right.rounds)
     }
 
     // a computed registration preserves the exact value and order of its collection source
@@ -1301,7 +1457,7 @@ impl OriginJournal {
 
     fn record_warnings(&mut self, operation_id: usize, origin: &ValueOrigin) {
         let mut record = |left, right| {
-            if Self::suspicious_interaction(&self[left], &self[right], origin.latest_challenge) {
+            if Self::suspicious_interaction(&self[left], &self[right], origin.rounds.latest()) {
                 self.warnings.push(WarningRecord { operation_id: Some(operation_id), left, right });
             }
         };
@@ -1384,59 +1540,13 @@ impl FromIterator<ValueOrigin> for OriginJournal {
 }
 
 impl ValueOrigin {
-    fn merge_submitted_rounds(
-        left: &Option<Arc<[usize]>>,
-        right: &Option<Arc<[usize]>>
-    ) -> Option<Arc<[usize]>> {
-        let (Some(left), Some(right)) = (left, right) else {
-            return left.as_ref().or(right.as_ref()).cloned();
-        };
-        if Arc::ptr_eq(left, right) || left == right {
-            return Some(Arc::clone(left));
-        }
-        let (smaller, larger) = if left.len() < right.len() { (left, right) } else { (right, left) };
-        if smaller.len() < larger.len() {
-            let mut index = 0;
-            for round in larger.iter() {
-                if smaller.get(index) == Some(round) {
-                    index += 1;
-                    if index == smaller.len() {
-                        return Some(Arc::clone(larger));
-                    }
-                }
-            }
-        }
-
-        let mut merged = Vec::with_capacity(left.len() + right.len());
-        let (mut left_index, mut right_index) = (0, 0);
-        while left_index < left.len() && right_index < right.len() {
-            match left[left_index].cmp(&right[right_index]) {
-                std::cmp::Ordering::Less => {
-                    merged.push(left[left_index]);
-                    left_index += 1;
-                }
-                std::cmp::Ordering::Greater => {
-                    merged.push(right[right_index]);
-                    right_index += 1;
-                }
-                std::cmp::Ordering::Equal => {
-                    merged.push(left[left_index]);
-                    left_index += 1;
-                    right_index += 1;
-                }
-            }
-        }
-        merged.extend_from_slice(&left[left_index..]);
-        merged.extend_from_slice(&right[right_index..]);
-        Some(merged.into())
-    }
-
+    #[inline]
     fn from_operation(
         operation: OriginOperation,
         origins: &OriginJournal
     ) -> Result<Self, TranscriptError> {
         let get = |id| origins.get(id).ok_or(TranscriptError::InspectionUnavailable);
-        let (submitted_rounds, latest_challenge, required_challenge_round) = match operation {
+        let rounds = match operation {
             OriginOperation::Add(left, right) | OriginOperation::Sub(left, right)
                 | OriginOperation::Mul(left, right) | OriginOperation::Modulo(left, right)
                 | OriginOperation::NativeBinary(left, right) =>
@@ -1444,16 +1554,14 @@ impl ValueOrigin {
                 let left_origin = get(left)?;
                 let right_origin = get(right)?;
                 origins.check_interaction(left_origin, right_origin, left, right)?;
-                (Self::merge_submitted_rounds(&left_origin.submitted_rounds, &right_origin.submitted_rounds),
-                    left_origin.latest_challenge.max(right_origin.latest_challenge),
-                    left_origin.required_challenge_round.max(right_origin.required_challenge_round))
+                left_origin.rounds.merge(&right_origin.rounds)
             }
             OriginOperation::MulSum(first, second, third) | OriginOperation::SubMul(first, second, third) => {
                 let first_origin = get(first)?;
                 let second_origin = get(second)?;
                 let third_origin = get(third)?;
-                let latest_challenge = first_origin.latest_challenge
-                    .max(second_origin.latest_challenge).max(third_origin.latest_challenge);
+                let latest_challenge = first_origin.rounds.latest()
+                    .max(second_origin.rounds.latest()).max(third_origin.rounds.latest());
                 // every input belongs to this operation, including a challenge supplied last
                 // checking each pair keeps neutral inputs from hiding a conflicting pair
                 for (left, right, left_id, right_id) in [
@@ -1463,44 +1571,33 @@ impl ValueOrigin {
                 ] {
                     origins.check_interaction_with_challenge(left, right, left_id, right_id, latest_challenge)?;
                 }
-                let submitted = Self::merge_submitted_rounds(
-                    &first_origin.submitted_rounds, &second_origin.submitted_rounds
-                );
-                (Self::merge_submitted_rounds(&submitted, &third_origin.submitted_rounds),
-                    latest_challenge,
-                    first_origin.required_challenge_round.max(second_origin.required_challenge_round)
-                        .max(third_origin.required_challenge_round))
+                first_origin.rounds.merge(&second_origin.rounds).merge(&third_origin.rounds)
             }
             OriginOperation::Collection(ref sources) => {
-                let mut submitted = None;
-                let mut latest = None;
-                let mut required = 0;
-                for source in sources.iter().copied() {
-                    let source = get(source)?;
-                    submitted = Self::merge_submitted_rounds(&submitted, &source.submitted_rounds);
-                    latest = latest.max(source.latest_challenge);
-                    required = required.max(source.required_challenge_round);
+                let mut rounds = RoundSummary::EMPTY;
+                for &source in sources.iter() {
+                    rounds = rounds.merge(&get(source)?.rounds);
                 }
-                (submitted, latest, required)
+                rounds
             }
             OriginOperation::ListElement { list, index } => {
                 let source = origins.element_origin(list, index)?;
-                (source.submitted_rounds.clone(), source.latest_challenge, source.required_challenge_round)
+                source.rounds.clone()
             }
             OriginOperation::ModPowUntrackedParameters(base) | OriginOperation::NativeUnary(base) => {
                 // only the explicit operand is observed, additional raw parameters stay outside the journal
                 let base = get(base)?;
-                (base.submitted_rounds.clone(), base.latest_challenge, base.required_challenge_round)
+                base.rounds.clone()
             }
             // registration metadata must be assigned by the inspector, never by arithmetic
             OriginOperation::Registered { .. } | OriginOperation::CommittedValue { .. } => {
                 return Err(TranscriptError::InspectionUnavailable);
             }
-            OriginOperation::LocalInput | OriginOperation::Constant => (None, None, 0),
+            OriginOperation::LocalInput | OriginOperation::Constant => RoundSummary::EMPTY,
             #[cfg(test)]
-            OriginOperation::TestInput => (None, None, 0)
+            OriginOperation::TestInput => RoundSummary::EMPTY
         };
-        Ok(Self { operation, submitted_rounds, latest_challenge, required_challenge_round })
+        Ok(Self { operation, rounds })
     }
 }
 
@@ -1870,20 +1967,7 @@ impl<B> TranscriptInspector<B> {
                     .ok_or(TranscriptError::InspectionUnavailable)?.clone(),
                 None => ValueOrigin {
                     operation: OriginOperation::Registered { element_index: self.index, source: None },
-                    submitted_rounds: if matches!(category,
-                        ObjectCategory::Constant | ObjectCategory::Generator | ObjectCategory::Challenge
-                    ) {
-                        None
-                    } else {
-                        Some(Arc::from([self.round]))
-                    },
-                    latest_challenge: (category == ObjectCategory::Challenge).then_some(self.round),
-                    required_challenge_round: match category {
-                        ObjectCategory::Constant | ObjectCategory::Generator | ObjectCategory::Challenge => 0,
-                        // a received response follows the preceding challenge, without claiming to use it
-                        ObjectCategory::Response => self.round.saturating_sub(1),
-                        _ => self.round
-                    },
+                    rounds: RoundSummary::registered(category, self.round),
                 }
             };
             origin.operation = OriginOperation::Registered { element_index: self.index, source };
@@ -2322,9 +2406,7 @@ impl<B> TranscriptInspector<B> {
             .ok_or(TranscriptError::InspectionUnavailable)?;
         let origin = ValueOrigin {
             operation: OriginOperation::CommittedValue { commitment: commitment_id, source: source_id },
-            submitted_rounds: commitment_origin.submitted_rounds.clone(),
-            latest_challenge: commitment_origin.latest_challenge,
-            required_challenge_round: commitment_origin.required_challenge_round,
+            rounds: commitment_origin.rounds.clone(),
         };
         let origin_id = origins.push(origin);
         // reuse the consumed response link only after all checks and the journal append succeed
@@ -2444,7 +2526,7 @@ impl<B> TranscriptInspector<B> {
         let left = origins.get(origin1).ok_or(TranscriptError::InspectionUnavailable)?;
         let right = origins.get(origin2).ok_or(TranscriptError::InspectionUnavailable)?;
         if origins.cross_round_policy == CrossRoundPolicy::Warning
-            && OriginJournal::suspicious_interaction(left, right, left.latest_challenge.max(right.latest_challenge))
+            && OriginJournal::suspicious_interaction(left, right, left.rounds.latest().max(right.rounds.latest()))
         {
             origins.warnings.push(WarningRecord { operation_id: None, left: origin1, right: origin2 });
             Ok(())
@@ -2589,10 +2671,10 @@ mod tests {
         assert_eq!(origin.operation, OriginOperation::CommittedValue {
             commitment: commitment_id, source: Some(source)
         });
-        assert_eq!(origin.submitted_rounds.as_deref(), Some([1].as_slice()));
-        assert_eq!(origin.latest_challenge, None);
-        assert_eq!(origins[source].submitted_rounds.as_deref(), Some([0].as_slice()));
-        assert_eq!(origins[source].latest_challenge, Some(0));
+        assert_eq!(origin.rounds.submitted_ids().as_deref(), Some([1].as_slice()));
+        assert_eq!(origin.rounds.latest(), None);
+        assert_eq!(origins[source].rounds.submitted_ids().as_deref(), Some([0].as_slice()));
+        assert_eq!(origins[source].rounds.latest(), Some(0));
         assert_eq!(transcript.index, index);
         assert_eq!(transcript.round, round);
         assert_eq!(transcript.elements.len(), elements);
@@ -2616,8 +2698,8 @@ mod tests {
             if mode == InspectionMode::Full {
                 let origin = &origins[value.origin_id.unwrap()];
                 assert_eq!(origin.operation, OriginOperation::LocalInput);
-                assert!(origin.submitted_rounds.is_none());
-                assert!(origin.latest_challenge.is_none());
+                assert!(origin.rounds.submitted().is_none());
+                assert!(origin.rounds.latest().is_none());
             } else {
                 assert!(origins.is_empty());
                 assert!(value.origin_id.is_none());
@@ -2919,8 +3001,8 @@ mod tests {
 
         let origins = transcript.inspection.lock().unwrap();
         let origin = &origins[response.origin_id.unwrap()];
-        assert_eq!(origin.submitted_rounds.as_deref(), Some([0].as_slice()));
-        assert_eq!(origin.latest_challenge, Some(0));
+        assert_eq!(origin.rounds.submitted_ids().as_deref(), Some([0].as_slice()));
+        assert_eq!(origin.rounds.latest(), Some(0));
     }
 
     #[derive(Default, Debug, PartialEq, Eq)]
@@ -2986,9 +3068,9 @@ mod tests {
         assert_eq!(origin.operation, OriginOperation::Registered {
             element_index: index, source: Some(source_id)
         });
-        assert_eq!(origin.submitted_rounds, source.submitted_rounds);
-        assert_eq!(origin.latest_challenge, source.latest_challenge);
-        assert_eq!(origin.required_challenge_round, source.required_challenge_round);
+        assert_eq!(origin.rounds.submitted(), source.rounds.submitted());
+        assert_eq!(origin.rounds.latest(), source.rounds.latest());
+        assert_eq!(origin.rounds.required(), source.rounds.required());
         assert_eq!(journal[source_id], source);
         assert_eq!(&*journal.labels[index], "evaluation");
     }
@@ -3230,7 +3312,8 @@ mod tests {
     fn cross_round_check_supports_an_arbitrary_number_of_rounds() {
         use sha3::Sha3_256;
 
-        const ROUND_COUNT: usize = 32;
+        // cross both the submitted mask and compact challenge boundaries
+        const ROUND_COUNT: usize = 257;
         let mut transcript = test_transcript(b"arbitrary-round-count");
         transcript.add("g", "verifier", ObjectCategory::Generator, Value::int(2)).unwrap();
         let message = transcript.add_message("m", Value::int(3)).unwrap();
@@ -3287,8 +3370,8 @@ mod tests {
             .is_ok());
         let origins = transcript.inspection.lock().unwrap();
         let mixed = &origins[transcript.elements["mixed"].origin_id.unwrap()];
-        assert_eq!(mixed.submitted_rounds.as_deref(), Some((0..ROUND_COUNT).collect::<Vec<_>>().as_slice()));
-        assert_eq!(mixed.latest_challenge, Some(ROUND_COUNT - 1));
+        assert_eq!(mixed.rounds.submitted_ids().as_deref(), Some((0..ROUND_COUNT).collect::<Vec<_>>().as_slice()));
+        assert_eq!(mixed.rounds.latest(), Some(ROUND_COUNT - 1));
     }
 
     #[test]
@@ -3858,20 +3941,20 @@ mod tests {
         let origins = transcript.inspection.lock().unwrap();
         let origin = |value: &TaggedValue| &origins[value.origin_id.unwrap()];
         for value in [&constant, &generator] {
-            assert!(origin(value).submitted_rounds.is_none());
-            assert!(origin(value).latest_challenge.is_none());
+            assert!(origin(value).rounds.submitted().is_none());
+            assert!(origin(value).rounds.latest().is_none());
         }
         for value in [&message, &sum] {
-            assert_eq!(origin(value).submitted_rounds.as_deref(), Some([0].as_slice()));
-            assert!(origin(value).latest_challenge.is_none());
+            assert_eq!(origin(value).rounds.submitted_ids().as_deref(), Some([0].as_slice()));
+            assert!(origin(value).rounds.latest().is_none());
         }
         for value in [&challenge, &challenge_alias] {
-            assert!(origin(value).submitted_rounds.is_none());
-            assert_eq!(origin(value).latest_challenge, Some(0));
+            assert!(origin(value).rounds.submitted().is_none());
+            assert_eq!(origin(value).rounds.latest(), Some(0));
         }
         for value in [&product, &alias] {
-            assert_eq!(origin(value).submitted_rounds.as_deref(), Some([0].as_slice()));
-            assert_eq!(origin(value).latest_challenge, Some(0));
+            assert_eq!(origin(value).rounds.submitted_ids().as_deref(), Some([0].as_slice()));
+            assert_eq!(origin(value).rounds.latest(), Some(0));
         }
         assert_eq!(transcript.elements["alias"].round, 2);
         assert_eq!(transcript.elements["challenge_alias"].round, 2);
@@ -3896,9 +3979,9 @@ mod tests {
         let origins = transcript.inspection.lock().unwrap();
         for value in [&response, &alias] {
             let origin = &origins[value.origin_id.unwrap()];
-            assert_eq!(origin.submitted_rounds.as_deref(), Some([1].as_slice()));
-            assert_eq!(origin.required_challenge_round, 0);
-            assert_eq!(origin.latest_challenge, None);
+            assert_eq!(origin.rounds.submitted_ids().as_deref(), Some([1].as_slice()));
+            assert_eq!(origin.rounds.required(), 0);
+            assert_eq!(origin.rounds.latest(), None);
         }
     }
 
@@ -3934,9 +4017,9 @@ mod tests {
                         factor.origin_id.unwrap(), a.origin_id.unwrap(), b.origin_id.unwrap()
                     ));
                     let origin = &origins[before.len()];
-                    assert_eq!(origin.submitted_rounds.as_deref(), Some([0, 1, 2].as_slice()));
-                    assert_eq!(origin.latest_challenge, Some(2));
-                    assert_eq!(origin.required_challenge_round, 2);
+                    assert_eq!(origin.rounds.submitted_ids().as_deref(), Some([0, 1, 2].as_slice()));
+                    assert_eq!(origin.rounds.latest(), Some(2));
+                    assert_eq!(origin.rounds.required(), 2);
                 }
                 InspectionMode::Disabled => {
                     assert!(origins.is_empty());
@@ -3989,14 +4072,10 @@ mod tests {
     #[test]
     fn test_round_sets() {
         let rounds = |bits: usize| (0..4).filter(|round| bits & (1 << round) != 0).collect::<HashSet<_>>();
-        let compact = |rounds: &HashSet<usize>| {
-            if rounds.is_empty() {
-                None
-            } else {
-                let mut sorted: Vec<_> = rounds.iter().copied().collect();
-                sorted.sort_unstable();
-                Some(Arc::<[usize]>::from(sorted))
-            }
+        let compact = |mask: usize, challenges: usize| RoundSummary::Compact {
+            mask: mask as u64,
+            required: rounds(mask).into_iter().max().unwrap_or(0) as u8,
+            latest: rounds(challenges).into_iter().max().map(|value| value as u8),
         };
         // exercise synthetic summaries, including equal maxima but different submitted sets
         for left_bits in 0..16 {
@@ -4012,15 +4091,11 @@ mod tests {
                     let origins = OriginJournal::from_iter([
                         ValueOrigin {
                             operation: OriginOperation::TestInput,
-                            submitted_rounds: compact(&submitted_left),
-                            latest_challenge: rounds(challenge_bits & 0b0101).into_iter().max(),
-                            required_challenge_round: submitted_left.iter().copied().max().unwrap_or(0),
+                            rounds: compact(left_bits, challenge_bits & 0b0101),
                         },
                         ValueOrigin {
                             operation: OriginOperation::TestInput,
-                            submitted_rounds: compact(&submitted_right),
-                            latest_challenge: rounds(challenge_bits & 0b1010).into_iter().max(),
-                            required_challenge_round: submitted_right.iter().copied().max().unwrap_or(0),
+                            rounds: compact(right_bits, challenge_bits & 0b1010),
                         }
                     ]);
                     for operation in [OriginOperation::Add(0, 1), OriginOperation::Sub(0, 1),
@@ -4028,8 +4103,8 @@ mod tests {
                         match ValueOrigin::from_operation(operation, &origins) {
                             Ok(origin) => {
                                 assert!(accepted);
-                                assert_eq!(origin.submitted_rounds, compact(&submitted));
-                                assert_eq!(origin.latest_challenge, challenges.iter().copied().max());
+                                assert_eq!(origin.rounds, compact(left_bits | right_bits, challenge_bits));
+                                assert_eq!(origin.rounds.latest(), challenges.iter().copied().max());
                             }
                             Err(TranscriptError::SuspiciousCrossRoundInteraction(_, _)) => assert!(!accepted),
                             Err(error) => panic!("unexpected error: {error}")
@@ -4046,7 +4121,7 @@ mod tests {
         let rounds = |bits: usize| {
             let values: Vec<_> = values.iter().enumerate()
                 .filter_map(|(index, round)| (bits & (1 << index) != 0).then_some(*round)).collect();
-            if values.is_empty() { None } else { Some(Arc::<[usize]>::from(values)) }
+            values.last().copied().map(|max| SubmittedRounds::new(values, max))
         };
         for left_bits in 0..16 {
             for right_bits in 0..16 {
@@ -4054,7 +4129,9 @@ mod tests {
                 let right = rounds(right_bits);
                 let expected = rounds(left_bits | right_bits);
                 for (first, second) in [(&left, &right), (&right, &left)] {
-                    let merged = ValueOrigin::merge_submitted_rounds(first, second);
+                    let left = RoundSummary::Extended { submitted: first.clone(), latest: None };
+                    let right = RoundSummary::Extended { submitted: second.clone(), latest: None };
+                    let merged = left.merge(&right).submitted();
                     assert_eq!(merged, expected);
                     if let Some(merged) = merged {
                         let reusable = [first, second].into_iter().flatten()
@@ -4062,7 +4139,7 @@ mod tests {
                         if !reusable.is_empty() {
                             assert!(reusable.iter().any(|source| Arc::ptr_eq(source, &merged)));
                         }
-                        assert!(merged.windows(2).all(|pair| pair[0] < pair[1]));
+                        assert!(merged.rounds.windows(2).all(|pair| pair[0] < pair[1]));
                     }
                 }
                 assert_eq!(left, rounds(left_bits));
@@ -4072,22 +4149,53 @@ mod tests {
     }
 
     #[test]
+    fn test_round_boundaries() {
+        let origin = |rounds: &[usize], required| ValueOrigin {
+            operation: OriginOperation::TestInput,
+            rounds: RoundSummary::Extended { submitted: Some(SubmittedRounds::new(rounds, required)), latest: None },
+        };
+        let response = origin(&[2], 1);
+        let commitment = origin(&[2], 2);
+        let earlier = origin(&[0, 2], 1);
+        let other = origin(&[0], 0);
+        assert!(!OriginJournal::suspicious_interaction(&response, &commitment, None));
+        for weaker in [&response, &earlier] {
+            for (left, right) in [(weaker, &commitment), (&commitment, weaker)] {
+                let merged = ValueOrigin {
+                    operation: OriginOperation::TestInput,
+                    rounds: left.rounds.merge(&right.rounds),
+                };
+                assert_eq!(merged.rounds.submitted_ids(), weaker.rounds.submitted_ids());
+                assert_eq!(merged.rounds.required(), 2);
+                assert!(OriginJournal::suspicious_interaction(&merged, &other, Some(1)));
+                assert!(!OriginJournal::suspicious_interaction(&merged, &other, Some(2)));
+                assert_eq!(weaker.rounds.required(), 1);
+                if weaker.rounds.submitted_ids() == commitment.rounds.submitted_ids() {
+                    assert!(Arc::ptr_eq(
+                        &merged.rounds.submitted().unwrap(), &commitment.rounds.submitted().unwrap()
+                    ));
+                }
+            }
+        }
+    }
+
+    #[test]
     fn test_sparse_round_interaction() {
         let left = ValueOrigin {
             operation: OriginOperation::TestInput,
-            submitted_rounds: Some(Arc::from([0, usize::MAX])),
-            latest_challenge: Some(usize::MAX - 1),
-            required_challenge_round: usize::MAX,
+            rounds: RoundSummary::Extended {
+                submitted: Some(SubmittedRounds::new([0, usize::MAX], usize::MAX)), latest: Some(usize::MAX - 1)
+            },
         };
         let mut right = ValueOrigin {
             operation: OriginOperation::TestInput,
-            submitted_rounds: Some(Arc::from([2, usize::MAX])),
-            latest_challenge: None,
-            required_challenge_round: usize::MAX,
+            rounds: RoundSummary::Extended {
+                submitted: Some(SubmittedRounds::new([2, usize::MAX], usize::MAX)), latest: None
+            },
         };
         assert!(matches!(OriginJournal::default().check_interaction(&left, &right, 0, 1),
             Err(TranscriptError::SuspiciousCrossRoundInteraction(_, _))));
-        right.latest_challenge = Some(usize::MAX);
+        right.rounds = right.rounds.merge(&RoundSummary::registered(ObjectCategory::Challenge, usize::MAX));
         assert!(OriginJournal::default().check_interaction(&left, &right, 0, 1).is_ok());
         assert!(OriginJournal::default().check_interaction(&right, &left, 1, 0).is_ok());
     }
@@ -4108,22 +4216,62 @@ mod tests {
         let alias = transcript.add_response("response", product.clone()).unwrap();
         let neutral = (&generator + &modulus).unwrap();
         let origins = transcript.inspection.lock().unwrap();
-        let input_rounds = origins[list.origin_id.unwrap()].submitted_rounds.as_ref().unwrap();
+        let input_rounds = &origins[list.origin_id.unwrap()].rounds;
         for value in [&item, &product, &reduced, &power, &alias] {
             let origin = &origins[value.origin_id.unwrap()];
-            assert!(Arc::ptr_eq(input_rounds, origin.submitted_rounds.as_ref().unwrap()));
+            assert!(matches!(origin.rounds, RoundSummary::Compact { mask: 1, .. }));
+            assert_eq!(input_rounds.submitted(), origin.rounds.submitted());
         }
         for value in [&generator, &modulus, &challenge, &neutral] {
-            assert!(origins[value.origin_id.unwrap()].submitted_rounds.is_none());
+            assert!(origins[value.origin_id.unwrap()].rounds.submitted().is_none());
         }
-        assert_eq!(origins[alias.origin_id.unwrap()].latest_challenge, Some(0));
-        assert_eq!(origins[list.origin_id.unwrap()].latest_challenge, None);
+        assert_eq!(origins[alias.origin_id.unwrap()].rounds.latest(), Some(0));
+        assert_eq!(origins[list.origin_id.unwrap()].rounds.latest(), None);
+    }
+
+    #[test]
+    fn test_round_summary_transitions() {
+        let message = |round| RoundSummary::registered(ObjectCategory::Message, round);
+        let challenge = |round| RoundSummary::registered(ObjectCategory::Challenge, round);
+        let small = message(0).merge(&message(63));
+        assert!(matches!(small, RoundSummary::Compact { mask, .. } if mask == (1u64 << 63) | 1));
+        for high in [64, 255, 256, usize::MAX] {
+            let large = message(high);
+            assert!(message(63).different_inputs(&large));
+            assert!(large.different_inputs(&message(63)));
+            for combined in [small.merge(&large), large.merge(&small)] {
+                let set = combined.submitted().unwrap();
+                assert_eq!(&*set.rounds, &[0, 63, high]);
+                assert_eq!(combined.required(), high);
+                assert_eq!(combined.latest(), None);
+                let bound = combined.merge(&challenge(high));
+                assert_eq!(bound.latest(), Some(high));
+                assert!(Arc::ptr_eq(&set, &bound.submitted().unwrap()));
+                assert!(large.different_inputs(&small) && small.different_inputs(&large));
+                assert!(!bound.different_inputs(&combined));
+            }
+        }
+        for round in [0, 63, 64, 255, 256, usize::MAX] {
+            let response = RoundSummary::registered(ObjectCategory::Response, round);
+            assert_eq!(response.required(), round.saturating_sub(1));
+            assert_eq!(response.merge(&message(round)).required(), round);
+            assert_eq!(message(round).merge(&response).required(), round);
+            assert_eq!(challenge(round).latest(), Some(round));
+            assert_eq!(challenge(round).submitted(), None);
+            assert!(!response.different_inputs(&message(round)));
+        }
+        let extended = small.merge(&challenge(usize::MAX));
+        assert!(!extended.different_inputs(&small));
+        assert!(!small.different_inputs(&extended));
+        assert!(extended.different_inputs(&message(0)));
+        assert_eq!(extended.latest(), Some(usize::MAX));
     }
 
     #[test]
     fn test_origin_layout() {
-        // the role-aware record must remain smaller than the former two-set representation
-        type PreviousOrigin = (OriginOperation, HashSet<usize>, HashSet<usize>, Option<String>);
+        type PreviousOrigin = (OriginOperation, Option<Arc<[usize]>>, Option<usize>, usize);
+        type TwoSetOrigin = (OriginOperation, HashSet<usize>, HashSet<usize>, Option<String>);
+        assert!(std::mem::size_of::<ValueOrigin>() < std::mem::size_of::<TwoSetOrigin>());
         assert!(std::mem::size_of::<ValueOrigin>() < std::mem::size_of::<PreviousOrigin>());
         println!("value_origin_bytes={}", std::mem::size_of::<ValueOrigin>());
     }
@@ -4235,8 +4383,8 @@ mod tests {
         assert_eq!(origins.len(), before.len() + 2);
         for (value, label) in values.iter().zip(["e1", "e2"]) {
             assert_eq!(transcript.elements[label].round, 0);
-            assert!(origins[value.origin_id.unwrap()].submitted_rounds.is_none());
-            assert_eq!(origins[value.origin_id.unwrap()].latest_challenge, Some(0));
+            assert!(origins[value.origin_id.unwrap()].rounds.submitted().is_none());
+            assert_eq!(origins[value.origin_id.unwrap()].rounds.latest(), Some(0));
             assert_eq!(origins[value.origin_id.unwrap()].operation, OriginOperation::Registered {
                 element_index: transcript.elements[label].index,
                 source: None

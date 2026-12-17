@@ -56,7 +56,7 @@ fn native_read_error_preserves_registration() {
                 assert_eq!(journal.labels.len(), before.labels.len() + 1);
                 let origin = journal.get(received.origin_id.unwrap()).unwrap();
                 assert!(matches!(origin.operation, OriginOperation::Registered { source: None, .. }));
-                assert_eq!(origin.latest_challenge, None);
+                assert_eq!(origin.rounds.latest(), None);
             } else {
                 assert_eq!(*journal, before);
                 assert!(received.origin_id.is_none());

@@ -44,11 +44,11 @@ def main():
     patches = [package / 'patches' / name for name in names]
     if not all(path.is_file() for path in patches):
         parser.error('a patch listed in series is missing')
-    assets = [(package / 'Cargo.lock.snapshot', target / 'Cargo.lock')]
-    for report in ('PERFORMANCE.md', 'PROFILING.md', 'OPTIMIZATION.md', 'JOURNAL.md', 'JOURNAL_SPEED.md', 'DISABLED.md', 'FULL.md', 'SCALING.md', 'PCS_PERFORMANCE.md', 'PCS_PROFILING.md', 'OWNED_ARITHMETIC.md', 'JOURNAL_LABELS.md', 'ROUND_UNIONS.md', 'UNION_CACHE.md', 'PARALLEL_PERFORMANCE.md', 'FINAL_PERFORMANCE.md', 'PCS_INSPECTOR_ACCESS.md', 'FRI_INSPECTOR_ACCESS.md'):
-        assets.append((package / report, target / 'uni-stark' / report))
-    assets.extend((source, target / 'uni-stark' / source.relative_to(package))
-                  for source in (package / 'measurements').rglob('*') if source.is_file())
+    # keep the documentation link in the upstream README without shipping run data
+    assets = [
+        (package / 'Cargo.lock.snapshot', target / 'Cargo.lock'),
+        (package / 'BENCHMARKS.md', target / 'uni-stark' / 'PERFORMANCE.md')
+    ]
     for source, destination in assets:
         if not source.is_file():
             parser.error(f'missing asset: {source}')

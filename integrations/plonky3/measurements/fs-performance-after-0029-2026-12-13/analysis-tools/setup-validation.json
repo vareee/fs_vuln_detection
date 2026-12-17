@@ -1,9 +1,0 @@
-{
-  "analyzer_changed_functions": [
-    "render_report",
-    "render_historical"
-  ],
-  "numerical_functions_unchanged": true,
-  "scripts_parse": true,
-  "measurement_or_analysis_executed": false
-}

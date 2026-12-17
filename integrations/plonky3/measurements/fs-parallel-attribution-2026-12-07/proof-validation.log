@@ -1,1 +1,0 @@
-{'valid': True, 'previous_unprofiled_dataset': '/home/vare/projets/nir/integrations/plonky3/measurements/fs-parallel-scaling-2026-12-06/data/serial/size_arity/samples.jsonl.gz', 'distinct_proof_shapes': 24, 'rows': 7560, 'native_full_disabled_and_both_builds_match_previous_proof_bytes_and_keccak256': True}

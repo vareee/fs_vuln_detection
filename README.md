@@ -1,56 +1,23 @@
-## About
+# fs_vuln_detection
 
-Завершена проверка согласованной интеграции **uni-STARK → non-hiding TwoAdicFriPcs → FRI** после 0030: [состояние и ограничения](integrations/plonky3/INTEGRATION_STATUS.md), [подключение](integrations/plonky3/USAGE.md). Полный prepare.py воспроизвёл 30 патчей; ordinary и LLVM дали 274 теста ядра и по 453 Plonky3 serial/parallel. Все 99 proof и 80 preprocessing commitments совпали с 0029. Покрытие строк: ядро 97,60%, выбранные файлы интеграции 85,35% / 85,38%; метрики включают native-код и inline unit-тесты. [Пакет результатов](coverage/2026-12-14-0030/README.md)
+Rust library for inspecting Fiat–Shamir transcripts. The original Python
+prototype is in [python_proto](python_proto/).
 
-[Реестр V0–V6 после 0030](requirements/2026-12-14-0030/README.md): 12 функций, 40 подтверждений исполнения и контрольные представители 7/7 классов в объединённой области ядра и интеграции. Для Plonky3 отдельно подтверждены V1/V2/V4/V5/V6; V0/V3 опираются на ядро. Это не утверждение о полноте обнаружения всех уязвимостей. Исходники, вычисления протокола и правила этим завершающим шагом не менялись
+## Repository layout
 
-Ниже сохранены исторические результаты соответствующих срезов. Последняя широкая матрица времени/heap относится к 0029; отдельные парные измерения 0030 приведены в [отчёте PCS](integrations/plonky3/PCS_ARITHMETIC_ACCESS.md). Новая проверка не заменяет эти измерения
+- [Library entry point](lib.rs), [transcript inspector](transcript.rs) and [transcript backend](transcript_backend.rs)
+- [Compile-time and runtime checks](COMPILE_TIME_CHECKS.md)
+- [Tests](tests/), [examples](examples/) and [benchmarks](benches/)
+- [Plonky3 integration](integrations/plonky3/README.md)
 
-Обновлён [реестр V0–V6 после 0029](requirements/2026-12-14/README.md): 7/7 классов имеют подтверждённые контрольные представители в объединённой области ядра и выбранной интеграции. Сверены 12 уникальных функций и 40 сохранённых выполнений ordinary/LLVM, включая serial/parallel Plonky3; 31 файл ядра и 1036 файлов Plonky3 совпадают со снимками прогонов. V0/V3 подтверждены основными отрицательными тестами ядра; выбранные интеграционные тесты подтверждают V1/V2/V4/V5/V6. Это не 7/7 отдельно для Plonky3 и не полнота обнаружения всех уязвимостей. Новые Rust-тесты, LLVM-покрытие и измерения этим аудитом не запускались.
+## Build and test
 
-Обновлены [измерения после 0029](integrations/plonky3/PERFORMANCE_AFTER_0029.md): **1296 комбинаций**, 7776 успешно завершённых измерительных процессов, 38880 замеров времени и 3888 замеров heap. Native/Full/Disabled, prove/verify, serial/parallel, три поля и четыре серии параметров; 108 идентификаторов proof совпали между режимами, фазами, измерительными программами и сборками. Память означает запрошенную живую Rust heap, не RSS. Проверен полный путь установки всех 29 патчей через неизменённый prepare.py. Код, проверки и вычисления протокола этим шагом не менялись. LLVM-покрытие и формальный реестр классов нарушений этими измерениями не обновляются.
+Run these commands from the repository root with a Rust toolchain that supports the 2024 edition.
 
-Обновлено [LLVM-покрытие после 0028–0029 с отрицательными тестами](coverage/2026-12-13-0029-negative/README.md): в serial и parallel под LLVM прошли по **450 тестов**. В набор входят прежние 419 тестов и 31 дополнительный контроль: 24 отрицательных теста обнаружения и 7 проверок тестовой инфраструктуры. Покрытие строк перечисленных файлов интеграции: **7551/8877 (85.06%) / 7553/8877 (85.09%)** (serial / parallel). Учтены встроенные unit-тесты и нативный код этих файлов. JSON/LCOV, профили, бинарники и точный состав тестов сверены; 99 proof и 80 preprocessing commitments совпали с предыдущим срезом. Исходники и правила не менялись. LLVM-покрытие ядра отдельно не пересобиралось; его прежнее значение 97.60% остаётся результатом предыдущего прогона
-
-The [regression and LLVM refresh after 0029](coverage/2026-12-13-0029/README.md) passes 274 core tests and 419 declared Plonky3 tests in each serial/parallel build, both ordinarily and under coverage. The new alpha/lifetime/quotient unit tests are included. All 99 proofs and 80 preprocessing commitments match the 0029 baseline. Coverage includes verified executable/object/profile mappings; excluded protocol-fault scenarios and historical class-detection results are stated separately. Rust sources and inspection rules are unchanged. Current time/heap measurements are now recorded separately in [PERFORMANCE_AFTER_0029.md](integrations/plonky3/PERFORMANCE_AFTER_0029.md).
-
-The [updated implementation plan](INTEGRATION_REPAIR.md#план) records completion of the agreed uni-STARK/non-hiding PCS/FRI integration through 0030, including full preparation, regression, LLVM and control-class evidence. Per-stage CPU/heap attribution remains a separate performance task. AIR internals and other PCS families remain explicit limits; ProveKit is a separate assessment.
-
-The [coverage and scope refresh after 0027](coverage/2026-12-13/README.md) records 274 defensive core tests and 46 selected Plonky3 tests per serial/parallel build. It explicitly covers the new FRI arithmetic and IDFT files and identifies the remaining alpha/zeta history boundary in AIR/quotient arithmetic. Native SIMD refactoring is outside the integration plan.
-
-The [shared FRI scalar step](integrations/plonky3/FRI_SCALAR_KERNELS.md) uses one binary-fold formula for Native and both inspected access paths, preserving borrowed inspector access in Full. Tracked challenge powers now record individual squarings. The subsequent [row Lagrange step](integrations/plonky3/FRI_ROW_LAGRANGE.md) also shares the interpolation formula while retaining native batch inversion and the existing tracked scalar inversion sequence. The packed folding kernel remains separate.
-
-The next [PCS arithmetic step](integrations/plonky3/PCS_VALUE_ARITHMETIC.md) replaces aggregate challenge-power and dot-product callbacks with actual scalar `TaggedValue` operations on both sides. Selected serial/parallel cycles retain the previous deterministic proof bytes; the subsequent [interpolation step](integrations/plonky3/PCS_INTERPOLATION.md) now computes denominators, weights, column sums and scaling through `TaggedValue`, preserving each request's own source. Native interpolation and the inspection rules are unchanged.
-
-The 2026-12-13 [integration repair](INTEGRATION_REPAIR.md) moves inspected scalar expressions to the existing value operators, preserves element origins through structural containers and removes the separate PCS input-origin API. Remaining aggregate kernels are explicitly listed; prior performance/coverage reports describe earlier revisions.
-
-
-This project is aimed to create mechanism which can be used to find vulnerabilities in Fiat-Shamir transfromation implementations.
-
-Main mechanism is being realised on Rust. 
-
-MVP on Python is stored on python_proto dir.
-
-The complete test matrix and saved coverage measurements are documented in
-[`TESTING.md`](TESTING.md), including the [current declared-scope report](coverage/2026-12-13-0029/README.md)
-and the [historical full-target report](coverage/2026-12-09/README.md).
-
-The requirements from the first two research reports are mapped to the current
-implementation, passing tests and documented limits in
-[REQUIREMENTS_MATRIX.md](REQUIREMENTS_MATRIX.md).
-
-Trace-size and FRI-parameter scaling for Native, Full and Disabled, including
-serial and four-worker parallel time/heap measurements, is recorded in
-[the refreshed performance report](integrations/plonky3/PERFORMANCE_AFTER_0029.md).
-The [0001–0022 matrix](integrations/plonky3/FINAL_PERFORMANCE.md) remains historical.
-The earlier [post-PCS](integrations/plonky3/PCS_PERFORMANCE.md) and
-[scaling](integrations/plonky3/SCALING.md) reports retain their historical results.
-
-The boundary between compile-time guarantees and dynamic protocol checks is
-documented in [`COMPILE_TIME_CHECKS.md`](COMPILE_TIME_CHECKS.md).
-
-The benchmark method, performance results and memory measurements are documented
-in [`PERFORMANCE.md`](PERFORMANCE.md).
+```sh
+cargo check --all-targets
+cargo test
+```
 
 ## Scalar challenge generation
 
@@ -77,31 +44,6 @@ different orders are created by separate calls.
 This API deliberately describes scalar challenges only. An extension-field
 challenge or a bit challenge must be sampled according to the native protocol
 rules instead of being represented as an integer modulo an artificial order.
-The direct Plonky3 integration is supplied in
-[integrations/plonky3](integrations/plonky3/README.md) as ordered patches for a
-pinned upstream checkout, using this mechanism as a dependency. Its uni-STARK, non-hiding
-TwoAdicFriPcs and FRI transcript phases forward actual prover and verifier
-operations through one inspector. The integration explicitly sets
-`require_generator(false)` and preserves native protocol computations in
-`Full` and `Disabled`. Deterministic PoW-zero fixtures retain identical proof bytes. Full-cycle omission tests exercise the mechanism's
-missing-input detection. PCS interpolation/reduction and FRI folding, roll-in and final Horner arithmetic
-use `TaggedValue`, preserving sources across the PCS/FRI boundary. Verifier
-quotient recomposition is tracked after 0029; internal AIR expressions and prover
-quotient remain opaque, and PoW remains native-only. See
-[PCS provenance](integrations/plonky3/PCS.md) for the tracked native kernels.
-Preprocessing runs preserve commitments and proof bytes across Native/Full/Disabled,
-and scoped omission tests detect a missing preprocessing commitment on both sides.
-Complete Fibonacci, current-row preprocessing and multi-column next-row preprocessing
-runs cover BabyBear/quartic, Goldilocks/quadratic and KoalaBear/quartic. The next-row
-fixture uses three committed columns and tests both all-column and subset accesses;
-the native PCS still opens the full row. See `TESTING.md` for proof-byte equality,
-cross-mode verification, existing negative tests on both sides, tested boundaries
-and unsupported PCS types. Release time and heap measurements of the expanded
-PCS arithmetic path, including serial and parallel execution, are included in the
-[refreshed report](integrations/plonky3/PERFORMANCE_AFTER_0029.md). The original
-[integration report](integrations/plonky3/PERFORMANCE.md) remains historical.
-Full cycles also pass with the native Rayon backend and 1/2/4-worker pools,
-including next-row preprocessing; see [parallel validation](integrations/plonky3/PARALLEL.md).
 
 ## Scalar value encoding
 
@@ -265,8 +207,7 @@ reuse the left connection when the left operand is owned. The default
 borrowed-left interface accepts arbitrary `Rhs: Borrow<TaggedValue>` and keeps
 its borrowed path, since `Borrow` cannot transfer the right operand's ownership.
 Native value clones, checks, ordered origin edges and inspector lifetime rules
-remain unchanged. See [owned arithmetic measurements](integrations/plonky3/OWNED_ARITHMETIC.md)
-for regression checks and the observed Full proving improvement.
+remain unchanged.
 
 Repeated arithmetic can borrow an inspector that the caller already owns using
 `map_with_inspector`, `sub_mul_with_inspector`, `add_with_inspector` and
@@ -275,9 +216,7 @@ when the inspector matches the operand's journal. They keep the same checks,
 ordered history and callback lock boundaries. A different inspector is only an
 unused hint: operations still follow the operands' own provenance and lifetime
 rules. Add/mul consume the right operand and move its service link. Ordinary
-operators and the shape of `TaggedValue` are unchanged. See
-[PCS inspector access](integrations/plonky3/PCS_INSPECTOR_ACCESS.md) for the direct
-integration, regression checks and measurements.
+operators and the shape of `TaggedValue` are unchanged.
 
 For hot loops with mixed operand ownership, `inspector.add_values(left, right)`,
 `sub_values` and `mul_values` accept the same owned or borrowed tagged operands
@@ -286,7 +225,6 @@ preserve each operator's native clone/drop order and service-link transfer.
 The inspector is only an access hint; a different owner uses the original
 operand context. These methods do not register transcript elements, merge
 operations or relax checks. Existing operators and PCS methods are unchanged.
-See [FRI inspector access](integrations/plonky3/FRI_INSPECTOR_ACCESS.md).
 
 `value.map(|x| ...)` preserves a unary conversion's origin; `left.zip_map(&right,
 |x, y| ...)` checks and records a binary native operation. These closures must
@@ -573,13 +511,7 @@ cryptographic transcript:
 These are logical properties of `RoundSummary`. A compact record uses a bit mask
 for input rounds 0–63 and an optional byte for the latest challenge through round
 255. Larger inputs or challenges use full-width round numbers and share immutable
-sorted sets when available. The [local measurements](integrations/plonky3/measurements/fs-compact-value-origin-0030-2026-12-18/README.md)
-cover the record layout and initial prove slowdown. The
-[follow-up measurements](integrations/plonky3/measurements/fs-full-prove-speed-0030-2026-12-18/README.md)
-show the effect of validating round metadata before constructing the final journal
-record. Full prove improved on both tested sizes while retaining the lower peak.
-The public
-`TaggedValue` API and the recorded operand edges are unchanged.
+sorted sets when available.
 
 The earlier `challenge_rounds` set is summarized by its maximum because the
 heuristic only uses that maximum. This does not discard information used by the
@@ -660,35 +592,14 @@ to less than one block, plus a small table of block descriptors, instead of
 reserving up to nearly twice the record count in one vector. IDs, operand edges,
 labels and exact round summaries are preserved; no records are discarded or
 merged. The block container is private to the inspector and adds no public
-wrapper. Measurements are in
-[integrations/plonky3/JOURNAL.md](integrations/plonky3/JOURNAL.md), with the
-subsequent append/access optimization in
-[integrations/plonky3/JOURNAL_SPEED.md](integrations/plonky3/JOURNAL_SPEED.md).
+wrapper.
 Registration labels now live in a separate table inside the same journal, indexed
 by the existing registration index. The table shares the element-name strings;
 arithmetic records have no label slot. Bound values resolve the commitment name
 through their existing edge, while unregistered arithmetic retains `operation #id`
-diagnostics. Checks, graph edges and registration aliases are unchanged. See
-[the label-storage report](integrations/plonky3/JOURNAL_LABELS.md) for measured
-layout, full-prove heap/time comparisons and exact-message regressions.
-The subsequent [round-union assessment](integrations/plonky3/ROUND_UNIONS.md)
-measures repeated set construction and isolated bounded-cache candidates. It
-introduced no runtime cache. The subsequent
-[one-entry experiment](integrations/plonky3/UNION_CACHE.md) was rejected and removed:
-its small heap saving did not justify the unique-input slowdown, and consistent
-Full-prove acceleration was not demonstrated. Its measurements and source snapshots
-remain historical evidence. The accepted runtime keeps owned-link reuse and the
-label table, with the original uncached round-set union path.
-Disabled fast paths and FRI coefficient storage are optimized separately;
-see [integrations/plonky3/DISABLED.md](integrations/plonky3/DISABLED.md)
-for unchanged API behavior, regression checks and measured remaining overhead.
-Full response binding also avoids temporary weak references and reuses the
-consumed response link after successful validation; measurements are in
-[integrations/plonky3/FULL.md](integrations/plonky3/FULL.md).
+diagnostics.
 
-This is not a bounded-memory trace: many distinct growing submitted sets can still require memory
-proportional to the number of records times their round counts. See
-`PERFORMANCE.md` for measurements and remaining costs.
+The journal grows with the number of operations and the sizes of their stored round sets.
 
 The check supports arbitrary round counts. Evaluating an old expression later
 does not change its origin, and `add_response` does not reclassify old data as a
@@ -817,32 +728,4 @@ The direct Plonky3 integration and its tests are supplied separately in
 
 Challenge batches are prepared before committing origin records, keeping failed
 metadata access from partially modifying the cryptographic transcript. This
-uses a temporary copy of the transcript. The
-[serial/parallel measurements](integrations/plonky3/PERFORMANCE_AFTER_0029.md) cover the current
-direct Plonky3 path, including its provenance and round-policy implementation.
-Earlier standalone core benchmark results remain historical and are not
-refreshed by those integration measurements.
-
-## Python and Rust scenario comparison
-
-The Python prototype is retained as a historical reference. Five reference
-scenarios retain their previous outcome; the old cross-round example now has an
-intentional policy difference:
-
-| Scenario | Python | Rust |
-| --- | --- | --- |
-| Safe Schnorr transcript | accepted | accepted |
-| Public key added after the first challenge | detected | detected |
-| Cross-transcript interaction | detected | detected |
-| Historical cross-round example | rejected by old rule | accepted by revised heuristic |
-| Interaction with an untracked operand | detected | detected |
-| Incomplete Bulletproof transcript | detected | detected |
-
-That example uses a later challenge with an earlier value; this is not by itself
-an invalid Fiat-Shamir interaction. Its previous rejection is not retained as a
-security requirement. The comparison script checks all six scenarios, including
-this expected difference. Diagnostic text may also differ. Run it with:
-
-```bash
-venv/bin/python tests/compare_implementations.py
-```
+uses a temporary copy of the transcript.

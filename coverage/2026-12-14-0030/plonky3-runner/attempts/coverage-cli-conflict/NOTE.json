@@ -1,5 +1,0 @@
-{
-  "reason": "cargo-llvm-cov rejects --no-report together with --no-clean",
-  "phase": "CLI argument validation before compilation or runtime tests",
-  "retained_unchanged": true
-}

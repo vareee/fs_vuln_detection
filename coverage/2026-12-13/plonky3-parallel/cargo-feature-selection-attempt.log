@@ -1,4 +1,0 @@
-info: cargo-llvm-cov currently setting cfg(coverage); you can opt-out it by passing --no-cfg-coverage
-error: the package 'p3-uni-stark' does not contain this feature: test-utils
-help: packages with the missing feature: p3-commit, p3-challenger, p3-fri
-error: process didn't exit successfully: `/home/vare/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo test --manifest-path /home/vare/projets/plonky3-fs-inspection/Cargo.toml --target-dir /home/vare/Documents/ChatGPT/Fiat-Shamir/coverage-integration-2026-12-13/targets/plonky3-parallel --offline --locked -p p3-uni-stark --features fs-inspection,test-utils,parallel --test fib_air --test preprocessed_next_row --test preprocessed_no_next_row -- inspection_preserves --test-threads=1` (exit status: 101)

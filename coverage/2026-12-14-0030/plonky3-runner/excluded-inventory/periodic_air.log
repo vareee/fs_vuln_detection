@@ -1,7 +1,0 @@
-periodic_air_circle_prove_verify: test
-periodic_air_two_adic_prove_verify: test
-periodic_air_two_adic_tiny_quotient_prove_verify: test
-periodic_air_two_adic_wide_period_range_prove_verify: test
-periodic_air_two_adic_zk_prove_verify: test
-
-5 tests, 0 benchmarks

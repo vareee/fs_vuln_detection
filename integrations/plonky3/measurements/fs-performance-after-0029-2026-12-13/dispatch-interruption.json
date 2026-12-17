@@ -1,9 +1,0 @@
-{
-  "tool_exit_code": 143,
-  "cause": "external process termination; exact cause not identified",
-  "completed_chunks": 2,
-  "partial_chunk": 2,
-  "parallel_size_arity_accepted_processes": 198,
-  "excluded_attempt": "parallel/size_arity/attempts/000198.000",
-  "policy": "retain raw files; never use partial packet; resume saved deterministic schedule in single chunks"
-}

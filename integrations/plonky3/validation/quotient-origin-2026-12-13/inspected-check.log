@@ -1,8 +1,0 @@
-    Checking p3-commit v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/quotient-origin-2026-12-13/plonky3/commit)
-    Checking p3-security v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/quotient-origin-2026-12-13/plonky3/security)
-    Checking p3-merkle-tree v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/quotient-origin-2026-12-13/plonky3/merkle-tree)
-    Checking p3-fri v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/quotient-origin-2026-12-13/plonky3/fri)
-    Checking p3-stir v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/quotient-origin-2026-12-13/plonky3/stir)
-    Checking p3-circle v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/quotient-origin-2026-12-13/plonky3/circle)
-    Checking p3-uni-stark v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/quotient-origin-2026-12-13/plonky3/uni-stark)
-    Finished `dev` profile [unoptimized] target(s) in 2.73s

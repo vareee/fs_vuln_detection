@@ -1,6 +1,0 @@
-    Finished `test` profile [unoptimized] target(s) in 0.16s
-     Running unittests src/lib.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/regression-coverage-0029-2026-12-13/targets/regression/plonky3-serial/debug/deps/p3_fri-976dadcb263ed031)
-two_adic_pcs::tests::inspected_folding_rejects_mixed_rounds: test
-verifier::tests::test_inspection_pcs_inputs: test
-
-2 tests, 0 benchmarks

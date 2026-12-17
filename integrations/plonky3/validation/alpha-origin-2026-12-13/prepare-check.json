@@ -1,8 +1,0 @@
-{
-  "base_revision": "a21e3ed42905040ad49c519e402f018381c12d0c",
-  "patch_count": 28,
-  "matched_build_source_files": 1035,
-  "candidate_matches_reapplied_series": true,
-  "normalized_only_four_mechanism_dependency_paths": true,
-  "network_used": false
-}

@@ -1,9 +1,0 @@
-   Compiling p3-uni-stark v0.8.0 (/home/vare/Documents/ChatGPT/Fiat-Shamir/quotient-origin-2026-12-13/plonky3/uni-stark)
-    Finished `test` profile [unoptimized] target(s) in 10.34s
-     Running tests/fib_air.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/integration-repair-2026-12-13/build/plonky3/debug/deps/fib_air-7f03c9b4e57b1cdc)
-
-running 1 test
-test fs_inspection_tests::unsupported_pcs_does_not_silently_skip_inspection ... ok
-
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 36 filtered out; finished in 0.03s
-

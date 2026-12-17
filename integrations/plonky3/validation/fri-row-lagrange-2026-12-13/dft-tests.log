@@ -1,9 +1,0 @@
-    Finished `test` profile [unoptimized] target(s) in 0.17s
-     Running unittests src/lib.rs (/home/vare/Documents/ChatGPT/Fiat-Shamir/integration-repair-2026-12-13/build/plonky3/debug/deps/p3_dft-75ad4cfb2cf955c1)
-
-running 2 tests
-test fallible::tests::test_inverse_transform ... ok
-test fallible::tests::test_tagged_inverse_transform ... ok
-
-test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.01s
-

@@ -1,6 +1,0 @@
-empty_periodic_column_is_rejected: test
-every_period_dividing_the_trace_length_verifies: test
-non_power_of_two_periodic_column_is_rejected: test
-oversized_periodic_column_is_rejected: test
-
-4 tests, 0 benchmarks

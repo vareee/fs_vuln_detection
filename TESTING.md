@@ -1,5 +1,7 @@
 # Testing
 
+[Проверка оптимизации Full prove](integrations/plonky3/measurements/fs-full-prove-speed-0030-2026-12-18/README.md) от 18 декабря 2026 года включает 289 тестов ядра в debug и release, по 7 целевых тестов Plonky3 в serial и parallel и десять сопоставлений журналов. В итоговой серии отдельно измерены время и память трёх реализаций.
+
 [Сравнение ValueOrigin после 0030](integrations/plonky3/measurements/fs-compact-value-origin-0030-2026-12-18/README.md) от 18 декабря 2026 года включает 287 тестов ядра, по 7 выбранных проверок Plonky3 в serial и parallel и сопоставление десяти пар журналов. Сохранённые ниже показатели LLVM относятся к предыдущим срезам.
 
 Завершена проверка согласованной интеграции **uni-STARK → non-hiding TwoAdicFriPcs → FRI** после 0030: [состояние и ограничения](integrations/plonky3/INTEGRATION_STATUS.md), [подключение](integrations/plonky3/USAGE.md). Полный prepare.py воспроизвёл 30 патчей; ordinary и LLVM дали 274 теста ядра и по 453 Plonky3 serial/parallel. Все 99 proof и 80 preprocessing commitments совпали с 0029. Покрытие строк: ядро 97,60%, выбранные файлы интеграции 85,35% / 85,38%; метрики включают native-код и inline unit-тесты. [Пакет результатов](coverage/2026-12-14-0030/README.md)

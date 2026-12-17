@@ -1,0 +1,38 @@
+{
+  "evidence": [
+    {
+      "direct_calls": [
+        "3f343c:\tcall   3f32b0 <core::ptr::drop_in_place<fs_vuln_detection::transcript::ValueOrigin>>"
+      ],
+      "end_exclusive": "0x3f345a",
+      "group": "vec_origin_drop",
+      "observed_add_immediates": [
+        8,
+        56
+      ],
+      "per_run": [
+        16,
+        14,
+        12
+      ],
+      "samples": 42,
+      "start": "0x3f33a0",
+      "symbols": [
+        "<alloc::vec::Vec<T,A> as core::ops::drop::Drop>::drop"
+      ]
+    }
+  ],
+  "overruns": 0,
+  "pcs_sha256": "d541db58e49b9849913cd8f04d0792884ced4267baa8a1168a4a40a768f320e9",
+  "per_run_percent": [
+    3.5555555555555554,
+    3.9548022598870056,
+    4.137931034482759
+  ],
+  "samples": 1094,
+  "script_sha256": "ff1a4111a9c9205663a82a2b1007455246260cb011cd8f3e1fab536ac4987146",
+  "sha256": "4def449897fdaf40686445f67704369a5bdc6f7dc1a380e58484bcf02796e638",
+  "summary_sha256": "d5308c810258fe18d6994b80e1e16a679ec328e664354ac99c4a8138b11560c8",
+  "vec_origin_drop_percent": 3.8391224862888484,
+  "vec_origin_drop_samples": 42
+}

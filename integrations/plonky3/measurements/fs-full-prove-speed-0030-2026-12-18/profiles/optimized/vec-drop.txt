@@ -1,0 +1,64 @@
+
+       /home/vare/Documents/ChatGPT/Fiat-Shamir/full-prove-speed-2026-12-18/builds/candidate/serial/inspection_time:     file format elf64-x86-64
+
+
+       Disassembly of section .text:
+
+       00000000003f33a0 <<alloc::vec::Vec<T,A> as core::ops::drop::Drop>::drop>:
+         3f33a0:	push   %r15
+         3f33a2:	push   %r14
+         3f33a4:	push   %r12
+         3f33a6:	push   %rbx
+         3f33a7:	push   %rax
+         3f33a8:	mov    0x10(%rdi),%r15
+         3f33ac:	test   %r15,%r15
+         3f33af:	je     3f340e <<alloc::vec::Vec<T,A> as core::ops::drop::Drop>::drop+0x6e>
+         3f33b1:	mov    0x8(%rdi),%rbx
+         3f33b5:	add    $0x38,%rbx
+         3f33b9:	mov    0x4f5e0(%rip),%r14        # 4429a0 <_DYNAMIC+0x270>
+         3f33c0:	mov    0x4f611(%rip),%r12        # 4429d8 <_DYNAMIC+0x2a8>
+         3f33c7:	jmp    3f33d9 <<alloc::vec::Vec<T,A> as core::ops::drop::Drop>::drop+0x39>
+         3f33c9:	nopl   0x0(%rax)
+     1   3f33d0:	add    $0x38,%rbx
+         3f33d4:	dec    %r15
+         3f33d7:	je     3f340e <<alloc::vec::Vec<T,A> as core::ops::drop::Drop>::drop+0x6e>
+         3f33d9:	cmpl   $0xa,-0x20(%rbx)
+    40   3f33dd:	jne    3f33f0 <<alloc::vec::Vec<T,A> as core::ops::drop::Drop>::drop+0x50>
+         3f33df:	mov    -0x18(%rbx),%rax
+         3f33e3:	lock decq (%rax)
+         3f33e7:	jne    3f33f0 <<alloc::vec::Vec<T,A> as core::ops::drop::Drop>::drop+0x50>
+         3f33e9:	lea    -0x18(%rbx),%rdi
+         3f33ed:	call   *%r14
+         3f33f0:	cmpl   $0x2,-0x38(%rbx)
+     1   3f33f4:	je     3f33d0 <<alloc::vec::Vec<T,A> as core::ops::drop::Drop>::drop+0x30>
+         3f33f6:	mov    -0x28(%rbx),%rax
+         3f33fa:	test   %rax,%rax
+         3f33fd:	je     3f33d0 <<alloc::vec::Vec<T,A> as core::ops::drop::Drop>::drop+0x30>
+         3f33ff:	lock decq (%rax)
+         3f3403:	jne    3f33d0 <<alloc::vec::Vec<T,A> as core::ops::drop::Drop>::drop+0x30>
+         3f3405:	lea    -0x28(%rbx),%rdi
+         3f3409:	call   *%r12
+         3f340c:	jmp    3f33d0 <<alloc::vec::Vec<T,A> as core::ops::drop::Drop>::drop+0x30>
+         3f340e:	add    $0x8,%rsp
+         3f3412:	pop    %rbx
+         3f3413:	pop    %r12
+         3f3415:	pop    %r14
+         3f3417:	pop    %r15
+         3f3419:	ret
+         3f341a:	mov    %rax,%r14
+         3f341d:	jmp    3f3430 <<alloc::vec::Vec<T,A> as core::ops::drop::Drop>::drop+0x90>
+         3f341f:	mov    %rax,%r14
+         3f3422:	lea    -0x38(%rbx),%rdi
+         3f3426:	call   3f3320 <core::ptr::drop_in_place<fs_vuln_detection::transcript::RoundSummary>>
+         3f342b:	nopl   0x0(%rax,%rax,1)
+         3f3430:	dec    %r15
+         3f3433:	je     3f3446 <<alloc::vec::Vec<T,A> as core::ops::drop::Drop>::drop+0xa6>
+         3f3435:	lea    0x38(%rbx),%r12
+         3f3439:	mov    %rbx,%rdi
+         3f343c:	call   3f32b0 <core::ptr::drop_in_place<fs_vuln_detection::transcript::ValueOrigin>>
+         3f3441:	mov    %r12,%rbx
+         3f3444:	jmp    3f3430 <<alloc::vec::Vec<T,A> as core::ops::drop::Drop>::drop+0x90>
+         3f3446:	mov    %r14,%rdi
+         3f3449:	call   43a540 <_Unwind_Resume@plt>
+         3f344e:	call   *0x4f5bc(%rip)        # 442a10 <_DYNAMIC+0x2e0>
+         3f3454:	call   *0x4f5b6(%rip)        # 442a10 <_DYNAMIC+0x2e0>

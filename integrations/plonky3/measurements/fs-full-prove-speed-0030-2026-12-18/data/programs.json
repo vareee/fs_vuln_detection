@@ -1,0 +1,86 @@
+{
+  "original": {
+    "serial": {
+      "file_bytes": 5518688,
+      "text_bytes": 4268434,
+      "data_bytes": 36792,
+      "symbols": {
+        "::record_origin_with_inspector": 33,
+        "ValueOrigin::from_operation": 1,
+        "ValueOrigin::operation_rounds": 0,
+        "ValueOrigin::other_rounds": 0,
+        "OriginJournal::check_interaction": 1,
+        "RoundSummary::merge": 0
+      }
+    },
+    "parallel": {
+      "file_bytes": 7972760,
+      "text_bytes": 5333047,
+      "data_bytes": 40008,
+      "symbols": {
+        "::record_origin_with_inspector": 33,
+        "ValueOrigin::from_operation": 1,
+        "ValueOrigin::operation_rounds": 0,
+        "ValueOrigin::other_rounds": 0,
+        "OriginJournal::check_interaction": 1,
+        "RoundSummary::merge": 0
+      }
+    }
+  },
+  "compact": {
+    "serial": {
+      "file_bytes": 5498624,
+      "text_bytes": 4245954,
+      "data_bytes": 36848,
+      "symbols": {
+        "::record_origin_with_inspector": 33,
+        "ValueOrigin::from_operation": 2,
+        "ValueOrigin::operation_rounds": 0,
+        "ValueOrigin::other_rounds": 0,
+        "OriginJournal::check_interaction": 1,
+        "RoundSummary::merge": 3
+      }
+    },
+    "parallel": {
+      "file_bytes": 7951704,
+      "text_bytes": 5308875,
+      "data_bytes": 40096,
+      "symbols": {
+        "::record_origin_with_inspector": 33,
+        "ValueOrigin::from_operation": 2,
+        "ValueOrigin::operation_rounds": 0,
+        "ValueOrigin::other_rounds": 0,
+        "OriginJournal::check_interaction": 1,
+        "RoundSummary::merge": 3
+      }
+    }
+  },
+  "optimized": {
+    "serial": {
+      "file_bytes": 5683456,
+      "text_bytes": 4428330,
+      "data_bytes": 36792,
+      "symbols": {
+        "::record_origin_with_inspector": 0,
+        "ValueOrigin::from_operation": 1,
+        "ValueOrigin::operation_rounds": 0,
+        "ValueOrigin::other_rounds": 1,
+        "OriginJournal::check_interaction": 0,
+        "RoundSummary::merge": 1
+      }
+    },
+    "parallel": {
+      "file_bytes": 8125728,
+      "text_bytes": 5481475,
+      "data_bytes": 40064,
+      "symbols": {
+        "::record_origin_with_inspector": 0,
+        "ValueOrigin::from_operation": 1,
+        "ValueOrigin::operation_rounds": 0,
+        "ValueOrigin::other_rounds": 1,
+        "OriginJournal::check_interaction": 0,
+        "RoundSummary::merge": 1
+      }
+    }
+  }
+}

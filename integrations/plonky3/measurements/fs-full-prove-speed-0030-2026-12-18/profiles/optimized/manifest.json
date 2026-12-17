@@ -1,0 +1,50 @@
+{
+  "affinity": [
+    0
+  ],
+  "binary_sha256": "4def449897fdaf40686445f67704369a5bdc6f7dc1a380e58484bcf02796e638",
+  "command": [
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/full-prove-speed-2026-12-18/builds/candidate/serial/inspection_time",
+    "--mode",
+    "full",
+    "--phase",
+    "prove",
+    "--field",
+    "baby-bear",
+    "--scenario",
+    "fibonacci",
+    "--log-height",
+    "14",
+    "--max-log-arity",
+    "1",
+    "--warmup",
+    "1",
+    "--iterations",
+    "12"
+  ],
+  "compiler": [
+    "cc",
+    "-std=gnu11",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-fPIC",
+    "-shared",
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/full-prove-speed-2026-12-18/profiling/serial_pc.c",
+    "-o",
+    "/home/vare/Documents/ChatGPT/Fiat-Shamir/full-prove-speed-2026-12-18/profiles/optimized/serial_pc.so",
+    "-ldl",
+    "-lrt"
+  ],
+  "iterations": 12,
+  "log_height": 14,
+  "periods_us": [
+    7103,
+    9031,
+    11003
+  ],
+  "rayon_threads": 1,
+  "sampler_sha256": "2dd346b42e314d16359292e4631ef93b21d033af550e24d298cc7cfbef6e0733",
+  "script_sha256": "a5fb2428d7af0bd9b1a85b625edcb2f478e6ee96e5d8352da5376cb648f7210f",
+  "source_sha256": "6733dedd87be75477bd1c62f3d4241c55c8aae6fa29271e8da18da7452ffd7bc"
+}

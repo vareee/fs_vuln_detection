@@ -1,0 +1,5592 @@
+[
+  {
+    "function": [
+      "<alloc::vec::Vec<T,A> as core::ops::drop::Drop>::drop"
+    ],
+    "group": "other_executable",
+    "offset": "0x5c",
+    "pc": "0x3cc3ec",
+    "samples": 51,
+    "size": 196,
+    "start": "0x3cc390"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::ValueOrigin::merge_submitted_rounds"
+    ],
+    "group": "inspector_other",
+    "offset": "0xfe",
+    "pc": "0x3c948e",
+    "samples": 28,
+    "size": 1211,
+    "start": "0x3c9390"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::ValueOrigin::merge_submitted_rounds"
+    ],
+    "group": "inspector_other",
+    "offset": "0x10d",
+    "pc": "0x3c949d",
+    "samples": 28,
+    "size": 1211,
+    "start": "0x3c9390"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::ValueOrigin::from_operation"
+    ],
+    "group": "summary_and_inlined_work",
+    "offset": "0x32",
+    "pc": "0x3c8962",
+    "samples": 27,
+    "size": 2641,
+    "start": "0x3c8930"
+  },
+  {
+    "function": [],
+    "group": "outside_executable",
+    "offset": null,
+    "pc": "0x0",
+    "samples": 25,
+    "size": 0,
+    "start": "0x0"
+  },
+  {
+    "function": [
+      "p3_poseidon2::external::external_terminal_permute_state"
+    ],
+    "group": "other_executable",
+    "offset": "0x11d",
+    "pc": "0x317c8d",
+    "samples": 24,
+    "size": 1715,
+    "start": "0x317b70"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x23e",
+    "pc": "0xc72be",
+    "samples": 22,
+    "size": 1536,
+    "start": "0xc7080"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x4c1",
+    "pc": "0xc7541",
+    "samples": 21,
+    "size": 1536,
+    "start": "0xc7080"
+  },
+  {
+    "function": [
+      "<alloc::vec::Vec<T,A> as core::ops::drop::Drop>::drop"
+    ],
+    "group": "other_executable",
+    "offset": "0x3d",
+    "pc": "0x3cc3cd",
+    "samples": 20,
+    "size": 196,
+    "start": "0x3cc390"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x23a",
+    "pc": "0xc6cfa",
+    "samples": 16,
+    "size": 1457,
+    "start": "0xc6ac0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x472",
+    "pc": "0xc6f32",
+    "samples": 15,
+    "size": 1457,
+    "start": "0xc6ac0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::ValueOrigin::from_operation"
+    ],
+    "group": "summary_and_inlined_work",
+    "offset": "0x345",
+    "pc": "0x3c8c75",
+    "samples": 15,
+    "size": 2641,
+    "start": "0x3c8930"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x17a",
+    "pc": "0xc71fa",
+    "samples": 14,
+    "size": 1536,
+    "start": "0xc7080"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x1c9",
+    "pc": "0xc6c89",
+    "samples": 13,
+    "size": 1457,
+    "start": "0xc6ac0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin"
+    ],
+    "group": "record_mixed",
+    "offset": "0x527",
+    "pc": "0xc3fa7",
+    "samples": 13,
+    "size": 1820,
+    "start": "0xc3a80"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x20b",
+    "pc": "0xc728b",
+    "samples": 13,
+    "size": 1536,
+    "start": "0xc7080"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TranscriptInspector<B>::record_input"
+    ],
+    "group": "record_mixed",
+    "offset": "0x35",
+    "pc": "0xd4635",
+    "samples": 13,
+    "size": 968,
+    "start": "0xd4600"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x160",
+    "pc": "0xca650",
+    "samples": 13,
+    "size": 1533,
+    "start": "0xca4f0"
+  },
+  {
+    "function": [
+      "<core::ops::try_trait::Wrapped<T,A,F> as core::ops::function::FnMut<(A,)>>::call_mut"
+    ],
+    "group": "other_executable",
+    "offset": "0x14d",
+    "pc": "0x1941fd",
+    "samples": 12,
+    "size": 758,
+    "start": "0x1940b0"
+  },
+  {
+    "function": [
+      "p3_poseidon2::external::external_terminal_permute_state"
+    ],
+    "group": "other_executable",
+    "offset": "0x109",
+    "pc": "0x317c79",
+    "samples": 11,
+    "size": 1715,
+    "start": "0x317b70"
+  },
+  {
+    "function": [
+      "<core::iter::adapters::map::Map<I,F> as core::iter::traits::iterator::Iterator>::try_fold"
+    ],
+    "group": "other_executable",
+    "offset": "0xb8",
+    "pc": "0x14b378",
+    "samples": 11,
+    "size": 520,
+    "start": "0x14b2c0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x1d9",
+    "pc": "0xc7259",
+    "samples": 11,
+    "size": 1536,
+    "start": "0xc7080"
+  },
+  {
+    "function": [
+      "<alloc::sync::Weak<T,A> as core::ops::drop::Drop>::drop"
+    ],
+    "group": "other_executable",
+    "offset": "0xe",
+    "pc": "0x2d520e",
+    "samples": 10,
+    "size": 33,
+    "start": "0x2d5200"
+  },
+  {
+    "function": [
+      "p3_poseidon2::external::external_terminal_permute_state"
+    ],
+    "group": "other_executable",
+    "offset": "0x118",
+    "pc": "0x317c88",
+    "samples": 10,
+    "size": 1715,
+    "start": "0x317b70"
+  },
+  {
+    "function": [
+      "p3_poseidon2::external::external_terminal_permute_state"
+    ],
+    "group": "other_executable",
+    "offset": "0x105",
+    "pc": "0x317c75",
+    "samples": 10,
+    "size": 1715,
+    "start": "0x317b70"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TranscriptInspector<B>::record_input"
+    ],
+    "group": "record_mixed",
+    "offset": "0x168",
+    "pc": "0xd4768",
+    "samples": 10,
+    "size": 968,
+    "start": "0xd4600"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x1c4",
+    "pc": "0xc7244",
+    "samples": 10,
+    "size": 1536,
+    "start": "0xc7080"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x264",
+    "pc": "0xca754",
+    "samples": 9,
+    "size": 1533,
+    "start": "0xca4f0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x4b0",
+    "pc": "0xca9a0",
+    "samples": 9,
+    "size": 1533,
+    "start": "0xca4f0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x85",
+    "pc": "0xc6b45",
+    "samples": 9,
+    "size": 1457,
+    "start": "0xc6ac0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x23a",
+    "pc": "0xc43da",
+    "samples": 9,
+    "size": 1457,
+    "start": "0xc41a0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x210",
+    "pc": "0xc6cd0",
+    "samples": 9,
+    "size": 1457,
+    "start": "0xc6ac0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x80",
+    "pc": "0xc7100",
+    "samples": 9,
+    "size": 1536,
+    "start": "0xc7080"
+  },
+  {
+    "function": [
+      "p3_poseidon2::external::external_terminal_permute_state"
+    ],
+    "group": "other_executable",
+    "offset": "0xab",
+    "pc": "0x317c1b",
+    "samples": 9,
+    "size": 1715,
+    "start": "0x317b70"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x91",
+    "pc": "0xc7111",
+    "samples": 9,
+    "size": 1536,
+    "start": "0xc7080"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x1f3",
+    "pc": "0xca6e3",
+    "samples": 9,
+    "size": 1533,
+    "start": "0xca4f0"
+  },
+  {
+    "function": [
+      "<core::ops::try_trait::Wrapped<T,A,F> as core::ops::function::FnMut<(A,)>>::call_mut"
+    ],
+    "group": "other_executable",
+    "offset": "0x1cd",
+    "pc": "0x19427d",
+    "samples": 8,
+    "size": 758,
+    "start": "0x1940b0"
+  },
+  {
+    "function": [
+      "<core::iter::adapters::map::Map<I,F> as core::iter::traits::iterator::Iterator>::fold"
+    ],
+    "group": "other_executable",
+    "offset": "0x2cb",
+    "pc": "0x13f46b",
+    "samples": 8,
+    "size": 980,
+    "start": "0x13f1a0"
+  },
+  {
+    "function": [
+      "<p3_fri::two_adic_pcs::TwoAdicFriPcs<Val,Dft,InputMmcs,FriMmcs> as p3_commit::pcs::univariate::UnivariateStarkPcs<Challenge,Challenger>>::open_with_inspection"
+    ],
+    "group": "other_executable",
+    "offset": "0x406a",
+    "pc": "0x241bfa",
+    "samples": 8,
+    "size": 24202,
+    "start": "0x23db90"
+  },
+  {
+    "function": [
+      "<alloc::vec::Vec<T,A> as core::ops::drop::Drop>::drop"
+    ],
+    "group": "other_executable",
+    "offset": "0x53",
+    "pc": "0x3cc3e3",
+    "samples": 8,
+    "size": 196,
+    "start": "0x3cc390"
+  },
+  {
+    "function": [
+      "p3_fri::arithmetic::dot_product_with_context"
+    ],
+    "group": "other_executable",
+    "offset": "0x9d5",
+    "pc": "0x2cad25",
+    "samples": 8,
+    "size": 4321,
+    "start": "0x2ca350"
+  },
+  {
+    "function": [
+      "<p3_fri::two_adic_pcs::TwoAdicFriPcs<Val,Dft,InputMmcs,FriMmcs> as p3_commit::pcs::univariate::UnivariateStarkPcs<Challenge,Challenger>>::open_with_inspection"
+    ],
+    "group": "other_executable",
+    "offset": "0x37a0",
+    "pc": "0x241330",
+    "samples": 8,
+    "size": 24202,
+    "start": "0x23db90"
+  },
+  {
+    "function": [
+      "p3_fri::arithmetic::dot_product_with_context"
+    ],
+    "group": "other_executable",
+    "offset": "0x64e",
+    "pc": "0x2ca99e",
+    "samples": 8,
+    "size": 4321,
+    "start": "0x2ca350"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x1de",
+    "pc": "0xc6c9e",
+    "samples": 8,
+    "size": 1457,
+    "start": "0xc6ac0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x17b",
+    "pc": "0xca66b",
+    "samples": 7,
+    "size": 1533,
+    "start": "0xca4f0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x96",
+    "pc": "0xc6b56",
+    "samples": 7,
+    "size": 1457,
+    "start": "0xc6ac0"
+  },
+  {
+    "function": [
+      "p3_poseidon2::external::external_terminal_permute_state"
+    ],
+    "group": "other_executable",
+    "offset": "0x100",
+    "pc": "0x317c70",
+    "samples": 7,
+    "size": 1715,
+    "start": "0x317b70"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TranscriptInspector<B>::record_input"
+    ],
+    "group": "record_mixed",
+    "offset": "0x2a2",
+    "pc": "0xd48a2",
+    "samples": 7,
+    "size": 968,
+    "start": "0xd4600"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::ValueOrigin::from_operation"
+    ],
+    "group": "summary_and_inlined_work",
+    "offset": "0x3c9",
+    "pc": "0x3c8cf9",
+    "samples": 7,
+    "size": 2641,
+    "start": "0x3c8930"
+  },
+  {
+    "function": [
+      "p3_poseidon2::external::external_terminal_permute_state"
+    ],
+    "group": "other_executable",
+    "offset": "0xb0",
+    "pc": "0x317c20",
+    "samples": 7,
+    "size": 1715,
+    "start": "0x317b70"
+  },
+  {
+    "function": [
+      "<alloc::vec::Vec<T,A> as core::ops::drop::Drop>::drop"
+    ],
+    "group": "other_executable",
+    "offset": "0x30",
+    "pc": "0x3cc3c0",
+    "samples": 7,
+    "size": 196,
+    "start": "0x3cc390"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin"
+    ],
+    "group": "record_mixed",
+    "offset": "0x48",
+    "pc": "0xc3ac8",
+    "samples": 7,
+    "size": 1820,
+    "start": "0xc3a80"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x475",
+    "pc": "0xca965",
+    "samples": 7,
+    "size": 1533,
+    "start": "0xca4f0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin"
+    ],
+    "group": "record_mixed",
+    "offset": "0x296",
+    "pc": "0xc3d16",
+    "samples": 6,
+    "size": 1820,
+    "start": "0xc3a80"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin"
+    ],
+    "group": "record_mixed",
+    "offset": "0x2ce",
+    "pc": "0xc3d4e",
+    "samples": 6,
+    "size": 1820,
+    "start": "0xc3a80"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x85",
+    "pc": "0xc4225",
+    "samples": 6,
+    "size": 1457,
+    "start": "0xc41a0"
+  },
+  {
+    "function": [
+      "p3_fri::arithmetic::dot_product_with_context"
+    ],
+    "group": "other_executable",
+    "offset": "0xbe7",
+    "pc": "0x2caf37",
+    "samples": 6,
+    "size": 4321,
+    "start": "0x2ca350"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin"
+    ],
+    "group": "record_mixed",
+    "offset": "0x1c7",
+    "pc": "0xc3c47",
+    "samples": 6,
+    "size": 1820,
+    "start": "0xc3a80"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x85",
+    "pc": "0xcb175",
+    "samples": 6,
+    "size": 1563,
+    "start": "0xcb0f0"
+  },
+  {
+    "function": [
+      "p3_fri::arithmetic::dot_product_with_context"
+    ],
+    "group": "other_executable",
+    "offset": "0x9f5",
+    "pc": "0x2cad45",
+    "samples": 6,
+    "size": 4321,
+    "start": "0x2ca350"
+  },
+  {
+    "function": [
+      "<alloc::vec::Vec<T> as alloc::vec::spec_from_iter::SpecFromIter<T,I>>::from_iter"
+    ],
+    "group": "other_executable",
+    "offset": "0x167",
+    "pc": "0x17c9d7",
+    "samples": 6,
+    "size": 614,
+    "start": "0x17c870"
+  },
+  {
+    "function": [
+      "<core::ops::try_trait::Wrapped<T,A,F> as core::ops::function::FnMut<(A,)>>::call_mut"
+    ],
+    "group": "other_executable",
+    "offset": "0x166",
+    "pc": "0x194216",
+    "samples": 6,
+    "size": 758,
+    "start": "0x1940b0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x79",
+    "pc": "0xca569",
+    "samples": 6,
+    "size": 1533,
+    "start": "0xca4f0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TranscriptInspector<B>::record_input"
+    ],
+    "group": "record_mixed",
+    "offset": "0x255",
+    "pc": "0xd4855",
+    "samples": 6,
+    "size": 968,
+    "start": "0xd4600"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x264",
+    "pc": "0xcbf74",
+    "samples": 6,
+    "size": 1533,
+    "start": "0xcbd10"
+  },
+  {
+    "function": [
+      "p3_fri::arithmetic::dot_product_with_context"
+    ],
+    "group": "other_executable",
+    "offset": "0xd37",
+    "pc": "0x2cb087",
+    "samples": 6,
+    "size": 4321,
+    "start": "0x2ca350"
+  },
+  {
+    "function": [
+      "p3_fri::arithmetic::dot_product_with_context"
+    ],
+    "group": "other_executable",
+    "offset": "0x1a5",
+    "pc": "0x2ca4f5",
+    "samples": 6,
+    "size": 4321,
+    "start": "0x2ca350"
+  },
+  {
+    "function": [
+      "<core::iter::adapters::zip::Zip<A,B> as core::iter::adapters::zip::ZipImpl<A,B>>::next"
+    ],
+    "group": "other_executable",
+    "offset": "0xdc",
+    "pc": "0x2aa91c",
+    "samples": 6,
+    "size": 688,
+    "start": "0x2aa840"
+  },
+  {
+    "function": [
+      "p3_fri::arithmetic::dot_product_with_context"
+    ],
+    "group": "other_executable",
+    "offset": "0x40",
+    "pc": "0x2ca390",
+    "samples": 6,
+    "size": 4321,
+    "start": "0x2ca350"
+  },
+  {
+    "function": [
+      "p3_fri::arithmetic::dot_product_with_context"
+    ],
+    "group": "other_executable",
+    "offset": "0xa22",
+    "pc": "0x2cad72",
+    "samples": 5,
+    "size": 4321,
+    "start": "0x2ca350"
+  },
+  {
+    "function": [
+      "<core::ops::try_trait::Wrapped<T,A,F> as core::ops::function::FnMut<(A,)>>::call_mut"
+    ],
+    "group": "other_executable",
+    "offset": "0x172",
+    "pc": "0x194222",
+    "samples": 5,
+    "size": 758,
+    "start": "0x1940b0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TranscriptInspector<B>::record_input"
+    ],
+    "group": "record_mixed",
+    "offset": "0x107",
+    "pc": "0xd4707",
+    "samples": 5,
+    "size": 968,
+    "start": "0xd4600"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::ValueOrigin::from_operation"
+    ],
+    "group": "summary_and_inlined_work",
+    "offset": "0x0",
+    "pc": "0x3c8930",
+    "samples": 5,
+    "size": 2641,
+    "start": "0x3c8930"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TranscriptInspector<B>::record_input"
+    ],
+    "group": "record_mixed",
+    "offset": "0x2c9",
+    "pc": "0xd3d19",
+    "samples": 5,
+    "size": 1006,
+    "start": "0xd3a50"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x20f",
+    "pc": "0xcb2ff",
+    "samples": 5,
+    "size": 1563,
+    "start": "0xcb0f0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x29c",
+    "pc": "0xcb38c",
+    "samples": 5,
+    "size": 1563,
+    "start": "0xcb0f0"
+  },
+  {
+    "function": [
+      "p3_poseidon2::external::external_terminal_permute_state"
+    ],
+    "group": "other_executable",
+    "offset": "0x75",
+    "pc": "0x317be5",
+    "samples": 5,
+    "size": 1715,
+    "start": "0x317b70"
+  },
+  {
+    "function": [
+      "<core::iter::adapters::map::Map<I,F> as core::iter::traits::iterator::Iterator>::try_fold"
+    ],
+    "group": "other_executable",
+    "offset": "0x1df",
+    "pc": "0x14b49f",
+    "samples": 5,
+    "size": 520,
+    "start": "0x14b2c0"
+  },
+  {
+    "function": [
+      "p3_fri::arithmetic::dot_product_with_context"
+    ],
+    "group": "other_executable",
+    "offset": "0xd9",
+    "pc": "0x2ca429",
+    "samples": 5,
+    "size": 4321,
+    "start": "0x2ca350"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x17f",
+    "pc": "0xc6c3f",
+    "samples": 5,
+    "size": 1457,
+    "start": "0xc6ac0"
+  },
+  {
+    "function": [
+      "p3_poseidon2::external::external_terminal_permute_state"
+    ],
+    "group": "other_executable",
+    "offset": "0xb4",
+    "pc": "0x317c24",
+    "samples": 5,
+    "size": 1715,
+    "start": "0x317b70"
+  },
+  {
+    "function": [
+      "p3_fri::arithmetic::dot_product_with_context"
+    ],
+    "group": "other_executable",
+    "offset": "0xa82",
+    "pc": "0x2cadd2",
+    "samples": 5,
+    "size": 4321,
+    "start": "0x2ca350"
+  },
+  {
+    "function": [
+      "p3_poseidon2::external::external_terminal_permute_state"
+    ],
+    "group": "other_executable",
+    "offset": "0xea",
+    "pc": "0x317c5a",
+    "samples": 5,
+    "size": 1715,
+    "start": "0x317b70"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TranscriptInspector<B>::record_input"
+    ],
+    "group": "record_mixed",
+    "offset": "0x1d6",
+    "pc": "0xd47d6",
+    "samples": 5,
+    "size": 968,
+    "start": "0xd4600"
+  },
+  {
+    "function": [
+      "<&fs_vuln_detection::transcript::TaggedValue<T> as core::ops::arith::Sub<fs_vuln_detection::transcript::TaggedValue<U>>>::sub"
+    ],
+    "group": "other_executable",
+    "offset": "0x1a",
+    "pc": "0x955ea",
+    "samples": 5,
+    "size": 457,
+    "start": "0x955d0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin"
+    ],
+    "group": "record_mixed",
+    "offset": "0x4e3",
+    "pc": "0xa9353",
+    "samples": 5,
+    "size": 1749,
+    "start": "0xa8e70"
+  },
+  {
+    "function": [
+      "<core::iter::adapters::map::Map<I,F> as core::iter::traits::iterator::Iterator>::try_fold"
+    ],
+    "group": "other_executable",
+    "offset": "0x1d8",
+    "pc": "0x15ae98",
+    "samples": 5,
+    "size": 853,
+    "start": "0x15acc0"
+  },
+  {
+    "function": [
+      "p3_fri::arithmetic::interpolate_columns_with_context"
+    ],
+    "group": "other_executable",
+    "offset": "0x77a",
+    "pc": "0x2ced6a",
+    "samples": 5,
+    "size": 6511,
+    "start": "0x2ce5f0"
+  },
+  {
+    "function": [
+      "p3_fri::arithmetic::dot_product_with_context"
+    ],
+    "group": "other_executable",
+    "offset": "0x5c7",
+    "pc": "0x2ca917",
+    "samples": 5,
+    "size": 4321,
+    "start": "0x2ca350"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x283",
+    "pc": "0xc4ff3",
+    "samples": 5,
+    "size": 1531,
+    "start": "0xc4d70"
+  },
+  {
+    "function": [
+      "<core::ops::try_trait::Wrapped<T,A,F> as core::ops::function::FnMut<(A,)>>::call_mut"
+    ],
+    "group": "other_executable",
+    "offset": "0x180",
+    "pc": "0x194230",
+    "samples": 4,
+    "size": 758,
+    "start": "0x1940b0"
+  },
+  {
+    "function": [
+      "p3_poseidon2::external::external_terminal_permute_state"
+    ],
+    "group": "other_executable",
+    "offset": "0xfc",
+    "pc": "0x317c6c",
+    "samples": 4,
+    "size": 1715,
+    "start": "0x317b70"
+  },
+  {
+    "function": [
+      "p3_fri::arithmetic::interpolate_columns_with_context"
+    ],
+    "group": "other_executable",
+    "offset": "0xc31",
+    "pc": "0x2cf221",
+    "samples": 4,
+    "size": 6511,
+    "start": "0x2ce5f0"
+  },
+  {
+    "function": [
+      "<alloc::vec::Vec<T> as alloc::vec::spec_from_iter::SpecFromIter<T,I>>::from_iter"
+    ],
+    "group": "other_executable",
+    "offset": "0x16a",
+    "pc": "0x18b0ea",
+    "samples": 4,
+    "size": 610,
+    "start": "0x18af80"
+  },
+  {
+    "function": [
+      "<core::iter::adapters::zip::Zip<A,B> as core::iter::adapters::zip::ZipImpl<A,B>>::next"
+    ],
+    "group": "other_executable",
+    "offset": "0xef",
+    "pc": "0x2aae7f",
+    "samples": 4,
+    "size": 712,
+    "start": "0x2aad90"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x73",
+    "pc": "0xcb163",
+    "samples": 4,
+    "size": 1563,
+    "start": "0xcb0f0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TranscriptInspector<B>::bind_value_to_commitment"
+    ],
+    "group": "inspector_other",
+    "offset": "0x3df",
+    "pc": "0x11228f",
+    "samples": 4,
+    "size": 1565,
+    "start": "0x111eb0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::ValueOrigin::from_operation"
+    ],
+    "group": "summary_and_inlined_work",
+    "offset": "0x3dc",
+    "pc": "0x3c8d0c",
+    "samples": 4,
+    "size": 2641,
+    "start": "0x3c8930"
+  },
+  {
+    "function": [
+      "core::ptr::drop_in_place<(alloc::vec::Vec<fs_vuln_detection::transcript::TaggedValue<p3_field::extension::ExtField<p3_monty_31::monty_31::MontyField31<p3_baby_bear::baby_bear::BabyBearParameters>,4_usize,p3_field::extension::Binomial<p3_monty_31::monty_31::MontyField31<p3_baby_bear::baby_bear::BabyBearParameters>>>>>,alloc::vec::Vec<fs_vuln_detection::transcript::TaggedValue<p3_field::extension::ExtField<p3_monty_31::monty_31::MontyField31<p3_baby_bear::baby_bear::BabyBearParameters>,4_usize,p3_field::extension::Binomial<p3_monty_31::monty_31::MontyField31<p3_baby_bear::baby_bear::BabyBearParameters>>>>>)>",
+      "core::ptr::drop_in_place<(alloc::vec::Vec<fs_vuln_detection::transcript::TaggedValue<p3_field::extension::ExtField<p3_monty_31::monty_31::MontyField31<p3_koala_bear::koala_bear::KoalaBearParameters>,4_usize,p3_field::extension::Binomial<p3_monty_31::monty_31::MontyField31<p3_koala_bear::koala_bear::KoalaBearParameters>>>>>,alloc::vec::Vec<fs_vuln_detection::transcript::TaggedValue<p3_field::extension::ExtField<p3_monty_31::monty_31::MontyField31<p3_koala_bear::koala_bear::KoalaBearParameters>,4_usize,p3_field::extension::Binomial<p3_monty_31::monty_31::MontyField31<p3_koala_bear::koala_bear::KoalaBearParameters>>>>>)>"
+    ],
+    "group": "drop_tagged_container",
+    "offset": "0x48",
+    "pc": "0x168a28",
+    "samples": 4,
+    "size": 231,
+    "start": "0x1689e0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin"
+    ],
+    "group": "record_mixed",
+    "offset": "0x6a",
+    "pc": "0xc3aea",
+    "samples": 4,
+    "size": 1820,
+    "start": "0xc3a80"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x1c9",
+    "pc": "0xc4369",
+    "samples": 4,
+    "size": 1457,
+    "start": "0xc41a0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x1c6",
+    "pc": "0xcb2b6",
+    "samples": 4,
+    "size": 1563,
+    "start": "0xcb0f0"
+  },
+  {
+    "function": [
+      "<core::ops::try_trait::Wrapped<T,A,F> as core::ops::function::FnMut<(A,)>>::call_mut"
+    ],
+    "group": "other_executable",
+    "offset": "0x1c1",
+    "pc": "0x194271",
+    "samples": 4,
+    "size": 758,
+    "start": "0x1940b0"
+  },
+  {
+    "function": [
+      "p3_poseidon2::external::external_terminal_permute_state"
+    ],
+    "group": "other_executable",
+    "offset": "0x114",
+    "pc": "0x317c84",
+    "samples": 4,
+    "size": 1715,
+    "start": "0x317b70"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x472",
+    "pc": "0xc4612",
+    "samples": 4,
+    "size": 1457,
+    "start": "0xc41a0"
+  },
+  {
+    "function": [
+      "<core::ops::try_trait::Wrapped<T,A,F> as core::ops::function::FnMut<(A,)>>::call_mut"
+    ],
+    "group": "other_executable",
+    "offset": "0x191",
+    "pc": "0x194241",
+    "samples": 4,
+    "size": 758,
+    "start": "0x1940b0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x96",
+    "pc": "0xc4236",
+    "samples": 4,
+    "size": 1457,
+    "start": "0xc41a0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x8b",
+    "pc": "0xca57b",
+    "samples": 4,
+    "size": 1533,
+    "start": "0xca4f0"
+  },
+  {
+    "function": [
+      "<core::iter::adapters::map::Map<I,F> as core::iter::traits::iterator::Iterator>::fold"
+    ],
+    "group": "other_executable",
+    "offset": "0x237",
+    "pc": "0x13f3d7",
+    "samples": 4,
+    "size": 980,
+    "start": "0x13f1a0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::ValueOrigin::from_operation"
+    ],
+    "group": "summary_and_inlined_work",
+    "offset": "0x5a5",
+    "pc": "0x3c8ed5",
+    "samples": 4,
+    "size": 2641,
+    "start": "0x3c8930"
+  },
+  {
+    "function": [
+      "p3_challenger::fs::inspection::InspectionContext::bind_committed_response"
+    ],
+    "group": "integration",
+    "offset": "0xac",
+    "pc": "0x36a46c",
+    "samples": 4,
+    "size": 206,
+    "start": "0x36a3c0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x1cd",
+    "pc": "0xc724d",
+    "samples": 4,
+    "size": 1536,
+    "start": "0xc7080"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x1b3",
+    "pc": "0xca6a3",
+    "samples": 4,
+    "size": 1533,
+    "start": "0xca4f0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::ValueOrigin::from_operation"
+    ],
+    "group": "summary_and_inlined_work",
+    "offset": "0x3e8",
+    "pc": "0x3c8d18",
+    "samples": 4,
+    "size": 2641,
+    "start": "0x3c8930"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x430",
+    "pc": "0xca920",
+    "samples": 4,
+    "size": 1533,
+    "start": "0xca4f0"
+  },
+  {
+    "function": [
+      "<p3_monty_31::x86_64_avx2::poseidon2::Poseidon2InternalLayerMonty31<FP,16_usize,ILP> as p3_poseidon2::internal::InternalLayer<p3_monty_31::x86_64_avx2::packing::PackedMontyField31AVX2<FP>,16_usize,_>>::permute_state"
+    ],
+    "group": "other_executable",
+    "offset": "0x1a1",
+    "pc": "0x319791",
+    "samples": 3,
+    "size": 1889,
+    "start": "0x3195f0"
+  },
+  {
+    "function": [
+      "p3_fri::arithmetic::dot_product_with_context"
+    ],
+    "group": "other_executable",
+    "offset": "0x4cc",
+    "pc": "0x2ca81c",
+    "samples": 3,
+    "size": 4321,
+    "start": "0x2ca350"
+  },
+  {
+    "function": [
+      "p3_fri::arithmetic::dot_product_with_context"
+    ],
+    "group": "other_executable",
+    "offset": "0x9fe",
+    "pc": "0x2cad4e",
+    "samples": 3,
+    "size": 4321,
+    "start": "0x2ca350"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x180",
+    "pc": "0xc54f0",
+    "samples": 3,
+    "size": 1459,
+    "start": "0xc5370"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TranscriptInspector<B>::bind_value_to_commitment"
+    ],
+    "group": "inspector_other",
+    "offset": "0x508",
+    "pc": "0x1123b8",
+    "samples": 3,
+    "size": 1565,
+    "start": "0x111eb0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x79",
+    "pc": "0xc99c9",
+    "samples": 3,
+    "size": 1434,
+    "start": "0xc9950"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin"
+    ],
+    "group": "record_mixed",
+    "offset": "0x244",
+    "pc": "0xc3cc4",
+    "samples": 3,
+    "size": 1820,
+    "start": "0xc3a80"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::ValueOrigin::from_operation"
+    ],
+    "group": "summary_and_inlined_work",
+    "offset": "0x611",
+    "pc": "0x3c8f41",
+    "samples": 3,
+    "size": 2641,
+    "start": "0x3c8930"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x1d3",
+    "pc": "0xc7253",
+    "samples": 3,
+    "size": 1536,
+    "start": "0xc7080"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x169",
+    "pc": "0xca659",
+    "samples": 3,
+    "size": 1533,
+    "start": "0xca4f0"
+  },
+  {
+    "function": [
+      "core::ptr::drop_in_place<fs_vuln_detection::transcript::TranscriptError>"
+    ],
+    "group": "drop_inspection_other",
+    "offset": "0x0",
+    "pc": "0x250ba0",
+    "samples": 3,
+    "size": 106,
+    "start": "0x250ba0"
+  },
+  {
+    "function": [
+      "p3_fri::arithmetic::dot_product_with_context"
+    ],
+    "group": "other_executable",
+    "offset": "0x9e3",
+    "pc": "0x2cad33",
+    "samples": 3,
+    "size": 4321,
+    "start": "0x2ca350"
+  },
+  {
+    "function": [
+      "p3_poseidon2::external::external_terminal_permute_state"
+    ],
+    "group": "other_executable",
+    "offset": "0xe1",
+    "pc": "0x317c51",
+    "samples": 3,
+    "size": 1715,
+    "start": "0x317b70"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x180",
+    "pc": "0xc8360",
+    "samples": 3,
+    "size": 1459,
+    "start": "0xc81e0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin"
+    ],
+    "group": "record_mixed",
+    "offset": "0x1d0",
+    "pc": "0xc3c50",
+    "samples": 3,
+    "size": 1820,
+    "start": "0xc3a80"
+  },
+  {
+    "function": [
+      "<alloc::vec::Vec<T> as alloc::vec::spec_from_iter::SpecFromIter<T,I>>::from_iter"
+    ],
+    "group": "other_executable",
+    "offset": "0x1a7",
+    "pc": "0x18bbf7",
+    "samples": 3,
+    "size": 662,
+    "start": "0x18ba50"
+  },
+  {
+    "function": [
+      "<p3_fri::two_adic_pcs::TwoAdicFriPcs<Val,Dft,InputMmcs,FriMmcs> as p3_commit::pcs::univariate::UnivariateStarkPcs<Challenge,Challenger>>::open_with_inspection"
+    ],
+    "group": "other_executable",
+    "offset": "0xe47",
+    "pc": "0x23e9d7",
+    "samples": 3,
+    "size": 24202,
+    "start": "0x23db90"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x160",
+    "pc": "0xc71e0",
+    "samples": 3,
+    "size": 1536,
+    "start": "0xc7080"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x79",
+    "pc": "0xcbd89",
+    "samples": 3,
+    "size": 1533,
+    "start": "0xcbd10"
+  },
+  {
+    "function": [
+      "p3_fri::arithmetic::interpolate_columns_with_context"
+    ],
+    "group": "other_executable",
+    "offset": "0xf9a",
+    "pc": "0x2cf58a",
+    "samples": 3,
+    "size": 6511,
+    "start": "0x2ce5f0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x4b0",
+    "pc": "0xcc1c0",
+    "samples": 3,
+    "size": 1533,
+    "start": "0xcbd10"
+  },
+  {
+    "function": [
+      "<core::iter::adapters::zip::Zip<A,B> as core::iter::adapters::zip::ZipImpl<A,B>>::next"
+    ],
+    "group": "other_executable",
+    "offset": "0x12",
+    "pc": "0x2aa852",
+    "samples": 3,
+    "size": 688,
+    "start": "0x2aa840"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::OriginJournal::check_interaction_with_challenge"
+    ],
+    "group": "check_direct",
+    "offset": "0x2e",
+    "pc": "0x3c9aee",
+    "samples": 3,
+    "size": 330,
+    "start": "0x3c9ac0"
+  },
+  {
+    "function": [
+      "p3_fri::arithmetic::interpolate_columns_with_context"
+    ],
+    "group": "other_executable",
+    "offset": "0x7ff",
+    "pc": "0x2cedef",
+    "samples": 3,
+    "size": 6511,
+    "start": "0x2ce5f0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x210",
+    "pc": "0xc43b0",
+    "samples": 3,
+    "size": 1457,
+    "start": "0xc41a0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x1d8",
+    "pc": "0xc6c98",
+    "samples": 3,
+    "size": 1457,
+    "start": "0xc6ac0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::ValueOrigin::from_operation"
+    ],
+    "group": "summary_and_inlined_work",
+    "offset": "0x995",
+    "pc": "0x3c92c5",
+    "samples": 3,
+    "size": 2641,
+    "start": "0x3c8930"
+  },
+  {
+    "function": [
+      "core::ptr::drop_in_place<(alloc::vec::Vec<fs_vuln_detection::transcript::TaggedValue<p3_field::extension::ExtField<p3_monty_31::monty_31::MontyField31<p3_baby_bear::baby_bear::BabyBearParameters>,4_usize,p3_field::extension::Binomial<p3_monty_31::monty_31::MontyField31<p3_baby_bear::baby_bear::BabyBearParameters>>>>>,alloc::vec::Vec<fs_vuln_detection::transcript::TaggedValue<p3_field::extension::ExtField<p3_monty_31::monty_31::MontyField31<p3_baby_bear::baby_bear::BabyBearParameters>,4_usize,p3_field::extension::Binomial<p3_monty_31::monty_31::MontyField31<p3_baby_bear::baby_bear::BabyBearParameters>>>>>)>",
+      "core::ptr::drop_in_place<(alloc::vec::Vec<fs_vuln_detection::transcript::TaggedValue<p3_field::extension::ExtField<p3_monty_31::monty_31::MontyField31<p3_koala_bear::koala_bear::KoalaBearParameters>,4_usize,p3_field::extension::Binomial<p3_monty_31::monty_31::MontyField31<p3_koala_bear::koala_bear::KoalaBearParameters>>>>>,alloc::vec::Vec<fs_vuln_detection::transcript::TaggedValue<p3_field::extension::ExtField<p3_monty_31::monty_31::MontyField31<p3_koala_bear::koala_bear::KoalaBearParameters>,4_usize,p3_field::extension::Binomial<p3_monty_31::monty_31::MontyField31<p3_koala_bear::koala_bear::KoalaBearParameters>>>>>)>"
+    ],
+    "group": "drop_tagged_container",
+    "offset": "0x3d",
+    "pc": "0x168a1d",
+    "samples": 3,
+    "size": 231,
+    "start": "0x1689e0"
+  },
+  {
+    "function": [
+      "p3_fri::arithmetic::dot_product_with_context"
+    ],
+    "group": "other_executable",
+    "offset": "0x11f",
+    "pc": "0x2ca46f",
+    "samples": 3,
+    "size": 4321,
+    "start": "0x2ca350"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x1a3",
+    "pc": "0xcb293",
+    "samples": 3,
+    "size": 1563,
+    "start": "0xcb0f0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x1bd",
+    "pc": "0xc4f2d",
+    "samples": 3,
+    "size": 1531,
+    "start": "0xc4d70"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x1b3",
+    "pc": "0xcbec3",
+    "samples": 3,
+    "size": 1533,
+    "start": "0xcbd10"
+  },
+  {
+    "function": [
+      "core::ptr::drop_in_place<std::sync::poison::mutex::MutexGuard<fs_vuln_detection::transcript::OriginJournal>>"
+    ],
+    "group": "drop_guard",
+    "offset": "0x1d",
+    "pc": "0x134b4d",
+    "samples": 3,
+    "size": 65,
+    "start": "0x134b30"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin"
+    ],
+    "group": "record_mixed",
+    "offset": "0x539",
+    "pc": "0xc3fb9",
+    "samples": 3,
+    "size": 1820,
+    "start": "0xc3a80"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x8b",
+    "pc": "0xcbd9b",
+    "samples": 3,
+    "size": 1533,
+    "start": "0xcbd10"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::OriginJournal::check_interaction_with_challenge"
+    ],
+    "group": "check_direct",
+    "offset": "0x2a",
+    "pc": "0x3c9aea",
+    "samples": 3,
+    "size": 330,
+    "start": "0x3c9ac0"
+  },
+  {
+    "function": [
+      "<core::iter::adapters::map::Map<I,F> as core::iter::traits::iterator::Iterator>::try_fold"
+    ],
+    "group": "other_executable",
+    "offset": "0x32b",
+    "pc": "0x15afeb",
+    "samples": 3,
+    "size": 853,
+    "start": "0x15acc0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::ValueOrigin::from_operation"
+    ],
+    "group": "summary_and_inlined_work",
+    "offset": "0xfb",
+    "pc": "0x3c8a2b",
+    "samples": 3,
+    "size": 2641,
+    "start": "0x3c8930"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::ValueOrigin::from_operation"
+    ],
+    "group": "summary_and_inlined_work",
+    "offset": "0x594",
+    "pc": "0x3c8ec4",
+    "samples": 3,
+    "size": 2641,
+    "start": "0x3c8930"
+  },
+  {
+    "function": [
+      "<p3_monty_31::x86_64_avx2::poseidon2::Poseidon2InternalLayerMonty31<FP,16_usize,ILP> as p3_poseidon2::internal::InternalLayer<p3_monty_31::x86_64_avx2::packing::PackedMontyField31AVX2<FP>,16_usize,_>>::permute_state"
+    ],
+    "group": "other_executable",
+    "offset": "0x1bd",
+    "pc": "0x3197ad",
+    "samples": 2,
+    "size": 1889,
+    "start": "0x3195f0"
+  },
+  {
+    "function": [
+      "<alloc::vec::Vec<T> as alloc::vec::spec_from_iter::SpecFromIter<T,I>>::from_iter"
+    ],
+    "group": "other_executable",
+    "offset": "0xce",
+    "pc": "0x173bce",
+    "samples": 2,
+    "size": 446,
+    "start": "0x173b00"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TranscriptInspector<B>::bind_value_to_commitment"
+    ],
+    "group": "inspector_other",
+    "offset": "0x83",
+    "pc": "0x111f33",
+    "samples": 2,
+    "size": 1565,
+    "start": "0x111eb0"
+  },
+  {
+    "function": [
+      "<p3_monty_31::x86_64_avx2::poseidon2::Poseidon2InternalLayerMonty31<FP,16_usize,ILP> as p3_poseidon2::internal::InternalLayer<p3_monty_31::x86_64_avx2::packing::PackedMontyField31AVX2<FP>,16_usize,_>>::permute_state"
+    ],
+    "group": "other_executable",
+    "offset": "0x555",
+    "pc": "0x319b45",
+    "samples": 2,
+    "size": 1889,
+    "start": "0x3195f0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x23c",
+    "pc": "0xc841c",
+    "samples": 2,
+    "size": 1459,
+    "start": "0xc81e0"
+  },
+  {
+    "function": [
+      "<p3_monty_31::x86_64_avx2::poseidon2::Poseidon2InternalLayerMonty31<FP,16_usize,ILP> as p3_poseidon2::internal::InternalLayer<p3_monty_31::x86_64_avx2::packing::PackedMontyField31AVX2<FP>,16_usize,_>>::permute_state"
+    ],
+    "group": "other_executable",
+    "offset": "0x1ec",
+    "pc": "0x3197dc",
+    "samples": 2,
+    "size": 1889,
+    "start": "0x3195f0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin"
+    ],
+    "group": "record_mixed",
+    "offset": "0x5d",
+    "pc": "0xc3add",
+    "samples": 2,
+    "size": 1820,
+    "start": "0xc3a80"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x474",
+    "pc": "0xc8654",
+    "samples": 2,
+    "size": 1459,
+    "start": "0xc81e0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TranscriptInspector<B>::record_input"
+    ],
+    "group": "record_mixed",
+    "offset": "0x20e",
+    "pc": "0xd480e",
+    "samples": 2,
+    "size": 968,
+    "start": "0xd4600"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x41f",
+    "pc": "0xc578f",
+    "samples": 2,
+    "size": 1459,
+    "start": "0xc5370"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x1ca",
+    "pc": "0xc553a",
+    "samples": 2,
+    "size": 1459,
+    "start": "0xc5370"
+  },
+  {
+    "function": [
+      "p3_poseidon2::external::external_terminal_permute_state"
+    ],
+    "group": "other_executable",
+    "offset": "0x570",
+    "pc": "0x3180e0",
+    "samples": 2,
+    "size": 1715,
+    "start": "0x317b70"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TranscriptInspector<B>::record_input"
+    ],
+    "group": "record_mixed",
+    "offset": "0x21f",
+    "pc": "0xd481f",
+    "samples": 2,
+    "size": 968,
+    "start": "0xd4600"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x185",
+    "pc": "0xc6c45",
+    "samples": 2,
+    "size": 1457,
+    "start": "0xc6ac0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x8a",
+    "pc": "0xc4dfa",
+    "samples": 2,
+    "size": 1531,
+    "start": "0xc4d70"
+  },
+  {
+    "function": [
+      "p3_poseidon2::external::external_terminal_permute_state"
+    ],
+    "group": "other_executable",
+    "offset": "0x83",
+    "pc": "0x317bf3",
+    "samples": 2,
+    "size": 1715,
+    "start": "0x317b70"
+  },
+  {
+    "function": [
+      "p3_field::batch_inverse::batch_multiplicative_inverse"
+    ],
+    "group": "other_executable",
+    "offset": "0x4bc",
+    "pc": "0x334c4c",
+    "samples": 2,
+    "size": 6965,
+    "start": "0x334790"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::ValueOrigin::from_operation"
+    ],
+    "group": "summary_and_inlined_work",
+    "offset": "0x810",
+    "pc": "0x3c9140",
+    "samples": 2,
+    "size": 2641,
+    "start": "0x3c8930"
+  },
+  {
+    "function": [
+      "p3_poseidon2::external::external_terminal_permute_state"
+    ],
+    "group": "other_executable",
+    "offset": "0x600",
+    "pc": "0x318170",
+    "samples": 2,
+    "size": 1715,
+    "start": "0x317b70"
+  },
+  {
+    "function": [
+      "<p3_monty_31::x86_64_avx2::poseidon2::Poseidon2InternalLayerMonty31<FP,16_usize,ILP> as p3_poseidon2::internal::InternalLayer<p3_monty_31::x86_64_avx2::packing::PackedMontyField31AVX2<FP>,16_usize,_>>::permute_state"
+    ],
+    "group": "other_executable",
+    "offset": "0x403",
+    "pc": "0x3199f3",
+    "samples": 2,
+    "size": 1889,
+    "start": "0x3195f0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin"
+    ],
+    "group": "record_mixed",
+    "offset": "0x247",
+    "pc": "0xa90b7",
+    "samples": 2,
+    "size": 1749,
+    "start": "0xa8e70"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x93",
+    "pc": "0xc7113",
+    "samples": 2,
+    "size": 1536,
+    "start": "0xc7080"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x3b0",
+    "pc": "0xca8a0",
+    "samples": 2,
+    "size": 1533,
+    "start": "0xca4f0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x1bd",
+    "pc": "0xcf45d",
+    "samples": 2,
+    "size": 1531,
+    "start": "0xcf2a0"
+  },
+  {
+    "function": [
+      "p3_fri::arithmetic::dot_product_with_context"
+    ],
+    "group": "other_executable",
+    "offset": "0x658",
+    "pc": "0x2ca9a8",
+    "samples": 2,
+    "size": 4321,
+    "start": "0x2ca350"
+  },
+  {
+    "function": [
+      "p3_poseidon2::external::external_terminal_permute_state"
+    ],
+    "group": "other_executable",
+    "offset": "0xa7",
+    "pc": "0x317c17",
+    "samples": 2,
+    "size": 1715,
+    "start": "0x317b70"
+  },
+  {
+    "function": [
+      "<core::ops::try_trait::Wrapped<T,A,F> as core::ops::function::FnMut<(A,)>>::call_mut"
+    ],
+    "group": "other_executable",
+    "offset": "0x260",
+    "pc": "0x194310",
+    "samples": 2,
+    "size": 758,
+    "start": "0x1940b0"
+  },
+  {
+    "function": [
+      "<core::iter::adapters::map::Map<I,F> as core::iter::traits::iterator::Iterator>::try_fold"
+    ],
+    "group": "other_executable",
+    "offset": "0x335",
+    "pc": "0x15aff5",
+    "samples": 2,
+    "size": 853,
+    "start": "0x15acc0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TranscriptInspector<B>::record_input"
+    ],
+    "group": "record_mixed",
+    "offset": "0x1cb",
+    "pc": "0xd47cb",
+    "samples": 2,
+    "size": 968,
+    "start": "0xd4600"
+  },
+  {
+    "function": [
+      "p3_field::batch_inverse::batch_multiplicative_inverse"
+    ],
+    "group": "other_executable",
+    "offset": "0x1276",
+    "pc": "0x335a06",
+    "samples": 2,
+    "size": 6965,
+    "start": "0x334790"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin"
+    ],
+    "group": "record_mixed",
+    "offset": "0x58",
+    "pc": "0xa8ec8",
+    "samples": 2,
+    "size": 1749,
+    "start": "0xa8e70"
+  },
+  {
+    "function": [
+      "<alloc::vec::Vec<T> as alloc::vec::spec_from_iter::SpecFromIter<T,I>>::from_iter"
+    ],
+    "group": "other_executable",
+    "offset": "0xf0",
+    "pc": "0x173bf0",
+    "samples": 2,
+    "size": 446,
+    "start": "0x173b00"
+  },
+  {
+    "function": [
+      "<core::iter::adapters::map::Map<I,F> as core::iter::traits::iterator::Iterator>::try_fold"
+    ],
+    "group": "other_executable",
+    "offset": "0x181",
+    "pc": "0x15ae41",
+    "samples": 2,
+    "size": 853,
+    "start": "0x15acc0"
+  },
+  {
+    "function": [
+      "<alloc::vec::Vec<T> as alloc::vec::spec_from_iter::SpecFromIter<T,I>>::from_iter"
+    ],
+    "group": "other_executable",
+    "offset": "0x170",
+    "pc": "0x17c9e0",
+    "samples": 2,
+    "size": 614,
+    "start": "0x17c870"
+  },
+  {
+    "function": [
+      "<alloc::vec::Vec<T> as alloc::vec::spec_from_iter::SpecFromIter<T,I>>::from_iter"
+    ],
+    "group": "other_executable",
+    "offset": "0x154",
+    "pc": "0x18bba4",
+    "samples": 2,
+    "size": 662,
+    "start": "0x18ba50"
+  },
+  {
+    "function": [
+      "<core::iter::adapters::map::Map<I,F> as core::iter::traits::iterator::Iterator>::try_fold"
+    ],
+    "group": "other_executable",
+    "offset": "0xea",
+    "pc": "0x1539ca",
+    "samples": 2,
+    "size": 590,
+    "start": "0x1538e0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::ValueOrigin::from_operation"
+    ],
+    "group": "summary_and_inlined_work",
+    "offset": "0x341",
+    "pc": "0x3c8c71",
+    "samples": 2,
+    "size": 2641,
+    "start": "0x3c8930"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::ValueOrigin::from_operation"
+    ],
+    "group": "summary_and_inlined_work",
+    "offset": "0x3ed",
+    "pc": "0x3c8d1d",
+    "samples": 2,
+    "size": 2641,
+    "start": "0x3c8930"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::ValueOrigin::from_operation"
+    ],
+    "group": "summary_and_inlined_work",
+    "offset": "0x334",
+    "pc": "0x3c8c64",
+    "samples": 2,
+    "size": 2641,
+    "start": "0x3c8930"
+  },
+  {
+    "function": [
+      "p3_fri::arithmetic::interpolate_columns_with_context"
+    ],
+    "group": "other_executable",
+    "offset": "0xe31",
+    "pc": "0x2cf421",
+    "samples": 2,
+    "size": 6511,
+    "start": "0x2ce5f0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x1bc",
+    "pc": "0xca6ac",
+    "samples": 2,
+    "size": 1533,
+    "start": "0xca4f0"
+  },
+  {
+    "function": [
+      "<core::ops::try_trait::Wrapped<T,A,F> as core::ops::function::FnMut<(A,)>>::call_mut"
+    ],
+    "group": "other_executable",
+    "offset": "0x159",
+    "pc": "0x194209",
+    "samples": 2,
+    "size": 758,
+    "start": "0x1940b0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin"
+    ],
+    "group": "record_mixed",
+    "offset": "0x1a2",
+    "pc": "0xc3c22",
+    "samples": 2,
+    "size": 1820,
+    "start": "0xc3a80"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x8a",
+    "pc": "0xc6b4a",
+    "samples": 2,
+    "size": 1457,
+    "start": "0xc6ac0"
+  },
+  {
+    "function": [
+      "p3_fri::arithmetic::dot_product_with_context"
+    ],
+    "group": "other_executable",
+    "offset": "0x0",
+    "pc": "0x2ca350",
+    "samples": 2,
+    "size": 4321,
+    "start": "0x2ca350"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::ValueOrigin::from_operation"
+    ],
+    "group": "summary_and_inlined_work",
+    "offset": "0x9b1",
+    "pc": "0x3c92e1",
+    "samples": 2,
+    "size": 2641,
+    "start": "0x3c8930"
+  },
+  {
+    "function": [
+      "p3_poseidon2::external::external_terminal_permute_state"
+    ],
+    "group": "other_executable",
+    "offset": "0x3e4",
+    "pc": "0x317f54",
+    "samples": 2,
+    "size": 1715,
+    "start": "0x317b70"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin"
+    ],
+    "group": "record_mixed",
+    "offset": "0x28d",
+    "pc": "0xa90fd",
+    "samples": 2,
+    "size": 1749,
+    "start": "0xa8e70"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x160",
+    "pc": "0xcbe70",
+    "samples": 2,
+    "size": 1533,
+    "start": "0xcbd10"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TranscriptInspector<B>::bind_value_to_commitment"
+    ],
+    "group": "inspector_other",
+    "offset": "0x27d",
+    "pc": "0x11212d",
+    "samples": 2,
+    "size": 1565,
+    "start": "0x111eb0"
+  },
+  {
+    "function": [
+      "<core::iter::adapters::map::Map<I,F> as core::iter::traits::iterator::Iterator>::try_fold"
+    ],
+    "group": "other_executable",
+    "offset": "0x1d4",
+    "pc": "0x15ae94",
+    "samples": 2,
+    "size": 853,
+    "start": "0x15acc0"
+  },
+  {
+    "function": [
+      "<core::iter::adapters::map::Map<I,F> as core::iter::traits::iterator::Iterator>::try_fold"
+    ],
+    "group": "other_executable",
+    "offset": "0x4b8",
+    "pc": "0x159f18",
+    "samples": 2,
+    "size": 4702,
+    "start": "0x159a60"
+  },
+  {
+    "function": [
+      "<p3_monty_31::x86_64_avx2::poseidon2::Poseidon2InternalLayerMonty31<FP,16_usize,ILP> as p3_poseidon2::internal::InternalLayer<p3_monty_31::x86_64_avx2::packing::PackedMontyField31AVX2<FP>,16_usize,_>>::permute_state"
+    ],
+    "group": "other_executable",
+    "offset": "0x581",
+    "pc": "0x319b71",
+    "samples": 2,
+    "size": 1889,
+    "start": "0x3195f0"
+  },
+  {
+    "function": [
+      "<p3_monty_31::x86_64_avx2::poseidon2::Poseidon2InternalLayerMonty31<FP,16_usize,ILP> as p3_poseidon2::internal::InternalLayer<p3_monty_31::x86_64_avx2::packing::PackedMontyField31AVX2<FP>,16_usize,_>>::permute_state"
+    ],
+    "group": "other_executable",
+    "offset": "0x1b3",
+    "pc": "0x3197a3",
+    "samples": 2,
+    "size": 1889,
+    "start": "0x3195f0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x465",
+    "pc": "0xc6f25",
+    "samples": 2,
+    "size": 1457,
+    "start": "0xc6ac0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::ValueOrigin::from_operation"
+    ],
+    "group": "summary_and_inlined_work",
+    "offset": "0x87b",
+    "pc": "0x3c91ab",
+    "samples": 2,
+    "size": 2641,
+    "start": "0x3c8930"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x1f3",
+    "pc": "0xc9b43",
+    "samples": 2,
+    "size": 1434,
+    "start": "0xc9950"
+  },
+  {
+    "function": [
+      "p3_poseidon2::external::external_terminal_permute_state"
+    ],
+    "group": "other_executable",
+    "offset": "0x567",
+    "pc": "0x3180d7",
+    "samples": 2,
+    "size": 1715,
+    "start": "0x317b70"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x4e2",
+    "pc": "0xcb5d2",
+    "samples": 2,
+    "size": 1563,
+    "start": "0xcb0f0"
+  },
+  {
+    "function": [
+      "p3_poseidon2::external::external_terminal_permute_state"
+    ],
+    "group": "other_executable",
+    "offset": "0x3d7",
+    "pc": "0x317f47",
+    "samples": 2,
+    "size": 1715,
+    "start": "0x317b70"
+  },
+  {
+    "function": [
+      "alloc::vec::Vec<T,A>::push_mut"
+    ],
+    "group": "other_executable",
+    "offset": "0x29",
+    "pc": "0x135449",
+    "samples": 2,
+    "size": 107,
+    "start": "0x135420"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::OriginJournal::check_interaction_with_challenge"
+    ],
+    "group": "check_direct",
+    "offset": "0x21",
+    "pc": "0x3c9ae1",
+    "samples": 2,
+    "size": 330,
+    "start": "0x3c9ac0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TranscriptInspector<B>::record_input"
+    ],
+    "group": "record_mixed",
+    "offset": "0x36",
+    "pc": "0xd3a86",
+    "samples": 2,
+    "size": 1006,
+    "start": "0xd3a50"
+  },
+  {
+    "function": [
+      "<p3_monty_31::x86_64_avx2::poseidon2::Poseidon2InternalLayerMonty31<FP,16_usize,ILP> as p3_poseidon2::internal::InternalLayer<p3_monty_31::x86_64_avx2::packing::PackedMontyField31AVX2<FP>,16_usize,_>>::permute_state"
+    ],
+    "group": "other_executable",
+    "offset": "0x1df",
+    "pc": "0x3197cf",
+    "samples": 2,
+    "size": 1889,
+    "start": "0x3195f0"
+  },
+  {
+    "function": [
+      "p3_fri::arithmetic::interpolate_columns_with_context"
+    ],
+    "group": "other_executable",
+    "offset": "0xd3e",
+    "pc": "0x2cf32e",
+    "samples": 2,
+    "size": 6511,
+    "start": "0x2ce5f0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x1cf",
+    "pc": "0xcb2bf",
+    "samples": 2,
+    "size": 1563,
+    "start": "0xcb0f0"
+  },
+  {
+    "function": [
+      "core::ptr::drop_in_place<(alloc::vec::Vec<fs_vuln_detection::transcript::TaggedValue<p3_field::extension::ExtField<p3_monty_31::monty_31::MontyField31<p3_baby_bear::baby_bear::BabyBearParameters>,4_usize,p3_field::extension::Binomial<p3_monty_31::monty_31::MontyField31<p3_baby_bear::baby_bear::BabyBearParameters>>>>>,alloc::vec::Vec<fs_vuln_detection::transcript::TaggedValue<p3_field::extension::ExtField<p3_monty_31::monty_31::MontyField31<p3_baby_bear::baby_bear::BabyBearParameters>,4_usize,p3_field::extension::Binomial<p3_monty_31::monty_31::MontyField31<p3_baby_bear::baby_bear::BabyBearParameters>>>>>)>",
+      "core::ptr::drop_in_place<(alloc::vec::Vec<fs_vuln_detection::transcript::TaggedValue<p3_field::extension::ExtField<p3_monty_31::monty_31::MontyField31<p3_koala_bear::koala_bear::KoalaBearParameters>,4_usize,p3_field::extension::Binomial<p3_monty_31::monty_31::MontyField31<p3_koala_bear::koala_bear::KoalaBearParameters>>>>>,alloc::vec::Vec<fs_vuln_detection::transcript::TaggedValue<p3_field::extension::ExtField<p3_monty_31::monty_31::MontyField31<p3_koala_bear::koala_bear::KoalaBearParameters>,4_usize,p3_field::extension::Binomial<p3_monty_31::monty_31::MontyField31<p3_koala_bear::koala_bear::KoalaBearParameters>>>>>)>"
+    ],
+    "group": "drop_tagged_container",
+    "offset": "0xa7",
+    "pc": "0x168a87",
+    "samples": 2,
+    "size": 231,
+    "start": "0x1689e0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin"
+    ],
+    "group": "record_mixed",
+    "offset": "0x256",
+    "pc": "0xc3cd6",
+    "samples": 2,
+    "size": 1820,
+    "start": "0xc3a80"
+  },
+  {
+    "function": [
+      "<core::iter::adapters::map::Map<I,F> as core::iter::traits::iterator::Iterator>::try_fold"
+    ],
+    "group": "other_executable",
+    "offset": "0x207",
+    "pc": "0x14b4c7",
+    "samples": 2,
+    "size": 520,
+    "start": "0x14b2c0"
+  },
+  {
+    "function": [
+      "<p3_fri::two_adic_pcs::TwoAdicFriFolding<InputProof,InputError> as p3_fri::config::FriFoldingStrategy<F,EF>>::fold_matrix_with_inspection"
+    ],
+    "group": "other_executable",
+    "offset": "0x7f7",
+    "pc": "0x22be17",
+    "samples": 2,
+    "size": 3597,
+    "start": "0x22b620"
+  },
+  {
+    "function": [
+      "p3_poseidon2::external::external_terminal_permute_state"
+    ],
+    "group": "other_executable",
+    "offset": "0x3ca",
+    "pc": "0x317f3a",
+    "samples": 2,
+    "size": 1715,
+    "start": "0x317b70"
+  },
+  {
+    "function": [
+      "<alloc::vec::Vec<T> as alloc::vec::spec_from_iter::SpecFromIter<T,I>>::from_iter"
+    ],
+    "group": "other_executable",
+    "offset": "0x19e",
+    "pc": "0x18bbee",
+    "samples": 2,
+    "size": 662,
+    "start": "0x18ba50"
+  },
+  {
+    "function": [
+      "<core::iter::adapters::map::Map<I,F> as core::iter::traits::iterator::Iterator>::fold"
+    ],
+    "group": "other_executable",
+    "offset": "0x297",
+    "pc": "0x13f437",
+    "samples": 2,
+    "size": 980,
+    "start": "0x13f1a0"
+  },
+  {
+    "function": [
+      "<core::iter::adapters::map::Map<I,F> as core::iter::traits::iterator::Iterator>::try_fold"
+    ],
+    "group": "other_executable",
+    "offset": "0x219",
+    "pc": "0x153af9",
+    "samples": 2,
+    "size": 590,
+    "start": "0x1538e0"
+  },
+  {
+    "function": [
+      "<alloc::vec::Vec<T> as alloc::vec::spec_from_iter::SpecFromIter<T,I>>::from_iter"
+    ],
+    "group": "other_executable",
+    "offset": "0x17e",
+    "pc": "0x17c9ee",
+    "samples": 2,
+    "size": 614,
+    "start": "0x17c870"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::OriginJournal::check_interaction_with_challenge"
+    ],
+    "group": "check_direct",
+    "offset": "0x0",
+    "pc": "0x3c9ac0",
+    "samples": 2,
+    "size": 330,
+    "start": "0x3c9ac0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x97",
+    "pc": "0xc8277",
+    "samples": 2,
+    "size": 1459,
+    "start": "0xc81e0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x4aa",
+    "pc": "0xc752a",
+    "samples": 2,
+    "size": 1536,
+    "start": "0xc7080"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::ValueOrigin::from_operation"
+    ],
+    "group": "summary_and_inlined_work",
+    "offset": "0x618",
+    "pc": "0x3c8f48",
+    "samples": 2,
+    "size": 2641,
+    "start": "0x3c8930"
+  },
+  {
+    "function": [
+      "p3_dft::traits::TwoAdicSubgroupDft::coset_lde_batch"
+    ],
+    "group": "other_executable",
+    "offset": "0x2f9f",
+    "pc": "0x33281f",
+    "samples": 2,
+    "size": 17205,
+    "start": "0x32f880"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::ValueOrigin::from_operation"
+    ],
+    "group": "summary_and_inlined_work",
+    "offset": "0x25",
+    "pc": "0x3c8955",
+    "samples": 2,
+    "size": 2641,
+    "start": "0x3c8930"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::ValueOrigin::from_operation"
+    ],
+    "group": "summary_and_inlined_work",
+    "offset": "0x794",
+    "pc": "0x3c90c4",
+    "samples": 2,
+    "size": 2641,
+    "start": "0x3c8930"
+  },
+  {
+    "function": [
+      "<core::hash::sip::Hasher<S> as core::hash::Hasher>::write"
+    ],
+    "group": "other_executable",
+    "offset": "0x121",
+    "pc": "0x2d5121",
+    "samples": 2,
+    "size": 506,
+    "start": "0x2d5000"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x17f",
+    "pc": "0xc431f",
+    "samples": 2,
+    "size": 1457,
+    "start": "0xc41a0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x1b3",
+    "pc": "0xc9b03",
+    "samples": 2,
+    "size": 1434,
+    "start": "0xc9950"
+  },
+  {
+    "function": [
+      "p3_fri::arithmetic::dot_product_with_context"
+    ],
+    "group": "other_executable",
+    "offset": "0x570",
+    "pc": "0x2ca8c0",
+    "samples": 2,
+    "size": 4321,
+    "start": "0x2ca350"
+  },
+  {
+    "function": [
+      "<core::iter::adapters::map::Map<I,F> as core::iter::traits::iterator::Iterator>::try_fold"
+    ],
+    "group": "other_executable",
+    "offset": "0x1d6",
+    "pc": "0x14b496",
+    "samples": 2,
+    "size": 520,
+    "start": "0x14b2c0"
+  },
+  {
+    "function": [
+      "p3_poseidon2::external::external_terminal_permute_state"
+    ],
+    "group": "other_executable",
+    "offset": "0x55c",
+    "pc": "0x3180cc",
+    "samples": 2,
+    "size": 1715,
+    "start": "0x317b70"
+  },
+  {
+    "function": [
+      "p3_field::batch_inverse::batch_multiplicative_inverse"
+    ],
+    "group": "other_executable",
+    "offset": "0x11fb",
+    "pc": "0x33598b",
+    "samples": 1,
+    "size": 6965,
+    "start": "0x334790"
+  },
+  {
+    "function": [
+      "<T as fs_vuln_detection::transcript::CheckedMul<U>>::checked_mul"
+    ],
+    "group": "other_executable",
+    "offset": "0x3e",
+    "pc": "0x1a513e",
+    "samples": 1,
+    "size": 342,
+    "start": "0x1a5100"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x456",
+    "pc": "0xc9da6",
+    "samples": 1,
+    "size": 1434,
+    "start": "0xc9950"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::map_batch"
+    ],
+    "group": "inspector_other",
+    "offset": "0x45",
+    "pc": "0xd13c5",
+    "samples": 1,
+    "size": 2242,
+    "start": "0xd1380"
+  },
+  {
+    "function": [
+      "p3_fri::arithmetic::interpolate_columns_with_context"
+    ],
+    "group": "other_executable",
+    "offset": "0x976",
+    "pc": "0x2cef66",
+    "samples": 1,
+    "size": 6511,
+    "start": "0x2ce5f0"
+  },
+  {
+    "function": [
+      "<p3_monty_31::x86_64_avx2::poseidon2::Poseidon2InternalLayerMonty31<FP,16_usize,ILP> as p3_poseidon2::internal::InternalLayer<p3_monty_31::x86_64_avx2::packing::PackedMontyField31AVX2<FP>,16_usize,_>>::permute_state"
+    ],
+    "group": "other_executable",
+    "offset": "0x15c",
+    "pc": "0x31974c",
+    "samples": 1,
+    "size": 1889,
+    "start": "0x3195f0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin"
+    ],
+    "group": "record_mixed",
+    "offset": "0x4f5",
+    "pc": "0xa9365",
+    "samples": 1,
+    "size": 1749,
+    "start": "0xa8e70"
+  },
+  {
+    "function": [
+      "<p3_fri::two_adic_pcs::TwoAdicFriPcs<Val,Dft,InputMmcs,FriMmcs> as p3_commit::pcs::univariate::UnivariateStarkPcs<Challenge,Challenger>>::open_with_inspection"
+    ],
+    "group": "other_executable",
+    "offset": "0xe30",
+    "pc": "0x23e9c0",
+    "samples": 1,
+    "size": 24202,
+    "start": "0x23db90"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x475",
+    "pc": "0xcc185",
+    "samples": 1,
+    "size": 1533,
+    "start": "0xcbd10"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x192",
+    "pc": "0xc7212",
+    "samples": 1,
+    "size": 1536,
+    "start": "0xc7080"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x165",
+    "pc": "0xc6c25",
+    "samples": 1,
+    "size": 1457,
+    "start": "0xc6ac0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x363",
+    "pc": "0xc6e23",
+    "samples": 1,
+    "size": 1457,
+    "start": "0xc6ac0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x8a",
+    "pc": "0xc422a",
+    "samples": 1,
+    "size": 1457,
+    "start": "0xc41a0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x185",
+    "pc": "0xc4325",
+    "samples": 1,
+    "size": 1457,
+    "start": "0xc41a0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x46c",
+    "pc": "0xc74ec",
+    "samples": 1,
+    "size": 1536,
+    "start": "0xc7080"
+  },
+  {
+    "function": [
+      "<alloc::vec::Vec<T,A> as core::ops::drop::Drop>::drop"
+    ],
+    "group": "other_executable",
+    "offset": "0x50",
+    "pc": "0x3cc3e0",
+    "samples": 1,
+    "size": 196,
+    "start": "0x3cc390"
+  },
+  {
+    "function": [
+      "p3_field::batch_inverse::batch_multiplicative_inverse"
+    ],
+    "group": "other_executable",
+    "offset": "0x1147",
+    "pc": "0x3358d7",
+    "samples": 1,
+    "size": 6965,
+    "start": "0x334790"
+  },
+  {
+    "function": [
+      "<core::ops::try_trait::Wrapped<T,A,F> as core::ops::function::FnMut<(A,)>>::call_mut"
+    ],
+    "group": "other_executable",
+    "offset": "0x15f",
+    "pc": "0x19498f",
+    "samples": 1,
+    "size": 387,
+    "start": "0x194830"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x8b",
+    "pc": "0xc99db",
+    "samples": 1,
+    "size": 1434,
+    "start": "0xc9950"
+  },
+  {
+    "function": [
+      "<core::ops::try_trait::Wrapped<T,A,F> as core::ops::function::FnMut<(A,)>>::call_mut"
+    ],
+    "group": "other_executable",
+    "offset": "0xaf",
+    "pc": "0x1948df",
+    "samples": 1,
+    "size": 387,
+    "start": "0x194830"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin"
+    ],
+    "group": "record_mixed",
+    "offset": "0x199",
+    "pc": "0xc3c19",
+    "samples": 1,
+    "size": 1820,
+    "start": "0xc3a80"
+  },
+  {
+    "function": [
+      "<core::iter::adapters::map::Map<I,F> as core::iter::traits::iterator::Iterator>::fold"
+    ],
+    "group": "other_executable",
+    "offset": "0x23f",
+    "pc": "0x13f3df",
+    "samples": 1,
+    "size": 980,
+    "start": "0x13f1a0"
+  },
+  {
+    "function": [
+      "p3_fri::arithmetic::interpolate_columns_with_context"
+    ],
+    "group": "other_executable",
+    "offset": "0x809",
+    "pc": "0x2cedf9",
+    "samples": 1,
+    "size": 6511,
+    "start": "0x2ce5f0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TranscriptInspector<B>::record_input"
+    ],
+    "group": "record_mixed",
+    "offset": "0x275",
+    "pc": "0xd3cc5",
+    "samples": 1,
+    "size": 1006,
+    "start": "0xd3a50"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x43a",
+    "pc": "0xc6efa",
+    "samples": 1,
+    "size": 1457,
+    "start": "0xc6ac0"
+  },
+  {
+    "function": [
+      "p3_fri::prover::commit_phase_tracked"
+    ],
+    "group": "other_executable",
+    "offset": "0x308",
+    "pc": "0x272818",
+    "samples": 1,
+    "size": 7195,
+    "start": "0x272510"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TranscriptInspector<B>::bind_value_to_commitment"
+    ],
+    "group": "inspector_other",
+    "offset": "0x0",
+    "pc": "0x111eb0",
+    "samples": 1,
+    "size": 1565,
+    "start": "0x111eb0"
+  },
+  {
+    "function": [
+      "p3_dft::radix_2_dit_parallel::first_half_general"
+    ],
+    "group": "other_executable",
+    "offset": "0x122c",
+    "pc": "0x322f4c",
+    "samples": 1,
+    "size": 5630,
+    "start": "0x321d20"
+  },
+  {
+    "function": [
+      "<p3_monty_31::x86_64_avx2::poseidon2::Poseidon2ExternalLayerMonty31<FP,_> as p3_poseidon2::external::ExternalLayer<p3_monty_31::x86_64_avx2::packing::PackedMontyField31AVX2<FP>,_,_>>::permute_state_initial"
+    ],
+    "group": "other_executable",
+    "offset": "0x3cc",
+    "pc": "0x31879c",
+    "samples": 1,
+    "size": 1403,
+    "start": "0x3183d0"
+  },
+  {
+    "function": [
+      "p3_poseidon2::external::external_terminal_permute_state"
+    ],
+    "group": "other_executable",
+    "offset": "0x286",
+    "pc": "0x317df6",
+    "samples": 1,
+    "size": 1715,
+    "start": "0x317b70"
+  },
+  {
+    "function": [
+      "p3_poseidon2::external::external_terminal_permute_state"
+    ],
+    "group": "other_executable",
+    "offset": "0x53d",
+    "pc": "0x3180ad",
+    "samples": 1,
+    "size": 1715,
+    "start": "0x317b70"
+  },
+  {
+    "function": [
+      "<p3_monty_31::x86_64_avx2::poseidon2::Poseidon2InternalLayerMonty31<FP,16_usize,ILP> as p3_poseidon2::internal::InternalLayer<p3_monty_31::x86_64_avx2::packing::PackedMontyField31AVX2<FP>,16_usize,_>>::permute_state"
+    ],
+    "group": "other_executable",
+    "offset": "0x350",
+    "pc": "0x319940",
+    "samples": 1,
+    "size": 1889,
+    "start": "0x3195f0"
+  },
+  {
+    "function": [
+      "p3_poseidon2::external::external_terminal_permute_state"
+    ],
+    "group": "other_executable",
+    "offset": "0x582",
+    "pc": "0x3180f2",
+    "samples": 1,
+    "size": 1715,
+    "start": "0x317b70"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::ValueOrigin::from_operation"
+    ],
+    "group": "summary_and_inlined_work",
+    "offset": "0x1a",
+    "pc": "0x3c894a",
+    "samples": 1,
+    "size": 2641,
+    "start": "0x3c8930"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin"
+    ],
+    "group": "record_mixed",
+    "offset": "0x549",
+    "pc": "0xc3fc9",
+    "samples": 1,
+    "size": 1820,
+    "start": "0xc3a80"
+  },
+  {
+    "function": [
+      "<core::iter::adapters::map::Map<I,F> as core::iter::traits::iterator::Iterator>::try_fold"
+    ],
+    "group": "other_executable",
+    "offset": "0x322",
+    "pc": "0x15afe2",
+    "samples": 1,
+    "size": 853,
+    "start": "0x15acc0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::ValueOrigin::from_operation"
+    ],
+    "group": "summary_and_inlined_work",
+    "offset": "0x86",
+    "pc": "0x3c89b6",
+    "samples": 1,
+    "size": 2641,
+    "start": "0x3c8930"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin"
+    ],
+    "group": "record_mixed",
+    "offset": "0x4a",
+    "pc": "0xc3aca",
+    "samples": 1,
+    "size": 1820,
+    "start": "0xc3a80"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::ValueOrigin::from_operation"
+    ],
+    "group": "summary_and_inlined_work",
+    "offset": "0x99b",
+    "pc": "0x3c92cb",
+    "samples": 1,
+    "size": 2641,
+    "start": "0x3c8930"
+  },
+  {
+    "function": [
+      "p3_field::batch_inverse::batch_multiplicative_inverse"
+    ],
+    "group": "other_executable",
+    "offset": "0x13e2",
+    "pc": "0x335b72",
+    "samples": 1,
+    "size": 6965,
+    "start": "0x334790"
+  },
+  {
+    "function": [
+      "p3_field::batch_inverse::batch_multiplicative_inverse"
+    ],
+    "group": "other_executable",
+    "offset": "0x446",
+    "pc": "0x334bd6",
+    "samples": 1,
+    "size": 6965,
+    "start": "0x334790"
+  },
+  {
+    "function": [
+      "<core::iter::adapters::map::Map<I,F> as core::iter::traits::iterator::Iterator>::fold"
+    ],
+    "group": "other_executable",
+    "offset": "0xd0",
+    "pc": "0x13f270",
+    "samples": 1,
+    "size": 980,
+    "start": "0x13f1a0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin"
+    ],
+    "group": "record_mixed",
+    "offset": "0x7a",
+    "pc": "0xa8eea",
+    "samples": 1,
+    "size": 1749,
+    "start": "0xa8e70"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin"
+    ],
+    "group": "record_mixed",
+    "offset": "0x513",
+    "pc": "0xa9383",
+    "samples": 1,
+    "size": 1749,
+    "start": "0xa8e70"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin"
+    ],
+    "group": "record_mixed",
+    "offset": "0x25f",
+    "pc": "0xc3cdf",
+    "samples": 1,
+    "size": 1820,
+    "start": "0xc3a80"
+  },
+  {
+    "function": [
+      "p3_field::batch_inverse::batch_multiplicative_inverse"
+    ],
+    "group": "other_executable",
+    "offset": "0x119a",
+    "pc": "0x33592a",
+    "samples": 1,
+    "size": 6965,
+    "start": "0x334790"
+  },
+  {
+    "function": [
+      "<core::iter::adapters::map::Map<I,F> as core::iter::traits::iterator::Iterator>::fold"
+    ],
+    "group": "other_executable",
+    "offset": "0x248",
+    "pc": "0x13f3e8",
+    "samples": 1,
+    "size": 980,
+    "start": "0x13f1a0"
+  },
+  {
+    "function": [
+      "<core::iter::adapters::map::Map<I,F> as core::iter::traits::iterator::Iterator>::fold"
+    ],
+    "group": "other_executable",
+    "offset": "0x159",
+    "pc": "0x13f2f9",
+    "samples": 1,
+    "size": 980,
+    "start": "0x13f1a0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::ValueOrigin::from_operation"
+    ],
+    "group": "summary_and_inlined_work",
+    "offset": "0x590",
+    "pc": "0x3c8ec0",
+    "samples": 1,
+    "size": 2641,
+    "start": "0x3c8930"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::ValueOrigin::from_operation"
+    ],
+    "group": "summary_and_inlined_work",
+    "offset": "0x2e",
+    "pc": "0x3c895e",
+    "samples": 1,
+    "size": 2641,
+    "start": "0x3c8930"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x3cc",
+    "pc": "0xc744c",
+    "samples": 1,
+    "size": 1536,
+    "start": "0xc7080"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TranscriptInspector<B>::record_input"
+    ],
+    "group": "record_mixed",
+    "offset": "0x22f",
+    "pc": "0xd3c7f",
+    "samples": 1,
+    "size": 1006,
+    "start": "0xd3a50"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x151",
+    "pc": "0xcb241",
+    "samples": 1,
+    "size": 1563,
+    "start": "0xcb0f0"
+  },
+  {
+    "function": [
+      "p3_fri::arithmetic::dot_product_with_context"
+    ],
+    "group": "other_executable",
+    "offset": "0xb08",
+    "pc": "0x2cae58",
+    "samples": 1,
+    "size": 4321,
+    "start": "0x2ca350"
+  },
+  {
+    "function": [
+      "<p3_monty_31::x86_64_avx2::poseidon2::Poseidon2ExternalLayerMonty31<FP,_> as p3_poseidon2::external::ExternalLayer<p3_monty_31::x86_64_avx2::packing::PackedMontyField31AVX2<FP>,_,_>>::permute_state_initial"
+    ],
+    "group": "other_executable",
+    "offset": "0x106",
+    "pc": "0x3184d6",
+    "samples": 1,
+    "size": 1403,
+    "start": "0x3183d0"
+  },
+  {
+    "function": [
+      "<core::hash::sip::Hasher<S> as core::hash::Hasher>::write"
+    ],
+    "group": "other_executable",
+    "offset": "0x164",
+    "pc": "0x2d5164",
+    "samples": 1,
+    "size": 506,
+    "start": "0x2d5000"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x22d",
+    "pc": "0xc4f9d",
+    "samples": 1,
+    "size": 1531,
+    "start": "0xc4d70"
+  },
+  {
+    "function": [
+      "p3_matrix::util::reverse_matrix_index_bits"
+    ],
+    "group": "other_executable",
+    "offset": "0x478",
+    "pc": "0x2834c8",
+    "samples": 1,
+    "size": 1535,
+    "start": "0x283050"
+  },
+  {
+    "function": [
+      "p3_dft::radix_2_dit_parallel::first_half_general"
+    ],
+    "group": "other_executable",
+    "offset": "0x134c",
+    "pc": "0x32306c",
+    "samples": 1,
+    "size": 5630,
+    "start": "0x321d20"
+  },
+  {
+    "function": [
+      "p3_field::batch_inverse::batch_multiplicative_inverse"
+    ],
+    "group": "other_executable",
+    "offset": "0x1296",
+    "pc": "0x335a26",
+    "samples": 1,
+    "size": 6965,
+    "start": "0x334790"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::ValueOrigin::from_operation"
+    ],
+    "group": "summary_and_inlined_work",
+    "offset": "0x767",
+    "pc": "0x3c9097",
+    "samples": 1,
+    "size": 2641,
+    "start": "0x3c8930"
+  },
+  {
+    "function": [
+      "<p3_monty_31::x86_64_avx2::poseidon2::Poseidon2InternalLayerMonty31<FP,16_usize,ILP> as p3_poseidon2::internal::InternalLayer<p3_monty_31::x86_64_avx2::packing::PackedMontyField31AVX2<FP>,16_usize,_>>::permute_state"
+    ],
+    "group": "other_executable",
+    "offset": "0x247",
+    "pc": "0x319837",
+    "samples": 1,
+    "size": 1889,
+    "start": "0x3195f0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::ValueOrigin::from_operation"
+    ],
+    "group": "summary_and_inlined_work",
+    "offset": "0x3d4",
+    "pc": "0x3c8d04",
+    "samples": 1,
+    "size": 2641,
+    "start": "0x3c8930"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x16a",
+    "pc": "0xc4eda",
+    "samples": 1,
+    "size": 1531,
+    "start": "0xc4d70"
+  },
+  {
+    "function": [
+      "p3_dft::traits::TwoAdicSubgroupDft::coset_lde_batch"
+    ],
+    "group": "other_executable",
+    "offset": "0x1606",
+    "pc": "0x330e86",
+    "samples": 1,
+    "size": 17205,
+    "start": "0x32f880"
+  },
+  {
+    "function": [
+      "<core::iter::adapters::map::Map<I,F> as core::iter::traits::iterator::Iterator>::try_fold"
+    ],
+    "group": "other_executable",
+    "offset": "0x22c",
+    "pc": "0x153b0c",
+    "samples": 1,
+    "size": 590,
+    "start": "0x1538e0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x428",
+    "pc": "0xcf6c8",
+    "samples": 1,
+    "size": 1531,
+    "start": "0xcf2a0"
+  },
+  {
+    "function": [
+      "<p3_fri::two_adic_pcs::TwoAdicFriPcs<Val,Dft,InputMmcs,FriMmcs> as p3_commit::pcs::univariate::UnivariateStarkPcs<Challenge,Challenger>>::open_with_inspection"
+    ],
+    "group": "other_executable",
+    "offset": "0x4019",
+    "pc": "0x241ba9",
+    "samples": 1,
+    "size": 24202,
+    "start": "0x23db90"
+  },
+  {
+    "function": [
+      "p3_poseidon2::external::external_terminal_permute_state"
+    ],
+    "group": "other_executable",
+    "offset": "0x617",
+    "pc": "0x318187",
+    "samples": 1,
+    "size": 1715,
+    "start": "0x317b70"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x474",
+    "pc": "0xc57e4",
+    "samples": 1,
+    "size": 1459,
+    "start": "0xc5370"
+  },
+  {
+    "function": [
+      "p3_dft::traits::TwoAdicSubgroupDft::coset_lde_batch"
+    ],
+    "group": "other_executable",
+    "offset": "0x421",
+    "pc": "0x32fca1",
+    "samples": 1,
+    "size": 17205,
+    "start": "0x32f880"
+  },
+  {
+    "function": [
+      "<p3_monty_31::x86_64_avx2::poseidon2::Poseidon2InternalLayerMonty31<FP,16_usize,ILP> as p3_poseidon2::internal::InternalLayer<p3_monty_31::x86_64_avx2::packing::PackedMontyField31AVX2<FP>,16_usize,_>>::permute_state"
+    ],
+    "group": "other_executable",
+    "offset": "0x537",
+    "pc": "0x319b27",
+    "samples": 1,
+    "size": 1889,
+    "start": "0x3195f0"
+  },
+  {
+    "function": [
+      "p3_poseidon2::external::external_terminal_permute_state"
+    ],
+    "group": "other_executable",
+    "offset": "0x68",
+    "pc": "0x317bd8",
+    "samples": 1,
+    "size": 1715,
+    "start": "0x317b70"
+  },
+  {
+    "function": [
+      "p3_field::batch_inverse::batch_multiplicative_inverse"
+    ],
+    "group": "other_executable",
+    "offset": "0x410",
+    "pc": "0x334ba0",
+    "samples": 1,
+    "size": 6965,
+    "start": "0x334790"
+  },
+  {
+    "function": [
+      "__rustc::__rdl_alloc"
+    ],
+    "group": "other_executable",
+    "offset": "0x7",
+    "pc": "0x3e8e47",
+    "samples": 1,
+    "size": 93,
+    "start": "0x3e8e40"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x214",
+    "pc": "0xc7294",
+    "samples": 1,
+    "size": 1536,
+    "start": "0xc7080"
+  },
+  {
+    "function": [
+      "core::hash::BuildHasher::hash_one"
+    ],
+    "group": "other_executable",
+    "offset": "0x12b",
+    "pc": "0x2b543b",
+    "samples": 1,
+    "size": 374,
+    "start": "0x2b5310"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x211",
+    "pc": "0xc83f1",
+    "samples": 1,
+    "size": 1459,
+    "start": "0xc81e0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TranscriptInspector<B>::bind_committed_response"
+    ],
+    "group": "inspector_other",
+    "offset": "0x6a",
+    "pc": "0x111e3a",
+    "samples": 1,
+    "size": 220,
+    "start": "0x111dd0"
+  },
+  {
+    "function": [
+      "<p3_monty_31::x86_64_avx2::poseidon2::Poseidon2InternalLayerMonty31<FP,16_usize,ILP> as p3_poseidon2::internal::InternalLayer<p3_monty_31::x86_64_avx2::packing::PackedMontyField31AVX2<FP>,16_usize,_>>::permute_state"
+    ],
+    "group": "other_executable",
+    "offset": "0x5e7",
+    "pc": "0x319bd7",
+    "samples": 1,
+    "size": 1889,
+    "start": "0x3195f0"
+  },
+  {
+    "function": [
+      "<core::ops::try_trait::Wrapped<T,A,F> as core::ops::function::FnMut<(A,)>>::call_mut"
+    ],
+    "group": "other_executable",
+    "offset": "0x14b",
+    "pc": "0x19497b",
+    "samples": 1,
+    "size": 387,
+    "start": "0x194830"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x1c8",
+    "pc": "0xca6b8",
+    "samples": 1,
+    "size": 1533,
+    "start": "0xca4f0"
+  },
+  {
+    "function": [
+      "<p3_monty_31::x86_64_avx2::poseidon2::Poseidon2ExternalLayerMonty31<FP,_> as p3_poseidon2::external::ExternalLayer<p3_monty_31::x86_64_avx2::packing::PackedMontyField31AVX2<FP>,_,_>>::permute_state_initial"
+    ],
+    "group": "other_executable",
+    "offset": "0x42e",
+    "pc": "0x3187fe",
+    "samples": 1,
+    "size": 1403,
+    "start": "0x3183d0"
+  },
+  {
+    "function": [
+      "p3_field::batch_inverse::batch_multiplicative_inverse"
+    ],
+    "group": "other_executable",
+    "offset": "0x313",
+    "pc": "0x3365e3",
+    "samples": 1,
+    "size": 3835,
+    "start": "0x3362d0"
+  },
+  {
+    "function": [
+      "<core::iter::adapters::map::Map<I,F> as core::iter::traits::iterator::Iterator>::try_fold"
+    ],
+    "group": "other_executable",
+    "offset": "0xc4",
+    "pc": "0x14b384",
+    "samples": 1,
+    "size": 520,
+    "start": "0x14b2c0"
+  },
+  {
+    "function": [
+      "<core::iter::adapters::zip::Zip<A,B> as core::iter::adapters::zip::ZipImpl<A,B>>::next"
+    ],
+    "group": "other_executable",
+    "offset": "0xbf",
+    "pc": "0x2aae4f",
+    "samples": 1,
+    "size": 712,
+    "start": "0x2aad90"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x0",
+    "pc": "0xcbd10",
+    "samples": 1,
+    "size": 1533,
+    "start": "0xcbd10"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x211",
+    "pc": "0xc5581",
+    "samples": 1,
+    "size": 1459,
+    "start": "0xc5370"
+  },
+  {
+    "function": [
+      "<p3_monty_31::x86_64_avx2::poseidon2::Poseidon2ExternalLayerMonty31<FP,_> as p3_poseidon2::external::ExternalLayer<p3_monty_31::x86_64_avx2::packing::PackedMontyField31AVX2<FP>,_,_>>::permute_state_initial"
+    ],
+    "group": "other_executable",
+    "offset": "0x344",
+    "pc": "0x318714",
+    "samples": 1,
+    "size": 1403,
+    "start": "0x3183d0"
+  },
+  {
+    "function": [
+      "<core::iter::adapters::map::Map<I,F> as core::iter::traits::iterator::Iterator>::try_fold"
+    ],
+    "group": "other_executable",
+    "offset": "0x1e4",
+    "pc": "0x14b4a4",
+    "samples": 1,
+    "size": 520,
+    "start": "0x14b2c0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x17b",
+    "pc": "0xc9acb",
+    "samples": 1,
+    "size": 1434,
+    "start": "0xc9950"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x4b2",
+    "pc": "0xc5222",
+    "samples": 1,
+    "size": 1531,
+    "start": "0xc4d70"
+  },
+  {
+    "function": [
+      "<p3_monty_31::x86_64_avx2::poseidon2::Poseidon2InternalLayerMonty31<FP,16_usize,ILP> as p3_poseidon2::internal::InternalLayer<p3_monty_31::x86_64_avx2::packing::PackedMontyField31AVX2<FP>,16_usize,_>>::permute_state"
+    ],
+    "group": "other_executable",
+    "offset": "0x3ca",
+    "pc": "0x3199ba",
+    "samples": 1,
+    "size": 1889,
+    "start": "0x3195f0"
+  },
+  {
+    "function": [
+      "alloc::vec::in_place_collect::<impl alloc::vec::spec_from_iter::SpecFromIter<T,I> for alloc::vec::Vec<T>>::from_iter"
+    ],
+    "group": "other_executable",
+    "offset": "0x240",
+    "pc": "0x169c90",
+    "samples": 1,
+    "size": 894,
+    "start": "0x169a50"
+  },
+  {
+    "function": [
+      "<alloc::vec::Vec<T> as alloc::vec::spec_from_iter::SpecFromIter<T,I>>::from_iter"
+    ],
+    "group": "other_executable",
+    "offset": "0x187",
+    "pc": "0x1831c7",
+    "samples": 1,
+    "size": 646,
+    "start": "0x183040"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::ValueOrigin::from_operation"
+    ],
+    "group": "summary_and_inlined_work",
+    "offset": "0x32f",
+    "pc": "0x3c8c5f",
+    "samples": 1,
+    "size": 2641,
+    "start": "0x3c8930"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x424",
+    "pc": "0xc5794",
+    "samples": 1,
+    "size": 1459,
+    "start": "0xc5370"
+  },
+  {
+    "function": [
+      "core::hash::BuildHasher::hash_one"
+    ],
+    "group": "other_executable",
+    "offset": "0x0",
+    "pc": "0x2b5310",
+    "samples": 1,
+    "size": 374,
+    "start": "0x2b5310"
+  },
+  {
+    "function": [
+      "alloc::sync::Arc<T,A>::drop_slow"
+    ],
+    "group": "drop_other_or_generic",
+    "offset": "0x15",
+    "pc": "0x3cbdc5",
+    "samples": 1,
+    "size": 47,
+    "start": "0x3cbdb0"
+  },
+  {
+    "function": [
+      "<p3_symmetric::sponge::PaddingFreeSponge<P,_,_,_> as p3_symmetric::hasher::CryptographicHasher<T,[T; OUT]>>::hash_iter"
+    ],
+    "group": "other_executable",
+    "offset": "0xb9",
+    "pc": "0x197f89",
+    "samples": 1,
+    "size": 907,
+    "start": "0x197ed0"
+  },
+  {
+    "function": [
+      "p3_poseidon2::external::external_terminal_permute_state"
+    ],
+    "group": "other_executable",
+    "offset": "0x8c",
+    "pc": "0x317bfc",
+    "samples": 1,
+    "size": 1715,
+    "start": "0x317b70"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x2a2",
+    "pc": "0xcb392",
+    "samples": 1,
+    "size": 1563,
+    "start": "0xcb0f0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x41d",
+    "pc": "0xc6edd",
+    "samples": 1,
+    "size": 1457,
+    "start": "0xc6ac0"
+  },
+  {
+    "function": [
+      "<p3_monty_31::x86_64_avx2::poseidon2::Poseidon2InternalLayerMonty31<FP,16_usize,ILP> as p3_poseidon2::internal::InternalLayer<p3_monty_31::x86_64_avx2::packing::PackedMontyField31AVX2<FP>,16_usize,_>>::permute_state"
+    ],
+    "group": "other_executable",
+    "offset": "0x5aa",
+    "pc": "0x319b9a",
+    "samples": 1,
+    "size": 1889,
+    "start": "0x3195f0"
+  },
+  {
+    "function": [
+      "<alloc::vec::Vec<T> as alloc::vec::spec_from_iter::SpecFromIter<T,I>>::from_iter"
+    ],
+    "group": "other_executable",
+    "offset": "0x118",
+    "pc": "0x17c988",
+    "samples": 1,
+    "size": 614,
+    "start": "0x17c870"
+  },
+  {
+    "function": [
+      "<core::ops::try_trait::Wrapped<T,A,F> as core::ops::function::FnMut<(A,)>>::call_mut"
+    ],
+    "group": "other_executable",
+    "offset": "0x14f",
+    "pc": "0x19497f",
+    "samples": 1,
+    "size": 387,
+    "start": "0x194830"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x85",
+    "pc": "0xc7105",
+    "samples": 1,
+    "size": 1536,
+    "start": "0xc7080"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::ValueOrigin::merge_submitted_rounds"
+    ],
+    "group": "inspector_other",
+    "offset": "0x3db",
+    "pc": "0x3c976b",
+    "samples": 1,
+    "size": 1211,
+    "start": "0x3c9390"
+  },
+  {
+    "function": [
+      "p3_merkle_tree::merkle_tree::compress"
+    ],
+    "group": "other_executable",
+    "offset": "0x2eb",
+    "pc": "0x2656fb",
+    "samples": 1,
+    "size": 3268,
+    "start": "0x265410"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x79",
+    "pc": "0xc4de9",
+    "samples": 1,
+    "size": 1531,
+    "start": "0xc4d70"
+  },
+  {
+    "function": [
+      "<p3_monty_31::x86_64_avx2::poseidon2::Poseidon2InternalLayerMonty31<FP,16_usize,ILP> as p3_poseidon2::internal::InternalLayer<p3_monty_31::x86_64_avx2::packing::PackedMontyField31AVX2<FP>,16_usize,_>>::permute_state"
+    ],
+    "group": "other_executable",
+    "offset": "0x16f",
+    "pc": "0x31975f",
+    "samples": 1,
+    "size": 1889,
+    "start": "0x3195f0"
+  },
+  {
+    "function": [
+      "p3_field::field::Field::inverse"
+    ],
+    "group": "other_executable",
+    "offset": "0x315",
+    "pc": "0x1a5765",
+    "samples": 1,
+    "size": 1374,
+    "start": "0x1a5450"
+  },
+  {
+    "function": [
+      "p3_fri::arithmetic::interpolate_columns_with_context"
+    ],
+    "group": "other_executable",
+    "offset": "0xcc9",
+    "pc": "0x2cf2b9",
+    "samples": 1,
+    "size": 6511,
+    "start": "0x2ce5f0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x0",
+    "pc": "0xcf2a0",
+    "samples": 1,
+    "size": 1531,
+    "start": "0xcf2a0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x76",
+    "pc": "0xc6b36",
+    "samples": 1,
+    "size": 1457,
+    "start": "0xc6ac0"
+  },
+  {
+    "function": [
+      "<p3_monty_31::x86_64_avx2::poseidon2::Poseidon2InternalLayerMonty31<FP,16_usize,ILP> as p3_poseidon2::internal::InternalLayer<p3_monty_31::x86_64_avx2::packing::PackedMontyField31AVX2<FP>,16_usize,_>>::permute_state"
+    ],
+    "group": "other_executable",
+    "offset": "0x489",
+    "pc": "0x319a79",
+    "samples": 1,
+    "size": 1889,
+    "start": "0x3195f0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TranscriptInspector<B>::bind_value_to_commitment"
+    ],
+    "group": "inspector_other",
+    "offset": "0x27f",
+    "pc": "0x11212f",
+    "samples": 1,
+    "size": 1565,
+    "start": "0x111eb0"
+  },
+  {
+    "function": [
+      "<core::iter::adapters::map::Map<I,F> as core::iter::traits::iterator::Iterator>::try_fold"
+    ],
+    "group": "other_executable",
+    "offset": "0x16a",
+    "pc": "0x159bca",
+    "samples": 1,
+    "size": 4702,
+    "start": "0x159a60"
+  },
+  {
+    "function": [
+      "<p3_monty_31::x86_64_avx2::poseidon2::Poseidon2InternalLayerMonty31<FP,16_usize,ILP> as p3_poseidon2::internal::InternalLayer<p3_monty_31::x86_64_avx2::packing::PackedMontyField31AVX2<FP>,16_usize,_>>::permute_state"
+    ],
+    "group": "other_executable",
+    "offset": "0x56e",
+    "pc": "0x319b5e",
+    "samples": 1,
+    "size": 1889,
+    "start": "0x3195f0"
+  },
+  {
+    "function": [
+      "p3_fri::arithmetic::interpolate_columns_with_context"
+    ],
+    "group": "other_executable",
+    "offset": "0xc08",
+    "pc": "0x2cf1f8",
+    "samples": 1,
+    "size": 6511,
+    "start": "0x2ce5f0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x180",
+    "pc": "0xc7200",
+    "samples": 1,
+    "size": 1536,
+    "start": "0xc7080"
+  },
+  {
+    "function": [
+      "<core::iter::adapters::zip::Zip<A,B> as core::iter::adapters::zip::ZipImpl<A,B>>::next"
+    ],
+    "group": "other_executable",
+    "offset": "0xbf",
+    "pc": "0x2aa8ff",
+    "samples": 1,
+    "size": 688,
+    "start": "0x2aa840"
+  },
+  {
+    "function": [
+      "<core::iter::adapters::zip::Zip<A,B> as core::iter::adapters::zip::ZipImpl<A,B>>::next"
+    ],
+    "group": "other_executable",
+    "offset": "0x27c",
+    "pc": "0x2aaabc",
+    "samples": 1,
+    "size": 688,
+    "start": "0x2aa840"
+  },
+  {
+    "function": [
+      "<p3_symmetric::sponge::PaddingFreeSponge<P,_,_,_> as p3_symmetric::hasher::CryptographicHasher<T,[T; OUT]>>::hash_iter"
+    ],
+    "group": "other_executable",
+    "offset": "0x1b0",
+    "pc": "0x19d0b0",
+    "samples": 1,
+    "size": 886,
+    "start": "0x19cf00"
+  },
+  {
+    "function": [
+      "p3_poseidon2::external::external_terminal_permute_state"
+    ],
+    "group": "other_executable",
+    "offset": "0x48b",
+    "pc": "0x317ffb",
+    "samples": 1,
+    "size": 1715,
+    "start": "0x317b70"
+  },
+  {
+    "function": [
+      "<core::iter::adapters::map::Map<I,F> as core::iter::traits::iterator::Iterator>::try_fold"
+    ],
+    "group": "other_executable",
+    "offset": "0x167",
+    "pc": "0x15ae27",
+    "samples": 1,
+    "size": 853,
+    "start": "0x15acc0"
+  },
+  {
+    "function": [
+      "<core::iter::adapters::map::Map<I,F> as core::iter::traits::iterator::Iterator>::try_fold"
+    ],
+    "group": "other_executable",
+    "offset": "0x20f",
+    "pc": "0x15aecf",
+    "samples": 1,
+    "size": 853,
+    "start": "0x15acc0"
+  },
+  {
+    "function": [
+      "<alloc::vec::Vec<T> as alloc::vec::spec_from_iter::SpecFromIter<T,I>>::from_iter"
+    ],
+    "group": "other_executable",
+    "offset": "0x147",
+    "pc": "0x18bb97",
+    "samples": 1,
+    "size": 662,
+    "start": "0x18ba50"
+  },
+  {
+    "function": [
+      "<alloc::vec::Vec<T> as alloc::vec::spec_from_iter::SpecFromIter<T,I>>::from_iter"
+    ],
+    "group": "other_executable",
+    "offset": "0x1ca",
+    "pc": "0x18bc1a",
+    "samples": 1,
+    "size": 662,
+    "start": "0x18ba50"
+  },
+  {
+    "function": [
+      "p3_field::batch_inverse::batch_multiplicative_inverse"
+    ],
+    "group": "other_executable",
+    "offset": "0x120b",
+    "pc": "0x33599b",
+    "samples": 1,
+    "size": 6965,
+    "start": "0x334790"
+  },
+  {
+    "function": [
+      "<&fs_vuln_detection::transcript::TaggedValue<T> as core::ops::arith::Sub<fs_vuln_detection::transcript::TaggedValue<U>>>::sub"
+    ],
+    "group": "other_executable",
+    "offset": "0x24",
+    "pc": "0x955f4",
+    "samples": 1,
+    "size": 457,
+    "start": "0x955d0"
+  },
+  {
+    "function": [
+      "p3_field::batch_inverse::batch_multiplicative_inverse"
+    ],
+    "group": "other_executable",
+    "offset": "0x13d9",
+    "pc": "0x335b69",
+    "samples": 1,
+    "size": 6965,
+    "start": "0x334790"
+  },
+  {
+    "function": [
+      "p3_field::batch_inverse::batch_multiplicative_inverse"
+    ],
+    "group": "other_executable",
+    "offset": "0x13d1",
+    "pc": "0x335b61",
+    "samples": 1,
+    "size": 6965,
+    "start": "0x334790"
+  },
+  {
+    "function": [
+      "<core::iter::adapters::map::Map<I,F> as core::iter::traits::iterator::Iterator>::fold"
+    ],
+    "group": "other_executable",
+    "offset": "0x2a6",
+    "pc": "0x13f446",
+    "samples": 1,
+    "size": 980,
+    "start": "0x13f1a0"
+  },
+  {
+    "function": [
+      "p3_fri::arithmetic::interpolate_columns_with_context"
+    ],
+    "group": "other_executable",
+    "offset": "0x85e",
+    "pc": "0x2cee4e",
+    "samples": 1,
+    "size": 6511,
+    "start": "0x2ce5f0"
+  },
+  {
+    "function": [
+      "p3_fri::arithmetic::interpolate_columns_with_context"
+    ],
+    "group": "other_executable",
+    "offset": "0x92c",
+    "pc": "0x2cef1c",
+    "samples": 1,
+    "size": 6511,
+    "start": "0x2ce5f0"
+  },
+  {
+    "function": [
+      "<core::iter::adapters::zip::Zip<A,B> as core::iter::adapters::zip::ZipImpl<A,B>>::next"
+    ],
+    "group": "other_executable",
+    "offset": "0x0",
+    "pc": "0x2aad90",
+    "samples": 1,
+    "size": 712,
+    "start": "0x2aad90"
+  },
+  {
+    "function": [
+      "<core::iter::adapters::zip::Zip<A,B> as core::iter::adapters::zip::ZipImpl<A,B>>::next"
+    ],
+    "group": "other_executable",
+    "offset": "0x2f",
+    "pc": "0x2aadbf",
+    "samples": 1,
+    "size": 712,
+    "start": "0x2aad90"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x1f3",
+    "pc": "0xcbf03",
+    "samples": 1,
+    "size": 1533,
+    "start": "0xcbd10"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x71",
+    "pc": "0xc70f1",
+    "samples": 1,
+    "size": 1536,
+    "start": "0xc7080"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TranscriptInspector<B>::record_input"
+    ],
+    "group": "record_mixed",
+    "offset": "0x121",
+    "pc": "0xd3b71",
+    "samples": 1,
+    "size": 1006,
+    "start": "0xd3a50"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TranscriptInspector<B>::record_input"
+    ],
+    "group": "record_mixed",
+    "offset": "0x12a",
+    "pc": "0xd3b7a",
+    "samples": 1,
+    "size": 1006,
+    "start": "0xd3a50"
+  },
+  {
+    "function": [
+      "<p3_fri::two_adic_pcs::TwoAdicFriPcs<Val,Dft,InputMmcs,FriMmcs> as p3_commit::pcs::univariate::UnivariateStarkPcs<Challenge,Challenger>>::open_with_inspection"
+    ],
+    "group": "other_executable",
+    "offset": "0x3e57",
+    "pc": "0x2419e7",
+    "samples": 1,
+    "size": 24202,
+    "start": "0x23db90"
+  },
+  {
+    "function": [
+      "<p3_fri::two_adic_pcs::TwoAdicFriPcs<Val,Dft,InputMmcs,FriMmcs> as p3_commit::pcs::univariate::UnivariateStarkPcs<Challenge,Challenger>>::open_with_inspection"
+    ],
+    "group": "other_executable",
+    "offset": "0x3e0c",
+    "pc": "0x24199c",
+    "samples": 1,
+    "size": 24202,
+    "start": "0x23db90"
+  },
+  {
+    "function": [
+      "p3_dft::traits::TwoAdicSubgroupDft::coset_lde_batch"
+    ],
+    "group": "other_executable",
+    "offset": "0x2f75",
+    "pc": "0x3327f5",
+    "samples": 1,
+    "size": 17205,
+    "start": "0x32f880"
+  },
+  {
+    "function": [
+      "p3_dft::radix_2_dit_parallel::second_half_general"
+    ],
+    "group": "other_executable",
+    "offset": "0x4aa",
+    "pc": "0x3276ba",
+    "samples": 1,
+    "size": 4474,
+    "start": "0x327210"
+  },
+  {
+    "function": [
+      "<p3_monty_31::x86_64_avx2::poseidon2::Poseidon2InternalLayerMonty31<FP,16_usize,ILP> as p3_poseidon2::internal::InternalLayer<p3_monty_31::x86_64_avx2::packing::PackedMontyField31AVX2<FP>,16_usize,_>>::permute_state"
+    ],
+    "group": "other_executable",
+    "offset": "0x619",
+    "pc": "0x319c09",
+    "samples": 1,
+    "size": 1889,
+    "start": "0x3195f0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin"
+    ],
+    "group": "record_mixed",
+    "offset": "0x2d4",
+    "pc": "0xc3d54",
+    "samples": 1,
+    "size": 1820,
+    "start": "0xc3a80"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::ValueOrigin::from_operation"
+    ],
+    "group": "summary_and_inlined_work",
+    "offset": "0x60d",
+    "pc": "0x3c8f3d",
+    "samples": 1,
+    "size": 2641,
+    "start": "0x3c8930"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x8a",
+    "pc": "0xcf32a",
+    "samples": 1,
+    "size": 1531,
+    "start": "0xcf2a0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::ValueOrigin::from_operation"
+    ],
+    "group": "summary_and_inlined_work",
+    "offset": "0x83b",
+    "pc": "0x3c916b",
+    "samples": 1,
+    "size": 2641,
+    "start": "0x3c8930"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TranscriptInspector<B>::bind_value_to_commitment"
+    ],
+    "group": "inspector_other",
+    "offset": "0x517",
+    "pc": "0x1123c7",
+    "samples": 1,
+    "size": 1565,
+    "start": "0x111eb0"
+  },
+  {
+    "function": [
+      "p3_poseidon2::external::external_terminal_permute_state"
+    ],
+    "group": "other_executable",
+    "offset": "0x1a9",
+    "pc": "0x316d39",
+    "samples": 1,
+    "size": 1202,
+    "start": "0x316b90"
+  },
+  {
+    "function": [
+      "p3_dft::radix_2_dit_parallel::first_half_general"
+    ],
+    "group": "other_executable",
+    "offset": "0xcc0",
+    "pc": "0x3229e0",
+    "samples": 1,
+    "size": 5630,
+    "start": "0x321d20"
+  },
+  {
+    "function": [
+      "p3_dft::radix_2_dit_parallel::second_half_general"
+    ],
+    "group": "other_executable",
+    "offset": "0x6a6",
+    "pc": "0x3278b6",
+    "samples": 1,
+    "size": 4474,
+    "start": "0x327210"
+  },
+  {
+    "function": [
+      "<core::iter::adapters::map::Map<I,F> as core::iter::traits::iterator::Iterator>::try_fold"
+    ],
+    "group": "other_executable",
+    "offset": "0xbe",
+    "pc": "0x14b37e",
+    "samples": 1,
+    "size": 520,
+    "start": "0x14b2c0"
+  },
+  {
+    "function": [
+      "<&fs_vuln_detection::transcript::TaggedValue<T> as core::ops::arith::Sub<fs_vuln_detection::transcript::TaggedValue<U>>>::sub"
+    ],
+    "group": "other_executable",
+    "offset": "0xd1",
+    "pc": "0x956a1",
+    "samples": 1,
+    "size": 457,
+    "start": "0x955d0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::ValueOrigin::from_operation"
+    ],
+    "group": "summary_and_inlined_work",
+    "offset": "0x401",
+    "pc": "0x3c8d31",
+    "samples": 1,
+    "size": 2641,
+    "start": "0x3c8930"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x22d",
+    "pc": "0xcf4cd",
+    "samples": 1,
+    "size": 1531,
+    "start": "0xcf2a0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TranscriptInspector<B>::bind_value_to_commitment"
+    ],
+    "group": "inspector_other",
+    "offset": "0x7f",
+    "pc": "0x111f2f",
+    "samples": 1,
+    "size": 1565,
+    "start": "0x111eb0"
+  },
+  {
+    "function": [
+      "p3_field::batch_inverse::batch_multiplicative_inverse"
+    ],
+    "group": "other_executable",
+    "offset": "0x85e",
+    "pc": "0x336b2e",
+    "samples": 1,
+    "size": 3835,
+    "start": "0x3362d0"
+  },
+  {
+    "function": [
+      "alloc::raw_vec::RawVec<T,A>::grow_one"
+    ],
+    "group": "other_executable",
+    "offset": "0x0",
+    "pc": "0x206890",
+    "samples": 1,
+    "size": 100,
+    "start": "0x206890"
+  },
+  {
+    "function": [
+      "<core::iter::adapters::map::Map<I,F> as core::iter::traits::iterator::Iterator>::fold"
+    ],
+    "group": "other_executable",
+    "offset": "0x116",
+    "pc": "0x13f2b6",
+    "samples": 1,
+    "size": 980,
+    "start": "0x13f1a0"
+  },
+  {
+    "function": [
+      "<core::iter::adapters::zip::Zip<A,B> as core::iter::adapters::zip::ZipImpl<A,B>>::next"
+    ],
+    "group": "other_executable",
+    "offset": "0x63",
+    "pc": "0x2aadf3",
+    "samples": 1,
+    "size": 712,
+    "start": "0x2aad90"
+  },
+  {
+    "function": [
+      "p3_fri::arithmetic::dot_product_with_context"
+    ],
+    "group": "other_executable",
+    "offset": "0x49",
+    "pc": "0x2ca399",
+    "samples": 1,
+    "size": 4321,
+    "start": "0x2ca350"
+  },
+  {
+    "function": [
+      "<alloc::sync::Weak<T,A> as core::ops::drop::Drop>::drop"
+    ],
+    "group": "other_executable",
+    "offset": "0x20",
+    "pc": "0x2d5220",
+    "samples": 1,
+    "size": 33,
+    "start": "0x2d5200"
+  },
+  {
+    "function": [
+      "<p3_symmetric::sponge::PaddingFreeSponge<P,_,_,_> as p3_symmetric::hasher::CryptographicHasher<T,[T; OUT]>>::hash_iter"
+    ],
+    "group": "other_executable",
+    "offset": "0x18b",
+    "pc": "0x19d08b",
+    "samples": 1,
+    "size": 886,
+    "start": "0x19cf00"
+  },
+  {
+    "function": [
+      "<core::iter::adapters::map::Map<I,F> as core::iter::traits::iterator::Iterator>::try_fold"
+    ],
+    "group": "other_executable",
+    "offset": "0xe63",
+    "pc": "0x15a8c3",
+    "samples": 1,
+    "size": 4702,
+    "start": "0x159a60"
+  },
+  {
+    "function": [
+      "p3_dft::radix_2_dit_parallel::first_half_general"
+    ],
+    "group": "other_executable",
+    "offset": "0xd10",
+    "pc": "0x322a30",
+    "samples": 1,
+    "size": 5630,
+    "start": "0x321d20"
+  },
+  {
+    "function": [
+      "<p3_monty_31::x86_64_avx2::poseidon2::Poseidon2InternalLayerMonty31<FP,16_usize,ILP> as p3_poseidon2::internal::InternalLayer<p3_monty_31::x86_64_avx2::packing::PackedMontyField31AVX2<FP>,16_usize,_>>::permute_state"
+    ],
+    "group": "other_executable",
+    "offset": "0x597",
+    "pc": "0x319b87",
+    "samples": 1,
+    "size": 1889,
+    "start": "0x3195f0"
+  },
+  {
+    "function": [
+      "<p3_monty_31::x86_64_avx2::poseidon2::Poseidon2InternalLayerMonty31<FP,16_usize,ILP> as p3_poseidon2::internal::InternalLayer<p3_monty_31::x86_64_avx2::packing::PackedMontyField31AVX2<FP>,16_usize,_>>::permute_state"
+    ],
+    "group": "other_executable",
+    "offset": "0x29c",
+    "pc": "0x31988c",
+    "samples": 1,
+    "size": 1889,
+    "start": "0x3195f0"
+  },
+  {
+    "function": [
+      "<p3_monty_31::x86_64_avx2::poseidon2::Poseidon2InternalLayerMonty31<FP,16_usize,ILP> as p3_poseidon2::internal::InternalLayer<p3_monty_31::x86_64_avx2::packing::PackedMontyField31AVX2<FP>,16_usize,_>>::permute_state"
+    ],
+    "group": "other_executable",
+    "offset": "0x225",
+    "pc": "0x319815",
+    "samples": 1,
+    "size": 1889,
+    "start": "0x3195f0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::ValueOrigin::merge_submitted_rounds"
+    ],
+    "group": "inspector_other",
+    "offset": "0xfa",
+    "pc": "0x3c948a",
+    "samples": 1,
+    "size": 1211,
+    "start": "0x3c9390"
+  },
+  {
+    "function": [
+      "p3_fri::arithmetic::dot_product_with_context"
+    ],
+    "group": "other_executable",
+    "offset": "0x5cd",
+    "pc": "0x2ca91d",
+    "samples": 1,
+    "size": 4321,
+    "start": "0x2ca350"
+  },
+  {
+    "function": [
+      "core::ptr::drop_in_place<fs_vuln_detection::transcript::TranscriptError>"
+    ],
+    "group": "drop_inspection_other",
+    "offset": "0x0",
+    "pc": "0x135160",
+    "samples": 1,
+    "size": 106,
+    "start": "0x135160"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x1dd",
+    "pc": "0xc4f4d",
+    "samples": 1,
+    "size": 1531,
+    "start": "0xc4d70"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x5d",
+    "pc": "0xc4dcd",
+    "samples": 1,
+    "size": 1531,
+    "start": "0xc4d70"
+  },
+  {
+    "function": [
+      "<p3_dft::butterflies::DitButterfly<F> as p3_dft::butterflies::Butterfly<F>>::apply_to_rows"
+    ],
+    "group": "other_executable",
+    "offset": "0x559",
+    "pc": "0x30fb59",
+    "samples": 1,
+    "size": 1409,
+    "start": "0x30f600"
+  },
+  {
+    "function": [
+      "<p3_monty_31::x86_64_avx2::poseidon2::Poseidon2InternalLayerMonty31<FP,16_usize,ILP> as p3_poseidon2::internal::InternalLayer<p3_monty_31::x86_64_avx2::packing::PackedMontyField31AVX2<FP>,16_usize,_>>::permute_state"
+    ],
+    "group": "other_executable",
+    "offset": "0x1e3",
+    "pc": "0x3197d3",
+    "samples": 1,
+    "size": 1889,
+    "start": "0x3195f0"
+  },
+  {
+    "function": [
+      "<core::iter::adapters::map::Map<I,F> as core::iter::traits::iterator::Iterator>::try_fold"
+    ],
+    "group": "other_executable",
+    "offset": "0x17b",
+    "pc": "0x15ae3b",
+    "samples": 1,
+    "size": 853,
+    "start": "0x15acc0"
+  },
+  {
+    "function": [
+      "p3_field::batch_inverse::batch_multiplicative_inverse"
+    ],
+    "group": "other_executable",
+    "offset": "0x11c6",
+    "pc": "0x335956",
+    "samples": 1,
+    "size": 6965,
+    "start": "0x334790"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x3c8",
+    "pc": "0xc6e88",
+    "samples": 1,
+    "size": 1457,
+    "start": "0xc6ac0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x464",
+    "pc": "0xc74e4",
+    "samples": 1,
+    "size": 1536,
+    "start": "0xc7080"
+  },
+  {
+    "function": [
+      "<core::iter::adapters::zip::Zip<A,B> as core::iter::adapters::zip::ZipImpl<A,B>>::next"
+    ],
+    "group": "other_executable",
+    "offset": "0x67",
+    "pc": "0x2aa8a7",
+    "samples": 1,
+    "size": 688,
+    "start": "0x2aa840"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x21",
+    "pc": "0xc6ae1",
+    "samples": 1,
+    "size": 1457,
+    "start": "0xc6ac0"
+  },
+  {
+    "function": [
+      "p3_poseidon2::external::external_terminal_permute_state"
+    ],
+    "group": "other_executable",
+    "offset": "0x10e",
+    "pc": "0x317c7e",
+    "samples": 1,
+    "size": 1715,
+    "start": "0x317b70"
+  },
+  {
+    "function": [
+      "<p3_dft::butterflies::DitButterfly<F> as p3_dft::butterflies::Butterfly<F>>::apply_to_rows"
+    ],
+    "group": "other_executable",
+    "offset": "0x4b5",
+    "pc": "0x30fab5",
+    "samples": 1,
+    "size": 1409,
+    "start": "0x30f600"
+  },
+  {
+    "function": [
+      "p3_poseidon2::external::external_terminal_permute_state"
+    ],
+    "group": "other_executable",
+    "offset": "0x3d2",
+    "pc": "0x317f42",
+    "samples": 1,
+    "size": 1715,
+    "start": "0x317b70"
+  },
+  {
+    "function": [
+      "p3_dft::traits::TwoAdicSubgroupDft::coset_lde_batch"
+    ],
+    "group": "other_executable",
+    "offset": "0x2fde",
+    "pc": "0x33285e",
+    "samples": 1,
+    "size": 17205,
+    "start": "0x32f880"
+  },
+  {
+    "function": [
+      "<core::iter::adapters::map::Map<I,F> as core::iter::traits::iterator::Iterator>::try_fold"
+    ],
+    "group": "other_executable",
+    "offset": "0x203",
+    "pc": "0x159a33",
+    "samples": 1,
+    "size": 554,
+    "start": "0x159830"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x79",
+    "pc": "0xcb169",
+    "samples": 1,
+    "size": 1563,
+    "start": "0xcb0f0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x86",
+    "pc": "0xc8266",
+    "samples": 1,
+    "size": 1459,
+    "start": "0xc81e0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x21",
+    "pc": "0xc5391",
+    "samples": 1,
+    "size": 1459,
+    "start": "0xc5370"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x7f",
+    "pc": "0xca56f",
+    "samples": 1,
+    "size": 1533,
+    "start": "0xca4f0"
+  },
+  {
+    "function": [
+      "<alloc::vec::Vec<T> as alloc::vec::spec_from_iter::SpecFromIter<T,I>>::from_iter"
+    ],
+    "group": "other_executable",
+    "offset": "0x11e",
+    "pc": "0x18e94e",
+    "samples": 1,
+    "size": 610,
+    "start": "0x18e830"
+  },
+  {
+    "function": [
+      "<core::iter::adapters::map::Map<I,F> as core::iter::traits::iterator::Iterator>::try_fold"
+    ],
+    "group": "other_executable",
+    "offset": "0xdc9",
+    "pc": "0x15a829",
+    "samples": 1,
+    "size": 4702,
+    "start": "0x159a60"
+  },
+  {
+    "function": [
+      "<alloc::vec::into_iter::IntoIter<T,A> as core::iter::traits::iterator::Iterator>::try_fold"
+    ],
+    "group": "other_executable",
+    "offset": "0x89",
+    "pc": "0x20af79",
+    "samples": 1,
+    "size": 399,
+    "start": "0x20aef0"
+  },
+  {
+    "function": [
+      "<core::iter::adapters::map::Map<I,F> as core::iter::traits::iterator::Iterator>::try_fold"
+    ],
+    "group": "other_executable",
+    "offset": "0xb93",
+    "pc": "0x15a5f3",
+    "samples": 1,
+    "size": 4702,
+    "start": "0x159a60"
+  },
+  {
+    "function": [
+      "<p3_dft::butterflies::DitButterfly<F> as p3_dft::butterflies::Butterfly<F>>::apply_to_rows"
+    ],
+    "group": "other_executable",
+    "offset": "0x4f5",
+    "pc": "0x30faf5",
+    "samples": 1,
+    "size": 1409,
+    "start": "0x30f600"
+  },
+  {
+    "function": [
+      "<p3_monty_31::x86_64_avx2::poseidon2::Poseidon2InternalLayerMonty31<FP,16_usize,ILP> as p3_poseidon2::internal::InternalLayer<p3_monty_31::x86_64_avx2::packing::PackedMontyField31AVX2<FP>,16_usize,_>>::permute_state"
+    ],
+    "group": "other_executable",
+    "offset": "0x1e8",
+    "pc": "0x3197d8",
+    "samples": 1,
+    "size": 1889,
+    "start": "0x3195f0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin"
+    ],
+    "group": "record_mixed",
+    "offset": "0x472",
+    "pc": "0xc3ef2",
+    "samples": 1,
+    "size": 1820,
+    "start": "0xc3a80"
+  },
+  {
+    "function": [
+      "p3_fri::arithmetic::dot_product_with_context"
+    ],
+    "group": "other_executable",
+    "offset": "0x1b6",
+    "pc": "0x2ca506",
+    "samples": 1,
+    "size": 4321,
+    "start": "0x2ca350"
+  },
+  {
+    "function": [
+      "<p3_fri::two_adic_pcs::TwoAdicFriPcs<Val,Dft,InputMmcs,FriMmcs> as p3_commit::pcs::univariate::UnivariateStarkPcs<Challenge,Challenger>>::open_with_inspection"
+    ],
+    "group": "other_executable",
+    "offset": "0x38c9",
+    "pc": "0x241459",
+    "samples": 1,
+    "size": 24202,
+    "start": "0x23db90"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::ValueOrigin::from_operation"
+    ],
+    "group": "summary_and_inlined_work",
+    "offset": "0x99e",
+    "pc": "0x3c92ce",
+    "samples": 1,
+    "size": 2641,
+    "start": "0x3c8930"
+  },
+  {
+    "function": [
+      "alloc::vec::in_place_collect::<impl alloc::vec::spec_from_iter::SpecFromIter<T,I> for alloc::vec::Vec<T>>::from_iter"
+    ],
+    "group": "other_executable",
+    "offset": "0x1df",
+    "pc": "0x169c2f",
+    "samples": 1,
+    "size": 894,
+    "start": "0x169a50"
+  },
+  {
+    "function": [
+      "<core::iter::adapters::map::Map<I,F> as core::iter::traits::iterator::Iterator>::try_fold"
+    ],
+    "group": "other_executable",
+    "offset": "0xdac",
+    "pc": "0x15a80c",
+    "samples": 1,
+    "size": 4702,
+    "start": "0x159a60"
+  },
+  {
+    "function": [
+      "p3_merkle_tree::merkle_tree::compress"
+    ],
+    "group": "other_executable",
+    "offset": "0x8e7",
+    "pc": "0x265cf7",
+    "samples": 1,
+    "size": 3268,
+    "start": "0x265410"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x170",
+    "pc": "0xcf410",
+    "samples": 1,
+    "size": 1531,
+    "start": "0xcf2a0"
+  },
+  {
+    "function": [
+      "alloc::vec::Vec<T,A>::push_mut"
+    ],
+    "group": "other_executable",
+    "offset": "0x3d",
+    "pc": "0x13545d",
+    "samples": 1,
+    "size": 107,
+    "start": "0x135420"
+  },
+  {
+    "function": [
+      "<p3_monty_31::x86_64_avx2::poseidon2::Poseidon2InternalLayerMonty31<FP,16_usize,ILP> as p3_poseidon2::internal::InternalLayer<p3_monty_31::x86_64_avx2::packing::PackedMontyField31AVX2<FP>,16_usize,_>>::permute_state"
+    ],
+    "group": "other_executable",
+    "offset": "0x358",
+    "pc": "0x319948",
+    "samples": 1,
+    "size": 1889,
+    "start": "0x3195f0"
+  },
+  {
+    "function": [
+      "<core::ops::try_trait::Wrapped<T,A,F> as core::ops::function::FnMut<(A,)>>::call_mut"
+    ],
+    "group": "other_executable",
+    "offset": "0x143",
+    "pc": "0x194973",
+    "samples": 1,
+    "size": 387,
+    "start": "0x194830"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin"
+    ],
+    "group": "record_mixed",
+    "offset": "0x2db",
+    "pc": "0xc3d5b",
+    "samples": 1,
+    "size": 1820,
+    "start": "0xc3a80"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x422",
+    "pc": "0xc6ee2",
+    "samples": 1,
+    "size": 1457,
+    "start": "0xc6ac0"
+  },
+  {
+    "function": [
+      "<core::iter::adapters::zip::Zip<A,B> as core::iter::adapters::zip::ZipImpl<A,B>>::next"
+    ],
+    "group": "other_executable",
+    "offset": "0x3f",
+    "pc": "0x2aa87f",
+    "samples": 1,
+    "size": 688,
+    "start": "0x2aa840"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x146",
+    "pc": "0xca636",
+    "samples": 1,
+    "size": 1533,
+    "start": "0xca4f0"
+  },
+  {
+    "function": [
+      "<p3_dft::butterflies::DitButterfly<F> as p3_dft::butterflies::Butterfly<F>>::apply_to_rows"
+    ],
+    "group": "other_executable",
+    "offset": "0x4b0",
+    "pc": "0x30fab0",
+    "samples": 1,
+    "size": 1409,
+    "start": "0x30f600"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x1dd",
+    "pc": "0xcf47d",
+    "samples": 1,
+    "size": 1531,
+    "start": "0xcf2a0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x197",
+    "pc": "0xc4337",
+    "samples": 1,
+    "size": 1457,
+    "start": "0xc41a0"
+  },
+  {
+    "function": [
+      "alloc::vec::in_place_collect::<impl alloc::vec::spec_from_iter::SpecFromIter<T,I> for alloc::vec::Vec<T>>::from_iter"
+    ],
+    "group": "other_executable",
+    "offset": "0x249",
+    "pc": "0x169c99",
+    "samples": 1,
+    "size": 894,
+    "start": "0x169a50"
+  },
+  {
+    "function": [
+      "<p3_monty_31::x86_64_avx2::poseidon2::Poseidon2InternalLayerMonty31<FP,16_usize,ILP> as p3_poseidon2::internal::InternalLayer<p3_monty_31::x86_64_avx2::packing::PackedMontyField31AVX2<FP>,16_usize,_>>::permute_state"
+    ],
+    "group": "other_executable",
+    "offset": "0x25f",
+    "pc": "0x31984f",
+    "samples": 1,
+    "size": 1889,
+    "start": "0x3195f0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::ValueOrigin::from_operation"
+    ],
+    "group": "summary_and_inlined_work",
+    "offset": "0x7ce",
+    "pc": "0x3c90fe",
+    "samples": 1,
+    "size": 2641,
+    "start": "0x3c8930"
+  },
+  {
+    "function": [
+      "p3_fri::arithmetic::dot_product_with_context"
+    ],
+    "group": "other_executable",
+    "offset": "0x579",
+    "pc": "0x2ca8c9",
+    "samples": 1,
+    "size": 4321,
+    "start": "0x2ca350"
+  },
+  {
+    "function": [
+      "p3_fri::arithmetic::dot_product_with_context"
+    ],
+    "group": "other_executable",
+    "offset": "0x20a",
+    "pc": "0x2ca55a",
+    "samples": 1,
+    "size": 4321,
+    "start": "0x2ca350"
+  },
+  {
+    "function": [
+      "p3_fri::arithmetic::dot_product_with_context"
+    ],
+    "group": "other_executable",
+    "offset": "0x125",
+    "pc": "0x2ca475",
+    "samples": 1,
+    "size": 4321,
+    "start": "0x2ca350"
+  },
+  {
+    "function": [
+      "<core::iter::adapters::zip::Zip<A,B> as core::iter::adapters::zip::ZipImpl<A,B>>::next"
+    ],
+    "group": "other_executable",
+    "offset": "0x2f",
+    "pc": "0x2aa86f",
+    "samples": 1,
+    "size": 688,
+    "start": "0x2aa840"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x69",
+    "pc": "0xc6b29",
+    "samples": 1,
+    "size": 1457,
+    "start": "0xc6ac0"
+  },
+  {
+    "function": [
+      "<T as fs_vuln_detection::transcript::CheckedMul<U>>::checked_mul"
+    ],
+    "group": "other_executable",
+    "offset": "0x13b",
+    "pc": "0x1a523b",
+    "samples": 1,
+    "size": 342,
+    "start": "0x1a5100"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x15a",
+    "pc": "0xcb24a",
+    "samples": 1,
+    "size": 1563,
+    "start": "0xcb0f0"
+  },
+  {
+    "function": [
+      "<p3_fri::two_adic_pcs::TwoAdicFriPcs<Val,Dft,InputMmcs,FriMmcs> as p3_commit::pcs::univariate::UnivariateStarkPcs<Challenge,Challenger>>::open_with_inspection"
+    ],
+    "group": "other_executable",
+    "offset": "0x3cd7",
+    "pc": "0x241867",
+    "samples": 1,
+    "size": 24202,
+    "start": "0x23db90"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::ValueOrigin::from_operation"
+    ],
+    "group": "summary_and_inlined_work",
+    "offset": "0x7a2",
+    "pc": "0x3c90d2",
+    "samples": 1,
+    "size": 2641,
+    "start": "0x3c8930"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::ValueOrigin::from_operation"
+    ],
+    "group": "summary_and_inlined_work",
+    "offset": "0x6ef",
+    "pc": "0x3c901f",
+    "samples": 1,
+    "size": 2641,
+    "start": "0x3c8930"
+  },
+  {
+    "function": [
+      "<alloc::vec::Vec<T> as alloc::vec::spec_from_iter::SpecFromIter<T,I>>::from_iter"
+    ],
+    "group": "other_executable",
+    "offset": "0x12f",
+    "pc": "0x183eff",
+    "samples": 1,
+    "size": 409,
+    "start": "0x183dd0"
+  },
+  {
+    "function": [
+      "p3_poseidon2::external::external_terminal_permute_state"
+    ],
+    "group": "other_executable",
+    "offset": "0x3b5",
+    "pc": "0x317f25",
+    "samples": 1,
+    "size": 1715,
+    "start": "0x317b70"
+  },
+  {
+    "function": [
+      "<p3_monty_31::x86_64_avx2::poseidon2::Poseidon2InternalLayerMonty31<FP,16_usize,ILP> as p3_poseidon2::internal::InternalLayer<p3_monty_31::x86_64_avx2::packing::PackedMontyField31AVX2<FP>,16_usize,_>>::permute_state"
+    ],
+    "group": "other_executable",
+    "offset": "0x193",
+    "pc": "0x319783",
+    "samples": 1,
+    "size": 1889,
+    "start": "0x3195f0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TranscriptInspector<B>::bind_value_to_commitment"
+    ],
+    "group": "inspector_other",
+    "offset": "0xd8",
+    "pc": "0x111f88",
+    "samples": 1,
+    "size": 1565,
+    "start": "0x111eb0"
+  },
+  {
+    "function": [
+      "p3_poseidon2::external::external_terminal_permute_state"
+    ],
+    "group": "other_executable",
+    "offset": "0x459",
+    "pc": "0x317fc9",
+    "samples": 1,
+    "size": 1715,
+    "start": "0x317b70"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x365",
+    "pc": "0xc8545",
+    "samples": 1,
+    "size": 1459,
+    "start": "0xc81e0"
+  },
+  {
+    "function": [
+      "<p3_monty_31::x86_64_avx2::poseidon2::Poseidon2InternalLayerMonty31<FP,16_usize,ILP> as p3_poseidon2::internal::InternalLayer<p3_monty_31::x86_64_avx2::packing::PackedMontyField31AVX2<FP>,16_usize,_>>::permute_state"
+    ],
+    "group": "other_executable",
+    "offset": "0x24b",
+    "pc": "0x31983b",
+    "samples": 1,
+    "size": 1889,
+    "start": "0x3195f0"
+  },
+  {
+    "function": [
+      "<core::ops::try_trait::Wrapped<T,A,F> as core::ops::function::FnMut<(A,)>>::call_mut"
+    ],
+    "group": "other_executable",
+    "offset": "0x26d",
+    "pc": "0x19431d",
+    "samples": 1,
+    "size": 758,
+    "start": "0x1940b0"
+  },
+  {
+    "function": [
+      "p3_fri::arithmetic::dot_product_with_context"
+    ],
+    "group": "other_executable",
+    "offset": "0x627",
+    "pc": "0x2ca977",
+    "samples": 1,
+    "size": 4321,
+    "start": "0x2ca350"
+  },
+  {
+    "function": [
+      "p3_poseidon2::external::external_terminal_permute_state"
+    ],
+    "group": "other_executable",
+    "offset": "0x42d",
+    "pc": "0x317f9d",
+    "samples": 1,
+    "size": 1715,
+    "start": "0x317b70"
+  },
+  {
+    "function": [
+      "<core::ops::try_trait::Wrapped<T,A,F> as core::ops::function::FnMut<(A,)>>::call_mut"
+    ],
+    "group": "other_executable",
+    "offset": "0x1ca",
+    "pc": "0x19427a",
+    "samples": 1,
+    "size": 758,
+    "start": "0x1940b0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin"
+    ],
+    "group": "record_mixed",
+    "offset": "0x4c8",
+    "pc": "0xc3f48",
+    "samples": 1,
+    "size": 1820,
+    "start": "0xc3a80"
+  },
+  {
+    "function": [
+      "<T as fs_vuln_detection::transcript::CheckedMul<U>>::checked_mul"
+    ],
+    "group": "other_executable",
+    "offset": "0xbf",
+    "pc": "0x1a51bf",
+    "samples": 1,
+    "size": 342,
+    "start": "0x1a5100"
+  },
+  {
+    "function": [
+      "p3_fri::arithmetic::dot_product_with_context"
+    ],
+    "group": "other_executable",
+    "offset": "0xd0e",
+    "pc": "0x2cb05e",
+    "samples": 1,
+    "size": 4321,
+    "start": "0x2ca350"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x47b",
+    "pc": "0xca96b",
+    "samples": 1,
+    "size": 1533,
+    "start": "0xca4f0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::ValueOrigin::merge_submitted_rounds"
+    ],
+    "group": "inspector_other",
+    "offset": "0x1af",
+    "pc": "0x3c953f",
+    "samples": 1,
+    "size": 1211,
+    "start": "0x3c9390"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TranscriptInspector<B>::bind_committed_response"
+    ],
+    "group": "inspector_other",
+    "offset": "0x50",
+    "pc": "0x111e20",
+    "samples": 1,
+    "size": 220,
+    "start": "0x111dd0"
+  },
+  {
+    "function": [
+      "core::ptr::drop_in_place<(alloc::vec::Vec<fs_vuln_detection::transcript::TaggedValue<p3_field::extension::ExtField<p3_monty_31::monty_31::MontyField31<p3_baby_bear::baby_bear::BabyBearParameters>,4_usize,p3_field::extension::Binomial<p3_monty_31::monty_31::MontyField31<p3_baby_bear::baby_bear::BabyBearParameters>>>>>,alloc::vec::Vec<fs_vuln_detection::transcript::TaggedValue<p3_field::extension::ExtField<p3_monty_31::monty_31::MontyField31<p3_baby_bear::baby_bear::BabyBearParameters>,4_usize,p3_field::extension::Binomial<p3_monty_31::monty_31::MontyField31<p3_baby_bear::baby_bear::BabyBearParameters>>>>>)>",
+      "core::ptr::drop_in_place<(alloc::vec::Vec<fs_vuln_detection::transcript::TaggedValue<p3_field::extension::ExtField<p3_monty_31::monty_31::MontyField31<p3_koala_bear::koala_bear::KoalaBearParameters>,4_usize,p3_field::extension::Binomial<p3_monty_31::monty_31::MontyField31<p3_koala_bear::koala_bear::KoalaBearParameters>>>>>,alloc::vec::Vec<fs_vuln_detection::transcript::TaggedValue<p3_field::extension::ExtField<p3_monty_31::monty_31::MontyField31<p3_koala_bear::koala_bear::KoalaBearParameters>,4_usize,p3_field::extension::Binomial<p3_monty_31::monty_31::MontyField31<p3_koala_bear::koala_bear::KoalaBearParameters>>>>>)>"
+    ],
+    "group": "drop_tagged_container",
+    "offset": "0x30",
+    "pc": "0x168a10",
+    "samples": 1,
+    "size": 231,
+    "start": "0x1689e0"
+  },
+  {
+    "function": [
+      "p3_dft::traits::TwoAdicSubgroupDft::coset_lde_batch"
+    ],
+    "group": "other_executable",
+    "offset": "0x2d32",
+    "pc": "0x3325b2",
+    "samples": 1,
+    "size": 17205,
+    "start": "0x32f880"
+  },
+  {
+    "function": [
+      "p3_merkle_tree::merkle_tree::compress"
+    ],
+    "group": "other_executable",
+    "offset": "0x614",
+    "pc": "0x265a24",
+    "samples": 1,
+    "size": 3268,
+    "start": "0x265410"
+  },
+  {
+    "function": [
+      "<p3_fri::two_adic_pcs::TwoAdicFriPcs<Val,Dft,InputMmcs,FriMmcs> as p3_commit::pcs::univariate::UnivariateStarkPcs<Challenge,Challenger>>::open_with_inspection"
+    ],
+    "group": "other_executable",
+    "offset": "0x37f7",
+    "pc": "0x241387",
+    "samples": 1,
+    "size": 24202,
+    "start": "0x23db90"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::ValueOrigin::from_operation"
+    ],
+    "group": "summary_and_inlined_work",
+    "offset": "0x51d",
+    "pc": "0x3c8e4d",
+    "samples": 1,
+    "size": 2641,
+    "start": "0x3c8930"
+  },
+  {
+    "function": [
+      "alloc::vec::in_place_collect::<impl alloc::vec::spec_from_iter::SpecFromIter<T,I> for alloc::vec::Vec<T>>::from_iter"
+    ],
+    "group": "other_executable",
+    "offset": "0x1cd",
+    "pc": "0x169c1d",
+    "samples": 1,
+    "size": 894,
+    "start": "0x169a50"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x0",
+    "pc": "0xc7080",
+    "samples": 1,
+    "size": 1536,
+    "start": "0xc7080"
+  },
+  {
+    "function": [
+      "<p3_monty_31::x86_64_avx2::poseidon2::Poseidon2InternalLayerMonty31<FP,16_usize,ILP> as p3_poseidon2::internal::InternalLayer<p3_monty_31::x86_64_avx2::packing::PackedMontyField31AVX2<FP>,16_usize,_>>::permute_state"
+    ],
+    "group": "other_executable",
+    "offset": "0x2d5",
+    "pc": "0x3198c5",
+    "samples": 1,
+    "size": 1889,
+    "start": "0x3195f0"
+  },
+  {
+    "function": [
+      "p3_fri::arithmetic::interpolate_columns_with_context"
+    ],
+    "group": "other_executable",
+    "offset": "0xf68",
+    "pc": "0x2cf558",
+    "samples": 1,
+    "size": 6511,
+    "start": "0x2ce5f0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x75",
+    "pc": "0xca565",
+    "samples": 1,
+    "size": 1533,
+    "start": "0xca4f0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x169",
+    "pc": "0xcb259",
+    "samples": 1,
+    "size": 1563,
+    "start": "0xcb0f0"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::ValueOrigin::from_operation"
+    ],
+    "group": "summary_and_inlined_work",
+    "offset": "0x5d2",
+    "pc": "0x3c8f02",
+    "samples": 1,
+    "size": 2641,
+    "start": "0x3c8930"
+  },
+  {
+    "function": [
+      "<core::iter::adapters::map::Map<I,F> as core::iter::traits::iterator::Iterator>::try_fold"
+    ],
+    "group": "other_executable",
+    "offset": "0x243",
+    "pc": "0x159ca3",
+    "samples": 1,
+    "size": 4702,
+    "start": "0x159a60"
+  },
+  {
+    "function": [
+      "<p3_monty_31::x86_64_avx2::poseidon2::Poseidon2ExternalLayerMonty31<FP,_> as p3_poseidon2::external::ExternalLayer<p3_monty_31::x86_64_avx2::packing::PackedMontyField31AVX2<FP>,_,_>>::permute_state_initial"
+    ],
+    "group": "other_executable",
+    "offset": "0x154",
+    "pc": "0x318524",
+    "samples": 1,
+    "size": 1403,
+    "start": "0x3183d0"
+  },
+  {
+    "function": [
+      "p3_poseidon2::external::external_terminal_permute_state"
+    ],
+    "group": "other_executable",
+    "offset": "0x87",
+    "pc": "0x317bf7",
+    "samples": 1,
+    "size": 1715,
+    "start": "0x317b70"
+  },
+  {
+    "function": [
+      "<p3_monty_31::x86_64_avx2::poseidon2::Poseidon2InternalLayerMonty31<FP,16_usize,ILP> as p3_poseidon2::internal::InternalLayer<p3_monty_31::x86_64_avx2::packing::PackedMontyField31AVX2<FP>,16_usize,_>>::permute_state"
+    ],
+    "group": "other_executable",
+    "offset": "0x391",
+    "pc": "0x319981",
+    "samples": 1,
+    "size": 1889,
+    "start": "0x3195f0"
+  },
+  {
+    "function": [
+      "<core::iter::adapters::map::Map<I,F> as core::iter::traits::iterator::Iterator>::try_fold"
+    ],
+    "group": "other_executable",
+    "offset": "0x3b4",
+    "pc": "0x159e14",
+    "samples": 1,
+    "size": 4702,
+    "start": "0x159a60"
+  },
+  {
+    "function": [
+      "fs_vuln_detection::transcript::TaggedValue<T>::record_origin_with_inspector"
+    ],
+    "group": "record_mixed",
+    "offset": "0x1ca",
+    "pc": "0xc83aa",
+    "samples": 1,
+    "size": 1459,
+    "start": "0xc81e0"
+  }
+]

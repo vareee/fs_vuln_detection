@@ -574,7 +574,11 @@ These are logical properties of `RoundSummary`. A compact record uses a bit mask
 for input rounds 0–63 and an optional byte for the latest challenge through round
 255. Larger inputs or challenges use full-width round numbers and share immutable
 sorted sets when available. The [local measurements](integrations/plonky3/measurements/fs-compact-value-origin-0030-2026-12-18/README.md)
-cover the record layout, memory savings and prove slowdown. The public
+cover the record layout and initial prove slowdown. The
+[follow-up measurements](integrations/plonky3/measurements/fs-full-prove-speed-0030-2026-12-18/README.md)
+show the effect of validating round metadata before constructing the final journal
+record. Full prove improved on both tested sizes while retaining the lower peak.
+The public
 `TaggedValue` API and the recorded operand edges are unchanged.
 
 The earlier `challenge_rounds` set is summarized by its maximum because the

@@ -309,8 +309,9 @@ impl<T> TaggedValue<T> {
         Self::record_origin_in(&inspection, operation, compute)
     }
 
+    // inline the borrowed path so the caller can specialize validation for its operation
     // borrow a matching owner's journal without extending its lifetime or changing foreign operands
-    #[inline(never)]
+    #[inline(always)]
     fn record_origin_with_inspector<B, U>(
         &self,
         inspector: &TranscriptInspector<B>,
@@ -330,16 +331,17 @@ impl<T> TaggedValue<T> {
         operation: OriginOperation,
         compute: impl FnOnce() -> Result<U, TranscriptError>
     ) -> Result<(U, usize), TranscriptError> {
-        let origin = {
+        // only the round summary crosses the callback alongside the original operation
+        let rounds = {
             let origins = inspection.lock()
                 .map_err(|_| TranscriptError::InspectionStatePoisoned)?;
-            ValueOrigin::from_operation(operation, &origins)?
+            ValueOrigin::operation_rounds(&operation, &origins)?
         };
         // evaluate native arithmetic after validation and outside the journal lock
         let value = compute()?;
         let mut origins = inspection.lock()
             .map_err(|_| TranscriptError::InspectionStatePoisoned)?;
-        let origin_id = origins.push(origin);
+        let origin_id = origins.push(ValueOrigin { operation, rounds });
         Ok((value, origin_id))
     }
 
@@ -1300,7 +1302,7 @@ impl RoundSummary {
         }
     }
 
-    #[inline]
+    #[inline(always)]
     fn merge(&self, other: &Self) -> Self {
         match (self, other) {
             (Self::Compact { mask: a, required: ra, latest: ca },
@@ -1319,6 +1321,7 @@ impl RoundSummary {
         Self::Extended { submitted, latest: self.latest().max(other.latest()) }
     }
 
+    #[inline]
     fn different_inputs(&self, other: &Self) -> bool {
         match (self, other) {
             (Self::Compact { mask: a, .. }, Self::Compact { mask: b, .. }) => *a != 0 && *b != 0 && a != b,
@@ -1379,6 +1382,7 @@ impl OriginJournal {
         self.labels.get(element_index).map(AsRef::as_ref)
     }
 
+    #[inline(always)]
     fn check_interaction(
         &self,
         left: &ValueOrigin,
@@ -1391,7 +1395,7 @@ impl OriginJournal {
         )
     }
 
-    #[inline]
+    #[inline(always)]
     fn check_interaction_with_challenge(
         &self,
         left: &ValueOrigin,
@@ -1405,12 +1409,23 @@ impl OriginJournal {
         {
             return Ok(());
         }
-        Err(TranscriptError::SuspiciousCrossRoundInteraction(
-            self.describe(left, left_id), self.describe(right, right_id)
-        ))
+        Err(self.interaction_error(left, right, left_id, right_id))
     }
 
-    #[inline]
+    #[cold]
+    fn interaction_error(
+        &self,
+        left: &ValueOrigin,
+        right: &ValueOrigin,
+        left_id: usize,
+        right_id: usize
+    ) -> TranscriptError {
+        TranscriptError::SuspiciousCrossRoundInteraction(
+            self.describe(left, left_id), self.describe(right, right_id)
+        )
+    }
+
+    #[inline(always)]
     fn suspicious_interaction(
         left: &ValueOrigin,
         right: &ValueOrigin,
@@ -1540,13 +1555,21 @@ impl FromIterator<ValueOrigin> for OriginJournal {
 }
 
 impl ValueOrigin {
-    #[inline]
     fn from_operation(
         operation: OriginOperation,
         origins: &OriginJournal
     ) -> Result<Self, TranscriptError> {
+        let rounds = Self::operation_rounds(&operation, origins)?;
+        Ok(Self { operation, rounds })
+    }
+
+    #[inline(always)]
+    fn operation_rounds(
+        operation: &OriginOperation,
+        origins: &OriginJournal
+    ) -> Result<RoundSummary, TranscriptError> {
         let get = |id| origins.get(id).ok_or(TranscriptError::InspectionUnavailable);
-        let rounds = match operation {
+        let rounds = match *operation {
             OriginOperation::Add(left, right) | OriginOperation::Sub(left, right)
                 | OriginOperation::Mul(left, right) | OriginOperation::Modulo(left, right)
                 | OriginOperation::NativeBinary(left, right) =>
@@ -1556,6 +1579,23 @@ impl ValueOrigin {
                 origins.check_interaction(left_origin, right_origin, left, right)?;
                 left_origin.rounds.merge(&right_origin.rounds)
             }
+            OriginOperation::ModPowUntrackedParameters(base) | OriginOperation::NativeUnary(base) => {
+                // only the explicit operand is observed, additional raw parameters stay outside the journal
+                let base = get(base)?;
+                base.rounds.clone()
+            }
+            _ => return Self::other_rounds(operation, origins)
+        };
+        Ok(rounds)
+    }
+
+    // keep compound operations and collections outside the inlined arithmetic path
+    fn other_rounds(
+        operation: &OriginOperation,
+        origins: &OriginJournal
+    ) -> Result<RoundSummary, TranscriptError> {
+        let get = |id| origins.get(id).ok_or(TranscriptError::InspectionUnavailable);
+        let rounds = match *operation {
             OriginOperation::MulSum(first, second, third) | OriginOperation::SubMul(first, second, third) => {
                 let first_origin = get(first)?;
                 let second_origin = get(second)?;
@@ -1584,20 +1624,13 @@ impl ValueOrigin {
                 let source = origins.element_origin(list, index)?;
                 source.rounds.clone()
             }
-            OriginOperation::ModPowUntrackedParameters(base) | OriginOperation::NativeUnary(base) => {
-                // only the explicit operand is observed, additional raw parameters stay outside the journal
-                let base = get(base)?;
-                base.rounds.clone()
-            }
-            // registration metadata must be assigned by the inspector, never by arithmetic
-            OriginOperation::Registered { .. } | OriginOperation::CommittedValue { .. } => {
-                return Err(TranscriptError::InspectionUnavailable);
-            }
             OriginOperation::LocalInput | OriginOperation::Constant => RoundSummary::EMPTY,
             #[cfg(test)]
-            OriginOperation::TestInput => RoundSummary::EMPTY
+            OriginOperation::TestInput => RoundSummary::EMPTY,
+            // registration metadata must be assigned by the inspector
+            _ => return Err(TranscriptError::InspectionUnavailable)
         };
-        Ok(Self { operation, rounds })
+        Ok(rounds)
     }
 }
 
@@ -4067,6 +4100,56 @@ mod tests {
         let result = integer.mul_sum(&integer, &integer).unwrap();
         assert_eq!(result.origin_id, Some(before.len()));
         assert_eq!(transcript.inspection.lock().unwrap().len(), before.len() + 1);
+    }
+
+    #[test]
+    fn test_origin_append() {
+        let mut transcript = test_transcript(b"origin-append");
+        let message = transcript.add_message("m", Value::int(7)).unwrap();
+        let input = message.origin_id.unwrap();
+        while transcript.inspection.lock().unwrap().len() < JOURNAL_CHUNK_SIZE {
+            transcript.track_constant(0u32).unwrap();
+        }
+        let result = message.map_with_inspector(&transcript, |value| {
+            // force the source into a completed chunk before the operation is recorded
+            let nested = transcript.track_constant(1u32).unwrap();
+            assert_eq!(nested.origin_id, Some(JOURNAL_CHUNK_SIZE));
+            value.clone()
+        }).unwrap();
+        let journal = transcript.inspection.lock().unwrap();
+        assert_eq!(journal.len(), JOURNAL_CHUNK_SIZE + 2);
+        assert_eq!(result.origin_id, Some(JOURNAL_CHUNK_SIZE + 1));
+        assert_eq!(result.value(), message.value());
+        let origin = &journal[result.origin_id.unwrap()];
+        assert_eq!(origin.operation, OriginOperation::NativeUnary(input));
+        assert_eq!(origin.rounds, journal[input].rounds);
+    }
+
+    #[test]
+    fn test_origin_validation_order() {
+        let transcript = test_transcript(b"origin-validation-order");
+        let value = transcript.track_constant(7u32).unwrap();
+        let input = value.origin_id.unwrap();
+        let before = transcript.inspection.lock().unwrap().clone();
+        for operation in [
+            OriginOperation::Add(input, usize::MAX),
+            OriginOperation::NativeUnary(usize::MAX),
+            OriginOperation::MulSum(input, input, usize::MAX),
+            OriginOperation::Collection(Arc::from([input, usize::MAX])),
+            OriginOperation::Registered { element_index: 0, source: Some(input) },
+            OriginOperation::CommittedValue { commitment: input, source: None }
+        ] {
+            let result = value.record_origin_with_inspector::<_, ()>(&transcript, operation, || {
+                panic!("validation must precede the callback")
+            });
+            assert_eq!(result.unwrap_err(), TranscriptError::InspectionUnavailable);
+        }
+        // a failed evaluation must not reserve a slot or append a prepared summary
+        let failed = value.record_origin_with_inspector::<_, ()>(
+            &transcript, OriginOperation::Add(input, input), || Err(TranscriptError::TypeError("failed calculation".to_string()))
+        );
+        assert_eq!(failed.unwrap_err(), TranscriptError::TypeError("failed calculation".to_string()));
+        assert_eq!(*transcript.inspection.lock().unwrap(), before);
     }
 
     #[test]

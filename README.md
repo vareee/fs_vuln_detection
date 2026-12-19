@@ -6,7 +6,6 @@ prototype is in [python_proto](python_proto/).
 ## Repository layout
 
 - [Library entry point](lib.rs), [transcript inspector](transcript.rs) and [transcript backend](transcript_backend.rs)
-- [Compile-time and runtime checks](COMPILE_TIME_CHECKS.md)
 - [Tests](tests/), [examples](examples/) and [benchmarks](benches/)
 - [Plonky3 integration](integrations/plonky3/README.md)
 
